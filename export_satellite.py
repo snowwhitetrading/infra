@@ -75,38 +75,75 @@ def aoi_cloud_pct(scl_href, bbox_ll, px=64):
 
 
 def render_rgb(item, bbox_ll, px):
-    r = read_band(item.assets["red"].href, bbox_ll, px, Resampling.bilinear)
-    g = read_band(item.assets["green"].href, bbox_ll, px, Resampling.bilinear)
-    b = read_band(item.assets["blue"].href, bbox_ll, px, Resampling.bilinear)
-    rgb = np.stack([r, g, b]).astype("float32")
+    """Ảnh màu thật của AOI. Nếu scene chỉ phủ một phần AOI (AOI nằm ở mép ô lưới / mép dải quét) thì lấp phần
+    trống bằng các mảnh CÙNG NGÀY chụp (item.mates do pick_scene gắn) — tránh ảnh đen một nửa."""
+    bands = None
+    for it in [item] + list(getattr(item, "mates", []) or []):
+        try:
+            cur = np.stack([read_band(it.assets[k].href, bbox_ll, px, Resampling.bilinear) for k in ("red", "green", "blue")])
+        except Exception:
+            if bands is None:
+                raise
+            continue
+        if bands is None:
+            bands = cur
+        else:
+            hole = (bands == 0).all(axis=0)
+            bands[:, hole] = cur[:, hole]
+        if not (bands == 0).all(axis=0).any():
+            break
+    rgb = bands.astype("float32")
     rgb = np.clip(rgb / 3000.0, 0, 1) ** (1 / 1.4)          # stretch: chia 3000, gamma 1.4
     return (rgb * 255).astype("uint8").transpose(1, 2, 0)
 
 
 def pick_scene(client, bbox_ll, month, candidates):
+    """Chọn NGÀY chụp tốt nhất trong tháng: ít mây trong AOI và phủ đủ AOI. Các mảnh (ô lưới MGRS) chụp cùng ngày
+    được gộp lại khi chấm, nên AOI vắt qua hai ô vẫn có ảnh đủ. Trả (item chính có .mates = mảnh cùng ngày, % mây)."""
     y, m = int(month[:4]), int(month[5:7])
     start = f"{month}-01"
     end = f"{y + (m == 12):04d}-{(m % 12) + 1:02d}-01"
     items = list(client.search(collections=["sentinel-2-l2a"], bbox=bbox_ll,
                                datetime=f"{start}/{end}",
-                               query={"eo:cloud_cover": {"lt": 60}}, max_items=12).items())
+                               query={"eo:cloud_cover": {"lt": 60}}, max_items=24).items())
     if not items:
         return None, None
-    items.sort(key=lambda it: it.properties.get("eo:cloud_cover", 100))
+    days = {}
+    for it in items:
+        days.setdefault(it.datetime.date(), []).append(it)
+    order = sorted(days.values(), key=lambda g: min(i.properties.get("eo:cloud_cover", 100) for i in g))
     best, best_c, best_s = None, 101.0, 1e9
-    for it in items[:candidates * 2]:                        # chấm mây AOI cho vài ứng viên ít mây nhất
-        try:
-            scl = read_band(it.assets["scl"].href, bbox_ll, 64, Resampling.nearest)
-        except Exception:
+    for n, group in enumerate(order):
+        if n >= candidates * 2 and best_s < 1000:            # đã có ngày phủ đủ → thôi; chưa có thì xét tiếp mọi ngày
+            break
+        scl = None
+        used = []
+        for it in group:
+            try:
+                cur = read_band(it.assets["scl"].href, bbox_ll, 64, Resampling.nearest)
+            except Exception:
+                continue
+            if scl is None:
+                scl = cur
+            else:
+                hole = scl == 0
+                if not (hole & (cur > 0)).any():
+                    continue                                 # mảnh này không lấp thêm gì
+                scl[hole] = cur[hole]
+            used.append(it)
+            if (scl > 0).all():
+                break
+        if scl is None:
             continue
         valid = scl > 0
-        cover = float(valid.mean())                          # phần AOI mà scene phủ tới (AOI nằm ở mép ô lưới → scene chỉ phủ một phần)
+        cover = float(valid.mean())                          # phần AOI mà (các mảnh của) ngày này phủ tới
         c = 100.0 * np.isin(scl, list(CLOUD_SCL)).sum() / valid.sum() if valid.any() else 100.0
-        score = c + (0 if cover >= 0.98 else 1000 * (1 - cover))   # scene phủ thiếu AOI (ảnh đen một nửa) xếp sau mọi scene phủ đủ
+        score = c + (0 if cover >= 0.98 else 1000 * (1 - cover))   # ngày phủ thiếu AOI xếp sau mọi ngày phủ đủ
         if score < best_s:
-            best, best_c, best_s = it, c, score
-        if cover >= 0.98 and c < 2 and len(items) > candidates:
-            break                                            # đã có scene phủ đủ, gần như không mây → khỏi đọc thêm
+            used[0].mates = used[1:]
+            best, best_c, best_s = used[0], c, score
+        if cover >= 0.98 and c < 2:
+            break                                            # đã có ngày phủ đủ, gần như không mây → khỏi đọc thêm
     return best, best_c
 
 
