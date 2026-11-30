@@ -230,91 +230,91 @@ def townships(client):
     return out
 
 
-# ---------------------------------------------------------------- dự án ĐANG TRIỂN KHAI
-# Tab Vệ tinh chỉ hiện dự án đang triển khai. Cơ sở dữ liệu không có trường "tình trạng thi công" đáng tin
-# (tình trạng trên Cafeland hay ghi "đang mở bán" cho cả dự án bàn giao nhiều năm), nên dùng hai căn cứ:
-#   (1) dự án XUẤT HIỆN GIÁ RAO lần đầu từ DEV_SINCE trở lại đây → mới mở bán, còn đang xây;
-#   (2) khu đô thị lớn còn đang xây các phân khu — danh sách soát tay DEV_BIG (tên → bán kính khung ảnh, km).
-# Khu đã xây xong phần lớn (Smart City, Ocean Park Gia Lâm, Splendora...) KHÔNG nằm trong danh sách.
-DEV_SINCE = 2024
-DEV_BIG = {"Vinhomes Ocean Park 2": 2.5, "Vinhomes Ocean Park 3": 2.5, "Vinhomes Grand Park": 2.0,
-           "Vinhomes Wonder City Đan Phượng": 2.0, "Vinhomes Global Gate": 2.0, "Vinhomes Golden City": 2.0,
-           "Vinhomes Royal Island": 2.5,
-           "Khu đô thị Ecopark": 2.5, "Khu đô thị Waterpoint": 2.5, "Izumi City": 2.0, "Aqua City": 3.0,
-           "Gamuda City": 1.5, "Celadon City": 1.5, "The Global City": 1.5, "Vạn Phúc City": 1.5, "Akari City": 1.0,
-           "NovaWorld Hồ Tràm": 2.5, "Khu đô thị Nam Thăng Long - Ciputra": 2.0, "Bcons City": 1.0}
-_NOT_PROJECT = {"Cổ Loa", "Phường Linh Xuân, Thành Phố Thủ Đức"}      # tên địa danh lẫn trong bảng giá, không phải dự án
-# đã có ảnh trong nhóm "khu đô thị đối ứng" (xuất bởi export_satellite.py) → không xuất/hiện lần hai
-_SAT_VIA_TOWN = {"Vinhomes Green Paradise", "Vinhomes Green Paradise Cần Giờ", "Vinhomes Saigon Park"}
-
-
-def first_price(R):
-    """{dự án: (năm, quý)} — quý đầu tiên dự án có giá rao trong cơ sở dữ liệu (≈ thời điểm mở bán)."""
-    first = {}
-    for x in R["RE_Project_Price_History_Clean"].find({"price_avg": {"$ne": None}}, {"_id": 0, "project": 1, "period_key": 1}):
-        q = _qkey(x.get("period_key")); n = _canon(x.get("project") or "")
-        if q and n and (n not in first or q < first[n]):
-            first[n] = q
-    return first
-
-
-def is_dev(name, first):
-    """Dự án đang triển khai? → (True/False, căn cứ)."""
-    if name in _NOT_PROJECT:
-        return False, ""
-    if name in DEV_BIG:
-        return True, "khu đô thị lớn còn đang xây các phân khu"
-    f = first.get(name)
-    if f and f[0] >= DEV_SINCE:
-        return True, f"mở bán từ quý {f[1]}/{f[0]}"
-    return False, ""
+# ---------------------------------------------------------------- ảnh vệ tinh: dự án ĐANG TRIỂN KHAI theo Cafeland
+# Danh sách khung ảnh lấy thẳng từ map.cafeland.vn (Infra_RealEstate) — mọi loại hình, kể cả khu/cụm công nghiệp.
+# "Đang triển khai" theo tình trạng của Cafeland: nhà ở = "Sắp mở bán" + "Đang mở bán"; khu công nghiệp =
+# "Đang triển khai". Loại: "Đã bàn giao", "Đang hoạt động" (xong rồi) và "Kế hoạch" (chưa làm).
+# Lưu ý: "Đang mở bán" trên Cafeland có lẫn dự án đã xây xong còn hàng bán — trang ghi rõ điều này.
+CAF_DEV = {"khu_cong_nghiep": {"Đang triển khai"}}
+CAF_DEV_DEFAULT = {"Sắp mở bán", "Đang mở bán"}
+_CAF_RADIUS = {"khu_do_thi": 1.5, "khu_cong_nghiep": 1.5, "bat_dong_san_nghi_duong": 1.2}     # km; còn lại 0.8
+_CAF_ORDER = ["khu_do_thi", "khu_cong_nghiep", "bat_dong_san_nghi_duong", "dat_nen_du_an", "nha_pho_biet_thu",
+              "nha_o_xa_hoi", "can_ho_chung_cu", "loai_hinh_khac"]
 
 
 def _near(a, b, m=350):
     return ((a[0] - b[0]) * 111000) ** 2 + ((a[1] - b[1]) * 105000) ** 2 <= m * m
 
 
-def sat_sites(projects, first):
-    """Danh sách khung ảnh vệ tinh cho dự án đang triển khai có toạ độ: khu lớn trước, rồi dự án mới mở bán.
-    Phân khu nằm trong khung của một khu đã có (cách tâm ≤ 350 m) thì dùng chung ảnh với khu đó (không xuất trùng)."""
-    pj = {p["n"]: p for p in projects}
-    sites = []
-    for n, rad in DEV_BIG.items():
-        p = pj.get(n)
-        if p and p.get("lat"):
-            sites.append({"name": n, "lat": p["lat"], "lon": p["lng"], "radius_km": rad, "members": [n]})
-    for p in sorted(projects, key=lambda x: x["n"]):
-        if p["n"] in DEV_BIG or p["n"] in _SAT_VIA_TOWN or not p.get("lat") or not is_dev(p["n"], first)[0]:
+def _caf_title(t):
+    """Tên gọn: bỏ đuôi mô tả sau dấu hai chấm ("Khu đô thị Hưng Long: Dự án khu đô thị tại TP.HCM")."""
+    return re.sub(r"\s+", " ", (t or "").split(":")[0]).strip()[:70]
+
+
+def sat_sites(client):
+    """Khung ảnh vệ tinh cho dự án đang triển khai trên Cafeland. Dự án nằm sát một khung đã có (≤ 350 m) thì dùng
+    chung ảnh (members) — không xuất trùng. Khu lớn (khu đô thị, khu công nghiệp) xếp trước để làm khung chủ."""
+    rows = []
+    for d in client["dc_commodity"]["Infra_RealEstate"].find(
+            {"lat": {"$ne": None}, "lng": {"$ne": None}},
+            {"_id": 0, "caf_id": 1, "title": 1, "lat": 1, "lng": 1, "type_name": 1, "status_name": 1, "city": 1, "company": 1}):
+        tp = d.get("type_name") or "loai_hinh_khac"
+        if d.get("status_name") not in CAF_DEV.get(tp, CAF_DEV_DEFAULT) or not d.get("caf_id"):
             continue
-        host = next((s for s in sites if _near((p["lat"], p["lng"]), (s["lat"], s["lon"]))), None)
+        if not (8.0 <= d["lat"] <= 23.5 and 102.0 <= d["lng"] <= 110.0):
+            continue
+        rows.append((_CAF_ORDER.index(tp) if tp in _CAF_ORDER else 9, d["caf_id"], tp, d))
+    rows.sort(key=lambda x: (x[0], x[1]))
+    sites, grid = [], {}
+    for _, cid, tp, d in rows:
+        name = _caf_title(d.get("title"))
+        rad = _CAF_RADIUS.get(tp, 0.8)
+        if tp == "khu_cong_nghiep" and _n(name).startswith("cum"):
+            rad = 1.0                                       # cụm công nghiệp nhỏ hơn khu công nghiệp
+        gk = (int(d["lat"] * 200), int(d["lng"] * 200))     # ô lưới ~550 m để tìm khung kề bên cho nhanh
+        host = None
+        for a in (-1, 0, 1):
+            for b in (-1, 0, 1):
+                for s in grid.get((gk[0] + a, gk[1] + b), ()):
+                    if _near((d["lat"], d["lng"]), (s["lat"], s["lon"])):
+                        host = s; break
         if host:
-            host["members"].append(p["n"])
-        else:
-            sites.append({"name": p["n"], "lat": p["lat"], "lon": p["lng"], "radius_km": 1.0, "members": [p["n"]]})
+            host["members"].append(name)
+            continue
+        s = {"key": f"cf{cid}", "name": name, "tp": tp, "stt": d.get("status_name") or "", "city": d.get("city") or "",
+             "dev": (d.get("company") or "").strip(), "lat": round(d["lat"], 5), "lon": round(d["lng"], 5),
+             "radius_km": rad, "members": []}
+        sites.append(s); grid.setdefault(gk, []).append(s)
     return sites
 
 
-def re_sat_sites(projects):
-    """Ảnh vệ tinh của các khu đô thị lớn có giá/tin rao (export_re_satellite.py → satellite_export/re_manifest.csv)."""
+def re_sat_sites(client, projects):
+    """Ảnh vệ tinh của dự án đang triển khai trên Cafeland (export_re_satellite.py → satellite_export/re_manifest.csv).
+    Khung trùng vị trí với một dự án có chuỗi giá/tin rao thì gắn tên dự án đó (pn) để trang hiện kèm giá."""
     mf = os.path.join(HERE, "satellite_export", "re_manifest.csv")
     if not os.path.exists(mf):
         return []
     by = {}
     for r in csv.DictReader(open(mf, encoding="utf-8")):
-        by.setdefault(r["name"], []).append({"m": r["month"], "d": r["capture_date"], "f": r["file"],
-                                             "c": float(r["aoi_cloud_pct"] or 0), "ok": r["status"] == "OK"})
-    pj = {p["n"]: p for p in projects}
-    first = {p["n"]: p["_first"] for p in projects if p.get("_first")}
+        by.setdefault(r["site_key"], []).append({"m": r["month"], "d": r["capture_date"], "f": r["file"],
+                                                 "c": float(r["aoi_cloud_pct"] or 0), "ok": r["status"] == "OK"})
+    priced = [p for p in projects if p.get("lat")]
     out = []
-    for s in sat_sites(projects, first):              # CHỈ dự án đang triển khai; ảnh của khu đã xong (nếu còn trên đĩa) không hiện
-        imgs = by.get(s["name"])
-        p = pj.get(s["name"])
-        if imgs and p:
-            out.append({"id": "re:" + s["name"], "n": s["name"], "dev": p.get("dev") or "", "loc": p.get("city") or "", "re": 1,
-                        "why": is_dev(s["name"], first)[1], "big": s["name"] in DEV_BIG,
-                        "members": [m for m in s["members"] if m != s["name"]],
-                        "sat": sorted(imgs, key=lambda x: x["m"])})
-    return sorted(out, key=lambda x: (not x["big"], x["n"]))
+    for s in sat_sites(client):                       # CHỈ dự án đang triển khai; ảnh của dự án đã rời danh sách không hiện
+        imgs = by.get(s["key"])
+        if not imgs:
+            continue
+        o = {"id": s["key"], "n": s["name"], "tp": _TYPE_VN.get(s["tp"], "Khác"), "stt": s["stt"], "loc": s["city"], "re": 1,
+             "sat": sorted(imgs, key=lambda x: x["m"])}
+        if s["dev"]:
+            o["dev"] = s["dev"]
+        if s["members"]:
+            o["members"] = s["members"]
+        pn = next((p["n"] for p in priced if _near((p["lat"], p["lng"]), (s["lat"], s["lon"]), 60)), None)
+        if pn:
+            o["pn"] = pn
+        out.append(o)
+    return sorted(out, key=lambda x: (x["tp"], x["loc"], x["n"]))
 
 
 _TYPE_VN = {"can_ho_chung_cu": "Căn hộ", "khu_do_thi": "Khu đô thị", "dat_nen_du_an": "Đất nền", "nha_pho_biet_thu": "Nhà phố, biệt thự",
@@ -343,18 +343,10 @@ def build():
         projects.append({"n": nm, "dev": p.get("dev") or l.get("brand") or "", "ticker": p.get("ticker") or "",
                          "city": p.get("city") or l.get("prov") or "", "sale": p.get("sale") or [], "rent": p.get("rent") or [],
                          "list": l.get("list") or []})
-    first = first_price(R)
-    for p in projects:
-        f = first.get(p["n"])
-        p["_first"] = f
-        p["first"] = f"{f[0]}-Q{f[1]}" if f else ""
-        p["devp"] = 1 if is_dev(p["n"], first)[0] else 0
     ngeo = geo_match(c, projects)
     towns = townships(c)
-    satx = re_sat_sites(projects)
+    satx = re_sat_sites(c, projects)
     bg = cafeland_bg(c)
-    for p in projects:
-        p.pop("_first", None)
     comp, proj = presales(R)
     daily, weekly = news(R)
     # dự án hạ tầng đang theo dõi có khối BĐS → liên kết ngược (chỉ tên, không số mô hình)
@@ -364,7 +356,7 @@ def build():
           f"{sum(1 for p in projects if p['list'])} có tin rao) · {len(comp)} doanh nghiệp có doanh số · "
           f"{len(daily)} bản tin ngày · {len(weekly)} bản tin tuần · {ngeo} dự án có toạ độ · "
           f"{len(towns)} khu đô thị đối ứng ({sum(1 for t in towns if t['sat'])} có ảnh vệ tinh) · "
-          f"{len(satx)} khu đô thị có giá có ảnh vệ tinh · lớp nền {len(bg)} dự án Cafeland")
+          f"{len(satx)} dự án Cafeland đang triển khai có ảnh vệ tinh · lớp nền {len(bg)} dự án Cafeland")
     return data
 
 
