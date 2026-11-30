@@ -843,7 +843,7 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
   <div class="sat-wrap">
     <div class="sat-left">
       <div class="sat-stage" style="position:relative"><img id="sat-img" alt="Ảnh vệ tinh công trường" loading="lazy"><svg id="sat-zones" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" preserveAspectRatio="xMidYMid slice"></svg></div>
-      <label id="sat-zones-tg" style="display:none;font-size:12px;color:var(--ink2);margin:6px 0 0"><input type="checkbox" id="sat-zones-on" checked> Hiện ranh phân khu theo quy hoạch 1/500</label>
+      <label id="sat-zones-tg" style="display:none;font-size:12px;color:var(--ink2);margin:6px 0 0"><input type="checkbox" id="sat-zones-on" checked> Hiện ranh phân khu theo quy hoạch</label>
       <input type="range" id="sat-slider" min="0" max="0" value="0" step="1">
       <div class="sat-ticks" id="sat-ticks"></div>
     </div>
@@ -2090,11 +2090,11 @@ function drawZones(tid){
   if(!svg) return;
   tg.style.display=pz?'block':'none'; on.onchange=function(){ drawZones(tid); };
   if(!pz||!on.checked){ svg.innerHTML=''; }
-  else{ svg.setAttribute('viewBox','0 0 '+pz.w+' '+pz.h);
+  else{ svg.setAttribute('viewBox','0 0 '+pz.w+' '+pz.h); const k=pz.w/264;   // nét và chữ theo cỡ khung ảnh
     svg.innerHTML=pz.zones.map(function(z,i){ const c=ZCOL[i%ZCOL.length], pts=z.pts.map(p=>p.join(',')).join(' ');
       const cx=z.pts.reduce((a,p)=>a+p[0],0)/z.pts.length, cy=z.pts.reduce((a,p)=>a+p[1],0)/z.pts.length;
-      return '<polygon points="'+pts+'" fill="none" stroke="#000" stroke-width="1.6" stroke-opacity=".55"/><polygon points="'+pts+'" fill="none" stroke="'+c+'" stroke-width=".8"/>'
-        +'<text x="'+cx+'" y="'+(cy+2)+'" text-anchor="middle" font-size="6" font-weight="700" fill="#fff" stroke="#000" stroke-width=".35" paint-order="stroke">'+esc(z.id)+'</text>'; }).join(''); }
+      return '<polygon points="'+pts+'" fill="none" stroke="#000" stroke-width="'+(1.6*k)+'" stroke-opacity=".55"/><polygon points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="'+(.8*k)+'"/>'
+        +'<text x="'+cx+'" y="'+(cy+2*k)+'" text-anchor="middle" font-size="'+(6*k)+'" font-weight="700" fill="#fff" stroke="#000" stroke-width="'+(.35*k)+'" paint-order="stroke">'+esc(z.id)+'</text>'; }).join(''); }
   const el=document.getElementById('sat-panel'); if(!pz||!el) return;
   const d=(pz.asof||'').split('-'), dl=d.length===3?d[2]+'/'+d[1]+'/'+d[0]:'';
   const old=document.getElementById('sat-zbox'); if(old) old.remove();
@@ -2103,7 +2103,7 @@ function drawZones(tid){
     +'<p style="font-size:11px;color:var(--ink3);margin:0 0 8px;line-height:1.5">'+esc(pz.plan)+'. Nhận xét theo ảnh chụp '+esc(dl)+'.</p>'
     +'<table style="width:100%;border-collapse:collapse;font-size:12px">'+pz.zones.map(function(z,i){
       return '<tr style="border-top:1px solid var(--rule2);vertical-align:top"><td style="padding:6px 6px 6px 0;white-space:nowrap"><b style="display:inline-block;min-width:16px;text-align:center;border-bottom:3px solid '+ZCOL[i%ZCOL.length]+'">'+esc(z.id)+'</b></td>'
-        +'<td style="padding:6px 0"><b>'+esc(z.n)+'</b> · '+esc(String(z.ha).replace('.',','))+' ha'+(z.fl>1?' · tối đa '+z.fl+' tầng':'')
+        +'<td style="padding:6px 0"><b>'+esc(z.n)+'</b>'+(z.ha?' · '+esc(String(z.ha).replace('.',','))+' ha':'')+(z.fl>1?' · tối đa '+z.fl+' tầng':'')
         +'<br><span style="color:var(--ink2)"><b>'+esc(z.st)+'.</b> '+esc(z.obs)+'</span></td></tr>'; }).join('')+'</table>'
     +'<p style="font-size:11px;color:var(--ink3);margin:8px 0 0;line-height:1.5">'+esc(pz.note)+'</p>';
   el.insertBefore(box, el.children[2]||null);

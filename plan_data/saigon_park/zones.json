@@ -1,0 +1,214 @@
+{
+ "_note": "Phân khu Vinhomes Sài Gòn Park (Khu đô thị Đại học Quốc tế, Hóc Môn) gom theo chức năng từ Bản đồ quy hoạch tổng mặt bằng sử dụng đất của đồ án quy hoạch phân khu 1/2000 (880 ha). Toạ độ đỉnh theo px của src/su-dung-dat.png (1100x784).",
+ "site_key": "town_9106",
+ "tid": 1306,
+ "plan_image": "src/su-dung-dat.png",
+ "plan": "Quy hoạch phân khu 1/2000 Khu đô thị Đại học Quốc tế (Vinhomes Sài Gòn Park), xã Xuân Thới Sơn, TP.HCM — khoảng 880 ha; bản đồ quy hoạch tổng mặt bằng sử dụng đất do xã công khai tháng 3/2026",
+ "fit": {
+  "plan_px": [
+   800,
+   650
+  ],
+  "sat_px": [
+   290,
+   445
+  ],
+  "scale": 0.768,
+  "rot_deg": 0,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "khớp theo mũi phía nam, cạnh đường phía đông và đường ranh phía bắc; scale suy từ diện tích 880 ha (≈6,4 m/px bản vẽ) trên ảnh 8,33 m/px"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Nhà ở thấp tầng phía bắc (đoạn giữa)",
+   "lots": "nhóm nhà ở liền kề, biệt thự",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     425,
+     222
+    ],
+    [
+     620,
+     236
+    ],
+    [
+     620,
+     300
+    ],
+    [
+     425,
+     300
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Bắt đầu phát quang 3/2026; đến 11/2026 đã có lưới đường và các dãy nền nhà thấp tầng xếp hàng kín khu."
+  },
+  {
+   "id": "B",
+   "name": "Nhà ở thấp tầng đông bắc",
+   "lots": "nhóm nhà ở liền kề, biệt thự",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     620,
+     236
+    ],
+    [
+     845,
+     252
+    ],
+    [
+     820,
+     330
+    ],
+    [
+     620,
+     330
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Khu làm sớm nhất: 6/2026 đã chia ô thành từng dãy; 11/2026 các dãy nhà thấp tầng hiện rõ."
+  },
+  {
+   "id": "C",
+   "name": "Công viên trung tâm",
+   "lots": "cây xanh sử dụng công cộng",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     425,
+     300
+    ],
+    [
+     620,
+     330
+    ],
+    [
+     612,
+     440
+    ],
+    [
+     540,
+     410
+    ],
+    [
+     425,
+     330
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "San nền xong trong nửa cuối 2026, có mặt nước đang đào; chưa thấy công trình."
+  },
+  {
+   "id": "D",
+   "name": "Thương mại, dịch vụ trung tâm",
+   "lots": "đất dịch vụ, hỗn hợp",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     620,
+     330
+    ],
+    [
+     745,
+     330
+    ],
+    [
+     745,
+     385
+    ],
+    [
+     665,
+     432
+    ],
+    [
+     615,
+     432
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Đã san nền, còn là bãi đất trống."
+  },
+  {
+   "id": "E",
+   "name": "Khu đại học, nghiên cứu",
+   "lots": "đất đào tạo, nghiên cứu (151,6 ha)",
+   "area_m2": 1515896,
+   "max_floors": 0,
+   "poly": [
+    [
+     850,
+     270
+    ],
+    [
+     1040,
+     242
+    ],
+    [
+     960,
+     362
+    ],
+    [
+     882,
+     440
+    ],
+    [
+     745,
+     400
+    ],
+    [
+     800,
+     330
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Phần phía tây đã san nền và làm đường; phần phía đông giáp đường lớn vẫn là ruộng, chưa động tới."
+  },
+  {
+   "id": "F",
+   "name": "Nhà ở phía nam",
+   "lots": "nhóm nhà ở liền kề, biệt thự, cao tầng",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     640,
+     452
+    ],
+    [
+     745,
+     400
+    ],
+    [
+     882,
+     440
+    ],
+    [
+     842,
+     620
+    ],
+    [
+     800,
+     646
+    ],
+    [
+     640,
+     560
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "6/2026 còn cây xanh; đến 11/2026 đã san nền, có lưới đường và các dãy nền nhà. Cạnh phía đông có cụm nhà mái tôn xanh, nhiều khả năng là công trình tạm."
+  }
+ ],
+ "assess_asof": "2026-11-25",
+ "assess_note": "Khung ảnh 4 km chỉ phủ nửa phía đông của khu 880 ha; mũi phía tây nằm ngoài khung nên chưa theo dõi. Ranh phân khu gom theo chức năng từ bản đồ sử dụng đất 1/2000 (ảnh công khai cỡ nhỏ), khớp theo mũi phía nam và hai cạnh đường; lệch cỡ 50–80 m. Ảnh 10 m cho biết giai đoạn của cả phân khu, không cho biết số tầng. Chưa có lịch cam kết theo phân khu được công bố; mốc đã biết: giao đất giai đoạn 1 ngày 12/3/2026, khởi công 29/4/2026."
+}

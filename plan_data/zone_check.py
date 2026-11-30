@@ -26,7 +26,8 @@ def to_sat(p):
 
 
 COL = ["#ff3b30", "#ff9500", "#ffcc00", "#34c759", "#00c7be", "#007aff", "#5856d6", "#af52de", "#ffffff"]
-pv = Image.open(os.path.join(W, "plan_view.jpg")).convert("RGB")
+os.makedirs(W, exist_ok=True)
+pv = Image.open(os.path.join(proj, Z.get("plan_image", "work/plan_view.jpg"))).convert("RGB")
 d = ImageDraw.Draw(pv)
 for i, z in enumerate(Z["zones"]):
     pts = [tuple(p) for p in z["poly"]]
