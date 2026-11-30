@@ -538,7 +538,7 @@ def fetch_cafeland_map(client):
                 lines.append(line)
     for d in db["Cafeland_Metro"].find({}):                # mạng metro từ lớp quy hoạch giao thông cafeland
         icon_shown = False
-        det = {"Nguồn": "Cafeland · lớp quy hoạch giao thông", "Loại": "Metro"}
+        det = {"Nguồn": d.get("src") or "Cafeland · lớp quy hoạch giao thông", "Loại": "Metro"}
         if d.get("status"):
             det["Trạng thái"] = d["status"]
         if d.get("km"):

@@ -132,6 +132,11 @@ details.more summary{cursor:pointer;font-size:12px;color:var(--build);margin-top
       <option value="1" selected>Hiện mọi dự án trên Cafeland</option>
       <option value="0">Ẩn</option>
     </select></div>
+    <div class="mf"><span>Hạ tầng</span><select id="m-infra">
+      <option value="all" selected>Mọi tuyến và điểm hạ tầng</option>
+      <option value="rail">Chỉ đường sắt, metro (cả quy hoạch)</option>
+      <option value="0">Ẩn</option>
+    </select></div>
   </div>
   <div id="re-map"></div>
   <div class="lg" id="m-lg"></div>
@@ -380,13 +385,16 @@ function renderSat(){
 }
 
 /* ---------- BẢN ĐỒ ---------- */
-let MAP=null, MLAY=null, MBG=null, MBGdone=false;
+let MAP=null, MLAY=null, MBG=null, MBGdone=false, MINF=null, MINFmode=null;
+// màu lớp hạ tầng — trùng với bản đồ trang hạ tầng
+const INF_COL={'Sân bay':'#e11d48','Cầu/Hầm':'#d97706','Cảng':'#0891b2','Đường sắt/Metro':'#7c3aed','Nút giao':'#475569','Kênh/Rạch':'#0ea5e9','Đường bộ':'#2563eb'};
 const MCAN = (typeof L!=='undefined') ? L.canvas({padding:.3}) : null;   // hàng nghìn điểm nền vẽ bằng canvas cho nhẹ
 function renderMap(){
   if(!MAP){
     MAP=L.map('re-map',{scrollWheelZoom:true}).setView([16.2,106.6],6);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(MAP);
-    MBG=L.layerGroup().addTo(MAP); MLAY=L.layerGroup().addTo(MAP);
+    MINF=L.layerGroup().addTo(MAP); MBG=L.layerGroup().addTo(MAP); MLAY=L.layerGroup().addTo(MAP);
+    document.getElementById('m-infra').onchange=renderMap;
     document.getElementById('m-bg').onchange=renderMap;
     document.getElementById('m-color').onchange=renderMap; document.getElementById('m-show').onchange=renderMap;
     // khung bản đồ đổi kích thước (đổi tab, xoay máy, co giãn cửa sổ) → vẽ lại, tránh bản đồ chỉ hiện một dải
@@ -399,6 +407,15 @@ function renderMap(){
     (RE.bg||[]).forEach(function(b){ L.circleMarker([b[1],b[2]],{renderer:MCAN,radius:3,stroke:false,fillColor:'#64748b',fillOpacity:.45}).addTo(MBG)
       .bindPopup('<b>'+esc(b[0])+'</b><br><span style="color:#64748b">'+esc(b[3])+(b[4]?' · '+esc(b[4]):'')+'</span>'+(b[5]?'<br>Giá: '+esc(b[5]):'')+'<br><span style="color:#94a3b8;font-size:11px">Chưa có chuỗi giá, tin rao trong cơ sở dữ liệu</span>'); }); }
   if(bgOn){ if(!MAP.hasLayer(MBG)) MAP.addLayer(MBG); } else if(MAP.hasLayer(MBG)) MAP.removeLayer(MBG);
+  const im=document.getElementById('m-infra').value, INF=RE.infra||{lines:[],pts:[]};
+  if(im!==MINFmode){ MINFmode=im; MINF.clearLayers();
+    if(im!=='0'){ const okc=c=>im==='all'||c==='Đường sắt/Metro';
+      INF.lines.forEach(function(l){ if(!okc(l[1])||!l[3]||l[3].length<2) return; const rail=l[1]==='Đường sắt/Metro';
+        L.polyline(l[3],{renderer:MCAN,color:INF_COL[l[1]]||'#2563eb',weight:rail?3.5:2.5,opacity:rail?.9:.6}).addTo(MINF)
+          .bindPopup('<b>'+esc(l[0])+'</b><br><span style="color:#64748b">'+esc(l[1])+'</span>'+(l[2]?'<br>'+esc(l[2]):'')); });
+      INF.pts.forEach(function(p){ if(!okc(p[3])) return;
+        L.circleMarker([p[1],p[2]],{renderer:MCAN,radius:6,color:'#fff',weight:1.5,fillColor:INF_COL[p[3]]||'#475569',fillOpacity:.95}).addTo(MINF)
+          .bindPopup('<b>'+esc(p[0])+'</b><br><span style="color:#64748b">'+esc(p[3])+'</span>'); }); } }
   const mode=document.getElementById('m-color').value, show=document.getElementById('m-show').value;
   const P=RE.projects.filter(p=>p.lat&&p.lng), T=(RE.towns||[]).filter(t=>t.lat&&t.lng);
   const G='#16a34a', R='#dc2626', N='#94a3b8', B='#2563eb';
@@ -425,8 +442,10 @@ function renderMap(){
             dlist:[[G,'tin rao giảm trên 5% (hàng rút bớt)'],['#eab308','gần như không đổi'],[R,'tin rao tăng trên 5% (hàng ra nhiều)'],[N,'không có số tin rao']],
             price:[['#fde68a','dưới 50 tr/m²'],['#f59e0b','50–80'],['#c2410c','80–120'],['#7c2d12','từ 120 tr/m²'],[N,'chưa có giá']]}[mode];
   document.getElementById('m-lg').innerHTML=lg.map(x=>'<span><i style="background:'+x[0]+'"></i>'+x[1]+'</span>').join('')
-    +'<span><i style="background:#fff;border:3px solid '+B+';width:8px;height:8px"></i>khu đô thị đối ứng</span><span><i style="background:#64748b;opacity:.5;width:6px;height:6px"></i>dự án khác trên Cafeland (chưa có chuỗi giá)</span><span>· vòng tròn to hơn = nhiều tin rao hơn</span>';
-  document.getElementById('m-note').innerHTML='Lớp nền: '+nf((RE.bg||[]).length)+' dự án bất động sản trên map.cafeland.vn. Có chuỗi giá, tin rao: '+P.length+' / '+RE.projects.length+' dự án và '+T.length+' / '+(RE.towns||[]).length+' khu đô thị đối ứng. '
+    +'<span><i style="background:#fff;border:3px solid '+B+';width:8px;height:8px"></i>khu đô thị đối ứng</span><span><i style="background:#64748b;opacity:.5;width:6px;height:6px"></i>dự án khác trên Cafeland (chưa có chuỗi giá)</span><span>· vòng tròn to hơn = nhiều tin rao hơn</span>'
+    +(im!=='0'?'<span><i style="background:#7c3aed;width:16px;height:3px;border-radius:0"></i>đường sắt, metro (cả quy hoạch)</span>'
+      +(im==='all'?'<span><i style="background:#2563eb;width:16px;height:3px;border-radius:0"></i>đường bộ</span><span><i style="background:#d97706;width:16px;height:3px;border-radius:0"></i>cầu, hầm</span><span><i style="background:#e11d48"></i>sân bay</span><span><i style="background:#0891b2"></i>cảng</span>':''):'');
+  document.getElementById('m-note').innerHTML='Lớp hạ tầng ('+nf(INF.lines.length)+' tuyến, '+INF.pts.length+' điểm) dùng chung dữ liệu với bản đồ trang hạ tầng; mạng metro quy hoạch lấy từ lớp quy hoạch giao thông của map.cafeland.vn (TP.HCM, Hải Phòng, Tây Ninh) và OpenStreetMap (Hà Nội). Lớp nền: '+nf((RE.bg||[]).length)+' dự án bất động sản trên map.cafeland.vn. Có chuỗi giá, tin rao: '+P.length+' / '+RE.projects.length+' dự án và '+T.length+' / '+(RE.towns||[]).length+' khu đô thị đối ứng. '
     +'Vị trí lấy bằng cách ghép tên với dữ liệu map.cafeland.vn; dự án không ghép được chắc chắn thì không hiện, trang không đoán vị trí.';
   setTimeout(function(){ MAP.invalidateSize(); if(pts.length && !MAP._fit){ MAP.fitBounds(pts,{padding:[30,30]}); MAP._fit=1; } },60);
 }

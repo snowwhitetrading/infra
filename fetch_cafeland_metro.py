@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 fetch_cafeland_metro.py — Lấy HÌNH TUYẾN METRO từ lớp "Quy hoạch › Giao thông" của map.cafeland.vn
-(/api/giaothong, dữ liệu GIS quy hoạch; hiện phủ mạng metro TP.HCM + vùng phụ cận).
+(/api/giaothong, dữ liệu GIS quy hoạch). Đã quét mọi tỉnh (11/2026): chỉ ba nơi có tuyến metro/đường sắt đô thị —
+TP.HCM + vùng phụ cận, Hải Phòng (8 tuyến quy hoạch chưa đặt tên) và Tây Ninh (2 tuyến vùng Long An cũ).
+Hà Nội KHÔNG có trong lớp này → lấy từ OpenStreetMap bằng fetch_osm_metro.py (ghi chung Cafeland_Metro).
 
 Lớp "tuyến hạ tầng" (fetch_cafeland.py → Cafeland_Lines) chỉ có vài tuyến metro đang làm; lớp quy hoạch
 có đủ mạng lưới (số 1–10, 12, Bình Dương, Thủ Thiêm – Long Thành...). Script này:
@@ -26,7 +28,9 @@ from lib_db import mongo_uri
 URL = "https://map.cafeland.vn/api/giaothong"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0"}
 DB = "dc_commodity"
-PROVS = [("tp-ho-chi-minh", {"is_new": "1"}, "Hồ Chí Minh")]
+PROVS = [("tp-ho-chi-minh", {"is_new": "1"}, "Hồ Chí Minh"),
+         ("hai-phong", {"is_new": "1"}, "Hải Phòng"),
+         ("tay-ninh", {"is_new": "1"}, "Tây Ninh")]
 
 # route_key → tid dự án trong registry (None = chỉ vẽ bản đồ)
 TID_OF = {"GISXD_H3": 1262, "GISXD_H4": 27, "GISXD_H5": 1290, "GISXD_H6a": 1291, "GISXD_B1": 34,
@@ -63,10 +67,12 @@ def fetch():
             for f in j.get("layers", {}).get("02_tuyen_master_final", {}).get("features", []):
                 p = f.get("properties") or {}
                 rk, name = str(p.get("route_key") or ""), str(p.get("ten_tuyen") or "")
-                if "metro" not in str(p.get("loai_tuy") or "").lower() or not rk.upper().startswith("GISXD_"):
+                loai = str(p.get("loai_tuy") or "").lower()
+                if not rk or not ("metro" in loai or "sắt đô thị" in loai):
                     continue
-                if rk in SKIP or not name.startswith("Tuyến Metro"):   # bỏ lớp "Bình đồ..." chi tiết thi công
-                    continue
+                if alias == "tp-ho-chi-minh":
+                    if not rk.upper().startswith("GISXD_") or rk in SKIP or not name.startswith("Tuyến Metro"):
+                        continue                               # bỏ lớp "Bình đồ..." chi tiết thi công + tuyến đã có
                 g = f.get("geometry") or {}
                 parts = g.get("coordinates") or []
                 if g.get("type") == "LineString":
@@ -76,10 +82,17 @@ def fetch():
                     continue
                 d = docs.setdefault(rk, {"route_key": rk, "segments": [], "prov": prov})
                 d["segments"] += segs
-                title = TITLE.get(rk) or (re.sub(r"^Tuyến\s+", "", name) + " TP.HCM")
+                km = p.get("dai_km") or p.get("seg_km")
+                if alias == "tp-ho-chi-minh":
+                    title = TITLE.get(rk) or (re.sub(r"^Tuyến\s+", "", name) + " TP.HCM")
+                elif name:
+                    title = f"{name} ({prov})"
+                else:                                          # Hải Phòng: nét quy hoạch chưa đặt tên
+                    title = f"Đường sắt đô thị {prov} — tuyến quy hoạch chưa đặt tên ({round(km or 0, 1)} km)".replace(".", ",")
                 d.update(title=title, status=p.get("trang_thai") or p.get("trangthai") or "",
-                         km=p.get("dai_km"), start=p.get("diem_dau"), end=p.get("diem_cuoi"),
-                         tid=TID_OF.get(rk))
+                         km=round(km, 1) if isinstance(km, (int, float)) else km,
+                         start=p.get("diem_dau"), end=p.get("diem_cuoi"),
+                         tid=TID_OF.get(rk), src="Cafeland · lớp quy hoạch giao thông")
     return list(docs.values())
 
 

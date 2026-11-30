@@ -332,6 +332,21 @@ def cafeland_bg(client):
     return out
 
 
+def infra_layers(client):
+    """Lớp hạ tầng DÙNG CHUNG với bản đồ trang hạ tầng (cùng hàm step5_build_site.fetch_cafeland_map): tuyến đường,
+    đường sắt, metro (kể cả mạng metro quy hoạch), cầu hầm + điểm sân bay, cảng. Hai bản đồ vì thế cùng một dữ liệu.
+    Rút gọn cho nhẹ trang: tuyến = [tên, loại, tình trạng/ghi chú, [[lat,lng]...]], điểm = [tên, lat, lng, loại]."""
+    from step5_build_site import fetch_cafeland_map
+    lines, points, _ = fetch_cafeland_map(client)
+    L = []
+    for l in lines:
+        det = l.get("detail") or {}
+        note = " · ".join(str(det[k]) for k in ("Trạng thái", "Tiến độ", "Chiều dài", "Chiều dài toàn tuyến", "Nguồn") if det.get(k))
+        L.append([l.get("title") or "", l.get("cat") or "", note[:220], l.get("coords") or []])
+    P = [[p.get("title") or "", round(p["lat"], 5), round(p["lng"], 5), p.get("cat") or ""] for p in points if p.get("lat")]
+    return {"lines": L, "pts": P}
+
+
 def build():
     c = MongoClient(mongo_uri(), serverSelectionTimeoutMS=20000)
     R = c["dc_realestate"]
@@ -347,16 +362,17 @@ def build():
     towns = townships(c)
     satx = re_sat_sites(c, projects)
     bg = cafeland_bg(c)
+    infra = infra_layers(c)
     comp, proj = presales(R)
     daily, weekly = news(R)
     # dự án hạ tầng đang theo dõi có khối BĐS → liên kết ngược (chỉ tên, không số mô hình)
     data = {"asof": dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime("%d/%m/%Y %H:%M"),
-            "projects": projects, "towns": towns, "satx": satx, "bg": bg, "presales": comp, "presalesProj": proj, "daily": daily, "weekly": weekly}
+            "projects": projects, "towns": towns, "satx": satx, "bg": bg, "infra": infra, "presales": comp, "presalesProj": proj, "daily": daily, "weekly": weekly}
     print(f"Bất động sản: {len(projects)} dự án ({sum(1 for p in projects if p['sale'])} có giá bán, "
           f"{sum(1 for p in projects if p['list'])} có tin rao) · {len(comp)} doanh nghiệp có doanh số · "
           f"{len(daily)} bản tin ngày · {len(weekly)} bản tin tuần · {ngeo} dự án có toạ độ · "
           f"{len(towns)} khu đô thị đối ứng ({sum(1 for t in towns if t['sat'])} có ảnh vệ tinh) · "
-          f"{len(satx)} dự án Cafeland đang triển khai có ảnh vệ tinh · lớp nền {len(bg)} dự án Cafeland")
+          f"{len(satx)} dự án Cafeland đang triển khai có ảnh vệ tinh · lớp nền {len(bg)} dự án Cafeland · hạ tầng dùng chung: {len(infra['lines'])} tuyến, {len(infra['pts'])} điểm")
     return data
 
 
