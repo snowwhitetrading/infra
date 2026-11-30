@@ -1,20 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-export_re_satellite.py — Ảnh Sentinel-2 cho các dự án bất động sản ĐANG TRIỂN KHAI trên map.cafeland.vn
+export_re_satellite.py — Ảnh Sentinel-2 THEO THÁNG cho các dự án bất động sản ĐANG TRIỂN KHAI trên map.cafeland.vn
 (mọi loại hình, kể cả khu/cụm công nghiệp) — phục vụ tab Vệ tinh của trang Bất động sản (/bds/).
 
-Danh sách khung ảnh = build_re_site.sat_sites() (một nguồn duy nhất cho cả trang lẫn bộ xuất ảnh): khoảng 2.600
-khung. Để vừa sức chứa của trang, mỗi dự án chỉ giữ HAI ảnh JPEG:
-  • "base" — ảnh mốc cách đây khoảng một năm (lấy một lần, giữ nguyên);
-  • "last" — ảnh mới nhất dùng được; lượt chạy sau có ảnh mới hơn thì thay ảnh cũ (dung lượng không phình).
-Mỗi ảnh thử lần lượt vài tháng quanh mốc, nhận tháng đầu tiên có mây che < --max-cloud; không tháng nào đạt thì
-giữ tháng ít mây nhất (đánh dấu CLOUDY). Ghi:
-  satellite_export/re/<site_key>_<slot>_<tháng>.jpg     +     satellite_export/re_manifest.csv
-INCREMENTAL: khung đã đủ ảnh thì bỏ qua; dừng giữa chừng không mất phần đã làm. Khu đô thị đối ứng (trong
+Danh sách khung ảnh = build_re_site.sat_sites() (một nguồn duy nhất cho cả trang lẫn bộ xuất ảnh): khoảng 2.300
+khung. Mỗi khung giữ --keep tháng gần nhất (mặc định 13: đủ so cùng kỳ năm trước); tháng cũ hơn bị dọn khi chạy
+--prune nên dung lượng không phình. Ảnh JPEG ở đúng độ phân giải gốc 10 m/px (khung 0,8 km → 160 px, 1,5 km → 300 px)
+để ~29.000 ảnh vẫn vừa sức chứa của trang. Mỗi tháng lấy scene ít mây nhất phủ đủ khung; mây ≥ --max-cloud thì
+đánh dấu CLOUDY. Ghi:
+  satellite_export/re/<site_key>_<tháng>.jpg     +     satellite_export/re_manifest.csv
+INCREMENTAL: (khung, tháng) đã có thì bỏ qua; dừng giữa chừng không mất phần đã làm. Khu đô thị đối ứng (trong
 registry hạ tầng) do export_satellite.py lo, không nằm ở đây.
 
-  python export_re_satellite.py                 # bù ảnh còn thiếu + làm mới ảnh "last"
-  python export_re_satellite.py --prune         # dọn ảnh của dự án đã rời danh sách (đã bàn giao...) và định dạng cũ
+  python export_re_satellite.py                 # bù các tháng còn thiếu trong 13 tháng gần nhất
+  python export_re_satellite.py --prune         # + dọn ảnh của dự án đã rời danh sách và tháng quá cũ
   python export_re_satellite.py --limit 20      # chạy thử
 """
 import argparse
@@ -53,60 +52,42 @@ def stac():
     return _tl.c
 
 
-def fetch(s, slot, tries, a):
-    """Thử lần lượt các tháng trong `tries`; trả dòng manifest (đã ghi ảnh) hoặc None."""
+def fetch(s, month, a):
+    """Ảnh của một khung trong một tháng → dòng manifest (đã ghi ảnh) hoặc None nếu tháng đó không có scene."""
     bbox = X.aoi_bbox(s["lat"], s["lon"], s["radius_km"])
-    best = None
+    px = a.px or max(120, min(300, int(round(s["radius_km"] * 200))))     # độ phân giải gốc 10 m/px
     with rasterio.Env(**X.GDAL_ENV):
-        for month in tries:
-            item = cloud = None
-            for attempt in range(2):
-                try:
-                    item, cloud = X.pick_scene(stac(), bbox, month, a.candidates)
-                    break
-                except Exception:
-                    _tl.c = None; time.sleep(2 + 3 * attempt)
-            if not item:
-                continue
-            if best is None or cloud < best[1]:
-                best = (item, cloud, month)
-            if cloud < a.max_cloud:
+        item = cloud = None
+        for attempt in range(2):
+            try:
+                item, cloud = X.pick_scene(stac(), bbox, month, a.candidates)
                 break
-        if not best:
+            except Exception:
+                _tl.c = None; time.sleep(2 + 3 * attempt)
+        if not item:
             return None
-        item, cloud, month = best
-        rel = f"re/{s['key']}_{slot}_{month}.jpg"
-        Image.fromarray(X.render_rgb(item, bbox, a.px)).save(os.path.join(X.OUT_DIR, rel), "JPEG", quality=a.quality, optimize=True)
-    return {"site_key": s["key"], "name": s["name"], "lat": s["lat"], "lon": s["lon"], "radius_km": s["radius_km"], "slot": slot,
+        rel = f"re/{s['key']}_{month}.jpg"
+        Image.fromarray(X.render_rgb(item, bbox, px)).save(os.path.join(X.OUT_DIR, rel), "JPEG", quality=a.quality, optimize=True)
+    return {"site_key": s["key"], "name": s["name"], "lat": s["lat"], "lon": s["lon"], "radius_km": s["radius_km"], "slot": "m",
             "month": month, "capture_date": item.datetime.date().isoformat(), "aoi_cloud_pct": round(cloud, 1),
             "status": "OK" if cloud < a.max_cloud else "CLOUDY", "file": rel}
 
 
-def work(s, cur, a, now):
-    """Việc cần làm cho một khung → danh sách (dòng mới, dòng cũ bị thay)."""
+def work(s, missing, a):
     out = []
-    if "base" not in cur:
-        r = fetch(s, "base", [shift(now, -12), shift(now, -11), shift(now, -13), shift(now, -10)], a)
+    for month in missing:
+        r = fetch(s, month, a)
         if r:
-            out.append((r, None))
-    old = cur.get("last")
-    tries = [m for m in (now, shift(now, -1), shift(now, -2)) if not old or m > old["month"] or (old["status"] != "OK" and m >= old["month"])]
-    if old and old["status"] == "OK":
-        tries = tries[:2]                                   # đã có ảnh tốt → chỉ ngó hai tháng mới nhất
-    if tries:
-        r = fetch(s, "last", tries, a)
-        if r and (not old or r["status"] == "OK" or r["aoi_cloud_pct"] < float(old["aoi_cloud_pct"])):
-            out.append((r, old))
-        elif r and r["file"] != (old or {}).get("file"):
-            os.remove(os.path.join(X.OUT_DIR, r["file"]))   # ảnh mới còn tệ hơn ảnh đang có → bỏ
+            out.append(r)
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--now", default=f"{dt.date.today():%Y-%m}", help="tháng mốc của ảnh mới nhất")
-    ap.add_argument("--px", type=int, default=320)
-    ap.add_argument("--quality", type=int, default=82)
+    ap.add_argument("--keep", type=int, default=13, help="số tháng gần nhất giữ cho mỗi khung")
+    ap.add_argument("--px", type=int, default=0, help="0 = theo độ phân giải gốc của khung")
+    ap.add_argument("--quality", type=int, default=78)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--budget-min", type=float, default=0, help="hết ngần này phút thì dừng nhận việc mới")
@@ -118,6 +99,7 @@ def main():
     print(f"{len(S)} khung ảnh (dự án đang triển khai trên Cafeland), tháng mốc {a.now}", flush=True)
     rows = list(csv.DictReader(open(MANIFEST, encoding="utf-8"))) if os.path.exists(MANIFEST) else []
     rows = [r for r in rows if r.get("slot")]               # dòng định dạng cũ (chuỗi 12 tháng PNG) không dùng nữa
+    months = [shift(a.now, -k) for k in range(a.keep - 1, -1, -1)]
     os.makedirs(OUT, exist_ok=True)
     lock = threading.Lock()
 
@@ -130,7 +112,7 @@ def main():
     if a.prune:
         keep = {s["key"] for s in S}
         n0 = len(rows)
-        rows[:] = [r for r in rows if r["site_key"] in keep]
+        rows[:] = [r for r in rows if r["site_key"] in keep and r["month"] >= months[0]]
         files = {os.path.basename(r["file"]) for r in rows}
         gone = 0
         for f in os.listdir(OUT):
@@ -142,22 +124,26 @@ def main():
         save()
         print(f"Đã dọn {n0 - len(rows)} dòng manifest, {gone} tệp/thư mục thừa.", flush=True)
 
-    by = {}
+    have = {}
     for r in rows:
-        by.setdefault(r["site_key"], {})[r["slot"]] = r
-    S.sort(key=lambda s: by.get(s["key"], {}).get("last", {}).get("month", ""))   # khung thiếu ảnh / ảnh cũ nhất làm trước
-    todo = S[:a.limit] if a.limit else S
+        have.setdefault(r["site_key"], set()).add(r["month"])
+    jobs = [(s, [m for m in months if m not in have.get(s["key"], ())]) for s in S]
+    jobs = [j for j in jobs if j[1]]
+    jobs.sort(key=lambda j: -len(j[1]))                     # khung thiếu nhiều tháng nhất làm trước
+    if a.limit:
+        jobs = jobs[:a.limit]
+    print(f"{len(jobs)} khung còn thiếu, tổng {sum(len(j[1]) for j in jobs)} ảnh ({months[0]}→{months[-1]})", flush=True)
     t0, added, done = time.time(), 0, 0
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
-        it = iter(todo)
+        it = iter(jobs)
         pend = set()
 
         def feed():
             while len(pend) < a.workers * 2 and not (a.budget_min and time.time() - t0 > a.budget_min * 60):
-                s = next(it, None)
-                if s is None:
+                j = next(it, None)
+                if j is None:
                     return
-                pend.add(ex.submit(work, s, dict(by.get(s["key"], {})), a, a.now))
+                pend.add(ex.submit(work, j[0], j[1], a))
         feed()
         while pend:
             f = next(as_completed(pend)); pend.discard(f); done += 1
@@ -166,18 +152,10 @@ def main():
             except Exception as e:
                 print(f"  ! {str(e)[:100]}", flush=True); res = []
             with lock:
-                for new, old in res:
-                    if old:
-                        rows[:] = [r for r in rows if r is not old and not (r["site_key"] == old["site_key"] and r["slot"] == old["slot"])]
-                        if old["file"] != new["file"]:
-                            try:
-                                os.remove(os.path.join(X.OUT_DIR, old["file"]))
-                            except OSError:
-                                pass
-                    rows.append(new); added += 1
+                rows.extend(res); added += len(res)
                 if done % 25 == 0:
                     save()
-                    print(f"  {done}/{len(todo)} khung · +{added} ảnh · {(time.time() - t0) / 60:.0f} phút", flush=True)
+                    print(f"  {done}/{len(jobs)} khung · +{added} ảnh · {(time.time() - t0) / 60:.0f} phút", flush=True)
             feed()
     save()
     print(f"Thêm/thay {added} ảnh trong {(time.time() - t0) / 60:.0f} phút.")

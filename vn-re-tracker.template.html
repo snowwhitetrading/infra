@@ -373,7 +373,7 @@ function renderSat(){
     +'<p class="sum-note" style="margin-top:16px">Ảnh Sentinel-2 (ESA/Copernicus), độ phân giải 10 m: thấy được san nền, đường nội khu, lấn biển, khối công trình lớn; không thấy được chi tiết từng toà nhà — với chung cư đơn lẻ ảnh chỉ cho biết khu đất và vùng xung quanh. '
     +'Trang chỉ đưa ảnh, chưa có nhận xét tự động về tiến độ.'
     +' <b>Chỉ hiện dự án đang triển khai</b>: '+nf(nCaf)+' dự án lấy từ map.cafeland.vn — nhà ở có tình trạng “Sắp mở bán” hoặc “Đang mở bán”, khu và cụm công nghiệp có tình trạng “Đang triển khai” — cùng các khu đô thị đối ứng đã khởi công. Dự án “Đã bàn giao”, “Đang hoạt động” hay còn ở dạng “Kế hoạch” không hiện ở đây. '
-    +'Tình trạng “Đang mở bán” của Cafeland có lẫn một số dự án đã xây xong còn hàng bán. Mỗi dự án Cafeland có hai ảnh, cùng một khung: ảnh mốc cách đây khoảng một năm và ảnh mới nhất; ảnh mây che trên 30% thì đánh dấu mờ. Khu đô thị đối ứng có chuỗi ảnh theo tháng.'
+    +'Tình trạng “Đang mở bán” của Cafeland có lẫn một số dự án đã xây xong còn hàng bán. Mỗi dự án có ảnh theo từng tháng trong 13 tháng gần nhất, khung ảnh giữ cố định để so sánh; mỗi tháng lấy ảnh ít mây nhất, tháng nào mây che trên 30% thì đánh dấu mờ.'
     +(notYet.length?' '+notYet.length+' khu đô thị đối ứng chưa khởi công nên chưa hiện: '+notYet.map(x=>esc(x.n.replace(/\s*\(.*?\)/,''))).join(', ')+'.':'')
     +(miss.length?' Chưa có ảnh cho '+miss.length+' khu đô thị đối ứng đã khởi công vì chưa xác định được toạ độ đáng tin: '+miss.map(x=>esc(x.n.replace(/\s*\(.*?\)/,''))).join(', ')+'.':'')+'</p>';
   body.querySelectorAll('.sat-strip button').forEach(b=>b.onclick=function(){ sIdx=+b.dataset.i; renderSat(); });
