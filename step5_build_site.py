@@ -169,6 +169,36 @@ def category_map(client):
     return out
 
 
+def fetch_plan_zones():
+    """Ranh phân khu theo quy hoạch 1/500 + nhận xét giai đoạn thi công (plan_data/<khu>/zones.json) → {tid: {...}}.
+    Đỉnh đa giác đổi từ px bản vẽ sang px ảnh vệ tinh của site bằng phép đồng dạng 'fit' ghi trong tệp."""
+    out = {}
+    root = os.path.join(HERE, "plan_data")
+    if not os.path.isdir(root):
+        return out
+    for d in sorted(os.listdir(root)):
+        fp = os.path.join(root, d, "zones.json")
+        if not os.path.exists(fp):
+            continue
+        try:
+            import math
+            z = json.load(open(fp, encoding="utf-8"))
+            fit = z["fit"]
+            c, s = math.cos(math.radians(fit.get("rot_deg", 0))), math.sin(math.radians(fit.get("rot_deg", 0)))
+
+            def to_sat(p):
+                x, y = p[0] - fit["plan_px"][0], p[1] - fit["plan_px"][1]
+                return [round(fit["sat_px"][0] + fit["scale"] * (c * x - s * y), 1), round(fit["sat_px"][1] + fit["scale"] * (s * x + c * y), 1)]
+            w, h = fit["sat_size"]
+            out[z["tid"]] = {"w": w, "h": h, "plan": z.get("plan", ""), "asof": z.get("assess_asof", ""), "note": z.get("assess_note", ""),
+                             "zones": [{"id": q["id"], "n": q["name"], "lots": q.get("lots", ""), "ha": round(q.get("area_m2", 0) / 1e4, 1),
+                                        "fl": q.get("max_floors"), "st": q.get("stage", ""), "obs": q.get("obs", ""),
+                                        "pts": [to_sat(p) for p in q["poly"]]} for q in z["zones"]]}
+        except Exception as e:
+            print(f"  (bỏ qua {fp}: {e})")
+    return out
+
+
 def fetch_satellite(client):
     """Đọc satellite_export/manifest.csv -> {tid: [{month,date,cloud,ok,file}]}.
     site_key khớp id registry (ảnh mới từ export_satellite.py) hoặc SITEKEY2TID (11 site cũ)."""
@@ -839,6 +869,7 @@ def main():
     out = tpl.replace(old_g, new_g, 1).replace(old_p, new_p, 1)
     out = out.replace("const NEWSFLOW = []", "const NEWSFLOW = " + json.dumps(newsflow, ensure_ascii=False), 1)
     out = out.replace("const SATELLITE = {}", "const SATELLITE = " + json.dumps(satellite, ensure_ascii=False), 1)
+    out = out.replace("const PLAN_ZONES = {}", "const PLAN_ZONES = " + json.dumps(fetch_plan_zones(), ensure_ascii=False), 1)
     out = out.replace("const CAT_ORDER = []", "const CAT_ORDER = " + json.dumps([c[0] for c in CAT_META], ensure_ascii=False), 1)
     out = out.replace("const CAF_LINES = []", "const CAF_LINES = " + json.dumps(caf_lines, ensure_ascii=False), 1)
     out = out.replace("const CAF_POINTS = []", "const CAF_POINTS = " + json.dumps(caf_points, ensure_ascii=False), 1)

@@ -1,0 +1,362 @@
+{
+ "_note": "Phân khu Bãi Đất Đỏ gom từ các lô của QĐ 2136/QĐ-UBND (30/6/2025). Toạ độ đỉnh theo px của work/plan_view.jpg (tờ Thiết kế đô thị 1, thu về rộng 1100 px). Khớp ảnh vệ tinh bằng phép đồng dạng trong 'fit'.",
+ "site_key": "bai_dat_do",
+ "fit": {
+  "plan_px": [
+   765,
+   655
+  ],
+  "sat_px": [
+   183.75,
+   61.25
+  ],
+  "scale": 0.134,
+  "rot_deg": 0,
+  "_": "sat_px tính theo ảnh gốc 264x266 (10 m/px); scale = px ảnh vệ tinh trên 1 px bản vẽ (1,34 m/px bản vẽ, suy từ tổng diện tích 883.843,6 m² của quyết định)",
+  "sat_size": [
+   264,
+   266
+  ]
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Trường mầm non, THCS (bắc)",
+   "lots": "GD1, GD3",
+   "area_m2": 31191,
+   "max_floors": 5,
+   "poly": [
+    [
+     305,
+     405
+    ],
+    [
+     395,
+     245
+    ],
+    [
+     465,
+     232
+    ],
+    [
+     468,
+     405
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "San nền xong từ 6/2026, chưa thấy công trình."
+  },
+  {
+   "id": "B",
+   "name": "Biệt thự phía bắc đại lộ",
+   "lots": "BT.01–BT.20 (phần lớn)",
+   "area_m2": 82490,
+   "max_floors": 5,
+   "poly": [
+    [
+     478,
+     175
+    ],
+    [
+     660,
+     235
+    ],
+    [
+     662,
+     600
+    ],
+    [
+     378,
+     600
+    ],
+    [
+     378,
+     415
+    ],
+    [
+     478,
+     410
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "San nền xong, đã thấy lưới đường nội khu, chưa có nhà."
+  },
+  {
+   "id": "C",
+   "name": "Hạ tầng kỹ thuật, văn hoá, y tế, thể thao (tây bắc)",
+   "lots": "HTKT, VH, YT, TDTT, TM",
+   "area_m2": 36010,
+   "max_floors": 5,
+   "poly": [
+    [
+     300,
+     420
+    ],
+    [
+     370,
+     420
+    ],
+    [
+     370,
+     600
+    ],
+    [
+     300,
+     640
+    ],
+    [
+     238,
+     640
+    ],
+    [
+     240,
+     540
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "San nền xong, chưa thấy công trình."
+  },
+  {
+   "id": "D",
+   "name": "Dải hỗn hợp cao tầng hai bên đại lộ APEC",
+   "lots": "DL-LT (khối 40 tầng dọc đại lộ)",
+   "area_m2": 45000,
+   "max_floors": 40,
+   "poly": [
+    [
+     300,
+     603
+    ],
+    [
+     660,
+     603
+    ],
+    [
+     660,
+     640
+    ],
+    [
+     740,
+     640
+    ],
+    [
+     760,
+     745
+    ],
+    [
+     380,
+     745
+    ],
+    [
+     380,
+     700
+    ],
+    [
+     300,
+     640
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Đại lộ APEC đã thành hình rõ; hai bên có vài mảng tối, có thể là hố móng."
+  },
+  {
+   "id": "E",
+   "name": "Dải khách sạn ven biển",
+   "lots": "TMDL-KS.1–TMDL-KS.6",
+   "area_m2": 81511,
+   "max_floors": 40,
+   "poly": [
+    [
+     248,
+     700
+    ],
+    [
+     372,
+     700
+    ],
+    [
+     395,
+     790
+    ],
+    [
+     600,
+     1140
+    ],
+    [
+     500,
+     1200
+    ],
+    [
+     330,
+     880
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Phát quang 1/2026; từ 8/2026 có khối tối kèm bóng đổ suốt dải — công trình đang lên. Tiến xa nhất khu."
+  },
+  {
+   "id": "F",
+   "name": "Lõi hỗn hợp lưu trú phía nam",
+   "lots": "DL-LT (các khối 15–27 tầng)",
+   "area_m2": 84000,
+   "max_floors": 27,
+   "poly": [
+    [
+     420,
+     790
+    ],
+    [
+     560,
+     800
+    ],
+    [
+     625,
+     925
+    ],
+    [
+     690,
+     1030
+    ],
+    [
+     870,
+     960
+    ],
+    [
+     885,
+     985
+    ],
+    [
+     640,
+     1150
+    ],
+    [
+     600,
+     1140
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Phát quang sớm nhất (6/2025), đang thi công rải rác."
+  },
+  {
+   "id": "G",
+   "name": "Chung cư (có nhà ở xã hội)",
+   "lots": "CC.1–CC.5",
+   "area_m2": 24031,
+   "max_floors": 40,
+   "poly": [
+    [
+     625,
+     925
+    ],
+    [
+     712,
+     878
+    ],
+    [
+     778,
+     975
+    ],
+    [
+     690,
+     1030
+    ]
+   ],
+   "stage": "Chưa rõ",
+   "obs": "Từ 4/2026 có một mái màu xanh ngọc rộng khoảng 1 ha, chưa xác định được là công trình gì."
+  },
+  {
+   "id": "H",
+   "name": "Trường tiểu học và nhà liên kế (đông nam)",
+   "lots": "GD2, LK.1, LK.2",
+   "area_m2": 22972,
+   "max_floors": 6,
+   "poly": [
+    [
+     610,
+     790
+    ],
+    [
+     745,
+     745
+    ],
+    [
+     880,
+     950
+    ],
+    [
+     870,
+     960
+    ],
+    [
+     778,
+     975
+    ],
+    [
+     712,
+     878
+    ],
+    [
+     660,
+     880
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "San nền từ 4/2026, tháng 11/2026 bắt đầu có mảng tối."
+  },
+  {
+   "id": "I",
+   "name": "Công viên ven biển, quảng trường",
+   "lots": "CXCV, QT, BC",
+   "area_m2": 99000,
+   "max_floors": 1,
+   "poly": [
+    [
+     75,
+     690
+    ],
+    [
+     248,
+     700
+    ],
+    [
+     330,
+     880
+    ],
+    [
+     500,
+     1200
+    ],
+    [
+     640,
+     1150
+    ],
+    [
+     885,
+     985
+    ],
+    [
+     900,
+     1005
+    ],
+    [
+     460,
+     1365
+    ],
+    [
+     420,
+     1250
+    ],
+    [
+     290,
+     870
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Bãi cát được bồi rộng, có cầu tàu và kè mới."
+  }
+ ],
+ "tid": 3,
+ "plan": "Quy hoạch chi tiết 1/500 Khu đô thị hỗn hợp Bãi Đất Đỏ — Quyết định 2136/QĐ-UBND ngày 30/6/2025 của UBND tỉnh Kiên Giang (883.843,6 m²)",
+ "assess_asof": "2026-11-08",
+ "assess_note": "Ranh phân khu vẽ lại từ bản vẽ thiết kế đô thị của đồ án, khớp với ảnh theo đại lộ APEC, đường An Thới – Cửa Lấp và bờ biển; lệch cỡ 30–50 m. Ảnh 10 m cho biết giai đoạn thi công của cả phân khu, không cho biết số tầng. Quyết định quy hoạch không ghi mốc thời gian từng phân khu nên chưa kết luận nhanh hay chậm; mốc chung là phục vụ Hội nghị APEC 2027."
+}

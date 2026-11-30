@@ -33,3 +33,7 @@ disbursement_data/*.pdf
 _disb_hi/
 
 noise_batches/
+
+# quy hoạch 1/500: bản vẽ gốc của bên thứ ba + tệp làm việc giữ local
+plan_data/*/src/
+plan_data/*/work/

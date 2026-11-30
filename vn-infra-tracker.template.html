@@ -645,6 +645,7 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
   border-radius:3px;background:var(--build-bg);color:var(--build);cursor:pointer;width:100%}
 .mp-open:hover{background:var(--build);color:#fff}
 @media (max-width:760px){.map-wrap{flex-direction:column}.map-panel{width:auto;height:auto;max-height:340px}}
+@media (max-width:760px){.sat-wrap .map-panel{width:100%;max-height:none}}   /* tab Vệ tinh: khung thông tin không tràn ngang trên màn hẹp */
 .map-bar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin-bottom:12px}
 .mf{display:flex;flex-direction:column;gap:5px}
 .mf>span{font-size:10px;color:var(--ink3);font-family:"Manrope",monospace;text-transform:uppercase;letter-spacing:.08em}
@@ -830,7 +831,8 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
   </div>
   <div class="sat-wrap">
     <div class="sat-left">
-      <div class="sat-stage"><img id="sat-img" alt="Ảnh vệ tinh công trường" loading="lazy"></div>
+      <div class="sat-stage" style="position:relative"><img id="sat-img" alt="Ảnh vệ tinh công trường" loading="lazy"><svg id="sat-zones" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" preserveAspectRatio="xMidYMid slice"></svg></div>
+      <label id="sat-zones-tg" style="display:none;font-size:12px;color:var(--ink2);margin:6px 0 0"><input type="checkbox" id="sat-zones-on" checked> Hiện ranh phân khu theo quy hoạch 1/500</label>
       <input type="range" id="sat-slider" min="0" max="0" value="0" step="1">
       <div class="sat-ticks" id="sat-ticks"></div>
     </div>
@@ -906,6 +908,7 @@ const TIER_VN  = {actual:'đã xảy ra', contract:'hợp đồng', directive:'c
 
 const NEWSFLOW = [];
 const SATELLITE = {};
+const PLAN_ZONES = {};
 const DISB = {};
 const RE_DATA = {};   // {tid:{presales,price,listing}} — doanh số bán hàng, giá rao bán, số tin rao (dc_realestate); KHÔNG có mô hình định giá nội bộ
 const OVERVIEW = {};    // {commentary:{sections,headline,as_of}, policy:{items}, macro:{items}} — Claude viết, tự cập nhật (overview_commentary.py)
@@ -2060,6 +2063,32 @@ function drawSat(){
   const tk=document.getElementById('sat-ticks');
   tk.innerHTML=arr.length?`<span>${arr[0].month}</span><span>${arr[arr.length-1].month}</span>`:'';
   satPanel(sel.value);
+  drawZones(sel.value);
+}
+/* ranh phân khu theo quy hoạch 1/500 chồng lên ảnh vệ tinh + bảng giai đoạn thi công từng phân khu */
+const ZCOL=['#ff3b30','#ff9500','#ffcc00','#34c759','#00c7be','#0a84ff','#5e5ce6','#bf5af2','#ffffff','#ff375f'];
+function drawZones(tid){
+  const pz=PLAN_ZONES[tid], svg=document.getElementById('sat-zones'), tg=document.getElementById('sat-zones-tg'), on=document.getElementById('sat-zones-on');
+  if(!svg) return;
+  tg.style.display=pz?'block':'none'; on.onchange=function(){ drawZones(tid); };
+  if(!pz||!on.checked){ svg.innerHTML=''; }
+  else{ svg.setAttribute('viewBox','0 0 '+pz.w+' '+pz.h);
+    svg.innerHTML=pz.zones.map(function(z,i){ const c=ZCOL[i%ZCOL.length], pts=z.pts.map(p=>p.join(',')).join(' ');
+      const cx=z.pts.reduce((a,p)=>a+p[0],0)/z.pts.length, cy=z.pts.reduce((a,p)=>a+p[1],0)/z.pts.length;
+      return '<polygon points="'+pts+'" fill="none" stroke="#000" stroke-width="1.6" stroke-opacity=".55"/><polygon points="'+pts+'" fill="none" stroke="'+c+'" stroke-width=".8"/>'
+        +'<text x="'+cx+'" y="'+(cy+2)+'" text-anchor="middle" font-size="6" font-weight="700" fill="#fff" stroke="#000" stroke-width=".35" paint-order="stroke">'+esc(z.id)+'</text>'; }).join(''); }
+  const el=document.getElementById('sat-panel'); if(!pz||!el) return;
+  const d=(pz.asof||'').split('-'), dl=d.length===3?d[2]+'/'+d[1]+'/'+d[0]:'';
+  const old=document.getElementById('sat-zbox'); if(old) old.remove();
+  const box=document.createElement('div'); box.id='sat-zbox';
+  box.innerHTML='<h4 class="mp-sec" style="margin:14px 0 6px;font-size:13px">Tiến độ theo phân khu quy hoạch</h4>'
+    +'<p style="font-size:11px;color:var(--ink3);margin:0 0 8px;line-height:1.5">'+esc(pz.plan)+'. Nhận xét theo ảnh chụp '+esc(dl)+'.</p>'
+    +'<table style="width:100%;border-collapse:collapse;font-size:12px">'+pz.zones.map(function(z,i){
+      return '<tr style="border-top:1px solid var(--rule2);vertical-align:top"><td style="padding:6px 6px 6px 0;white-space:nowrap"><b style="display:inline-block;min-width:16px;text-align:center;border-bottom:3px solid '+ZCOL[i%ZCOL.length]+'">'+esc(z.id)+'</b></td>'
+        +'<td style="padding:6px 0"><b>'+esc(z.n)+'</b> · '+esc(String(z.ha).replace('.',','))+' ha'+(z.fl>1?' · tối đa '+z.fl+' tầng':'')
+        +'<br><span style="color:var(--ink2)"><b>'+esc(z.st)+'.</b> '+esc(z.obs)+'</span></td></tr>'; }).join('')+'</table>'
+    +'<p style="font-size:11px;color:var(--ink3);margin:8px 0 0;line-height:1.5">'+esc(pz.note)+'</p>';
+  el.insertBefore(box, el.children[2]||null);
 }
 /* ---------- bản đồ (tab Bản đồ) ---------- */
 let _map = null; const _L = {};
