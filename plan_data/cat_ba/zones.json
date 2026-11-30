@@ -1,0 +1,307 @@
+{
+ "_note": "Phân khu Xanh Island (Khu du lịch vịnh trung tâm Cát Bà) gom theo chức năng từ mặt bằng tổng thể dạng quảng cáo của chủ đầu tư (không phải bản vẽ quy hoạch 1/500 chính thức). Toạ độ đỉnh theo px của work/plan_1100.jpg (1100x619), là bản thu nhỏ của src/mat-bang.jpg (2560x1440).",
+ "site_key": "town_9213",
+ "tid": 1317,
+ "plan_image": "work/plan_1100.jpg",
+ "plan": "Mặt bằng tổng thể Xanh Island (Sun Group) theo tài liệu bán hàng — 457.765 m² (≈45,8 ha; tài liệu quảng cáo ghi 49,9 ha); quy hoạch chi tiết 1/500 duyệt tại QĐ 511/QĐ-UBND ngày 29/4/2022 của UBND huyện Cát Hải; khởi công 16/8/2024",
+ "fit": {
+  "plan_px": [
+   647.2,
+   206.2
+  ],
+  "sat_px": [
+   37.5,
+   137.8
+  ],
+  "scale": 0.2595,
+  "rot_deg": 69.47,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "bản vẽ nhìn thẳng từ trên, xoay 69,5° so với hướng bắc; khớp bình phương tối thiểu theo 4 góc cánh thấp tầng phía đông (đỉnh giáp nút giao trục quảng trường – đường 1/4, góc đông nam giáp tháp 25 tầng, góc tây nam giáp bãi biển, góc giáp đầu quảng trường biển), sai số dư 2,3–4,6 px ảnh; kiểm độc lập bằng bóng đổ tháp phía đông, đường bao bến cảng (ảnh 1/2026) và bãi Cát Cò 3, lệch 2–3 px. scale 0,26 px ảnh/px bản vẽ ≈ 2,2 m/px bản vẽ thu nhỏ; cánh phía đông đo trên ảnh ≈ 16–17 ha, phù hợp tổng diện tích 45,8 ha"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Xanh Boutique phía đông",
+   "lots": "nhà phố thương mại Xanh Boutique 3–5 tầng, cánh phía đông trục quảng trường",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     517,
+     105
+    ],
+    [
+     640,
+     107
+    ],
+    [
+     700,
+     135
+    ],
+    [
+     742,
+     150
+    ],
+    [
+     742,
+     208
+    ],
+    [
+     722,
+     218
+    ],
+    [
+     722,
+     265
+    ],
+    [
+     750,
+     268
+    ],
+    [
+     750,
+     295
+    ],
+    [
+     700,
+     295
+    ],
+    [
+     555,
+     270
+    ],
+    [
+     540,
+     200
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "12/2025–2/2026 các dãy nhà còn màu xám sẫm của khung thô, mới có mái đỏ ở mấy dãy phía bắc; 5/2026 các dãy sáng màu kín khu; từ 8/2026 phần lớn các dãy đã có mái đỏ."
+  },
+  {
+   "id": "B",
+   "name": "The Xanh phía đông",
+   "lots": "hai lô cao tầng The Xanh 25 tầng sát đường bao phía đông",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     742,
+     148
+    ],
+    [
+     775,
+     152
+    ],
+    [
+     772,
+     265
+    ],
+    [
+     722,
+     265
+    ],
+    [
+     722,
+     218
+    ],
+    [
+     742,
+     208
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Đến 2/2026 là nền đất sáng màu; từ 8/2026 xuất hiện bóng đổ của một khối cao ở đầu phía đông, bóng dài và rõ hơn trong ảnh 10–11/2026 (một phần do mặt trời thấp dần). Lô còn lại chưa thấy khối cao."
+  },
+  {
+   "id": "C",
+   "name": "Trục quảng trường và bãi biển phía đông",
+   "lots": "công viên trung tâm, quảng trường biển, bãi biển và dải công viên ven biển",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     470,
+     92
+    ],
+    [
+     517,
+     105
+    ],
+    [
+     540,
+     200
+    ],
+    [
+     555,
+     270
+    ],
+    [
+     700,
+     295
+    ],
+    [
+     750,
+     295
+    ],
+    [
+     768,
+     330
+    ],
+    [
+     740,
+     385
+    ],
+    [
+     700,
+     368
+    ],
+    [
+     650,
+     340
+    ],
+    [
+     600,
+     325
+    ],
+    [
+     550,
+     318
+    ],
+    [
+     525,
+     292
+    ],
+    [
+     505,
+     255
+    ],
+    [
+     498,
+     200
+    ],
+    [
+     468,
+     150
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Trục quảng trường đã có mặt lát và mảng cây từ 12/2025–2/2026; bãi cát trắng và dải cây ven biển hiện đủ từ 5/2026, ít thay đổi đến 11/2026."
+  },
+  {
+   "id": "D",
+   "name": "Bến cảng Thanh Long (nửa phía bắc)",
+   "lots": "bến cảng, quảng trường cảng, Xanh Boutique 5 tầng trên mũi phía nam",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     790,
+     335
+    ],
+    [
+     850,
+     330
+    ],
+    [
+     900,
+     355
+    ],
+    [
+     935,
+     415
+    ],
+    [
+     928,
+     458
+    ],
+    [
+     880,
+     442
+    ],
+    [
+     850,
+     430
+    ],
+    [
+     840,
+     380
+    ],
+    [
+     790,
+     362
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Bãi đất lấn biển, mở rộng thêm về phía tây giữa 2/2026 và 5/2026; đến 11/2026 vẫn là đất trống, chưa thấy công trình."
+  },
+  {
+   "id": "E",
+   "name": "Xanh Boutique phía tây (phần trong khung ảnh)",
+   "lots": "nhà phố thương mại Xanh Boutique 3–5 tầng, cánh phía tây trục quảng trường",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     360,
+     185
+    ],
+    [
+     418,
+     122
+    ],
+    [
+     445,
+     100
+    ],
+    [
+     465,
+     100
+    ],
+    [
+     468,
+     150
+    ],
+    [
+     498,
+     200
+    ],
+    [
+     505,
+     255
+    ],
+    [
+     518,
+     285
+    ],
+    [
+     490,
+     295
+    ],
+    [
+     440,
+     278
+    ],
+    [
+     385,
+     255
+    ],
+    [
+     355,
+     240
+    ],
+    [
+     350,
+     200
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "12/2025–2/2026 đã có các dãy nhà khung thô, vài dãy có mái đỏ; 5/2026 các dãy sáng màu; từ 8/2026 nhiều dãy đã lợp mái đỏ. Mép bắc của phân khu trùm lên kênh nước và dải cây sát đường 1/4."
+  }
+ ],
+ "assess_asof": "2026-11-15",
+ "assess_note": "Khung ảnh 4 km lệch về phía đông nên chỉ phủ khoảng nửa phía đông của dự án: phần lớn cánh thấp tầng phía tây, hồ cảnh quan, công viên Bạch Hổ và nửa phía nam bến cảng (gồm lô cao tầng ở mũi) nằm ngoài khung, chưa theo dõi. Ranh phân khu lấy từ mặt bằng tổng thể dạng quảng cáo của chủ đầu tư, không phải bản vẽ quy hoạch chính thức; bản vẽ không có thước tỷ lệ. Sai số khớp ước 30–50 m, đáng kể so với phân khu nhỏ như lô cao tầng phía đông (≈3 ha). Ảnh 10 m cho biết giai đoạn của cả phân khu, không cho biết số tầng. Các tháng 3, 4, 6/2026 mây che, không dùng; ảnh 11/2026 có mây mỏng. Chủ đầu tư công bố ngày 20/5/2025: trục quảng trường đạt 75%, dãy Xanh Boutique mặt biển đạt 70% (số của chủ đầu tư, không kiểm được bằng ảnh)."
+}

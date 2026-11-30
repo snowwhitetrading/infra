@@ -1,0 +1,183 @@
+{
+ "_note": "Phân khu Sun Elite City / Hạ Long Ocean Park gom theo các dự án thành phần ghi trên mặt bằng tổng thể quảng bá của Sun Group, chỉ lấy những phần còn đang thi công. Toạ độ đỉnh theo px của src/mat-bang.png (800x439). Khớp ảnh vệ tinh bằng phép đồng dạng trong 'fit'.",
+ "site_key": "town_9204",
+ "tid": 1304,
+ "plan_image": "src/mat-bang.png",
+ "plan": "Mặt bằng tổng thể Sun Elite City (Công viên Đại Dương Hạ Long), phường Bãi Cháy, Quảng Ninh — khoảng 324 ha (có nguồn ghi 360 ha); ảnh mặt bằng quảng bá của chủ đầu tư, không phải bản vẽ quy hoạch 1/500. Quy hoạch 1/500 điều chỉnh theo QĐ 4405/QĐ-UBND ngày 15/5/2025 của UBND TP Hạ Long (số quyết định theo một nguồn thứ cấp, chưa đối chiếu văn bản gốc)",
+ "fit": {
+  "plan_px": [
+   612,
+   235
+  ],
+  "sat_px": [
+   387,
+   257
+  ],
+  "scale": 0.59,
+  "rot_deg": -9,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "khớp theo mũi hải đăng phía đông, gốc cầu cảng tàu khách và đường bờ cong phía tây (cách nhau gần 3 km), kiểm thêm bằng đường bãi biển và ranh công viên Sun World; bản vẽ xoay -9° (kim la bàn trên bản vẽ lệch khoảng 8°). Scale suy từ khoảng cách các mốc trên ảnh 8,33 m/px (≈4,9 m/px bản vẽ); không suy được từ 324 ha vì phần đất liền trên bản vẽ chỉ khoảng 195–200 ha (con số 324 ha nhiều khả năng gồm cả mặt nước, bãi biển, đảo nhân tạo)"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Shophouse 5 Châu — các ô phía tây nam",
+   "lots": "phân khu B (phần tây nam) và đầu tây dải tháp C",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     200,
+     172
+    ],
+    [
+     258,
+     150
+    ],
+    [
+     285,
+     212
+    ],
+    [
+     296,
+     250
+    ],
+    [
+     232,
+     268
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Tháng 12/2025–5/2026 còn thấy lưới đường nội khu trên nền đất trống; từ 7/2026 lưới đường bị xoá, cả khu được đào đắp lại, có một hố tối ở giữa. Đến 10/2026 vẫn là đất trống, chưa thấy công trình."
+  },
+  {
+   "id": "B",
+   "name": "Shophouse 5 Châu — các ô phía đông",
+   "lots": "phân khu B (phần đông), công viên nội khu",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     258,
+     150
+    ],
+    [
+     300,
+     130
+    ],
+    [
+     347,
+     133
+    ],
+    [
+     352,
+     196
+    ],
+    [
+     285,
+     212
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Lưới đường nội khu đã rõ từ 12/2025 và giữ nguyên đến 10/2026; các ô đất còn trống, phủ cỏ dần từ 8/2026. Từ 5/2026 xuất hiện hai mái trắng lớn ở giữa khu, chưa xác định được là công trình gì."
+  },
+  {
+   "id": "C",
+   "name": "Dải tháp cao tầng và công viên ven đường bãi biển (đoạn tây)",
+   "lots": "phân khu C (đoạn tây)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     285,
+     212
+    ],
+    [
+     352,
+     196
+    ],
+    [
+     356,
+     228
+    ],
+    [
+     296,
+     250
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Bãi đất trống xen cỏ suốt từ 12/2025 đến 10/2026, chưa thấy đường nội khu hay công trình."
+  },
+  {
+   "id": "D",
+   "name": "Sun Centro Town và dải tháp cao tầng phía đông",
+   "lots": "phân khu D, phân khu C (đoạn đông), nhà thấp tầng liền kề",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     400,
+     152
+    ],
+    [
+     500,
+     150
+    ],
+    [
+     568,
+     138
+    ],
+    [
+     577,
+     182
+    ],
+    [
+     480,
+     216
+    ],
+    [
+     402,
+     214
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Các dãy ô đất phía tây đã kẻ đường từ 12/2025 nhưng còn trống. Dải giữa có các mảng đất đào màu cam từ 1/2026, lan rộng trong 3–7/2026; đến 10/2026 chưa thấy khối công trình nổi lên."
+  },
+  {
+   "id": "E",
+   "name": "Sun Porto Town — khối quanh cảng tàu khách",
+   "lots": "phân khu E (phần bắc), cảng tàu khách quốc tế Hạ Long",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     588,
+     62
+    ],
+    [
+     672,
+     45
+    ],
+    [
+     650,
+     105
+    ],
+    [
+     618,
+     142
+    ],
+    [
+     584,
+     142
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Cụm nhà quanh nhà ga cảng tàu khách chuyển sang mái trắng đồng loạt trong khoảng 1–5/2026. Bãi đất trống sát mép nước phía nam nhà ga bắt đầu có công trình từ 8–9/2026."
+  }
+ ],
+ "assess_asof": "2026-10-11",
+ "assess_note": "Cả dự án nằm trong khung ảnh 4 km; riêng đảo nhân tạo ngoài biển trên bản vẽ chưa thấy trên ảnh nên không theo dõi. Không lập phân khu cho các phần đã xây xong, đang sử dụng từ trước loạt ảnh và không đổi trong 12/2025–10/2026: Sun Grand City Feria (phía tây), hai dãy nhà phố sát đường Hạ Long, quảng trường Sun Carnival, công viên Sun World và phần nam Sun Porto Town. Ranh phân khu gom theo mặt bằng tổng thể quảng bá của chủ đầu tư (ảnh cỡ nhỏ, không có ranh lô, không phải bản vẽ 1/500), khớp theo mũi hải đăng, gốc cầu cảng và bờ cong phía tây; lệch cỡ 50–80 m, lớn nhất ở đoạn chân đồi phía tây bắc. Ảnh 10 m cho biết giai đoạn của cả phân khu, không cho biết số tầng. Ảnh tháng 11/2026 bị mây phủ kín nên đánh giá dừng ở 11/10/2026. Chưa có lịch cam kết theo phân khu được công bố; mốc đã biết: tháng 10/2025 hạ tầng đang hoàn thiện và khởi công phân khu Sun Centro Town."
+}

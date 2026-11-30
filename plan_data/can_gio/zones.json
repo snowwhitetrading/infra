@@ -1,0 +1,379 @@
+{
+ "_note": "Năm phân khu chính thức A–E của Khu đô thị du lịch lấn biển Cần Giờ (Vinhomes Green Paradise). Ranh vẽ tay theo sơ đồ tổng thể minh hoạ src/ban-do.png (600x400) đối chiếu các sơ đồ phan-khu-a/b/c/d-e.png; toạ độ đỉnh theo px của src/ban-do.png. Chỉ vẽ phần nằm trong khung ảnh vệ tinh 8 km.",
+ "site_key": "town_9102",
+ "tid": 1297,
+ "plan_image": "src/ban-do.png",
+ "plan": "Quy hoạch chi tiết 1/500 Khu đô thị du lịch lấn biển Cần Giờ (2.870 ha) theo QĐ 340/QĐ-UBND ngày 24/01/2025 của UBND TP.HCM — 5 phân khu A–E; ranh phân khu lấy từ sơ đồ minh hoạ trong báo cáo đánh giá tác động môi trường của dự án, không phải bản đồ địa chính",
+ "fit": {
+  "plan_px": [
+   213,
+   337
+  ],
+  "sat_px": [
+   42,
+   386
+  ],
+  "scale": 1.24,
+  "rot_deg": -1,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "bắc ở trên (xoay -1°); khớp theo đường ven biển cũ dọc ranh bắc, mũi đông bắc Cần Thạnh, khu hồ biệt thự có sẵn ở đông bắc, cầu tàu giữa hồ, lạch giữa đảo D và khu C; scale 1,24 px ảnh/px bản vẽ ≈ 20,7 m/px bản vẽ, phù hợp diện tích 2.870 ha"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Phân khu A — The Haven Bay (Vịnh Tiên)",
+   "lots": "sân golf 18 lỗ, công viên chủ đề, outlet, khách sạn, nhà ở thấp tầng",
+   "area_m2": 9532300,
+   "max_floors": 0,
+   "poly": [
+    [
+     182,
+     214
+    ],
+    [
+     260,
+     183
+    ],
+    [
+     263,
+     187
+    ],
+    [
+     267,
+     217
+    ],
+    [
+     315,
+     213
+    ],
+    [
+     300,
+     240
+    ],
+    [
+     260,
+     257
+    ],
+    [
+     195,
+     278
+    ],
+    [
+     182,
+     282
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Đầu 2026 còn là bãi triều có bờ bao, mới có vài bãi cát; đến 11/2026 phần trong khung đã lấp kín, có các tuyến đường cong nội khu và vài công trình nhỏ ở mép tây nam. Phù hợp giai đoạn kè, san nền, làm đường khu A 2025–2027."
+  },
+  {
+   "id": "B",
+   "name": "Phân khu B — The Green Bay (Vịnh Ngọc)",
+   "lots": "nhà ở, bệnh viện, trung tâm thương mại, depot ga metro, biệt thự bến du thuyền",
+   "area_m2": 6598700,
+   "max_floors": 0,
+   "poly": [
+    [
+     263,
+     182
+    ],
+    [
+     367,
+     133
+    ],
+    [
+     480,
+     79
+    ],
+    [
+     493,
+     62
+    ],
+    [
+     500,
+     83
+    ],
+    [
+     502,
+     133
+    ],
+    [
+     497,
+     160
+    ],
+    [
+     485,
+     197
+    ],
+    [
+     473,
+     193
+    ],
+    [
+     433,
+     177
+    ],
+    [
+     430,
+     143
+    ],
+    [
+     387,
+     165
+    ],
+    [
+     370,
+     175
+    ],
+    [
+     333,
+     208
+    ],
+    [
+     315,
+     213
+    ],
+    [
+     267,
+     217
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Đầu 2026 là bãi triều trong bờ bao, riêng góc đông bắc có khu hồ – đường có sẵn từ trước; từ 8/2026 lấp kín và đến 11/2026 thấy rõ trục đường chạy song song đường ven biển, các ô đất đã chia và vài công trình mái xanh. Phù hợp mốc đường trục và đường khu B 2025–2026."
+  },
+  {
+   "id": "C",
+   "name": "Phân khu C — The Paradise (Mũi Danh Vọng)",
+   "lots": "trung tâm tài chính – dịch vụ, tháp 108 tầng, cảng tàu quốc tế, biệt thự",
+   "area_m2": 3183200,
+   "max_floors": 0,
+   "poly": [
+    [
+     480,
+     199
+    ],
+    [
+     487,
+     217
+    ],
+    [
+     520,
+     238
+    ],
+    [
+     547,
+     247
+    ],
+    [
+     563,
+     262
+    ],
+    [
+     563,
+     283
+    ],
+    [
+     540,
+     263
+    ],
+    [
+     513,
+     253
+    ],
+    [
+     473,
+     252
+    ],
+    [
+     433,
+     262
+    ],
+    [
+     408,
+     282
+    ],
+    [
+     402,
+     233
+    ],
+    [
+     400,
+     213
+    ],
+    [
+     417,
+     197
+    ],
+    [
+     443,
+     187
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Đến 5/2026 vẫn là mặt biển; bãi bồi lấp xuất hiện từ 7–8/2026, đến 11/2026 thân khu và dải cát vươn về phía đông đã nổi hẳn, bề mặt còn loang lổ cát ướt, chưa có lưới đường. Phù hợp giai đoạn san nền 2026–2027."
+  },
+  {
+   "id": "D",
+   "name": "Phân khu D — The Grand Island (Đảo Mặt Trời)",
+   "lots": "đảo nghỉ dưỡng: biệt thự, nhà phố, khách sạn, quảng trường lễ hội biển",
+   "area_m2": 4804600,
+   "max_floors": 0,
+   "poly": [
+    [
+     210,
+     343
+    ],
+    [
+     210,
+     295
+    ],
+    [
+     220,
+     289
+    ],
+    [
+     233,
+     285
+    ],
+    [
+     300,
+     262
+    ],
+    [
+     350,
+     238
+    ],
+    [
+     370,
+     233
+    ],
+    [
+     380,
+     232
+    ],
+    [
+     397,
+     247
+    ],
+    [
+     408,
+     270
+    ],
+    [
+     367,
+     307
+    ],
+    [
+     300,
+     334
+    ],
+    [
+     253,
+     343
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Bãi cát đầu tiên ở đầu tây đảo từ 12/2025; 5/2026 lấp xong một phần ba phía tây, 8/2026 hiện đủ hình đảo; đến 11/2026 toàn đảo phủ cát sáng, chia ô đều thành từng dãy dọc cánh bắc và có tuyến đường thẳng dọc bờ nam. Đi nhanh hơn mốc san nền 2026–2027."
+  },
+  {
+   "id": "E",
+   "name": "Phân khu E — mặt nước, cây xanh (biển hồ trung tâm)",
+   "lots": "mặt nước, cây xanh, công viên",
+   "area_m2": 4581200,
+   "max_floors": 0,
+   "poly": [
+    [
+     195,
+     278
+    ],
+    [
+     260,
+     257
+    ],
+    [
+     300,
+     240
+    ],
+    [
+     315,
+     217
+    ],
+    [
+     333,
+     208
+    ],
+    [
+     370,
+     175
+    ],
+    [
+     387,
+     165
+    ],
+    [
+     430,
+     143
+    ],
+    [
+     433,
+     177
+    ],
+    [
+     443,
+     187
+    ],
+    [
+     417,
+     197
+    ],
+    [
+     400,
+     213
+    ],
+    [
+     402,
+     233
+    ],
+    [
+     406,
+     267
+    ],
+    [
+     397,
+     247
+    ],
+    [
+     380,
+     232
+    ],
+    [
+     370,
+     233
+    ],
+    [
+     300,
+     262
+    ],
+    [
+     233,
+     285
+    ],
+    [
+     213,
+     295
+    ],
+    [
+     195,
+     290
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Vẫn là mặt nước đúng như quy hoạch; đến 11/2026 đường bờ hồ đã định hình nhờ các khu lấp xung quanh, có cầu tàu nhô ra từ bờ bắc và nhiều tàu, sà lan trên mặt hồ suốt năm 2026. Không thấy hạng mục công viên, cây xanh nào."
+  }
+ ],
+ "assess_asof": "2026-11-22",
+ "assess_note": "Khung ảnh 8 km phủ khoảng hai phần ba phía đông dự án: trọn phân khu B, D và phần lớn mặt nước E; phân khu A chỉ thấy nửa phía đông (sân golf và dải ven hồ), còn công viên chủ đề, outlet, dãy khách sạn và đảo biệt thự phía tây nằm ngoài khung; phân khu C thiếu đoạn mũi phía đông nam, gồm cả vị trí tháp 108 tầng và cảng tàu quốc tế. Diện tích ghi theo QĐ 340/QĐ-UBND là của cả phân khu, không phải phần trong khung. Ranh lấy từ sơ đồ minh hoạ cỡ nhỏ trong báo cáo môi trường (không phải bản đồ quy hoạch có toạ độ), khớp theo đường ven biển cũ, mũi Cần Thạnh, cầu tàu và lạch giữa đảo; sai lệch ước 50–100 m, riêng ranh giữa A và B không rõ trên sơ đồ nên có thể lệch tới 300 m. Ranh D gồm cả hồ trong lòng đảo. Ảnh 10 m cho biết giai đoạn của cả phân khu, không cho biết số tầng; mực triều khác nhau giữa các tháng làm bãi lấp trông rộng hẹp khác nhau. Mốc đối chiếu theo báo cáo môi trường: pháp lý và thiết kế hạ tầng 2025; kè, nạo vét, san nền, đường trục 50 m và đường khu A, B 2025–2026; san nền 2026–2027; hạ tầng đồng bộ toàn khu 2028–2029; nhà ở, khách sạn, tháp 108 tầng, công viên, bệnh viện 2030–2033."
+}

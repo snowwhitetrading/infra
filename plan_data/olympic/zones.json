@@ -1,0 +1,110 @@
+{
+ "_note": "Phân khu chức năng của Khu B – Khu đô thị thể thao Olympic, gom theo các trục lớn trên Bản đồ quy hoạch tổng mặt bằng sử dụng đất (quy hoạch phân khu 1/2000). Toạ độ đỉnh theo px của src/khu-b.jpg (432x631, ảnh công khai cỡ rất nhỏ ≈ 23 m/px). Chỉ vẽ phần nằm trong khung ảnh vệ tinh 8 km.",
+ "site_key": "kdt_the_thao_olympic",
+ "tid": 1280,
+ "plan_image": "src/khu-b.jpg",
+ "plan": "Quy hoạch phân khu đô thị thể thao Olympic – Khu B, tỷ lệ 1/2000 (khoảng 4.560 ha, các xã Thường Tín, Tam Hưng, Thượng Phúc, Dân Hòa, Hà Nội) — Bản đồ quy hoạch tổng mặt bằng sử dụng đất; ranh gom theo chức năng từ ảnh bản đồ công khai cỡ nhỏ",
+ "fit": {
+  "plan_px": [
+   277,
+   375
+  ],
+  "sat_px": [
+   220,
+   387
+  ],
+  "scale": 1.39,
+  "rot_deg": 0,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "bắc ở trên; khớp theo đường Vành đai 4 (ranh bắc), trục đường mới đông–tây kể cả đoạn uốn, đường chéo ranh tây nam khu thể thao, vòng sông Nhuệ phía nam và khúc sông cũ phía tây; scale suy từ diện tích Khu B 4.560 ha (≈23 m/px bản vẽ) trên ảnh 16,7 m/px"
+ },
+ "zones": [
+  {
+   "id": "S",
+   "name": "Khu liên hợp thể thao (có sân vận động Trống Đồng)",
+   "lots": "đất cây xanh thể dục thể thao; sân vận động Trống Đồng 73,3 ha, 135.000 chỗ",
+   "area_m2": 4110000,
+   "max_floors": 0,
+   "poly": [
+    [
+     156,
+     324
+    ],
+    [
+     209,
+     298
+    ],
+    [
+     249,
+     348
+    ],
+    [
+     284,
+     347
+    ],
+    [
+     284,
+     360
+    ],
+    [
+     263,
+     358
+    ],
+    [
+     234,
+     368
+    ],
+    [
+     219,
+     392
+    ],
+    [
+     215,
+     432
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Đến 1/2026 còn là ruộng; ảnh 1/6/2026 đã bóc đất quanh vị trí sân vận động và có dãy nhà mái xanh; từ 8/2026 hiện rõ vành tròn sân vận động (rộng khoảng 300 m) sát phía nam trục đường mới, đến 10/2026 khoảng nửa phía tây bắc khu đã thành công trường, nửa đông nam còn cây xanh."
+  },
+  {
+   "id": "TN",
+   "name": "Đô thị phía tây nam trục đường",
+   "lots": "nhóm nhà ở, hồ điều hoà, công cộng",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     119,
+     346
+    ],
+    [
+     156,
+     324
+    ],
+    [
+     215,
+     432
+    ],
+    [
+     210,
+     442
+    ],
+    [
+     128,
+     442
+    ],
+    [
+     119,
+     416
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Ruộng đến giữa 2026; từ 8/2026 xuất hiện tuyến đường chéo dọc ranh khu thể thao, đến 10/2026 phần giáp trục đường đã bóc đất, có vài tuyến đường công vụ; phía nam còn ruộng."
+  }
+ ],
+ "assess_asof": "2026-10-06",
+ "assess_note": "Khung ảnh 8 km chỉ phủ phần đông và giữa của Khu B: dải phía tây rộng chừng 2 km (tới quốc lộ 21C) và phần phía nam giáp xã Dân Hòa nằm ngoài khung; các Khu A, C, D không có bản vẽ nên chưa theo dõi. Ranh gom theo chức năng từ bản đồ quy hoạch tổng mặt bằng sử dụng đất 1/2000 nhưng ảnh nguồn rất nhỏ (432x631 px, mỗi px khoảng 23 m), khớp theo đường Vành đai 4, trục đường mới, đường chéo cạnh sân vận động và vòng sông Nhuệ; sai lệch ước 100–150 m, chiều đông–tây kém chắc hơn chiều bắc–nam. Diện tích 411 ha là của cả khu liên hợp thể thao theo công bố, ranh vẽ ở đây chỉ gần đúng. Ảnh 10 m cho biết giai đoạn của cả phân khu, không cho biết số tầng hay cao độ khán đài. Ảnh tháng 3 và 4/2026 bị mây, mù nên không dùng; thời điểm bắt đầu thấy công trường là giữa các ảnh 7/1 và 1/6/2026. Mốc đã công bố: khởi công sân vận động Trống Đồng (73,3 ha, 135.000 chỗ) từ 2/2026, hoàn thành 8/2028; giải phóng mặt bằng Khu A, C, D hạn 6/2026. Chỉ hiện hai phân khu có ranh bám vào đường thấy rõ trên ảnh (khu liên hợp thể thao và phần đô thị tây nam); bốn phân khu còn lại của Khu B chưa động thổ và ranh chưa đủ chắc nên chưa đưa lên."
+}

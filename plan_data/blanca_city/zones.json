@@ -1,0 +1,268 @@
+{
+ "_note": "Phân khu Blanca City (Khu đô thị đường 3/2, Vũng Tàu) gom theo loại sản phẩm từ mặt bằng tổng thể dạng quảng cáo của chủ đầu tư (không phải bản vẽ quy hoạch 1/500 chính thức). Toạ độ đỉnh theo px của src/mat-bang.jpeg (1000x539).",
+ "site_key": "town_9208",
+ "tid": 1307,
+ "plan_image": "src/mat-bang.jpeg",
+ "plan": "Mặt bằng tổng thể Blanca City (Sun Group) theo tài liệu bán hàng — khoảng 96,6 ha (966.393,2 m²); quy hoạch chi tiết 1/500 duyệt tại QĐ 7179/QĐ-UBND ngày 26/8/2024 của UBND TP Vũng Tàu; khởi công 16/5/2025",
+ "fit": {
+  "plan_px": [
+   509.9,
+   237
+  ],
+  "sat_px": [
+   185.9,
+   292.1
+  ],
+  "scale": 0.3206,
+  "rot_deg": -34.66,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "xoay -34,7° theo đường 3/2 và đường trục vuông góc ra biển; khớp bình phương tối thiểu trên 9 điểm (nút giao đường 3/2 – đường trục, nút giao thứ hai trên đường trục, mép bãi cát cuối đường trục, hai mốc mép tây khu đất, bốn góc công viên nước), sai số dư 1–7,5 px ảnh; scale 0,32 px ảnh/px bản vẽ ≈ 2,0 m/px bản vẽ, phù hợp diện tích 96,6 ha"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Casa Villa song lập phía tây",
+   "lots": "Casa Villa song lập (dải phía tây giáp đường 3/2)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     95,
+     85
+    ],
+    [
+     322,
+     85
+    ],
+    [
+     322,
+     185
+    ],
+    [
+     95,
+     185
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Đến 3/2026 còn là ao nước và cây; 5/2026 đã lấp và san phẳng. 11/2026 là bãi đất trống có vệt đường nội bộ mờ, chưa thấy công trình."
+  },
+  {
+   "id": "B",
+   "name": "Beacon Tower",
+   "lots": "hai khối cao tầng Beacon E1, E2 giáp đường 3/2",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     405,
+     82
+    ],
+    [
+     620,
+     82
+    ],
+    [
+     620,
+     128
+    ],
+    [
+     405,
+     128
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "12/2025 còn là đất trống, 3–5/2026 có các mảng sẫm kiểu hố đào; từ 9/2026 hiện các khối sáng kèm bóng đổ dọc đường 3/2, rõ hơn ở 11/2026."
+  },
+  {
+   "id": "C",
+   "name": "Casa Villa trung tâm",
+   "lots": "Casa Villa song lập và đơn lập giữa đường 3/2 và công viên nước",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     325,
+     85
+    ],
+    [
+     405,
+     85
+    ],
+    [
+     405,
+     128
+    ],
+    [
+     620,
+     128
+    ],
+    [
+     620,
+     85
+    ],
+    [
+     700,
+     85
+    ],
+    [
+     700,
+     240
+    ],
+    [
+     325,
+     240
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "12/2025 đã có các dãy nền nhà xếp hàng; 5/2026 các dãy sáng màu kín khu; từ 9/2026 phần lớn các dãy đã lợp mái đỏ, nửa phía tây còn nhiều dãy chưa có mái."
+  },
+  {
+   "id": "D",
+   "name": "Công viên nước trung tâm",
+   "lots": "tổ hợp vui chơi, công viên nước giữa dự án",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     410,
+     240
+    ],
+    [
+     620,
+     240
+    ],
+    [
+     620,
+     410
+    ],
+    [
+     410,
+     410
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Đã thành hình từ 12/2025; từ 3/2026 thấy đủ các bể nước và hạng mục nhiều màu, gần như không đổi đến 11/2026."
+  },
+  {
+   "id": "E",
+   "name": "Casa Grand Villa và Blanca Tower phía tây",
+   "lots": "Casa Grand Villa, Blanca Tower – French",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     285,
+     240
+    ],
+    [
+     410,
+     240
+    ],
+    [
+     410,
+     410
+    ],
+    [
+     285,
+     410
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "12/2025 chủ yếu là đất trống; từ 5/2026 hiện các dãy khối sáng màu ở nửa phía đông, đến 11/2026 kín hàng nhưng chưa thấy mái đỏ. Dải phía tây có các mảng sẫm kiểu hố đào."
+  },
+  {
+   "id": "F",
+   "name": "Casa Grand Villa và Blanca Tower phía đông",
+   "lots": "Casa Grand Villa, Blanca Tower – Naus (B1–B3)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     620,
+     240
+    ],
+    [
+     700,
+     240
+    ],
+    [
+     700,
+     410
+    ],
+    [
+     620,
+     410
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "12/2025 là đất trống; từ 3/2026 có một mái trắng lớn ở góc tây nam (không rõ công trình tạm hay chính) và các dãy khối nhỏ dần hiện ở nửa phía bắc; dải sát đường trục vẫn là đất trống ở 11/2026."
+  },
+  {
+   "id": "G",
+   "name": "Dải ven biển",
+   "lots": "trung tâm thương mại, tổ hợp khách sạn và trung tâm hội nghị",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     275,
+     410
+    ],
+    [
+     730,
+     410
+    ],
+    [
+     730,
+     452
+    ],
+    [
+     275,
+     452
+    ]
+   ],
+   "stage": "Chưa rõ",
+   "obs": "Suốt 12/2025–11/2026 là dải đất trống liền với bãi cát, chưa thấy công trình. Ảnh 10 m không tách được nền đã san với cát bãi biển."
+  },
+  {
+   "id": "H",
+   "name": "Casa Townhouse và khu phía đông bắc",
+   "lots": "Casa Townhouse; các công trình phía đông bắc đường trục",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     712,
+     78
+    ],
+    [
+     935,
+     78
+    ],
+    [
+     935,
+     200
+    ],
+    [
+     900,
+     200
+    ],
+    [
+     900,
+     250
+    ],
+    [
+     712,
+     250
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Các dãy nhà phố đã có khung từ 12/2025, lợp mái đỏ dần từ 5/2026 và kín mái ở 9–11/2026. Góc đông bắc vẫn là đất trống có một hố nước chữ nhật; mép đông nam có cụm công trình mái trắng."
+  }
+ ],
+ "assess_asof": "2026-11-09",
+ "assess_note": "Ranh phân khu lấy từ mặt bằng tổng thể dạng quảng cáo của chủ đầu tư, không phải bản vẽ quy hoạch chính thức; bản vẽ không có thước tỷ lệ nên tỷ lệ suy từ diện tích 96,6 ha và kiểm bằng mốc trên ảnh. Sai số khớp ước 30–50 m (đường trục ra biển và mép công viên nước lệch 5–8 px ảnh), nên ranh giữa hai phân khu kề nhau chỉ là gần đúng. Ảnh 10 m cho biết giai đoạn của cả phân khu, không cho biết số tầng. Các tháng 7–8/2026 nhiều mây, không dùng. Mốc bàn giao theo tài liệu bán hàng của chủ đầu tư (không phải cam kết pháp lý): Casa đợt 1 ngày 31/10/2026, Blanca Tower quý IV/2027, Beacon 31/5/2028, Beachtro 8/2028."
+}

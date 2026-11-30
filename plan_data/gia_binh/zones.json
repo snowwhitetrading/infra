@@ -1,0 +1,347 @@
+{
+ "_note": "Phân khu Cảng hàng không quốc tế Gia Bình gom theo chức năng từ ảnh 'Mặt bằng dự kiến quy hoạch Cảng HKQT Gia Bình tầm nhìn đến năm 2050' (src/mat-bang.jpg, 800x465, vẽ trên nền ảnh vệ tinh). Toạ độ đỉnh theo px của bản vẽ. Khung ảnh dùng là chuỗi 10_gia_binh (628x669 px, 10 m/px).",
+ "site_key": "gia_binh",
+ "tid": 11,
+ "plan_image": "src/mat-bang.jpg",
+ "plan": "Mặt bằng dự kiến quy hoạch Cảng hàng không quốc tế Gia Bình tầm nhìn đến năm 2050 (bản vẽ dự kiến, không phải bản đồ sử dụng đất chính thức) — quy mô khoảng 1.960 ha theo QĐ 1204/QĐ-BXD ngày 01/8/2025",
+ "fit": {
+  "plan_px": [
+   68,
+   166
+  ],
+  "sat_px": [
+   26,
+   324
+  ],
+  "scale": 1.12,
+  "rot_deg": -0.7,
+  "sat_size": [
+   628,
+   669
+  ],
+  "_": "bản vẽ gần như hướng bắc lên trên (trục đường băng 18,8° trên bản vẽ so với 19,3° trên ảnh); scale 1,12 px ảnh/px bản vẽ (≈11,2 m/px bản vẽ) suy từ khoảng cách quảng trường thị trấn Gia Bình – hồ sông phía đông bắc và khớp với diện tích 1.960 ha; neo tịnh tiến theo dải đường băng đang thi công, kiểm tra lại bằng khúc sông đông bắc, xóm trong chỗ lõm ranh bắc và tuyến đường mới ở ranh nam"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Đường cất hạ cánh phía bắc – dải ngoài",
+   "lots": "đường cất hạ cánh, đường lăn song song (dải ngoài của cặp phía bắc)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     60,
+     205.6
+    ],
+    [
+     415,
+     84.9
+    ],
+    [
+     415,
+     114.9
+    ],
+    [
+     60,
+     235.6
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Từ 1/2026 đoạn phía đông có lưới đường công vụ, bãi tập kết và dãy nhà mái sáng (nhiều khả năng lán trại, trạm trộn); đến 10/2026 nửa phía tây vẫn chủ yếu là ruộng, chỉ có vài mảng đất san gạt."
+  },
+  {
+   "id": "B",
+   "name": "Đường cất hạ cánh phía bắc – dải trong",
+   "lots": "đường cất hạ cánh, đường lăn song song (dải trong của cặp phía bắc, trùm lên sân bay Trung đoàn không quân cũ)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     120,
+     215.2
+    ],
+    [
+     495,
+     87.7
+    ],
+    [
+     495,
+     118.3
+    ],
+    [
+     120,
+     245.8
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "San gạt kín cả dải dài khoảng 4 km từ 1/2026; mặt đường băng màu trắng xuất hiện từng đoạn từ 6/2026 và đến 10/2026 đã liền thành dải dài khoảng 2,7 km, kèm một đường lăn song song phía bắc."
+  },
+  {
+   "id": "C",
+   "name": "Nhà ga hành khách và sân đỗ trung tâm",
+   "lots": "nhà ga hành khách phía tây, sân đỗ tàu bay, đường lăn nối giữa hai cặp đường băng",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     180,
+     226
+    ],
+    [
+     465,
+     129
+    ],
+    [
+     482,
+     160
+    ],
+    [
+     480,
+     236
+    ],
+    [
+     262,
+     310
+    ],
+    [
+     255,
+     262
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Các xóm trong khu còn nguyên đến 6/2026, đến 10/2026 đã giải toả gần hết, để lại nhiều mảng đất trống, đường công vụ và vài ô nền đã san phẳng sát đường băng; khúc sông cũ ở giữa đang bị lấp dần. Chưa thấy khối công trình nhà ga."
+  },
+  {
+   "id": "D",
+   "name": "Khu hàng hoá, kỹ thuật và sân đỗ phía tây",
+   "lots": "sân đỗ, nhà ga hàng hoá, khu kỹ thuật và giao thông tiếp cận phía tây",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     135,
+     265
+    ],
+    [
+     180,
+     227
+    ],
+    [
+     255,
+     262
+    ],
+    [
+     262,
+     312
+    ],
+    [
+     250,
+     322
+    ],
+    [
+     215,
+     320
+    ],
+    [
+     200,
+     292
+    ],
+    [
+     150,
+     300
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Từ 1/2026 xuất hiện các bãi đất san gạt; đến 8–10/2026 có thêm các ô nền phẳng và một nhà mái sáng lớn (chưa rõ là công trình tạm hay lâu dài). Cụm dân cư phía nam khu vẫn còn."
+  },
+  {
+   "id": "E",
+   "name": "Khu Trung đoàn không quân Công an",
+   "lots": "đất quốc phòng – an ninh (vị trí mới của Trung đoàn không quân Công an)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     47,
+     318
+    ],
+    [
+     57,
+     307
+    ],
+    [
+     72,
+     285
+    ],
+    [
+     133,
+     262
+    ],
+    [
+     148,
+     300
+    ],
+    [
+     75,
+     325
+    ],
+    [
+     47,
+     376
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "8/2026 mới phát quang một phần; đến 10/2026 gần như cả khu đã thành bãi đất trống có đường nội bộ, chưa thấy công trình."
+  },
+  {
+   "id": "F",
+   "name": "Khu dịch vụ, logistics tây nam và trục vào cảng",
+   "lots": "các ô đất dịch vụ, logistics, bãi đỗ xe và trục đường chính vào cảng từ nút giao phía nam",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     75,
+     325
+    ],
+    [
+     148,
+     300
+    ],
+    [
+     200,
+     292
+    ],
+    [
+     215,
+     320
+    ],
+    [
+     250,
+     322
+    ],
+    [
+     228,
+     411
+    ],
+    [
+     110,
+     400
+    ],
+    [
+     50,
+     378
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Từ 6/2026 có vệt nền đường cong chạy từ phía nam lên theo đúng hướng trục vào cảng và một bãi lán trại lớn mái xanh – trắng dọc cạnh nam; đến 10/2026 nền đường rõ hơn, phần còn lại của khu vẫn là ruộng và xóm cũ."
+  },
+  {
+   "id": "G",
+   "name": "Cặp đường cất hạ cánh phía nam",
+   "lots": "hai đường cất hạ cánh phía nam và hệ đường lăn (giai đoạn sau)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     262,
+     310
+    ],
+    [
+     598,
+     196
+    ],
+    [
+     598,
+     249
+    ],
+    [
+     262,
+     363
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Đến 10/2026 vẫn là ruộng; riêng một xóm ở đầu tây bắc đã bị giải toả thành bãi đất trống trong năm 2026 và có đường công vụ cắt qua."
+  },
+  {
+   "id": "H",
+   "name": "Sân đỗ và đường lăn nối phía đông",
+   "lots": "sân đỗ, đường lăn nối sang khu nhà ga phía đông (phần nằm trong khung ảnh)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     482,
+     160
+    ],
+    [
+     480,
+     120
+    ],
+    [
+     540,
+     103
+    ],
+    [
+     545,
+     120
+    ],
+    [
+     562,
+     150
+    ],
+    [
+     598,
+     138
+    ],
+    [
+     598,
+     196
+    ],
+    [
+     480,
+     236
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Đến 8/2026 làng và ruộng còn nguyên; ảnh 10/2026 bị mây mỏng che một phần, chưa thấy dấu hiệu san gạt ngoài mép giáp đầu đông đường băng."
+  },
+  {
+   "id": "I",
+   "name": "Dải đất dự trữ phía nam",
+   "lots": "đất dự trữ phát triển giữa cặp đường băng phía nam và kênh nắn dòng ranh nam",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     262,
+     363
+    ],
+    [
+     598,
+     249
+    ],
+    [
+     598,
+     288
+    ],
+    [
+     228,
+     411
+    ],
+    [
+     250,
+     322
+    ],
+    [
+     262,
+     312
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Đến 10/2026 vẫn là ruộng lúa và xóm làng, chưa có san gạt."
+  }
+ ],
+ "assess_asof": "2026-10-06",
+ "assess_note": "Khung ảnh 6,3 x 6,7 km chỉ phủ khoảng ba phần tư phía tây của cảng: khu nhà ga, sân đỗ, hàng hoá phía đông và đầu đông cặp đường băng phía nam (khoảng 2 km) nằm ngoài khung, mũi cực tây của khu Trung đoàn không quân cũng bị cắt một ít. Nguồn là bản vẽ mặt bằng DỰ KIẾN đến 2050 (ảnh cỡ nhỏ vẽ trên nền vệ tinh), không phải bản đồ quy hoạch sử dụng đất chính thức; ranh phân khu gom theo chức năng, sai lệch khớp ước 100–150 m. Ảnh 10 m cho biết giai đoạn của cả phân khu (san nền, làm nền đường, mặt đường băng), không cho biết số tầng hay chi tiết kết cấu. Mốc đã công bố: giai đoạn 1.1 (2025–2027) phục vụ APEC 2027, giai đoạn 1.2 (2026–2030) đạt 30 triệu khách/năm, giai đoạn 2 (2031–2050)."
+}
