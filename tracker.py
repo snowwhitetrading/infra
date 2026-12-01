@@ -360,11 +360,11 @@ def analyze_project(
     return json.loads(response.text)
 
 
-VIDEO_EXPORT_ROOT = BASE_DIR / "video_export"   # ảnh nén (480px) để web hiển thị — commit vào repo, CI copy sang dist
+VIDEO_EXPORT_ROOT = BASE_DIR / "video_export"   # ảnh nén (800px) để web hiển thị — commit vào repo, CI copy sang dist
 
 
 def export_frames_for_web(local_images: list[str], pid, report_month: str) -> list[str]:
-    """Nén khung hình về 480px rộng vào video_export/<pid>/<tháng>/ — đường dẫn tương đối dùng trên web."""
+    """Nén khung hình về 800px rộng vào video_export/<pid>/<tháng>/ — đường dẫn tương đối dùng trên web."""
     from PIL import Image
     if not pid:
         return []
@@ -376,9 +376,9 @@ def export_frames_for_web(local_images: list[str], pid, report_month: str) -> li
         if not src.exists():
             continue
         dst = out_dir / src.name
-        if not dst.exists():
+        if not dst.exists() or Image.open(dst).width < min(800, Image.open(src).width):
             im = Image.open(src).convert("RGB")
-            im.thumbnail((480, 480))
+            im.thumbnail((800, 800))
             im.save(dst, "JPEG", quality=72, optimize=True, progressive=True)
         out.append(str(dst.relative_to(BASE_DIR)).replace("\\", "/"))
     return out

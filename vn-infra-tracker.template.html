@@ -392,6 +392,26 @@ table.fin td:last-child{text-align:right;font-family:"Manrope",monospace;font-we
 .schedbox.s-ahead{border-color:var(--done)} .schedbox.s-ahead b{color:var(--done)}
 .schedbox.s-late{border-color:var(--alert)} .schedbox.s-late b{color:var(--alert)}
 .schedbox.s-unknown{border-style:dashed}
+/* tab Hình ảnh — chế độ Video công trường */
+.vid-main{position:relative;width:100%;max-width:640px;aspect-ratio:16/9;background:var(--sunk);border:1px solid var(--rule2);border-radius:3px;overflow:hidden}
+.vid-main img{width:100%;height:100%;object-fit:cover;display:block}
+#vid-open{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:5px 10px;border-radius:3px;text-decoration:none}
+#vid-open:hover{background:#c00}
+.vid-src{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px;font-size:12px;color:var(--ink2)}
+.vid-src b{color:var(--ink)}.vid-src a{color:var(--build)}
+.vid-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:640px}
+.vid-grid button{position:relative;padding:0;border:2px solid transparent;border-radius:3px;background:none;cursor:pointer;aspect-ratio:16/9;overflow:hidden}
+.vid-grid button img{width:100%;height:100%;object-fit:cover;display:block}
+.vid-grid button[aria-pressed="true"]{border-color:var(--build)}
+.vid-grid button span{position:absolute;right:2px;bottom:2px;background:rgba(0,0,0,.7);color:#fff;font-size:10px;padding:0 3px;border-radius:2px}
+@media(max-width:760px){.vid-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vp-head{font-size:13.5px;line-height:1.55;color:var(--ink);margin:2px 0 8px}
+.vp-more summary{cursor:pointer;font-size:12px;color:var(--build);margin-bottom:6px}
+.vp-more p{font-size:12px;line-height:1.6;color:var(--ink2);margin:0 0 8px}
+.vp-z{padding:7px 0;border-top:1px dotted var(--rule2);font-size:12px;line-height:1.5}
+.vp-z b{color:var(--ink)}.vp-z .stg{display:inline-block;margin-left:6px;font-size:10.5px;padding:0 6px;border-radius:9px;background:var(--build-bg);color:var(--build)}
+.vp-z p{margin:3px 0 0;color:var(--ink2)}
+.vp-list{margin:4px 0 10px 16px;padding:0;font-size:12px;line-height:1.55;color:var(--ink2)}
 .vidbox{margin:0 0 16px;padding:9px 12px;border:1px solid var(--rule2);border-left:3px solid var(--teal);border-radius:var(--radius)}
 .vidbox details{margin-top:6px}.vidbox summary{cursor:pointer;font-size:12px;color:var(--ink2,#666)}
 .vidbox table{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}.vidbox td{padding:3px 6px 3px 0;vertical-align:top;border-top:1px solid var(--rule2)}
@@ -874,9 +894,17 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
     </select></div>
     <div class="grp"><span>Dự án</span><select id="sat-proj"></select></div>
     <div class="grp"><span>Tìm</span><input id="sat-search" type="search" placeholder="Tên dự án" autocomplete="off"></div>
+    <div class="grp" id="im-grp"><span>Xem</span><button type="button" class="chip" id="im-sat" aria-pressed="true">🛰 Vệ tinh</button><button type="button" class="chip" id="im-vid" aria-pressed="false">📹 Video công trường</button></div>
     <span class="sat-cap" id="sat-cap"></span>
   </div>
-  <div class="sat-wrap">
+  <div class="sat-wrap" id="vid-wrap" style="display:none">
+    <div class="sat-left">
+      <div class="vid-main"><img id="vid-img" alt="Khung hình video công trường"><a id="vid-open" target="_blank" rel="noopener"></a></div>
+      <div id="vid-thumbs"></div>
+    </div>
+    <div class="map-panel" id="vid-panel"></div>
+  </div>
+  <div class="sat-wrap" id="sat-wrap">
     <div class="sat-left">
       <div class="sat-stage" style="position:relative"><img id="sat-img" alt="Ảnh vệ tinh công trường" loading="lazy"><svg id="sat-zones" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" preserveAspectRatio="xMidYMid slice"></svg></div>
       <label id="sat-zones-tg" style="display:none;font-size:12px;color:var(--ink2);margin:6px 0 0"><input type="checkbox" id="sat-zones-on" checked> Hiện ranh phân khu theo quy hoạch</label>
@@ -899,7 +927,6 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
           <p id="sat-km-sum" style="font-size:12px;line-height:1.55;margin:7px 0 0;color:var(--ink2)"></p>
         </div>
       </div>
-      <div id="sat-video" style="max-width:620px;margin-top:14px"></div>
     </div>
     <div class="map-panel" id="sat-panel"><div class="mp-empty">Chọn dự án để xem thông tin & tin tức.</div></div>
   </div>
@@ -2137,6 +2164,48 @@ function _drawLineAssess(tid, LS){
   document.getElementById('sat-km-sum').innerHTML=esc(A.summary||'')+' <span style="color:var(--ink3)">Đọc từ ảnh vệ tinh 10 m'+(d.length===3?' đến '+d[2]+'/'+d[1]+'/'+d[0]:'')+'; thấy được phát quang, nền đường, mặt đường và cầu lớn, không thấy được hạng mục nhỏ. Lý trình tính dọc hình tuyến trên bản đồ, không phải lý trình thiết kế.</span>';
 }
 function _satLastOk(a){ for(let i=a.length-1;i>=0;i--) if(a[i].ok) return i; return Math.max(0,a.length-1); }   // mặc định: ảnh rõ mới nhất, không phải ảnh mây/hỏng cuối cùng
+let _imgMode='sat', _vidIdx=0;
+function _hasSat(t){ return !!((SATELLITE[t]||[]).length || (LINE_SAT[t]||[]).length); }
+function _imgView(t){                            // chế độ hiển thị: theo nút bấm; dự án thiếu dữ liệu chế độ đó thì dùng chế độ còn lại
+  const v = (_imgMode==='vid' && VIDEO[t]) ? 'vid' : (_hasSat(t) ? 'sat' : (VIDEO[t] ? 'vid' : 'sat'));
+  const bs=document.getElementById('im-sat'), bv=document.getElementById('im-vid');
+  if(bs){ bs.setAttribute('aria-pressed', v==='sat'); bs.disabled=!_hasSat(t); bs.style.opacity=_hasSat(t)?'':'.4'; }
+  if(bv){ bv.setAttribute('aria-pressed', v==='vid'); bv.disabled=!VIDEO[t]; bv.style.opacity=VIDEO[t]?'':'.4'; }
+  document.getElementById('sat-wrap').style.display = v==='sat' ? '' : 'none';
+  document.getElementById('vid-wrap').style.display = v==='vid' ? '' : 'none';
+  return v;
+}
+function _ytFmt(s){ s=+s||0; return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function drawVideo(t){
+  const V=VIDEO[t]||{}, F=V.f||[];
+  if(_vidIdx>=F.length) _vidIdx=0;
+  const cur=F[_vidIdx], img=document.getElementById('vid-img'), op=document.getElementById('vid-open');
+  if(cur){ img.src=cur[0]; img.style.display=''; op.href='https://www.youtube.com/watch?v='+cur[1]+'&t='+cur[2]+'s'; op.textContent='▶ Mở YouTube tại '+_ytFmt(cur[2]); op.style.display=''; }
+  else { img.removeAttribute('src'); img.style.display='none'; op.style.display='none'; }
+  document.getElementById('sat-cap').textContent = 'Video tháng '+(V.m||'').split('-').reverse().join('/')+' · '+F.length+' khung hình từ '+(V.v||[]).length+' video';
+  const vids=[...new Set(F.map(f=>f[1]))];
+  document.getElementById('vid-thumbs').innerHTML = F.length ? vids.map((vid,k)=>
+      '<div class="vid-src"><b>Video '+(k+1)+'</b><a href="https://www.youtube.com/watch?v='+esc(vid)+'" target="_blank" rel="noopener">xem trên YouTube ↗</a></div><div class="vid-grid">'
+      + F.map((f,i)=>[f,i]).filter(x=>x[0][1]===vid).map(([f,i])=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===_vidIdx)+'" title="Khung '+_ytFmt(f[2])+'"><img loading="lazy" src="'+esc(f[0])+'" alt=""><span>'+_ytFmt(f[2])+'</span></button>').join('')
+      + '</div>').join('')
+    : '<p class="cap">Không cắt được khung hình từ video tháng này'+((V.v||[]).length?' — xem video gốc: '+V.v.map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">video '+(i+1)+'</a>').join(' · '):'')+'.</p>';
+  document.querySelectorAll('#vid-thumbs .vid-grid button').forEach(b=>b.onclick=()=>{ _vidIdx=+b.dataset.i; drawVideo(t); });
+  const st=String(V.st||''), cut=st.search(/[.!?]\s/), head=cut>40?st.slice(0,cut+1):st, rest=cut>40?st.slice(cut+1).trim():'';
+  const delta=(V.d&&V.d!==V.st&&!/^Chưa có dữ liệu/.test(V.d))?V.d:'';
+  const lst=a=>'<ul class="vp-list">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  const p=P.find(x=>x.id==t)||{};
+  document.getElementById('vid-panel').innerHTML =
+    '<p class="mp-title">'+esc(satName(t))+'</p>'
+    +'<div class="mp-tags">'+(p.g?'<span class="mp-tag">'+esc(p.g)+'</span>':'')+'<span class="mp-tag">📹 '+esc(V.m||'')+'</span></div>'
+    +'<p class="mp-nh">Nhận định từ video</p><p class="vp-head">'+esc(head)+'</p>'
+    +((rest||delta)?'<details class="vp-more"><summary>Đọc thêm</summary>'+(rest?'<p>'+esc(rest)+'</p>':'')+(delta?'<p><b>So với kỳ trước:</b> '+esc(delta)+'</p>':'')+'</details>':'')
+    +((V.z||[]).length?'<p class="mp-nh" style="margin-top:12px">Theo hạng mục</p>'+V.z.map(z=>'<div class="vp-z"><b>'+esc(z[0])+'</b>'+(z[1]?'<span class="stg">'+esc(z[1])+'</span>':'')+(z[2]?'<p>'+esc(z[2])+'</p>':'')+'</div>').join(''):'')
+    +((V.r||[]).length?'<p class="mp-nh" style="margin-top:12px">Vướng mắc, rủi ro</p>'+lst(V.r):'')
+    +((V.n||[]).length?'<details class="vp-more"><summary>Hình ảnh so với lời bình ('+V.n.length+')</summary>'+lst(V.n)+'</details>':'')
+    +'<p class="cap" style="margin-top:10px">Gemini đọc khung hình video YouTube công trường, kiểm tra '+esc(V.at||'')+'. Video do bên thứ ba đăng — dùng để tham khảo cùng tin tức và ảnh vệ tinh.</p>';
+  const L=document.querySelector('#vid-wrap .sat-left'), P2=document.getElementById('vid-panel');
+  requestAnimationFrame(()=>{ P2.style.maxHeight = window.matchMedia('(min-width:761px)').matches ? Math.max(420,L.getBoundingClientRect().height)+'px' : ''; });
+}
 function renderSat(){
   const sel=document.getElementById('sat-proj'), slider=document.getElementById('sat-slider');
   if(!sel.dataset.init){
@@ -2150,7 +2219,9 @@ function renderSat(){
     if(so) so.onchange=()=>{ _order(); const ss=document.getElementById('sat-search'); _satFill(ss?ss.value:''); };
     _satFill('');
     sel.dataset.init='1';
-    sel.onchange=()=>{_satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value)); drawSat();};
+    document.getElementById('im-sat').onclick=()=>{ _imgMode='sat'; drawSat(); };
+    document.getElementById('im-vid').onclick=()=>{ _imgMode='vid'; _vidIdx=0; drawSat(); };
+    sel.onchange=()=>{ _vidIdx=0; _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value)); drawSat();};
     slider.oninput=drawSat;
     _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value));
     const km=document.getElementById('sat-km'), mid=document.getElementById('sat-mid');
@@ -2166,6 +2237,7 @@ function renderSat(){
 }
 function drawSat(keepMonth){
   const sel=document.getElementById('sat-proj'), slider=document.getElementById('sat-slider');
+  if(_imgView(sel.value)==='vid'){ drawVideo(sel.value); return; }
   const arr=_satArr(sel.value);
   slider.max=Math.max(0,arr.length-1);
   if(typeof keepMonth==='string'){ let k=-1; arr.forEach(function(x,i){ if(x.month<=keepMonth) k=i; }); slider.value=k<0?0:k; }   // đổi điểm dọc tuyến: giữ nguyên tháng đang xem
@@ -2180,10 +2252,9 @@ function drawSat(keepMonth){
     document.getElementById('sat-km-ticks').innerHTML='<span>đầu tuyến</span><span>'+LS.length+' điểm, cách nhau khoảng '+(LS.length>1?String(Math.round((LS[1].km-LS[0].km)*10)/10).replace('.',','):'—')+' km</span><span>km '+String(tot).replace('.',',')+'</span>'; }
   const m=arr[Math.min(+slider.value, arr.length-1)];
   const cap=document.getElementById('sat-cap'), img=document.getElementById('sat-img');
-  const vb=document.getElementById('sat-video'); if(vb) vb.innerHTML=videoHTML({id:sel.value});
   document.querySelector('#view-sat .sat-stage').style.display=m?'':'none';
   slider.style.display=m?'':'none';
-  if(!m){cap.textContent=VIDEO[sel.value]?'Chưa có ảnh vệ tinh — xem video công trường bên dưới':'Chưa có ảnh vệ tinh cho dự án này'; img.removeAttribute('src');
+  if(!m){cap.textContent='Chưa có ảnh vệ tinh cho dự án này'; img.removeAttribute('src');
     document.getElementById('sat-ticks').innerHTML=''; satPanel(sel.value); _satFit(); return;}
   img.src=m.file;
   const [y,mo]=m.month.split('-'); const dd=(m.date||'').split('-');
@@ -2313,7 +2384,7 @@ function _mapByPid(){                            // pid dự án → mục có t
 function _focusSat(id){                          // mở dự án ở tab Hình ảnh
   const t=document.querySelector('.tab[data-view="sat"]'); if(t) t.click();
   const ss=document.getElementById('sat-search'); if(ss) ss.value=''; _satFill('');
-  const sel=document.getElementById('sat-proj'); if(sel){ sel.value=id;
+  const sel=document.getElementById('sat-proj'); if(sel){ sel.value=id; _vidIdx=0;
     _satPick(id); const sl=document.getElementById('sat-slider'); if(sl) sl.value=_satLastOk(_satArr(id)); drawSat(); }
 }
 function _focusNews(id){                         // mở tab Dòng tin, lọc sẵn theo dự án
