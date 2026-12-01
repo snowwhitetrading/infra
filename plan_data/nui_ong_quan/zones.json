@@ -1,0 +1,389 @@
+{
+ "_note": "BẢN NHÁP — chưa dùng cho trang: khung ảnh vệ tinh hiện có của tid 4 không phủ dự án (xem 'khung_anh'). Toạ độ đỉnh theo px của work/plan_view.jpg (1706x1160): ảnh chụp tờ bản đồ đã nắn về hướng bắc lên trên, 0,75 m/px, điểm px (825; 525) ứng với 10.032280°B, 104.008424°Đ. 'fit' tính cho khung ĐỀ XUẤT; sau khi xuất lại ảnh đúng khung đó thì đổi tên tệp thành zones.json.",
+ "site_key": "nui_ong_quan",
+ "tid": 4,
+ "plan_image": "work/plan_view.jpg",
+ "plan": "Bản đồ quy hoạch tổng mặt bằng sử dụng đất (bản vẽ QH-03) của Điều chỉnh cục bộ Đồ án quy hoạch phân khu đô thị An Thới, tỷ lệ 1/2.000, quy mô điều chỉnh 25,39 ha (khu vực Núi Ông Quán) — Sở Xây dựng Kiên Giang thẩm định, UBND tỉnh Kiên Giang duyệt 6/2025; ảnh chụp tờ giấy in đăng trên sanbatdongsanphuquoc.vn (7/2025). KHÔNG phải bản đồ sử dụng đất 1/500: bản vẽ 1/500 kèm Quyết định 2135/QĐ-UBND ngày 30/6/2025 (211.964,1 m²) chưa tìm thấy bản công khai; tên lô, diện tích, số tầng lấy theo bảng chỉ tiêu của Quyết định 2135. Ranh dự án 21,2 ha lấy theo 24 điểm toạ độ VN-2000 trong báo cáo ĐTM của Công ty TNHH Mặt Trời Phú Quốc",
+ "fit": {
+  "plan_px": [
+   825.0,
+   525.0
+  ],
+  "sat_px": [
+   110.26,
+   106.78
+  ],
+  "scale": 0.07493,
+  "rot_deg": -0.086,
+  "sat_size": [
+   220,
+   222
+  ],
+  "_": "Khung đề xuất: tâm 10,0319°B; 104,0084°Đ, 220x222 px, 10 m/px (giữ cỡ khung cũ của site nui_ong_quan). Không khớp bằng mắt mà tính từ toạ độ: ảnh chụp bản vẽ được nắn phối cảnh về lưới VN-2000 (kinh tuyến trục 104°30') theo 24 mốc ranh trong bảng toạ độ của bản vẽ QH-01; 36 chấm đỏ trên ranh lệch ranh toạ độ trung vị 1,5 m, lớn nhất 8,6 m; 7 góc ranh đọc tay (mốc 11–17) lệch 0,8–6,6 m, góc số 2 (không dùng để giải) lệch 4,1 m. Hai bảng toạ độ độc lập (QH-01 kinh tuyến trục 104°30' và ĐTM kinh tuyến trục 104°45') trùng nhau dưới 1,4 m ở 13 mốc chung. Đổi sang px ảnh vệ tinh sai dưới 0,25 px. Kiểm bằng mắt trên ảnh khung Bãi Đất Đỏ (cùng vùng): mảng đất trống 6–8/2026 trùng ranh, bậc ranh phía bắc trùng mép dãy nhà còn lại, ranh tây nam bám sau dãy nhà Thị trấn Hoàng Hôn."
+ },
+ "khung_anh": {
+  "hien_tai": "site nui_ong_quan (thư mục 04_nui_ong_quan): tâm 10,046°B; 104,000°Đ, 220x222 px — mép nam khung ở khoảng 10,0360°B, dự án nằm từ 10,0284 đến 10,0354°B nên nằm hẳn ngoài khung. Site nui_ong sinh từ registry (10,2°B; 104,0°Đ) cách dự án khoảng 19 km.",
+  "de_xuat": {
+   "lat": 10.0319,
+   "lon": 104.0084,
+   "ban_kinh_km": 1.0,
+   "ghi_chu": "dự án dài 1,2 km theo hướng tây bắc – đông nam, rộng tối đa 0,45 km; khung 220x222 px (bán kính 1,1 km) hoặc bán kính 1,0 km đều phủ đủ"
+  },
+  "fit_khung_hien_tai": {
+   "plan_px": [
+    825.0,
+    525.0
+   ],
+   "sat_px": [
+    202.08,
+    263.29
+   ],
+   "scale": 0.07493,
+   "rot_deg": -0.086,
+   "sat_size": [
+    220,
+    222
+   ],
+   "resid_px": 0.219
+  },
+  "fit_khung_bai_dat_do": {
+   "plan_px": [
+    825.0,
+    525.0
+   ],
+   "sat_px": [
+    196.75,
+    210.92
+   ],
+   "scale": 0.07493,
+   "rot_deg": -0.086,
+   "sat_size": [
+    264,
+    266
+   ],
+   "resid_px": 0.218
+  },
+  "ghi_chu": "work/zone_<tháng>.png cắt từ ảnh khung Bãi Đất Đỏ (satellite_export/03_bai_dat_do, 264x266 px) vì khung này phủ trọn dự án; phóng 8 lần."
+ },
+ "assess_asof": "2026-11-08",
+ "assess_note": "Ranh phân khu gom theo vị trí nhãn lô trên bản đồ sử dụng đất 1/2.000 (ảnh chụp giấy, không đọc được đường ranh từng lô) và mô tả bố cục trong Quyết định 2135, nên ranh giữa các phân khu chỉ gần đúng, cỡ 20–40 m; ranh ngoài của dự án thì chính xác vài mét. Diện tích phân khu A, B, C là diện tích lô theo Quyết định 2135; D, E, F, G là diện tích hình vẽ gồm cả đường nội khu. Dải đất dọc đường Cáp Treo (lô NO-THP23, 26, 29, GD17 của bản 1/2.000) nằm ngoài ranh 21,2 ha nên không đưa vào. Đánh giá đọc từ ảnh Sentinel-2 10 m của khung Bãi Đất Đỏ, 1/2025–11/2026: cho biết giai đoạn của cả phân khu, không cho biết số tầng hay móng. Ảnh 9/2025, 5/2026, 9/2026, 10/2026 mù hoặc nhiều mây, không dùng; ảnh 11/2026 có mây che phần giữa. Mốc đối chiếu: quy hoạch 1/500 duyệt 30/6/2025, khởi công 28/1/2026, phương án bồi thường duyệt 17/3/2026, tiến độ được duyệt là xong tháng 6/2027.",
+ "zones": [
+  {
+   "id": "A",
+   "name": "Dải du lịch hỗn hợp cao tầng dọc ranh tây nam",
+   "lots": "DLHH4.1–DLHH4.7 (1/2000: DLHH-DV4)",
+   "area_m2": 21239.7,
+   "max_floors": 25,
+   "poly": [
+    [
+     430,
+     358
+    ],
+    [
+     865,
+     830
+    ],
+    [
+     962,
+     930
+    ],
+    [
+     1011,
+     884
+    ],
+    [
+     914,
+     784
+    ],
+    [
+     479,
+     312
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Phát quang sớm nhất: dải đất trống xuất hiện từ 12/2025, kín cả dải từ 2/2026. Từ 6/2026 mặt đất ngả xám, có các mảng tối dọc dải, chưa xác định được là hố móng hay bóng đổ; ảnh 11/2026 bị mây che đoạn giữa."
+  },
+  {
+   "id": "B",
+   "name": "Du lịch hỗn hợp cao tầng phía nam",
+   "lots": "DLHH5.1, DLHH5.2 (1/2000: DLHH-DV5)",
+   "area_m2": 9644.9,
+   "max_floors": 25,
+   "poly": [
+    [
+     1150,
+     1058
+    ],
+    [
+     1241,
+     1094
+    ],
+    [
+     1376,
+     1035
+    ],
+    [
+     1340,
+     960
+    ],
+    [
+     1200,
+     950
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Cây bị dọn từ 4/2026, đến 11/2026 vẫn là đất trống màu nâu, mép phía núi còn cây; chưa thấy công trình."
+  },
+  {
+   "id": "C",
+   "name": "Nhà ở xã hội phía đông nam",
+   "lots": "OTCT (1/2000: NO-TCT18)",
+   "area_m2": 14182.2,
+   "max_floors": 7,
+   "poly": [
+    [
+     1385,
+     875
+    ],
+    [
+     1524,
+     830
+    ],
+    [
+     1610,
+     885
+    ],
+    [
+     1524,
+     1019
+    ],
+    [
+     1385,
+     1032
+    ],
+    [
+     1376,
+     1035
+    ],
+    [
+     1340,
+     960
+    ],
+    [
+     1385,
+     960
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Đến 4/2026 còn nhà dân và cây; từ 6/2026 là đất trống toàn bộ, chưa thấy công trình."
+  },
+  {
+   "id": "D",
+   "name": "Nhà ở thấp tầng trung tâm và phía đông",
+   "lots": "BT, LK, TDTT, công cộng (1/2000: NO-THP25, NO-THP27, NO-THP28, TDTT)",
+   "area_m2": 71200,
+   "max_floors": 6,
+   "poly": [
+    [
+     985,
+     578
+    ],
+    [
+     1185,
+     632
+    ],
+    [
+     1205,
+     668
+    ],
+    [
+     1216,
+     714
+    ],
+    [
+     1325,
+     742
+    ],
+    [
+     1427,
+     782
+    ],
+    [
+     1518,
+     830
+    ],
+    [
+     1385,
+     875
+    ],
+    [
+     1385,
+     960
+    ],
+    [
+     1340,
+     960
+    ],
+    [
+     1200,
+     950
+    ],
+    [
+     1090,
+     900
+    ],
+    [
+     1011,
+     884
+    ],
+    [
+     914,
+     784
+    ],
+    [
+     930,
+     640
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Nhà dân hiện hữu được dỡ trong khoảng 4–6/2026; từ 6/2026 là đất trống, có các vệt sáng chạy dài theo hướng tây bắc – đông nam (có thể là đường công vụ), chưa thấy công trình."
+  },
+  {
+   "id": "E",
+   "name": "Nhà ở thấp tầng và công trình công cộng phía bắc",
+   "lots": "BT, LK, GD, công cộng (1/2000: NO-THP24, GD16, HCCC09, một phần NO-THP23)",
+   "area_m2": 41000,
+   "max_floors": 6,
+   "poly": [
+    [
+     590,
+     321
+    ],
+    [
+     899,
+     496
+    ],
+    [
+     989,
+     538
+    ],
+    [
+     977,
+     570
+    ],
+    [
+     985,
+     578
+    ],
+    [
+     930,
+     640
+    ],
+    [
+     914,
+     784
+    ],
+    [
+     560,
+     400
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Đất trống toàn bộ từ 6/2026, ranh phía bắc của mảng đất trống trùng ranh dự án; ảnh 11/2026 bị mây che một phần, chưa thấy công trình."
+  },
+  {
+   "id": "F",
+   "name": "Công viên cây xanh, bãi xe đầu tây bắc",
+   "lots": "CVCX, BX (1/2000: CVCX-KO10, CVCX-KO11, BX3)",
+   "area_m2": 24700,
+   "max_floors": 1,
+   "poly": [
+    [
+     191,
+     141
+    ],
+    [
+     70,
+     109
+    ],
+    [
+     43,
+     66
+    ],
+    [
+     110,
+     81
+    ],
+    [
+     376,
+     201
+    ],
+    [
+     492,
+     202
+    ],
+    [
+     611,
+     288
+    ],
+    [
+     590,
+     321
+    ],
+    [
+     560,
+     400
+    ],
+    [
+     479,
+     312
+    ],
+    [
+     430,
+     358
+    ],
+    [
+     390,
+     316
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Phát quang trong khoảng 2–4/2026; ảnh 11/2026 thấy các dải sáng tối song song trên sườn dốc đầu mũi, chưa xác định được là taluy, đường hay bóng mây."
+  },
+  {
+   "id": "G",
+   "name": "Bãi xe và cây xanh phía nam",
+   "lots": "BX, CVCX (1/2000: BX4, CVCX-KO13)",
+   "area_m2": 13000,
+   "max_floors": 1,
+   "poly": [
+    [
+     962,
+     930
+    ],
+    [
+     1047,
+     1017
+    ],
+    [
+     1150,
+     1058
+    ],
+    [
+     1200,
+     950
+    ],
+    [
+     1090,
+     900
+    ],
+    [
+     1011,
+     884
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Đất trống một phần từ 2/2026, phần giáp núi còn cây; ảnh 3/2026 và 9/2026 mù, không dùng."
+  }
+ ]
+}

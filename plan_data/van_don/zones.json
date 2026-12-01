@@ -1,0 +1,442 @@
+{
+ "_note": "Ranh NGOÀI của dự án lấy từ hình 'Vị trí thực hiện dự án' (ảnh Maxar có ranh đỏ) trong báo cáo ĐTM 2025 của Công ty CP Mặt Trời Vân Đồn, đăng lại trên báo; đa giác số hoá cho 244,6 ha so với 244,45 ha công bố. Sáu phân khu bên trong KHÔNG phải phân khu của đồ án (Khu 1/2/3): bản vẽ sử dụng đất của QHCT 1/500 theo QĐ 138/QĐ-BQLKKTVĐ ngày 12/12/2022 và hồ sơ điều chỉnh cục bộ 2026 chưa tìm thấy trên mạng, nên người lập tệp chia theo địa hình (lạch triều, đường ven biển; ranh E/F là một đường đông–tây quy ước, vết của mép khung ảnh cũ) và đặt tên theo vị trí. Bản đồ QH-04 năm 2021 (src/gland_Quy-hoach-1-500-sun-van-don-anh-2.jpg) là đồ án cũ 390,6 ha 'Khu phức hợp đô thị nghỉ dưỡng giải trí cao cấp Vân Đồn'; chồng thử thì ranh 244,45 ha cắt ngang bố cục của nó nên không dùng để chia khu. Toạ độ đỉnh theo px của work/plan_view.jpg (1860x1650) — hình ĐTM đã nắn afin về lưới bắc lên trên, 3 px = 1 px ảnh vệ tinh (work/make_plan_view.py).",
+ "site_key": "town_9206",
+ "tid": 1310,
+ "plan_image": "work/plan_view.jpg",
+ "plan": "Hình 'Vị trí thực hiện dự án' (ranh dự án vẽ trên ảnh vệ tinh Maxar 2025) trong báo cáo đánh giá tác động môi trường của dự án Khu dịch vụ du lịch phức hợp cao cấp tại Khu kinh tế Vân Đồn (Công ty CP Mặt Trời Vân Đồn – Sun Group, 9/2025), ảnh đăng lại tại antt.nguoiduatin.vn/soha.vn ngày 3/9/2025 — chỉ có ranh ngoài, không có phân khu. Tổng 244,45 ha (182,37 ha xây dựng, 62,08 ha rừng tự nhiên giữ nguyên); QHCT 1/500 duyệt tại QĐ 138/QĐ-BQLKKTVĐ ngày 12/12/2022, điều chỉnh cục bộ lấy ý kiến 23/6–13/7/2026; thuộc QHPK 1/2000 Đông Bắc Cái Bầu (QĐ 1698/QĐ-UBND 31/5/2021, điều chỉnh cục bộ QĐ 191/QĐ-BQLKKT 22/6/2026); khởi công 19/12/2025",
+ "fit": {
+  "plan_px": [
+   0,
+   0
+  ],
+  "sat_px": [
+   -39.7,
+   -35.4
+  ],
+  "scale": 0.3125,
+  "rot_deg": 0.0,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "Khung ảnh mới: tâm 21,1431; 107,5290, bán kính 1,6 km (6,667 m/px). plan_view.jpg là hình ĐTM đã nắn sẵn về lưới bắc lên trên (1 px bản vẽ = 2,083 m) nên phép khớp chỉ còn tịnh tiến + tỷ lệ 0,3125, không xoay; sat_px tính bằng hình học từ toạ độ tâm khung cũ và mới. Phép nắn afin giải bình phương tối thiểu trên 8 mốc, toạ độ mốc lấy từ đường OSM đã kiểm trùng ảnh vệ tinh (ngã ba đường trục chính, khúc cong và đầu đông bắc đường công vụ, cầu Hạnh Phúc, bốn điểm trên đường ven biển trong đó hai điểm ở khúc cong tây nam thêm sau khi có khung mới): sai số dư 0,4–4,1 px khung cũ, rms 2,5 px (khoảng 16 m; tối đa khoảng 26 m). Ép đồng dạng thuần thì dư lớn hơn vì ảnh Google Earth bị nén khoảng 5% theo chiều bắc–nam. Kiểm bằng mắt trên ảnh 1/2026 và 10/2026: ranh bắc bám mép trong đường công vụ, khu A trùng bãi san nền, khuyết phía đông trùng mép tây và mép nam ô đầm có bờ bao, ranh đông qua đầu cầu Hạnh Phúc, ranh tây khu F bám mép đông đường ven biển. Riêng cạnh bờ biển phía nam nằm ngoài mép bãi cát khoảng 40–90 m (không có mốc ở bờ biển; một phần do hình ĐTM vẽ ranh trên mặt nước sát bãi)"
+ },
+ "assess_asof": "2026-10-01",
+ "assess_note": "Ranh ngoài đáng tin ở phía bắc và dọc đường ven biển (sai số khoảng 15–25 m), diện tích 244,6 ha khớp số công bố; cạnh bờ biển phía nam có thể lệch ra biển 40–90 m. Sáu phân khu là do người lập tệp chia theo địa hình, không phải Khu 1/2/3 của đồ án — báo chí chỉ nêu Khu 1 gần 37 ha (khách sạn cao tầng có casino), Khu 2 gần 74 ha, Khu 3 hơn 71 ha, không có sơ đồ. Đợt 1 tỉnh cho thuê 37,84 ha tại thôn Đài Làng (QĐ 3739/QĐ-UBND 15/12/2025); khu A đo được 28,0 ha nên chưa thể khẳng định khu A chính là Khu 1. Dự án có 62,08 ha rừng tự nhiên giữ nguyên, nên phần lớn khu C, E, F không đổi là đúng với quy hoạch chứ không hẳn là chậm. Ô phát quang nhỏ ở khu F chưa rõ có thuộc dự án hay không. Ảnh khoảng 6,7 m/px chỉ cho biết giai đoạn mặt bằng, không thấy móng hay số tầng. Ảnh 12/2025 còn mù, 2/2026 nhiều mây, 11/2026 chưa có ảnh dùng được; so sánh chính là 1/2026, 3/2026, 5/2026, 9/2026 và 10/2026.",
+ "zones": [
+  {
+   "id": "A",
+   "name": "Khu đất phía bắc ven đường công vụ",
+   "lots": "bãi đất bắc lạch triều, giáp đường công vụ nối đường trục từ sân bay; khoảng 28,0 ha (đo trên hình)",
+   "area_m2": 280000,
+   "max_floors": 0,
+   "poly": [
+    [
+     673.2,
+     513.0
+    ],
+    [
+     721.5,
+     408.6
+    ],
+    [
+     783.6,
+     347.1
+    ],
+    [
+     896.1,
+     323.1
+    ],
+    [
+     949.5,
+     256.8
+    ],
+    [
+     967.5,
+     261.6
+    ],
+    [
+     976.8,
+     290.1
+    ],
+    [
+     1055.4,
+     444.0
+    ],
+    [
+     957.0,
+     507.9
+    ],
+    [
+     900.4,
+     542.0
+    ],
+    [
+     819.2,
+     552.0
+    ],
+    [
+     738.6,
+     540.0
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Từ 12/2025 đến 10/2026 đều là bãi đất trống đã san phẳng, lưới vệt đường nội bộ rõ dần, có vài vũng nước tối ở giữa và một ô nền hồng nhạt ở góc tây nam; chưa thấy khối công trình. Lán trại mái trắng nằm sát đường công vụ, ngoài ranh."
+  },
+  {
+   "id": "B",
+   "name": "Lạch triều và dải đường vào phía tây",
+   "lots": "mặt nước lạch triều giữa khu đất bắc và các đồi phía nam, mũi nhọn phía tây giáp nút đường trục; khoảng 19,6 ha",
+   "area_m2": 196000,
+   "max_floors": 0,
+   "poly": [
+    [
+     333.9,
+     565.2
+    ],
+    [
+     488.7,
+     541.5
+    ],
+    [
+     673.2,
+     513.0
+    ],
+    [
+     738.6,
+     540.0
+    ],
+    [
+     819.2,
+     552.0
+    ],
+    [
+     900.4,
+     542.0
+    ],
+    [
+     957.0,
+     507.9
+    ],
+    [
+     989.1,
+     560.1
+    ],
+    [
+     989.7,
+     602.7
+    ],
+    [
+     940.8,
+     654.9
+    ],
+    [
+     878.3,
+     622.0
+    ],
+    [
+     757.4,
+     600.0
+    ],
+    [
+     595.7,
+     590.0
+    ],
+    [
+     463.9,
+     600.0
+    ],
+    [
+     444.9,
+     655.2
+    ],
+    [
+     376.5,
+     588.9
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Vẫn là lạch triều và bãi bùn, màu đổi theo con nước giữa các tháng; mũi phía tây trùng nền đường trục có sẵn. Không thấy san lấp."
+  },
+  {
+   "id": "C",
+   "name": "Đồi và bãi triều phía tây nam lạch",
+   "lots": "các đồi cây và bãi triều giữa lạch và đường ven biển, phía tây ô đầm; khoảng 55,0 ha",
+   "area_m2": 550000,
+   "max_floors": 0,
+   "poly": [
+    [
+     444.9,
+     655.2
+    ],
+    [
+     463.9,
+     600.0
+    ],
+    [
+     595.7,
+     590.0
+    ],
+    [
+     757.4,
+     600.0
+    ],
+    [
+     878.3,
+     622.0
+    ],
+    [
+     940.8,
+     654.9
+    ],
+    [
+     951.0,
+     759.3
+    ],
+    [
+     950.0,
+     800.0
+    ],
+    [
+     933.6,
+     852.0
+    ],
+    [
+     871.7,
+     902.0
+    ],
+    [
+     840.0,
+     960.0
+    ],
+    [
+     801.0,
+     1010.4
+    ],
+    [
+     490.8,
+     707.4
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Các đồi cây và bãi triều giữ nguyên từ 1/2026 đến 10/2026, không có vệt đất mới hay đường thi công."
+  },
+  {
+   "id": "D",
+   "name": "Dải bắc đường ven biển – đầu cầu Hạnh Phúc",
+   "lots": "dải đất giữa ô đầm và đường ven biển, kéo tới đầu cầu Hạnh Phúc; khoảng 18,0 ha",
+   "area_m2": 180000,
+   "max_floors": 0,
+   "poly": [
+    [
+     951.0,
+     759.3
+    ],
+    [
+     1136.1,
+     763.8
+    ],
+    [
+     1239.3,
+     730.5
+    ],
+    [
+     1287.9,
+     650.1
+    ],
+    [
+     1328.4,
+     659.4
+    ],
+    [
+     1410.9,
+     749.4
+    ],
+    [
+     1432.9,
+     792.0
+    ],
+    [
+     1299.2,
+     800.0
+    ],
+    [
+     1146.6,
+     830.0
+    ],
+    [
+     994.6,
+     838.0
+    ],
+    [
+     933.6,
+     852.0
+    ],
+    [
+     950.0,
+     800.0
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Dải cây và bãi đất sáng dọc đường ven biển, đầu cầu Hạnh Phúc không đổi giữa 1/2026 và 10/2026; phần mặt nước phía bắc còn nguyên."
+  },
+  {
+   "id": "E",
+   "name": "Sườn bắc đồi bán đảo, nam đường ven biển",
+   "lots": "phần đồi phía nam đường ven biển nằm trong khung ảnh hiện tại; khoảng 41,6 ha",
+   "area_m2": 416000,
+   "max_floors": 0,
+   "poly": [
+    [
+     1432.9,
+     792.0
+    ],
+    [
+     1299.2,
+     800.0
+    ],
+    [
+     1146.6,
+     830.0
+    ],
+    [
+     994.6,
+     838.0
+    ],
+    [
+     933.6,
+     852.0
+    ],
+    [
+     871.7,
+     902.0
+    ],
+    [
+     840.0,
+     960.0
+    ],
+    [
+     820.6,
+     1010.0
+    ],
+    [
+     801.0,
+     1010.4
+    ],
+    [
+     819.6,
+     1053.0
+    ],
+    [
+     859.5,
+     990.0
+    ],
+    [
+     991.1,
+     990.0
+    ],
+    [
+     1193.5,
+     990.0
+    ],
+    [
+     1390.8,
+     990.0
+    ],
+    [
+     1435.8,
+     943.8
+    ],
+    [
+     1443.9,
+     867.9
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Sườn đồi phủ cây; khoảng trống nhỏ và lối mòn từ đường ven biển xuống bến nhỏ ở bờ đông có ở cả đầu kỳ lẫn cuối kỳ, không mở rộng."
+  },
+  {
+   "id": "F",
+   "name": "Đồi rừng và dải bờ biển phía nam",
+   "lots": "đồi rừng và bờ biển vịnh Bái Tử Long ở phía nam, nằm ngoài khung ảnh hiện tại; khoảng 82,5 ha",
+   "area_m2": 825000,
+   "max_floors": 0,
+   "poly": [
+    [
+     1390.8,
+     990.0
+    ],
+    [
+     1193.5,
+     990.0
+    ],
+    [
+     991.1,
+     990.0
+    ],
+    [
+     859.5,
+     990.0
+    ],
+    [
+     819.6,
+     1053.0
+    ],
+    [
+     793.2,
+     1119.3
+    ],
+    [
+     699.6,
+     1195.2
+    ],
+    [
+     587.4,
+     1247.4
+    ],
+    [
+     659.7,
+     1261.8
+    ],
+    [
+     682.8,
+     1294.8
+    ],
+    [
+     629.7,
+     1365.9
+    ],
+    [
+     712.5,
+     1508.1
+    ],
+    [
+     815.1,
+     1432.2
+    ],
+    [
+     909.3,
+     1375.2
+    ],
+    [
+     1070.4,
+     1280.4
+    ],
+    [
+     1191.0,
+     1194.9
+    ],
+    [
+     1248.3,
+     1104.9
+    ],
+    [
+     1315.5,
+     1062.3
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Gần như toàn bộ là đồi rừng và bãi cát ven vịnh, không đổi. Riêng một ô đất khoảng 1–2 ha ở sườn đông sát bờ được phát quang, có vệt đường bao quanh từ 3/2026 (1/2026 chưa có) và không lan rộng đến 10/2026; mảng đất trống ở góc tây cạnh đường ven biển hồi 1/2026 đã xanh lại."
+  }
+ ]
+}
