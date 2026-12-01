@@ -392,7 +392,7 @@ table.fin td:last-child{text-align:right;font-family:"Manrope",monospace;font-we
 .schedbox.s-ahead{border-color:var(--done)} .schedbox.s-ahead b{color:var(--done)}
 .schedbox.s-late{border-color:var(--alert)} .schedbox.s-late b{color:var(--alert)}
 .schedbox.s-unknown{border-style:dashed}
-.vidbox{margin-top:10px;padding:9px 12px;border:1px solid var(--rule2);border-left:3px solid var(--teal);border-radius:var(--radius)}
+.vidbox{margin:0 0 16px;padding:9px 12px;border:1px solid var(--rule2);border-left:3px solid var(--teal);border-radius:var(--radius)}
 .vidbox details{margin-top:6px}.vidbox summary{cursor:pointer;font-size:12px;color:var(--ink2,#666)}
 .vidbox table{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}.vidbox td{padding:3px 6px 3px 0;vertical-align:top;border-top:1px solid var(--rule2)}
 .vidframes{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
@@ -768,7 +768,7 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
   <button class="tab" data-view="summary" aria-pressed="true">Tổng quan</button>
   <button class="tab" data-view="gantt" aria-pressed="false">Tiến độ</button>
   <button class="tab" data-view="news" aria-pressed="false">Dòng tin</button>
-  <button class="tab" data-view="sat" aria-pressed="false">Vệ tinh</button>
+  <button class="tab" data-view="sat" aria-pressed="false">Hình ảnh</button>
   <button class="tab" data-view="disb" aria-pressed="false">Giải ngân</button>
   <button class="tab" data-view="eco" aria-pressed="false">Tập đoàn</button>
   <button class="tab" data-view="map" aria-pressed="false">Bản đồ</button>
@@ -899,6 +899,7 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
           <p id="sat-km-sum" style="font-size:12px;line-height:1.55;margin:7px 0 0;color:var(--ink2)"></p>
         </div>
       </div>
+      <div id="sat-video" style="max-width:620px;margin-top:14px"></div>
     </div>
     <div class="map-panel" id="sat-panel"><div class="mp-empty">Chọn dự án để xem thông tin & tin tức.</div></div>
   </div>
@@ -1975,7 +1976,7 @@ function render(){
     rows.forEach(p=>{
       const isOpen = open.has(p.id);
       const sc = schedOf(p);
-      const jumps = `${newsN(p)?`<button class="tabjump txt" onclick="event.stopPropagation();_focusNews(${p.id})" title="Xem ${newsN(p)} tin của dự án ở tab Dòng tin">Dòng tin</button>`:''}${SATELLITE[p.id]?`<button class="tabjump txt" onclick="event.stopPropagation();_focusSat(${p.id})" title="Xem ảnh vệ tinh">Vệ tinh</button>`:''}${_mapByPid()[p.id]?`<button class="tabjump txt" onclick="event.stopPropagation();_focusMap(${p.id})" title="Xem trên bản đồ">Bản đồ</button>`:''}`;
+      const jumps = `${newsN(p)?`<button class="tabjump txt" onclick="event.stopPropagation();_focusNews(${p.id})" title="Xem ${newsN(p)} tin của dự án ở tab Dòng tin">Dòng tin</button>`:''}${(SATELLITE[p.id]||LINE_SAT[p.id]||VIDEO[p.id])?`<button class="tabjump txt" onclick="event.stopPropagation();_focusSat(${p.id})" title="Xem ảnh vệ tinh và video công trường">Hình ảnh</button>`:''}${_mapByPid()[p.id]?`<button class="tabjump txt" onclick="event.stopPropagation();_focusMap(${p.id})" title="Xem trên bản đồ">Bản đồ</button>`:''}`;
       h += `<div class="row">
           <div class="lbl"><button class="pname ${isOpen?'open':''}" data-id="${p.id}" aria-expanded="${isOpen}">
             <span class="caret">▶</span><span class="ptxt">${esc(p.name)}</span></button>${jumps?`<div class="pjumps">${jumps}</div>`:''}</div>
@@ -2110,7 +2111,7 @@ function _satFill(q){
   const sel=document.getElementById('sat-proj'), nq=_norm(q);
   const list=_satTids.filter(t=>!nq||_norm(satName(t)).includes(nq));
   const cur=sel.value;
-  sel.innerHTML=list.length?list.map(t=>`<option value="${t}">${esc(satName(t))}</option>`).join('')
+  sel.innerHTML=list.length?list.map(t=>`<option value="${t}">${esc(satName(t))}${VIDEO[t]?' 📹':''}</option>`).join('')
                            :'<option value="">— không có dự án khớp —</option>';
   if(list.map(String).includes(cur)) sel.value=cur; else if(list.length) sel.value=list[0];
 }
@@ -2142,7 +2143,7 @@ function renderSat(){
     const _pj=t=>P.find(p=>p.id==t), so=document.getElementById('sat-sort');
     const _order=()=>{                             // mặc định cùng thứ tự tab Tiến độ: nhiều tin → ít, rồi theo tên
       const byName=(a,b)=>satName(a).localeCompare(satName(b),'vi');
-      _satTids=[...new Set(Object.keys(SATELLITE).concat(Object.keys(LINE_SAT)))].filter(t=>P.some(p=>p.id==t))                     // chỉ dự án đang theo dõi (bỏ ảnh dự án đã tắt)
+      _satTids=[...new Set(Object.keys(SATELLITE).concat(Object.keys(LINE_SAT),Object.keys(VIDEO)))].filter(t=>P.some(p=>p.id==t))                     // chỉ dự án đang theo dõi (bỏ ảnh dự án đã tắt)
         .sort((so&&so.value==='name') ? byName : ((a,b)=>newsN(_pj(b))-newsN(_pj(a)) || byName(a,b)));
     };
     _order();
@@ -2179,7 +2180,11 @@ function drawSat(keepMonth){
     document.getElementById('sat-km-ticks').innerHTML='<span>đầu tuyến</span><span>'+LS.length+' điểm, cách nhau khoảng '+(LS.length>1?String(Math.round((LS[1].km-LS[0].km)*10)/10).replace('.',','):'—')+' km</span><span>km '+String(tot).replace('.',',')+'</span>'; }
   const m=arr[Math.min(+slider.value, arr.length-1)];
   const cap=document.getElementById('sat-cap'), img=document.getElementById('sat-img');
-  if(!m){cap.textContent='Chưa có ảnh vệ tinh cho dự án này'; img.removeAttribute('src'); return;}
+  const vb=document.getElementById('sat-video'); if(vb) vb.innerHTML=videoHTML({id:sel.value});
+  document.querySelector('#view-sat .sat-stage').style.display=m?'':'none';
+  slider.style.display=m?'':'none';
+  if(!m){cap.textContent=VIDEO[sel.value]?'Chưa có ảnh vệ tinh — xem video công trường bên dưới':'Chưa có ảnh vệ tinh cho dự án này'; img.removeAttribute('src');
+    document.getElementById('sat-ticks').innerHTML=''; satPanel(sel.value); _satFit(); return;}
   img.src=m.file;
   const [y,mo]=m.month.split('-'); const dd=(m.date||'').split('-');
   const capd=dd.length===3?(' · chụp '+dd[2]+'/'+dd[1]):'';
@@ -2305,7 +2310,7 @@ function _mapByPid(){                            // pid dự án → mục có t
   _mapPid={}; _buildMapIdx().forEach(r=>{ if(r.m&&r.m.pid!=null&&!_mapPid[r.m.pid]) _mapPid[r.m.pid]=r; });
   return _mapPid;
 }
-function _focusSat(id){                          // mở dự án ở tab Vệ tinh
+function _focusSat(id){                          // mở dự án ở tab Hình ảnh
   const t=document.querySelector('.tab[data-view="sat"]'); if(t) t.click();
   const ss=document.getElementById('sat-search'); if(ss) ss.value=''; _satFill('');
   const sel=document.getElementById('sat-proj'); if(sel){ sel.value=id;
@@ -2514,7 +2519,7 @@ function renderEco(){
     +'<div class="eco-xl">'+FB.map(x=>'<span>'+x[0]+'</span>').join('')+'</div>'
     +'<p class="sum-note">Đơn vị: nghìn tỷ đồng. Ước tính từ tổng vốn, tiến độ hiện tại và hạn hoàn thành, cùng cách tính với tab Giải ngân; không phải số công bố của doanh nghiệp. “Chưa xác định” là phần vốn của dự án chưa có hạn hoàn thành đáng tin.</p></div>';
   if(sat.length) h+='<div class="sum-sec"><h3 class="sum-h">Ảnh vệ tinh mới nhất</h3><div class="eco-gal">'
-    +sat.map(function(p){ const m=last(p); return '<button onclick="_focusSat('+p.id+')" title="Mở ở tab Vệ tinh"><img loading="lazy" src="'+esc(m.file)+'" alt="Ảnh vệ tinh '+esc(p.name)+'"><span><b>'+esc(p.name)+'</b><br>'+esc(m.month)+(PLAN_ZONES[p.id]?' · có ranh phân khu':'')+'</span></button>'; }).join('')
+    +sat.map(function(p){ const m=last(p); return '<button onclick="_focusSat('+p.id+')" title="Mở ở tab Hình ảnh"><img loading="lazy" src="'+esc(m.file)+'" alt="Ảnh vệ tinh '+esc(p.name)+'"><span><b>'+esc(p.name)+'</b><br>'+esc(m.month)+(PLAN_ZONES[p.id]?' · có ranh phân khu':'')+'</span></button>'; }).join('')
     +'</div></div>';
   h+='<div class="sum-sec"><h3 class="sum-h">Danh sách dự án</h3><div class="eco-scroll"><table class="tb eco-tb"><tr><th>Dự án</th><th>Loại</th><th>Tình trạng</th><th class="n">Vốn (tỷ)</th><th class="n">Tiến độ</th><th>Nhịp độ</th><th class="n">Tin</th></tr>'
     +L.map(function(p){ const pr=stg(p)==='done'?100:_progLatest(p), b=PB[_paceB(p)], cMax=(L[0]&&L[0].tmdt)||1;
