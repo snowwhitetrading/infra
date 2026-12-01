@@ -41,6 +41,8 @@ jobs:
           timeout 5400 python export_satellite.py $ARGS || echo "export dừng/timeout (incremental, tháng sau tiếp tục)"
           # trang Bất động sản: dự án đang triển khai trên Cafeland (~2.300 khung, ảnh theo tháng, giữ 13 tháng gần nhất)
           timeout 7200 python export_re_satellite.py --prune --budget-min 100 || echo "export BĐS dừng/timeout (incremental)"
+          # ảnh cách đều 5 km dọc các tuyến đang thi công (satellite_export/line/ + line_manifest.csv), giữ 13 tháng
+          timeout 5400 python export_line_satellite.py --prune --budget-min 75 || echo "export dọc tuyến dừng/timeout (incremental)"
 
       - name: Commit ảnh mới
         run: |

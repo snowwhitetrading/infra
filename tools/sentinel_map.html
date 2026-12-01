@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản đồ vệ tinh thử</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root{--paper:#F6F7F7;--card:#fff;--ink:#171819;--ink2:#5E6062;--rule:#CDD0D0;--brand:#066962;--alert:#C0392B}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0D1211;--card:#161C1B;--ink:#EAEEED;--ink2:#A2A8A6;--rule:#374240;--brand:#33B3A6;--alert:#E06B5C}}
+  :root[data-theme="dark"]{--paper:#0D1211;--card:#161C1B;--ink:#EAEEED;--ink2:#A2A8A6;--rule:#374240;--brand:#33B3A6;--alert:#E06B5C}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{padding:14px 16px 6px}
+  h1{font-size:18px;margin:0 0 4px}
+  p.sub{margin:0;color:var(--ink2);font-size:13px;max-width:760px}
+  .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;padding:10px 16px}
+  .f{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .f span{font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+  input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:6px 8px}
+  button{cursor:pointer}
+  button.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+  input[type=range]{padding:0;width:min(46vw,360px)}
+  #id{width:min(80vw,320px)}
+  #map{height:calc(100vh - 250px);min-height:340px;margin:0 16px;border:1px solid var(--rule);border-radius:4px;background:#222}
+  #msg{padding:8px 16px;font-size:13px;color:var(--ink2);min-height:36px}
+  #msg.err{color:var(--alert)}
+  #when{font-weight:600;min-width:84px;display:inline-block}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bản đồ vệ tinh thử (Sentinel-2 qua Sentinel Hub)</h1>
+  <p class="sub">Kéo, zoom tự do và trượt theo tháng. Ảnh lấy trực tiếp từ dịch vụ của Copernicus bằng mã cấu hình của bạn; mã chỉ lưu trong trình duyệt này, không gửi đi đâu khác.</p>
+</header>
+<div class="bar">
+  <label class="f"><span>Mã cấu hình (Instance ID)</span><input id="id" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" spellcheck="false"></label>
+  <button class="pri" id="go">Nối</button>
+  <label class="f"><span>Lớp ảnh</span><select id="layer" disabled><option>(chưa nối)</option></select></label>
+  <label class="f"><span>Mây che tối đa</span><select id="cc"><option value="20">20%</option><option value="40" selected>40%</option><option value="70">70%</option><option value="100">100%</option></select></label>
+  <label class="f"><span>Tới dự án</span><select id="jump"></select></label>
+</div>
+<div class="bar" style="padding-top:0">
+  <label class="f"><span>Tháng</span><input type="range" id="t" min="0" max="35" value="35" step="1"></label>
+  <div><span id="when"></span> <button id="prev" aria-label="Tháng trước">◀</button> <button id="next" aria-label="Tháng sau">▶</button></div>
+</div>
+<div id="map"></div>
+<div id="msg">Đang ở chế độ thử không cần mã.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const BASE='https://sh.dataspace.copernicus.eu/ogc/wms/';
+// vài dự án đang theo dõi để nhảy nhanh: [tên, vĩ độ, kinh độ, mức zoom]
+const SITES=[['— chọn —',16.2,107.5,6],['Bãi Đất Đỏ (Phú Quốc)',10.0393,104.0025,15],['Sân bay Phú Quốc',10.1628,103.998,14],
+  ['Sân bay Gia Bình',21.0487,106.1994,13],['Green Paradise Cần Giờ',10.381,106.951,13],['Vinhomes Sài Gòn Park',10.907,106.541,14],
+  ['Olympic (Hà Nội)',20.858,105.854,13],['Blanca City Vũng Tàu',10.3856,107.1368,15],['Sun Elite City Hạ Long',20.9485,107.0436,14],
+  ['Rạch Chiếc',10.8116,106.7587,15],['Sân bay Phan Thiết',10.9895,108.2281,15],['Da Nang Downtown',16.0413,108.2272,15],['Vinhomes King Park',21.2173,106.0591,14]];
+// DEMO không cần mã: ảnh đã xuất sẵn của vài dự án (../satellite_export), đặt đúng vị trí trên bản đồ
+const DEMO=[{"n": "Bãi Đất Đỏ (Phú Quốc)", "b": [[10.02732, 103.99042], [10.05128, 104.01458]], "m": {"2025-01": ["03_bai_dat_do/2025-01_2025-01-27_cloud0pct_OK.png", "2025-01-27", true], "2025-02": ["03_bai_dat_do/2025-02_2025-02-08_cloud0pct_OK.png", "2025-02-08", true], "2025-03": ["03_bai_dat_do/2025-03_2025-03-10_cloud0pct_OK.png", "2025-03-10", true], "2025-04": ["03_bai_dat_do/2025-04_2025-04-04_cloud0pct_OK.png", "2025-04-04", true], "2025-05": ["03_bai_dat_do/2025-05_2025-05-07_cloud5pct_OK.png", "2025-05-07", true], "2025-06": ["03_bai_dat_do/2025-06_2025-06-01_cloud0pct_OK.png", "2025-06-01", true], "2025-07": ["03_bai_dat_do/2025-07_2025-07-13_cloud3pct_OK.png", "2025-07-13", true], "2025-08": ["03_bai_dat_do/2025-08_2025-08-22_cloud0pct_OK.png", "2025-08-22", true], "2025-09": ["03_bai_dat_do/2025-09_2025-09-21_cloud64pct_CLOUDY.png", "2025-09-21", false], "2025-10": ["03_bai_dat_do/2025-10_2025-10-01_cloud9pct_OK.png", "2025-10-01", true], "2025-11": ["03_bai_dat_do/2025-11_2025-11-30_cloud10pct_OK.png", "2025-11-30", true], "2025-12": ["03_bai_dat_do/2025-12_2025-12-08_cloud0pct_OK.png", "2025-12-08", true], "2026-01": ["03_bai_dat_do/2026-01_2026-01-07_cloud0pct_OK.png", "2026-01-07", true], "2026-02": ["03_bai_dat_do/2026-02_2026-02-13_cloud22pct_OK.png", "2026-02-13", true], "2026-03": ["03_bai_dat_do/2026-03_2026-03-03_cloud2pct_OK.png", "2026-03-03", true], "2026-04": ["03_bai_dat_do/2026-04_2026-04-19_cloud0pct_OK.png", "2026-04-19", true], "2026-05": ["03_bai_dat_do/2026-05_2026-05-22_cloud48pct_CLOUDY.png", "2026-05-22", false], "2026-06": ["03_bai_dat_do/2026-06_2026-06-28_cloud1pct_OK.png", "2026-06-28", true], "2026-07": ["03_bai_dat_do/2026-07_2026-07-16_cloud1pct_OK.png", "2026-07-16", true], "2026-08": ["03_bai_dat_do/2026-08_2026-08-02_cloud7pct_OK.png", "2026-08-02", true], "2026-09": ["03_bai_dat_do/2026-09_2026-09-16_cloud4pct_OK.png", "2026-09-16", true], "2026-10": ["03_bai_dat_do/2026-10_2026-10-29_cloud40pct_CLOUDY.png", "2026-10-29", false], "2026-11": ["03_bai_dat_do/2026-11_2026-11-08_cloud15pct_OK.png", "2026-11-08", true]}}, {"n": "Vinhomes Sài Gòn Park", "b": [[10.88898, 106.52265], [10.92502, 106.55935]], "m": {"2025-12": ["town_9106/2025-12_2025-12-20_cloud61pct_CLOUDY.png", "2025-12-20", false], "2026-01": ["town_9106/2026-01_2026-01-24_cloud0pct_OK.png", "2026-01-24", true], "2026-02": ["town_9106/2026-02_2026-02-08_cloud0pct_OK.png", "2026-02-08", true], "2026-03": ["town_9106/2026-03_2026-03-25_cloud0pct_OK.png", "2026-03-25", true], "2026-04": ["town_9106/2026-04_2026-04-24_cloud17pct_OK.png", "2026-04-24", true], "2026-05": ["town_9106/2026-05_2026-05-14_cloud40pct_CLOUDY.png", "2026-05-14", false], "2026-06": ["town_9106/2026-06_2026-06-13_cloud27pct_OK.png", "2026-06-13", true], "2026-07": ["town_9106/2026-07_2026-07-18_cloud61pct_CLOUDY.png", "2026-07-18", false], "2026-08": ["town_9106/2026-08_2026-08-22_cloud50pct_CLOUDY.png", "2026-08-22", false], "2026-09": ["town_9106/2026-09_2026-09-16_cloud50pct_CLOUDY.png", "2026-09-16", false], "2026-10": ["town_9106/2026-10_2026-10-21_cloud20pct_OK.png", "2026-10-21", true], "2026-11": ["town_9106/2026-11_2026-11-25_cloud0pct_OK.png", "2026-11-25", true]}}, {"n": "Green Paradise Cần Giờ", "b": [[10.34496, 106.91436], [10.41704, 106.98764]], "m": {"2025-12": ["town_9102/2025-12_2026-01-01_cloud0pct_OK.png", "2026-01-01", true], "2026-01": ["town_9102/2026-01_2026-01-26_cloud0pct_OK.png", "2026-01-26", true], "2026-02": ["town_9102/2026-02_2026-02-15_cloud67pct_CLOUDY.png", "2026-02-15", false], "2026-03": ["town_9102/2026-03_2026-03-22_cloud0pct_OK.png", "2026-03-22", true], "2026-04": ["town_9102/2026-04_2026-04-01_cloud1pct_OK.png", "2026-04-01", true], "2026-05": ["town_9102/2026-05_2026-05-13_cloud1pct_OK.png", "2026-05-13", true], "2026-07": ["town_9102/2026-07_2026-07-10_cloud18pct_OK.png", "2026-07-10", true], "2026-08": ["town_9102/2026-08_2026-08-14_cloud21pct_OK.png", "2026-08-14", true], "2026-09": ["town_9102/2026-09_2026-09-13_cloud13pct_OK.png", "2026-09-13", true], "2026-10": ["town_9102/2026-10_2026-10-20_cloud12pct_OK.png", "2026-10-20", true], "2026-11": ["town_9102/2026-11_2026-11-22_cloud0pct_OK.png", "2026-11-22", true]}}, {"n": "Sân bay Gia Bình", "b": [[21.01856, 106.16909], [21.07884, 106.22971]], "m": {"2025-01": ["10_gia_binh/2025-01_2025-01-27_cloud0pct_OK.png", "2025-01-27", true], "2025-02": ["10_gia_binh/2025-02_2025-02-11_cloud4pct_OK.png", "2025-02-11", true], "2025-03": ["10_gia_binh/2025-03_2025-03-23_cloud14pct_OK.png", "2025-03-23", true], "2025-04": ["10_gia_binh/2025-04_2025-04-12_cloud100pct_CLOUDY.png", "2025-04-12", false], "2025-05": ["10_gia_binh/2025-05_2025-05-12_cloud23pct_OK.png", "2025-05-12", true], "2025-06": ["10_gia_binh/2025-06_2025-06-11_cloud2pct_OK.png", "2025-06-11", true], "2025-07": ["10_gia_binh/2025-07_2025-07-26_cloud63pct_CLOUDY.png", "2025-07-26", false], "2025-08": ["10_gia_binh/2025-08_2025-08-12_cloud60pct_CLOUDY.png", "2025-08-12", false], "2025-09": ["10_gia_binh/2025-09_2025-09-21_cloud18pct_OK.png", "2025-09-21", true], "2025-10": ["10_gia_binh/2025-10_2025-10-19_cloud0pct_OK.png", "2025-10-19", true], "2025-11": ["10_gia_binh/2025-11_2025-11-13_cloud0pct_OK.png", "2025-11-13", true], "2025-12": ["10_gia_binh/2025-12_2025-12-18_cloud0pct_OK.png", "2025-12-18", true], "2026-01": ["10_gia_binh/2026-01_2026-01-07_cloud0pct_OK.png", "2026-01-07", true], "2026-02": ["10_gia_binh/2026-02_2026-02-16_cloud92pct_CLOUDY.png", "2026-02-16", false], "2026-03": ["10_gia_binh/2026-03_2026-03-13_cloud0pct_OK.png", "2026-03-13", true], "2026-04": ["10_gia_binh/2026-04_2026-04-12_cloud1pct_OK.png", "2026-04-12", true], "2026-05": ["10_gia_binh/2026-05_2026-05-27_cloud31pct_CLOUDY.png", "2026-05-27", false], "2026-06": ["10_gia_binh/2026-06_2026-06-21_cloud22pct_OK.png", "2026-06-21", true], "2026-07": ["10_gia_binh/2026-07_2026-07-26_cloud50pct_CLOUDY.png", "2026-07-26", false], "2026-08": ["10_gia_binh/2026-08_2026-08-10_cloud0pct_OK.png", "2026-08-10", true], "2026-09": ["10_gia_binh/2026-09_2026-09-29_cloud0pct_OK.png", "2026-09-29", true], "2026-10": ["10_gia_binh/2026-10_2026-10-06_cloud1pct_OK.png", "2026-10-06", true]}}, {"n": "Sân bay Phú Quốc", "b": [[10.1428, 103.97786], [10.1828, 104.01814]], "m": {"2025-01": ["02_pq_airport/2025-01_2025-01-27_cloud0pct_OK.png", "2025-01-27", true], "2025-02": ["02_pq_airport/2025-02_2025-02-08_cloud0pct_OK.png", "2025-02-08", true], "2025-03": ["02_pq_airport/2025-03_2025-03-10_cloud0pct_OK.png", "2025-03-10", true], "2025-04": ["02_pq_airport/2025-04_2025-04-04_cloud0pct_OK.png", "2025-04-04", true], "2025-05": ["02_pq_airport/2025-05_2025-05-01_cloud14pct_OK.png", "2025-05-01", true], "2025-06": ["02_pq_airport/2025-06_2025-06-21_cloud18pct_OK.png", "2025-06-21", true], "2025-07": ["02_pq_airport/2025-07_2025-07-01_cloud8pct_OK.png", "2025-07-01", true], "2025-08": ["02_pq_airport/2025-08_2025-08-09_cloud0pct_OK.png", "2025-08-09", true], "2025-09": ["02_pq_airport/2025-09_2025-09-11_cloud6pct_OK.png", "2025-09-11", true], "2025-10": ["02_pq_airport/2025-10_2025-10-08_cloud3pct_OK.png", "2025-10-08", true], "2025-11": ["02_pq_airport/2025-11_2025-11-30_cloud0pct_OK.png", "2025-11-30", true], "2025-12": ["02_pq_airport/2025-12_2025-12-23_cloud0pct_OK.png", "2025-12-23", true], "2026-01": ["02_pq_airport/2026-01_2026-01-09_cloud0pct_OK.png", "2026-01-09", true], "2026-02": ["02_pq_airport/2026-02_2026-02-18_cloud32pct_CLOUDY.png", "2026-02-18", false], "2026-03": ["02_pq_airport/2026-03_2026-03-23_cloud24pct_OK.png", "2026-03-23", true], "2026-04": ["02_pq_airport/2026-04_2026-04-07_cloud0pct_OK.png", "2026-04-07", true], "2026-05": ["02_pq_airport/2026-05_2026-05-27_cloud0pct_OK.png", "2026-05-27", true], "2026-06": ["02_pq_airport/2026-06_2026-06-13_cloud9pct_OK.png", "2026-06-13", true], "2026-07": ["02_pq_airport/2026-07_2026-07-18_cloud12pct_OK.png", "2026-07-18", true], "2026-08": ["02_pq_airport/2026-08_2026-08-12_cloud21pct_OK.png", "2026-08-12", true], "2026-09": ["02_pq_airport/2026-09_2026-09-16_cloud7pct_OK.png", "2026-09-16", true], "2026-10": ["02_pq_airport/2026-10_2026-10-01_cloud62pct_CLOUDY.png", "2026-10-01", false], "2026-11": ["02_pq_airport/2026-11_2026-11-18_cloud0pct_OK.png", "2026-11-18", true]}}, {"n": "Blanca City Vũng Tàu", "b": [[10.37209, 107.12306], [10.39911, 107.15054]], "m": {"2025-12": ["town_9208/2025-12_2026-01-01_cloud15pct_OK.png", "2026-01-01", true], "2026-01": ["town_9208/2026-01_2026-01-26_cloud0pct_OK.png", "2026-01-26", true], "2026-02": ["town_9208/2026-02_2026-02-20_cloud21pct_OK.png", "2026-02-20", true], "2026-03": ["town_9208/2026-03_2026-03-17_cloud0pct_OK.png", "2026-03-17", true], "2026-04": ["town_9208/2026-04_2026-05-01_cloud0pct_OK.png", "2026-05-01", true], "2026-05": ["town_9208/2026-05_2026-05-13_cloud0pct_OK.png", "2026-05-13", true], "2026-07": ["town_9208/2026-07_2026-07-10_cloud30pct_CLOUDY.png", "2026-07-10", false], "2026-08": ["town_9208/2026-08_2026-08-04_cloud33pct_CLOUDY.png", "2026-08-04", false], "2026-09": ["town_9208/2026-09_2026-09-28_cloud0pct_OK.png", "2026-09-28", true], "2026-10": ["town_9208/2026-10_2026-10-28_cloud0pct_OK.png", "2026-10-28", true], "2026-11": ["town_9208/2026-11_2026-11-09_cloud0pct_OK.png", "2026-11-09", true]}}];
+const $=id=>document.getElementById(id), msg=(t,e)=>{ const m=$('msg'); m.textContent=t; m.className=e?'err':''; };
+const store={ get(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+
+// 36 tháng gần nhất
+const now=new Date(), MONTHS=[];
+for(let i=35;i>=0;i--){ const d=new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth()-i, 1)); MONTHS.push([d.getUTCFullYear(), d.getUTCMonth()+1]); }
+const span=i=>{ const [y,m]=MONTHS[i], last=new Date(Date.UTC(y,m,0)).getUTCDate(), p=n=>String(n).padStart(2,'0'); return y+'-'+p(m)+'-01/'+y+'-'+p(m)+'-'+p(last); };
+const label=i=>{ const [y,m]=MONTHS[i]; return 'Tháng '+m+'/'+y; };
+
+const map=L.map('map',{zoomSnap:.5}).setView([16.2,107.5],6);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+let sat=null, tiles=0, fails=0;
+
+let demoLayer=L.layerGroup().addTo(map);
+function drawDemo(){
+  demoLayer.clearLayers();
+  if(sat) return 0;                                  // đã nối Sentinel Hub thì không cần ảnh cắt sẵn
+  const [y,m]=MONTHS[+$('t').value], key=y+'-'+String(m).padStart(2,'0'); let n=0;
+  DEMO.forEach(function(s){ const ks=Object.keys(s.m).filter(k=>k<=key).sort(); if(!ks.length) return;
+    const k=ks[ks.length-1], r=s.m[k];
+    L.imageOverlay('../satellite_export/'+r[0], s.b, {opacity:1, alt:s.n}).addTo(demoLayer);
+    L.rectangle(s.b,{color:'#ffcc00',weight:1,fill:false,interactive:true}).addTo(demoLayer)
+      .bindTooltip(s.n+' · ảnh chụp '+r[1]+(r[2]?'':' (nhiều mây)'),{sticky:true}); n++; });
+  return n;
+}
+function draw(){
+  $('when').textContent=label(+$('t').value);
+  const id=$('id').value.trim(), layer=$('layer').value;
+  if(!id||$('layer').disabled){ if(sat){ map.removeLayer(sat); sat=null; } const n=drawDemo(); msg('Chế độ thử không cần mã: '+n+' dự án có ảnh cắt sẵn tới '+label(+$('t').value)+' (khung viền vàng). Ngoài các khung này chỉ có nền đường phố; nối Sentinel Hub thì ảnh phủ mọi nơi.'); return; }
+  demoLayer.clearLayers();
+  if(sat){ map.removeLayer(sat); sat=null; }
+  tiles=0; fails=0;
+  // TIME = cả tháng; PRIORITY=leastCC: mỗi ô lấy cảnh ít mây nhất trong tháng; MAXCC lọc cảnh quá mây
+  sat=L.tileLayer.wms(BASE+encodeURIComponent(id),{layers:layer, format:'image/jpeg', tileSize:512, maxZoom:17, minZoom:8,
+    time:span(+$('t').value), maxcc:$('cc').value, priority:'leastCC', showlogo:false, attribution:'Sentinel-2 © Copernicus'});
+  sat.on('tileload',()=>{ tiles++; }).on('tileerror',()=>{ fails++; if(fails===3) msg('Một số ô ảnh không tải được — có thể đã hết hạn mức tháng, mã cấu hình sai, hoặc tháng này không có ảnh đủ quang.',true); });
+  sat.on('load',()=>{ if(!fails) msg(label(+$('t').value)+' · '+tiles+' ô ảnh vừa tải (mỗi ô 512 px tốn khoảng 1 đơn vị xử lý trong hạn mức miễn phí). Phóng to từ mức 8 trở lên mới có ảnh.'); });
+  sat.addTo(map);
+}
+
+async function connect(){
+  const id=$('id').value.trim();
+  if(!/^[0-9a-f-]{20,}$/i.test(id)){ msg('Mã cấu hình có dạng 8-4-4-4-12 ký tự (chữ số và a–f).',true); return; }
+  msg('Đang đọc danh sách lớp ảnh…');
+  try{
+    const r=await fetch(BASE+encodeURIComponent(id)+'?SERVICE=WMS&REQUEST=GetCapabilities');
+    if(!r.ok) throw new Error('máy chủ trả mã '+r.status);
+    const xml=new DOMParser().parseFromString(await r.text(),'text/xml');
+    const L2=[...xml.querySelectorAll('Layer > Name')].map(n=>[n.textContent, (n.parentNode.querySelector(':scope > Title')||{}).textContent||n.textContent]).filter(x=>x[0]);
+    if(!L2.length) throw new Error('cấu hình không có lớp ảnh nào');
+    const pick=L2.find(x=>/true.?color/i.test(x[0]))||L2[0];
+    $('layer').innerHTML=L2.map(x=>'<option value="'+x[0].replace(/"/g,'&quot;')+'">'+x[1].replace(/</g,'&lt;')+'</option>').join('');
+    $('layer').value=pick[0]; $('layer').disabled=false;
+    store.set('sh_instance',id);
+    if(map.getZoom()<8) msg('Đã nối ('+L2.length+' lớp). Chọn một dự án ở ô "Tới dự án" hoặc phóng to bản đồ để thấy ảnh.');
+    draw();
+  }catch(e){ $('layer').disabled=true; msg('Không nối được: '+e.message+'. Kiểm tra lại mã cấu hình trong Dashboard của Copernicus.',true); }
+}
+
+$('jump').innerHTML=SITES.map((s,i)=>'<option value="'+i+'">'+s[0]+'</option>').join('');
+$('jump').onchange=()=>{ const s=SITES[+$('jump').value]; map.setView([s[1],s[2]],s[3]); };
+$('go').onclick=connect;
+$('id').addEventListener('keydown',e=>{ if(e.key==='Enter') connect(); });
+['layer','cc'].forEach(k=>$(k).onchange=draw);
+$('t').oninput=()=>{ $('when').textContent=label(+$('t').value); }; $('t').onchange=draw;
+$('prev').onclick=()=>{ $('t').value=Math.max(0,+$('t').value-1); draw(); };
+$('next').onclick=()=>{ $('t').value=Math.min(35,+$('t').value+1); draw(); };
+const saved=store.get('sh_instance'); if(saved){ $('id').value=saved; connect(); } else { map.setView([10.0393,104.0025],14); draw(); }
+</script>
+</body>
+</html>

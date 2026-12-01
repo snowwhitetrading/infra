@@ -124,7 +124,7 @@ def main():
             date = item.datetime.date().isoformat()
             status = "OK" if cloud < 30 else "CLOUDY"
             if mf == "manifest.csv":
-                rel = f"{os.path.dirname(r['file'])}/{month}_{date}_cloud{int(round(cloud))}pct_{status}.png"
+                rel = f"{os.path.dirname(r['file'])}/{month}_{date}_cloud{int(round(cloud))}pct_{status}.jpg"
             else:
                 rel = r["file"]
             new = os.path.join(X.OUT_DIR, rel)

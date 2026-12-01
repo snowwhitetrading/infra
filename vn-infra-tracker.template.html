@@ -873,6 +873,17 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
       <label id="sat-zones-tg" style="display:none;font-size:12px;color:var(--ink2);margin:6px 0 0"><input type="checkbox" id="sat-zones-on" checked> Hiện ranh phân khu theo quy hoạch</label>
       <input type="range" id="sat-slider" min="0" max="0" value="0" step="1">
       <div class="sat-ticks" id="sat-ticks"></div>
+      <div id="sat-line" style="display:none;max-width:620px;margin-top:12px;padding-top:10px;border-top:1px solid var(--rule2)">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink2)">
+          <b style="color:var(--ink)">Vị trí dọc tuyến</b>
+          <button type="button" id="sat-km-prev" aria-label="Điểm trước" style="font:inherit;padding:2px 9px;border:1px solid var(--rule2);background:var(--card);color:var(--ink);border-radius:3px;cursor:pointer">◀</button>
+          <span id="sat-km-lab" style="min-width:150px;text-align:center"></span>
+          <button type="button" id="sat-km-next" aria-label="Điểm sau" style="font:inherit;padding:2px 9px;border:1px solid var(--rule2);background:var(--card);color:var(--ink);border-radius:3px;cursor:pointer">▶</button>
+          <label id="sat-mid-wrap" style="margin-left:auto"><input type="checkbox" id="sat-mid"> Xem khung cũ (một điểm)</label>
+        </div>
+        <input type="range" id="sat-km" min="0" max="0" value="0" step="1" style="width:100%;margin:8px 0 2px;accent-color:var(--build);cursor:pointer">
+        <div class="sat-ticks" id="sat-km-ticks"></div>
+      </div>
     </div>
     <div class="map-panel" id="sat-panel"><div class="mp-empty">Chọn dự án để xem thông tin & tin tức.</div></div>
   </div>
@@ -954,6 +965,7 @@ const TIER_VN  = {actual:'đã xảy ra', contract:'hợp đồng', directive:'c
 const NEWSFLOW = [];
 const SATELLITE = {};
 const PLAN_ZONES = {};
+const LINE_SAT = {};   // {tid:[{km,lat,lng,sat:[...]}]} — ảnh cách đều dọc tuyến (dự án dạng tuyến đang thi công)
 const DISB = {};
 const RE_DATA = {};   // {tid:{presales,price,listing}} — doanh số bán hàng, giá rao bán, số tin rao (dc_realestate); KHÔNG có mô hình định giá nội bộ
 const OVERVIEW = {};    // {commentary:{sections,headline,as_of}, policy:{items}, macro:{items}} — Claude viết, tự cập nhật (overview_commentary.py)
@@ -2073,31 +2085,50 @@ function _satFill(q){
                            :'<option value="">— không có dự án khớp —</option>';
   if(list.map(String).includes(cur)) sel.value=cur; else if(list.length) sel.value=list[0];
 }
+// Dự án dạng tuyến: ảnh cách đều dọc tuyến (LINE_SAT). _satPt = thứ tự điểm đang xem; -1 = khung một điểm cũ (SATELLITE).
+let _satPt=-1;
+function _satArr(tid){ const L=LINE_SAT[tid]; return (L&&_satPt>=0&&L[_satPt]) ? L[_satPt].sat : (SATELLITE[tid]||[]); }
+function _satPick(tid){ const L=LINE_SAT[tid]; _satPt = (L&&L.length) ? Math.floor(L.length/2) : -1; const m=document.getElementById('sat-mid'); if(m) m.checked=false; }
 function renderSat(){
   const sel=document.getElementById('sat-proj'), slider=document.getElementById('sat-slider');
   if(!sel.dataset.init){
     const _pj=t=>P.find(p=>p.id==t), so=document.getElementById('sat-sort');
     const _order=()=>{                             // mặc định cùng thứ tự tab Tiến độ: nhiều tin → ít, rồi theo tên
       const byName=(a,b)=>satName(a).localeCompare(satName(b),'vi');
-      _satTids=Object.keys(SATELLITE).filter(t=>P.some(p=>p.id==t))                     // chỉ dự án đang theo dõi (bỏ ảnh dự án đã tắt)
+      _satTids=[...new Set(Object.keys(SATELLITE).concat(Object.keys(LINE_SAT)))].filter(t=>P.some(p=>p.id==t))                     // chỉ dự án đang theo dõi (bỏ ảnh dự án đã tắt)
         .sort((so&&so.value==='name') ? byName : ((a,b)=>newsN(_pj(b))-newsN(_pj(a)) || byName(a,b)));
     };
     _order();
     if(so) so.onchange=()=>{ _order(); const ss=document.getElementById('sat-search'); _satFill(ss?ss.value:''); };
     _satFill('');
     sel.dataset.init='1';
-    sel.onchange=()=>{slider.value=(SATELLITE[sel.value]||[]).length-1; drawSat();};
+    sel.onchange=()=>{_satPick(sel.value); slider.value=_satArr(sel.value).length-1; drawSat();};
     slider.oninput=drawSat;
-    slider.value=(SATELLITE[sel.value]||[]).length-1;
+    _satPick(sel.value); slider.value=_satArr(sel.value).length-1;
+    const km=document.getElementById('sat-km'), mid=document.getElementById('sat-mid');
+    const go=function(i){ const L=LINE_SAT[sel.value]||[]; _satPt=Math.max(0,Math.min(L.length-1,i)); const cur=(_satArr(sel.value)[+slider.value]||{}).month; drawSat(cur); };
+    km.oninput=function(){ go(+km.value); };
+    document.getElementById('sat-km-prev').onclick=function(){ go(_satPt-1); };
+    document.getElementById('sat-km-next').onclick=function(){ go(_satPt+1); };
+    mid.onchange=function(){ _satPt=mid.checked?-1:Math.floor(((LINE_SAT[sel.value]||[]).length)/2); slider.value=1e9; drawSat(); };
     const ss=document.getElementById('sat-search');
-    if(ss) ss.oninput=()=>{_satFill(ss.value); slider.value=(SATELLITE[sel.value]||[]).length-1; drawSat();};
+    if(ss) ss.oninput=()=>{_satFill(ss.value); _satPick(sel.value); slider.value=_satArr(sel.value).length-1; drawSat();};
   }
   drawSat();
 }
-function drawSat(){
+function drawSat(keepMonth){
   const sel=document.getElementById('sat-proj'), slider=document.getElementById('sat-slider');
-  const arr=SATELLITE[sel.value]||[];
+  const arr=_satArr(sel.value);
   slider.max=Math.max(0,arr.length-1);
+  if(typeof keepMonth==='string'){ let k=-1; arr.forEach(function(x,i){ if(x.month<=keepMonth) k=i; }); slider.value=k<0?0:k; }   // đổi điểm dọc tuyến: giữ nguyên tháng đang xem
+  if(+slider.value>arr.length-1) slider.value=Math.max(0,arr.length-1);
+  const LS=LINE_SAT[sel.value]||[], box=document.getElementById('sat-line');
+  box.style.display=LS.length?'block':'none';
+  if(LS.length){ const km=document.getElementById('sat-km'), tot=LS[LS.length-1].km, on=_satPt>=0;
+    km.max=LS.length-1; km.disabled=!on; if(on) km.value=_satPt;
+    document.getElementById('sat-mid-wrap').style.display=(SATELLITE[sel.value]||[]).length?'':'none';
+    document.getElementById('sat-km-lab').textContent=on?('km '+String(LS[_satPt].km).replace('.',',')+' · điểm '+(_satPt+1)+'/'+LS.length):'khung một điểm';
+    document.getElementById('sat-km-ticks').innerHTML='<span>đầu tuyến</span><span>'+LS.length+' điểm, cách nhau khoảng '+(LS.length>1?String(Math.round((LS[1].km-LS[0].km)*10)/10).replace('.',','):'—')+' km</span><span>km '+String(tot).replace('.',',')+'</span>'; }
   const m=arr[Math.min(+slider.value, arr.length-1)];
   const cap=document.getElementById('sat-cap'), img=document.getElementById('sat-img');
   if(!m){cap.textContent='Chưa có ảnh vệ tinh cho dự án này'; img.removeAttribute('src'); return;}
@@ -2108,7 +2139,7 @@ function drawSat(){
   const tk=document.getElementById('sat-ticks');
   tk.innerHTML=arr.length?`<span>${arr[0].month}</span><span>${arr[arr.length-1].month}</span>`:'';
   satPanel(sel.value);
-  drawZones(sel.value);
+  drawZones(_satPt>=0?'':sel.value);
 }
 /* ranh phân khu theo quy hoạch 1/500 chồng lên ảnh vệ tinh + bảng giai đoạn thi công từng phân khu */
 const ZCOL=['#ff3b30','#ff9500','#ffcc00','#34c759','#00c7be','#0a84ff','#5e5ce6','#bf5af2','#ffffff','#ff375f'];
@@ -2145,7 +2176,7 @@ function cafPopup(title, detail){
 const isAirport = t => /sân bay|hàng không/i.test(t||'');
 const S = x => esc(String(x==null?'':x));
 const _cluster = () => (L.markerClusterGroup ? L.markerClusterGroup({chunkedLoading:true, maxClusterRadius:50}) : L.layerGroup());
-const ICON_INFRA = {'Sân bay':['✈️','#e11d48'],'Cầu/Hầm':['🌉','#d97706'],'Cảng':['⚓','#0891b2'],'Đường sắt/Metro':['🚈','#7c3aed'],'Nút giao':['🔀','#475569'],'Kênh/Rạch':['💧','#0ea5e9'],'Đường bộ':['🛣️','#2563eb'],'Toà nhà':['🏛️','#9333ea']};
+const ICON_INFRA = {'Sân bay':['✈️','#e11d48'],'Cầu/Hầm':['🌉','#d97706'],'Cảng':['⚓','#0891b2'],'Đường sắt/Metro':['🚈','#7c3aed'],'Nút giao':['🔀','#475569'],'Kênh/Rạch':['💧','#0ea5e9'],'Đường bộ':['🛣️','#2563eb'],'Toà nhà':['🏛️','#9333ea'],'Năng lượng':['⚡','#ca8a04']};
 const ICON_PROJ = {'Căn hộ':['🏢','#16a34a'],'Khu đô thị':['🏙️','#059669'],'Khu công nghiệp':['🏭','#7c3aed'],'Đất nền':['🗺️','#ca8a04'],'Nhà phố/Biệt thự':['🏘️','#db2777'],'Nghỉ dưỡng':['🏖️','#0891b2'],'Nhà ở xã hội':['🏠','#2563eb'],'Khác':['📍','#64748b']};
 const _icon = ic => L.divIcon({html:'<div class="mk-ic" style="border-color:'+(ic[1]||'#64748b')+'">'+ic[0]+'</div>', className:'mk-wrap', iconSize:[26,26], iconAnchor:[13,13], popupAnchor:[0,-13]});
 const mval = id => document.getElementById(id).value;
@@ -2223,7 +2254,7 @@ function _focusSat(id){                          // mở dự án ở tab Vệ t
   const t=document.querySelector('.tab[data-view="sat"]'); if(t) t.click();
   const ss=document.getElementById('sat-search'); if(ss) ss.value=''; _satFill('');
   const sel=document.getElementById('sat-proj'); if(sel){ sel.value=id;
-    const sl=document.getElementById('sat-slider'); if(sl) sl.value=(SATELLITE[id]||[]).length-1; drawSat(); }
+    _satPick(id); const sl=document.getElementById('sat-slider'); if(sl) sl.value=_satArr(id).length-1; drawSat(); }
 }
 function _focusNews(id){                         // mở tab Dòng tin, lọc sẵn theo dự án
   const p=P.find(x=>x.id==id); if(!p) return;
@@ -2472,7 +2503,7 @@ function _sumTable(title, groups){return `<div class="sum-sec"><h3 class="sum-h"
 function _region(p){const pr=(p.prov||'')+' '+(p.loc||'');
   if(/hà nội/i.test(pr))return'Hà Nội'; if(/hồ chí minh|hcm|sài gòn/i.test(pr))return'TP.HCM';
   if(/[-–]/.test(p.name||''))return'Liên tỉnh'; return'Nội tỉnh';}
-function _typeB(p){const g=p.g||'';if(g==='Đường bộ')return'Đường bộ';if(g==='Đường sắt/Metro')return'Đường sắt/Metro';if(g==='Sân bay')return'Sân bay';return'Loại hình khác';}
+function _typeB(p){const g=p.g||'';if(g==='Đường bộ')return'Đường bộ';if(g==='Đường sắt/Metro')return'Đường sắt/Metro';if(g==='Sân bay')return'Sân bay';if(g==='Năng lượng')return'Năng lượng';return'Loại hình khác';}
 /* ---------- narrative tự sinh từ số liệu (Claude-authored, cập nhật theo dữ liệu) ---------- */
 function _net(a){const t=a['chậm'].t+a['đúng'].t+a['vượt'].t;return t?(a['vượt'].t-a['chậm'].t)/t:0;}
 function _sh(a,k){const t=a['chậm'].t+a['đúng'].t+a['vượt'].t;return t?Math.round(a[k].t/t*100):0;}
@@ -2786,7 +2817,7 @@ function renderSummary(){
   const gForm=[['Dự án công',cong],['Dự án tư',tu],['Dự án PPP',ppp]];
   const gComp=[...CH.map(n=>[n,tu.filter(p=>p.owner===n)]),['Khác (non-chaebol)',tu.filter(p=>CH.indexOf(p.owner)<0)]];
   const gReg=[['TP. Hà Nội',byProv('Hà Nội')],['TP.HCM',byProv('TP.HCM')],['Liên tỉnh',byProv('Liên tỉnh')],['Nội tỉnh',byProv('Nội tỉnh')]];
-  const gType=[['Đường bộ',byType('Đường bộ')],['Đường sắt/Metro',byType('Đường sắt/Metro')],['Sân bay',byType('Sân bay')],['Loại hình khác',byType('Loại hình khác')]];
+  const gType=[['Đường bộ',byType('Đường bộ')],['Đường sắt/Metro',byType('Đường sắt/Metro')],['Sân bay',byType('Sân bay')],['Năng lượng',byType('Năng lượng')],['Loại hình khác',byType('Loại hình khác')]];
   h+=_keyPoints(all);
   h+=_narrPortfolio(all);
   h+=`<p class="narr">Theo hình thức, ${_narrGroups('',gForm)}</p>`;

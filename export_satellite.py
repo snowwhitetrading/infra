@@ -33,6 +33,7 @@ from lib_db import mongo_uri
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "satellite_export")
 STAC = "https://earth-search.aws.element84.com/v1"
+JPEG_Q = 85                        # ảnh lưu JPEG (PNG nặng gấp 3–4 lần; thư mục ảnh phải < 1 GB cho GitHub Pages)
 CLOUD_SCL = {3, 8, 9, 10}         # shadow, cloud medium, cloud high, cirrus
 GDAL_ENV = dict(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
                 GDAL_HTTP_MULTIRANGE="YES", GDAL_HTTP_MERGE_CONSECUTIVE_RANGES="YES",
@@ -186,7 +187,7 @@ def export_legacy(a, client, rows):
     for sk, s in legacy_sites(rows).items():
         folder = os.path.join(OUT_DIR, s["folder"])
         for month in months(a.date_from, a.date_to):
-            cur = [f for f in os.listdir(folder) if f.startswith(month + "_") and f.endswith(".png")]
+            cur = [f for f in os.listdir(folder) if f.startswith(month + "_") and f.endswith((".jpg", ".png"))]
             good = [f for f in cur if Image.open(os.path.join(folder, f)).size == (s["shape"][1], s["shape"][0])]
             if good and not a.force:
                 continue                                      # đã có ảnh đúng khung của tháng này
@@ -199,7 +200,7 @@ def export_legacy(a, client, rows):
                 continue
             date = item.datetime.date().isoformat()
             status = "OK" if cloud < a.max_cloud else "CLOUDY"
-            fname = f"{month}_{date}_cloud{int(round(cloud))}pct_{status}.png"
+            fname = f"{month}_{date}_cloud{int(round(cloud))}pct_{status}.jpg"
             print(f"  {sk:24} {month}  {date}  cloud {cloud:4.1f}%  {status}  (site cũ, {s['shape'][1]}x{s['shape'][0]})", flush=True)
             if a.dry_run:
                 added += 1
@@ -211,7 +212,7 @@ def export_legacy(a, client, rows):
                 continue
             for f in cur:                                     # thay ảnh cũ của tháng (sai khung / nhiều mây)
                 os.remove(os.path.join(folder, f))
-            Image.fromarray(img).save(os.path.join(folder, fname))
+            Image.fromarray(img).save(os.path.join(folder, fname), "JPEG", quality=JPEG_Q, optimize=True)
             rows = [r for r in rows if not (r["site_key"] == sk and r["month"] == month)]
             rows.append({"project_no": s["no"], "project_name": s["name"], "site_key": sk,
                          "lat": s["lat"], "lon": s["lon"], "month": month, "capture_date": date,
@@ -284,7 +285,7 @@ def run(a):
                 continue
             date = item.datetime.date().isoformat()
             status = "OK" if cloud < a.max_cloud else "CLOUDY"
-            fname = f"{month}_{date}_cloud{int(round(cloud))}pct_{status}.png"
+            fname = f"{month}_{date}_cloud{int(round(cloud))}pct_{status}.jpg"
             rel = f"{pid}/{fname}"
             print(f"  {pid:24} {month}  {date}  cloud {cloud:4.1f}%  {status}")
             if not a.dry_run:
@@ -294,7 +295,7 @@ def run(a):
                 except Exception as e:
                     print(f"    ! render lỗi: {e}")
                     continue
-                Image.fromarray(img).save(os.path.join(OUT_DIR, rel))
+                Image.fromarray(img).save(os.path.join(OUT_DIR, rel), "JPEG", quality=JPEG_Q, optimize=True)
                 rows = [r for r in rows if not (r["site_key"] == pid and r["month"] == month)]
                 rows.append({"project_no": tid, "project_name": name, "site_key": pid,
                              "lat": p["lat"], "lon": p["lon"], "month": month,

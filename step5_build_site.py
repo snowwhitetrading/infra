@@ -150,6 +150,7 @@ CAT_META = [   # (id, tên hiển thị, meta) — thứ tự hiển thị loạ
     ("Nút giao", "Nút giao", "nút giao, ngã tư"),
     ("Cảng", "Cảng biển", "cảng biển, cảng sông"),
     ("Toà nhà", "Toà nhà", "trung tâm hội nghị, sân vận động, nhà thi đấu, công trình công cộng"),
+    ("Năng lượng", "Năng lượng", "nhà máy điện, lưới truyền tải 500 kV, kho LNG, lọc hoá dầu"),
     ("Khu đô thị", "Khu đô thị đối ứng", "khu đô thị, nghỉ dưỡng gắn với hệ sinh thái nhà đầu tư hạ tầng"),
 ]
 
@@ -163,9 +164,10 @@ def category_map(client):
     """tid -> nhóm droplist (categorize theo name+location trong registry)."""
     out = {}
     for d in client["dc_commodity"]["Infra_Projects_Registry"].find(
-            {}, {"tid": 1, "name": 1, "location": 1}):
+            {}, {"tid": 1, "name": 1, "location": 1, "group": 1}):
         if d.get("tid"):
-            out[d["tid"]] = categorize(d.get("name", ""), d.get("location", ""))
+            # dự án năng lượng: lấy theo nhóm ghi trong registry — _infra_cat chỉ biết loại hạ tầng giao thông nên xếp nhầm vào Đường bộ
+            out[d["tid"]] = "Năng lượng" if d.get("group") == "Năng lượng" else categorize(d.get("name", ""), d.get("location", ""))
     return out
 
 
@@ -196,6 +198,27 @@ def fetch_plan_zones():
                                         "pts": [to_sat(p) for p in q["poly"]]} for q in z["zones"]]}
         except Exception as e:
             print(f"  (bỏ qua {fp}: {e})")
+    return out
+
+
+def fetch_line_sat():
+    """Ảnh vệ tinh cách đều dọc tuyến (export_line_satellite.py → satellite_export/line_manifest.csv)
+    → {tid: [{km, lat, lng, sat:[{month,date,cloud,ok,file}]}]} xếp theo km từ đầu tuyến."""
+    path = os.path.join(HERE, "satellite_export", "line_manifest.csv")
+    if not os.path.exists(path):
+        return {}
+    pts = {}
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            p = pts.setdefault((r["tid"], r["key"]), {"km": float(r["km"]), "lat": float(r["lat"]), "lng": float(r["lon"]), "sat": []})
+            p["sat"].append({"month": r["month"], "date": r["capture_date"], "cloud": round(float(r["aoi_cloud_pct"])),
+                             "ok": r["status"] == "OK", "file": "satellite_export/" + r["file"]})
+    out = {}
+    for (tid, _), p in pts.items():
+        p["sat"].sort(key=lambda x: x["month"])
+        out.setdefault(tid, []).append(p)
+    for tid in out:
+        out[tid].sort(key=lambda p: p["km"])
     return out
 
 
@@ -705,7 +728,8 @@ def build_projects(c):
     # Sửa nhóm sai (audit CSV): cao tốc/đường nối/đường liên-cảng bị xếp nhầm Kênh/Cảng/Cầu/Đường sắt → Đường bộ;
     # bến xe (không phải đường) → Toà nhà.
     GROUP_OVERRIDE = {180: "Đường bộ", 113: "Đường bộ", 7: "Đường bộ", 106: "Đường bộ",
-                      8: "Đường bộ", 189: "Toà nhà"}
+                      8: "Đường bộ", 189: "Toà nhà",
+                      1320: "Toà nhà", 1321: "Toà nhà", 1325: "Toà nhà"}   # Thủ Thiêm: tháp tài chính, Lotte Eco Smart City, Empire City
     for p in projects:                    # phân 18 dự án gốc vào 8 nhóm như các dự án khác (bỏ I-IV)
         p["g"] = GROUP_OVERRIDE.get(p["id"]) or tid2cat.get(p["id"]) or categorize(p.get("name", ""), p.get("loc", ""))
         if p.get("kind") == "township":   # khu đô thị / BĐS đối ứng (không phải công trình hạ tầng) → nhóm riêng
@@ -870,6 +894,7 @@ def main():
     out = out.replace("const NEWSFLOW = []", "const NEWSFLOW = " + json.dumps(newsflow, ensure_ascii=False), 1)
     out = out.replace("const SATELLITE = {}", "const SATELLITE = " + json.dumps(satellite, ensure_ascii=False), 1)
     out = out.replace("const PLAN_ZONES = {}", "const PLAN_ZONES = " + json.dumps(fetch_plan_zones(), ensure_ascii=False), 1)
+    out = out.replace("const LINE_SAT = {}", "const LINE_SAT = " + json.dumps(fetch_line_sat(), ensure_ascii=False), 1)
     out = out.replace("const CAT_ORDER = []", "const CAT_ORDER = " + json.dumps([c[0] for c in CAT_META], ensure_ascii=False), 1)
     out = out.replace("const CAF_LINES = []", "const CAF_LINES = " + json.dumps(caf_lines, ensure_ascii=False), 1)
     out = out.replace("const CAF_POINTS = []", "const CAF_POINTS = " + json.dumps(caf_points, ensure_ascii=False), 1)
