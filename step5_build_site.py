@@ -210,7 +210,7 @@ def fetch_line_sat():
     pts = {}
     with open(path, encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            p = pts.setdefault((r["tid"], r["key"]), {"km": float(r["km"]), "lat": float(r["lat"]), "lng": float(r["lon"]), "sat": []})
+            p = pts.setdefault((r["tid"], r["key"]), {"k": r["key"], "km": float(r["km"]), "lat": float(r["lat"]), "lng": float(r["lon"]), "sat": []})
             p["sat"].append({"month": r["month"], "date": r["capture_date"], "cloud": round(float(r["aoi_cloud_pct"])),
                              "ok": r["status"] == "OK", "file": "satellite_export/" + r["file"]})
     out = {}
@@ -220,6 +220,19 @@ def fetch_line_sat():
     for tid in out:
         out[tid].sort(key=lambda p: p["km"])
     return out
+
+
+def fetch_line_assess():
+    """Nhận xét tiến độ theo từng điểm dọc tuyến, đọc từ ảnh vệ tinh (line_assess.json — Claude đọc ảnh, không phải
+    thuật toán): {tid: {asof, summary, pts: {key: [giai đoạn, ghi chú]}}}. Điểm không còn trong line_manifest thì bỏ."""
+    path = os.path.join(HERE, "line_assess.json")
+    if not os.path.exists(path):
+        return {}
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except Exception as e:
+        print(f"  (bỏ qua line_assess.json: {e})")
+        return {}
 
 
 def fetch_satellite(client):
@@ -895,6 +908,7 @@ def main():
     out = out.replace("const SATELLITE = {}", "const SATELLITE = " + json.dumps(satellite, ensure_ascii=False), 1)
     out = out.replace("const PLAN_ZONES = {}", "const PLAN_ZONES = " + json.dumps(fetch_plan_zones(), ensure_ascii=False), 1)
     out = out.replace("const LINE_SAT = {}", "const LINE_SAT = " + json.dumps(fetch_line_sat(), ensure_ascii=False), 1)
+    out = out.replace("const LINE_ASSESS = {}", "const LINE_ASSESS = " + json.dumps(fetch_line_assess(), ensure_ascii=False), 1)
     out = out.replace("const CAT_ORDER = []", "const CAT_ORDER = " + json.dumps([c[0] for c in CAT_META], ensure_ascii=False), 1)
     out = out.replace("const CAF_LINES = []", "const CAF_LINES = " + json.dumps(caf_lines, ensure_ascii=False), 1)
     out = out.replace("const CAF_POINTS = []", "const CAF_POINTS = " + json.dumps(caf_points, ensure_ascii=False), 1)

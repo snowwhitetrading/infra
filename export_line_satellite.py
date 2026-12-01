@@ -51,7 +51,11 @@ def sites(client, step, tids=None):
     for tid, v in sorted(LS.tracked_lines(client).items()):
         if tids and tid not in tids:
             continue
-        pts, _ = LS.sample(v["segs"], step)
+        total = sum(LS._len(x) for x in v["segs"])
+        # tuyến ngắn (< 4 bước) mà lấy cách 5 km thì chỉ được 1–2 ảnh → chia dày hơn để có ít nhất ~4 điểm,
+        # nhưng không dày hơn 1,5 km (khung ảnh rộng 2,5 km, dày hơn nữa chỉ là ảnh chồng nhau)
+        st = step if total >= 4 * step else max(1.5, total / 4.0)
+        pts, _ = LS.sample(v["segs"], st)
         for lat, lon, km in pts:
             out.append({"tid": tid, "key": f"{tid}_{int(round(km * 10)):05d}", "km": km, "lat": lat, "lon": lon})
     return out

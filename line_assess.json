@@ -1,0 +1,3068 @@
+{
+"10": {
+"asof": "2026-11-28",
+"summary": "14/24 điểm chưa thấy thi công, tập trung ở nửa phía Quảng Ninh – Hải Phòng (km 0–65 theo hình học, tính từ đầu Hạ Long). Dấu hiệu thi công dồn ở km 65–120 phía Bắc Ninh – Hà Nội: 5 điểm phát quang/đắp nền, 4 điểm có dải nền liền mạch (km 77,5; 102,5; 107,5; 117,5), đều mới xuất hiện so với ảnh đầu kỳ. Km 72,5 có tuyến mới kèm cầu vượt sông nhưng có thể là đường bộ khác; km 82,5–87,5 trùng công trường sân bay và khu đô thị nên khó tách riêng tuyến.",
+"pts": {
+"10_00025": [
+"Chưa thấy thi công",
+"Ven biển Hạ Long, khu lấn biển có sẵn; hành lang không đổi"
+],
+"10_00075": [
+"Chưa thấy thi công",
+"Đầm nước và cao tốc hiện hữu; không có dải mới"
+],
+"10_00125": [
+"Chưa thấy thi công",
+"Đồi rừng, dân cư; không đổi so với đầu kỳ"
+],
+"10_00175": [
+"Chưa thấy thi công",
+"Đồi trọc có từ đầu kỳ; không thấy dải tuyến"
+],
+"10_00225": [
+"Chưa thấy thi công",
+"Đô thị, khu phân lô cũ; không thấy thay đổi"
+],
+"10_00275": [
+"Chưa thấy thi công",
+"Ruộng và dân cư; không đổi"
+],
+"10_00325": [
+"Chưa thấy thi công",
+"Ruộng, làng; không có dải đất mới"
+],
+"10_00375": [
+"Chưa thấy thi công",
+"Ruộng, đường hiện hữu; không đổi"
+],
+"10_00425": [
+"Chưa thấy thi công",
+"Ven sông, nhà máy có sẵn; không thấy dải tuyến"
+],
+"10_00475": [
+"Chưa thấy thi công",
+"Bãi sông uốn khúc; không đổi"
+],
+"10_00525": [
+"Chưa thấy thi công",
+"Ruộng ven đê; không có dải mới"
+],
+"10_00575": [
+"Chưa thấy thi công",
+"Đồi và sông; không đổi so với đầu kỳ"
+],
+"10_00625": [
+"Chưa thấy thi công",
+"Chỉ có vài ô đất trống nhỏ mới, chưa thành dải"
+],
+"10_00675": [
+"Phát quang, đắp nền",
+"Dải đất mảnh mới chạy đông–tây phía bắc tâm, thêm dải góc đông nam"
+],
+"10_00725": [
+"Có mặt đường, cầu",
+"Tuyến mới nhạt màu kèm cầu vượt sông; có thể là đường bộ khác"
+],
+"10_00775": [
+"Nền đường liền mạch",
+"Dải nền rộng mới vắt ngang phía bắc ô, có bãi công trường"
+],
+"10_00825": [
+"Phát quang, đắp nền",
+"Công trường sân bay lớn, đất trống rộng; không tách riêng được tuyến"
+],
+"10_00875": [
+"Phát quang, đắp nền",
+"San nền khu đô thị/công nghiệp rộng; không rõ dải tuyến riêng"
+],
+"10_00925": [
+"Phát quang, đắp nền",
+"Dải đất trống mới đứt đoạn ở nửa bắc ô"
+],
+"10_00975": [
+"Chưa thấy thi công",
+"Khu công nghiệp có sẵn; không thấy dải tuyến"
+],
+"10_01025": [
+"Nền đường liền mạch",
+"Dải nền mới liền mạch chéo qua ô, đầu kỳ còn là ruộng"
+],
+"10_01075": [
+"Nền đường liền mạch",
+"Dải nền mới liền mạch ở nửa bắc ô, đầu kỳ là ruộng"
+],
+"10_01125": [
+"Phát quang, đắp nền",
+"Ô đất mới san trống cạnh làng ở giữa ô"
+],
+"10_01175": [
+"Nền đường liền mạch",
+"Dải nhạt màu mới chạy chéo tây nam–đông bắc qua tâm"
+]
+}
+},
+"100": {
+"asof": "2026-11-22",
+"summary": "Cả 5/5 điểm không đọc được tiến độ: tuyến kênh chạy giữa đô thị dày của TP.HCM, ảnh 10 m không phân biệt được kè bờ, đường ven kênh hay nạo vét. Lòng kênh và hai bờ nhìn chung không khác rõ so với ảnh đầu kỳ (12/2025–1/2026). Cần ảnh độ phân giải cao hơn hoặc nguồn khác để đánh giá.",
+"pts": {
+"100_00025": [
+"Không rõ (mây che)",
+"Đô thị dày, lòng kênh như đầu kỳ; ảnh 10 m không thấy kè"
+],
+"100_00075": [
+"Không rõ (mây che)",
+"Kênh giữa khu dân cư, không phân biệt được kè hay đường ven"
+],
+"100_00125": [
+"Không rõ (mây che)",
+"Kênh hẹp giữa đô thị dày, không đọc được thay đổi"
+],
+"100_00175": [
+"Không rõ (mây che)",
+"Hai bờ kênh có dải sáng từ đầu kỳ; không rõ là kè mới"
+],
+"100_00225": [
+"Không rõ (mây che)",
+"Đô thị dày, bờ kênh không đổi rõ so với đầu kỳ"
+]
+}
+},
+"104": {
+"asof": "2026-11-22",
+"summary": "Tuyến đi theo đường nhựa hiện hữu xuyên rừng ngập mặn; ở độ phân giải 10 m chỉ 2/7 điểm thấy dấu hiệu thi công mới: nút giao đất trần ở km 2,5 và một vệt mở rộng ngắn ở km 32,5. Năm điểm còn lại (km 7–28) mặt đường và cầu cũ không khác ảnh đầu kỳ (01/2026). Việc mở rộng trong hành lang đường cũ nếu có thì ảnh này không tách được.",
+"pts": {
+"104_00025": [
+"Phát quang, đắp nền",
+"Dải đất trần mới của nút giao cắt ngang phía bắc, đầu kỳ chưa có"
+],
+"104_00075": [
+"Chưa thấy thi công",
+"Đường hiện hữu, không thấy đào đắp mới hai bên"
+],
+"104_00125": [
+"Chưa thấy thi công",
+"Đường cũ qua rừng ngập mặn, không đổi"
+],
+"104_00175": [
+"Chưa thấy thi công",
+"Đường cũ thẳng qua rừng, không thấy mở rộng"
+],
+"104_00225": [
+"Chưa thấy thi công",
+"Đường và cầu cũ qua sông, không đổi"
+],
+"104_00275": [
+"Chưa thấy thi công",
+"Đường cũ, không thấy đào đắp mới; đầu kỳ có mây"
+],
+"104_00325": [
+"Phát quang, đắp nền",
+"Vệt sáng mới ngắn song song đường cũ ở phía bắc, chưa chắc chắn"
+]
+}
+},
+"108": {
+"asof": "2026-11-28",
+"summary": "Điểm duy nhất nằm trong đô thị dày: thấy bãi đất trống mới ở phía đông bắc tâm và dọc trục đường, chưa có ở ảnh đầu kỳ, cho thấy đang có công trường. Ảnh 10 m không phân biệt được trụ hay mặt cầu vượt nên chưa thể nói kết cấu đã hình thành.",
+"pts": {
+"108_00006": [
+"Phát quang, đắp nền",
+"Bãi đất trống mới phía đông bắc tâm; đô thị dày, không rõ kết cấu cầu"
+]
+}
+},
+"112": {
+"asof": "2026-11-28",
+"summary": "Cả 4 điểm đều nằm trong đô thị dày nên ảnh 10 m không đọc được giai đoạn thi công: đoạn trên cao lẫn vào đường sẵn có, đoạn ngầm (km 7,4–10,3) không lộ gì trên mặt đất. Không có thay đổi nào gắn chắc với metro so với đầu kỳ.",
+"pts": {
+"112_00015": [
+"Không rõ (mây che)",
+"đô thị dày; không tách được cầu cạn khỏi đường sẵn có"
+],
+"112_00044": [
+"Không rõ (mây che)",
+"đô thị dày, ảnh 10 m không phân biệt được"
+],
+"112_00074": [
+"Không rõ (mây che)",
+"đoạn ngầm qua đô thị dày; bề mặt không thấy hố ga rõ"
+],
+"112_00103": [
+"Không rõ (mây che)",
+"đoạn ngầm; dải sáng dọc phố tây nam không chắc thuộc metro"
+]
+}
+},
+"113": {
+"asof": "2026-11-28",
+"summary": "Chỉ 1/4 điểm thấy dấu hiệu thi công: một dải đất mới sát Quốc lộ 1A ở km 6,2. Ba điểm còn lại (km 1,2, km 3,7, km 8,7) quốc lộ hiện hữu và dân cư hai bên chưa đổi so với ảnh đầu kỳ 12/2025. Vì là tuyến mở rộng trên đường cũ, ảnh 10 m chỉ bắt được chỗ có san gạt rộng.",
+"pts": {
+"113_00012": [
+"Chưa thấy thi công",
+"Quốc lộ hiện hữu không đổi; vệt đất đầu kỳ phía tây đã mất"
+],
+"113_00037": [
+"Chưa thấy thi công",
+"Nút giao có sẵn; chỉ thêm công trình ở khu đất phía bắc"
+],
+"113_00062": [
+"Phát quang, đắp nền",
+"Dải đất mới hẹp chạy bắc–nam sát quốc lộ, gần tâm ô"
+],
+"113_00087": [
+"Chưa thấy thi công",
+"Quốc lộ và dân cư hai bên không đổi so với đầu kỳ"
+]
+}
+},
+"115": {
+"asof": "2026-11-28",
+"summary": "2/4 điểm thấy thi công: km 7,4 có dải nền đất liền mạch xuyên khu dân cư, kéo dài thêm về phía bắc so với đầu kỳ; km 12,3 xuất hiện một vệt đất trần mới dài vài trăm mét. Hai điểm còn lại (km 2,5 và 17,2) là đô thị dày với đường hiện hữu, ảnh 10 m không phân biệt được việc mở rộng.",
+"pts": {
+"115_00025": [
+"Không rõ (mây che)",
+"Đô thị dày, đường hiện hữu, không phân biệt được mở rộng"
+],
+"115_00074": [
+"Nền đường liền mạch",
+"Dải nền đất liền mạch xuyên khu dân cư, dài hơn đầu kỳ"
+],
+"115_00123": [
+"Phát quang, đắp nền",
+"Vệt đất trần mới giữa khu dân cư phía đông tâm ô"
+],
+"115_00172": [
+"Không rõ (mây che)",
+"Khu đô thị mới, đường hiện hữu, không tách được việc mới"
+]
+}
+},
+"116": {
+"asof": "2026-11-28",
+"summary": "Chỉ 1 trên 5 điểm (km 7,5) đọc được: một dải đất trần liền mạch xuyên khu dân cư, đã có từ đầu kỳ và nay rõ, liền hơn. Bốn điểm còn lại nằm trong đô thị dày của Hà Nội, ảnh 10 m không phân biệt được việc thi công, nên đánh giá cho tuyến này rất hạn chế.",
+"pts": {
+"116_00025": [
+"Không rõ (mây che)",
+"Đô thị dày ven hồ, ảnh 10 m không phân biệt được"
+],
+"116_00075": [
+"Nền đường liền mạch",
+"Dải đất trần liền mạch xuyên khu dân cư, rõ hơn đầu kỳ"
+],
+"116_00125": [
+"Không rõ (mây che)",
+"Đô thị dày, không thấy dải thi công ở độ phân giải 10 m"
+],
+"116_00175": [
+"Không rõ (mây che)",
+"Đô thị dày ven sông, chỉ thấy đường và cầu hiện hữu"
+],
+"116_00225": [
+"Không rõ (mây che)",
+"Đô thị và đường đê hiện hữu, không phân biệt được phần mới"
+]
+}
+},
+"1196": {
+"asof": "2026-11-28",
+"summary": "Chỉ 1/9 điểm (km 12,5) thấy bãi đất phát quang mới gần hành lang, chưa điểm nào thấy cầu cạn hay depot. Bốn điểm nội đô (km 17,5–32,5) là đô thị dày, ảnh 10 m không phân biệt được công trình metro; bốn điểm còn lại (km 2,5–7,5 và km 37,5–42,5) chưa thấy thay đổi dọc hành lang. Phần lớn tuyến vì vậy không đọc được từ ảnh này.",
+"pts": {
+"1196_00025": [
+"Chưa thấy thi công",
+"Khu sân bay Nội Bài, không thấy công trường mới quanh hành lang"
+],
+"1196_00075": [
+"Chưa thấy thi công",
+"Ruộng và làng, không có dải phát quang; giống ảnh đầu kỳ"
+],
+"1196_00125": [
+"Phát quang, đắp nền",
+"Bãi đất trống lớn mới cạnh đường sắt; có thể thuộc dự án khác"
+],
+"1196_00175": [
+"Không rõ (mây che)",
+"Đô thị dày ven sông Đuống, ảnh 10 m không phân biệt được"
+],
+"1196_00225": [
+"Không rõ (mây che)",
+"Phố cổ, cầu Long Biên; đô thị dày, không phân biệt được"
+],
+"1196_00275": [
+"Không rõ (mây che)",
+"Trung tâm Hà Nội, đô thị dày, ảnh 10 m không phân biệt được"
+],
+"1196_00325": [
+"Không rõ (mây che)",
+"Đô thị dày quanh Linh Đàm, không thấy trụ cầu cạn rõ ràng"
+],
+"1196_00375": [
+"Chưa thấy thi công",
+"Ruộng và làng quanh đường sắt hiện hữu, không thấy đất đắp mới"
+],
+"1196_00425": [
+"Chưa thấy thi công",
+"Hành lang đường sắt chưa đổi; chỉ đường ngang phía bắc đã được trải mặt"
+]
+}
+},
+"1197": {
+"asof": "2026-11-28",
+"summary": "Chỉ 2/13 điểm thấy công trường (km 57,5 và 62,5 ở đầu phía đông): đất trống rộng, đường công vụ mới so với ảnh đầu kỳ, nhưng lẫn với các dự án khác nên không khẳng định là của metro. 8 điểm ngoại thành chưa thấy dấu hiệu thi công; 3 điểm nội đô (km 12,5–22,5) đô thị dày, ảnh 10 m không phân biệt được, đoạn ngầm (nếu có) không lộ trên mặt đất. Chưa thấy cầu cạn, trụ hay depot ở bất kỳ điểm nào.",
+"pts": {
+"1197_00025": [
+"Chưa thấy thi công",
+"Ruộng và làng; không thấy dải tuyến, ảnh đầu kỳ bị mù"
+],
+"1197_00075": [
+"Chưa thấy thi công",
+"Làng và ruộng; không đổi so với đầu kỳ"
+],
+"1197_00125": [
+"Không rõ (mây che)",
+"Đô thị dày, ảnh 10 m không phân biệt được công trường metro"
+],
+"1197_00175": [
+"Không rõ (mây che)",
+"Nội đô dày đặc, không thấy hố ga hay trụ cầu cạn"
+],
+"1197_00225": [
+"Không rõ (mây che)",
+"Nội đô dày đặc, ảnh 10 m không phân biệt được"
+],
+"1197_00275": [
+"Chưa thấy thi công",
+"Bãi sông Hồng và làng; không thấy trụ cầu hay dải đất mới"
+],
+"1197_00325": [
+"Chưa thấy thi công",
+"Khu công nghiệp, dân cư có sẵn; không thấy thay đổi"
+],
+"1197_00375": [
+"Chưa thấy thi công",
+"Ruộng, làng ven đường; không đổi so với đầu kỳ"
+],
+"1197_00425": [
+"Chưa thấy thi công",
+"Ruộng; không có dải đất mới"
+],
+"1197_00475": [
+"Chưa thấy thi công",
+"Đường nhạt màu có từ đầu kỳ; không thấy công trình mới rõ"
+],
+"1197_00525": [
+"Chưa thấy thi công",
+"Ruộng và làng; không đổi"
+],
+"1197_00575": [
+"Phát quang, đắp nền",
+"Công trường rộng mới, nhiều dải đất trống; lẫn dự án khác"
+],
+"1197_00625": [
+"Phát quang, đắp nền",
+"Dải đất trống rộng phía bắc và ô phân lô mới; lẫn dự án khác"
+]
+}
+},
+"1198": {
+"asof": "2026-11-28",
+"summary": "Không điểm nào trong 7 điểm cho thấy công trình metro rõ ràng: 2 điểm đầu (km 2,5–7,5) qua sông và bãi sông chưa thấy thi công, 5 điểm còn lại (km 12,5–32,5) là đô thị dày nên ảnh 10 m không phân biệt được. Có bãi đất trần mới ở km 17,5 và km 27,5 nhưng không chắc thuộc dự án.",
+"pts": {
+"1198_00025": [
+"Chưa thấy thi công",
+"sông và khu dân cư; không có dải thi công mới"
+],
+"1198_00075": [
+"Chưa thấy thi công",
+"cầu, đường sẵn có qua bãi sông; ruộng không đổi"
+],
+"1198_00125": [
+"Không rõ (mây che)",
+"đô thị dày, ảnh 10 m không phân biệt được"
+],
+"1198_00175": [
+"Không rõ (mây che)",
+"bãi đất trần và dải đường sáng hơn đầu kỳ; không chắc thuộc metro"
+],
+"1198_00225": [
+"Không rõ (mây che)",
+"đô thị dày, không thấy thay đổi rõ"
+],
+"1198_00275": [
+"Không rõ (mây che)",
+"bãi đất trần mới lệch đông bắc 600 m; không chắc thuộc metro"
+],
+"1198_00325": [
+"Không rõ (mây che)",
+"công trường khu đô thị phía tây; không tách được hạng mục metro"
+]
+}
+},
+"1199": {
+"asof": "2026-11-28",
+"summary": "Chỉ 1/5 điểm (km 17,5) thấy dải đất phát quang mới gần hành lang, và có thể thuộc một tuyến đường khác; chưa điểm nào thấy cầu cạn hay depot. Ba điểm km 2,5–12,5 là đô thị dày quanh Hồ Tây – phố cổ nên ảnh 10 m không phân biệt được, km 22,5 chưa thấy thi công. Phần lớn tuyến không đọc được từ ảnh này.",
+"pts": {
+"1199_00025": [
+"Không rõ (mây che)",
+"Đô thị và khu đô thị mới đang xây; không phân biệt được metro"
+],
+"1199_00075": [
+"Không rõ (mây che)",
+"Ven Hồ Tây, đô thị dày; bãi đất phía bắc có thể của cầu"
+],
+"1199_00125": [
+"Không rõ (mây che)",
+"Phố cổ ven sông Hồng, đô thị dày; trụ cầu mới không phải metro"
+],
+"1199_00175": [
+"Phát quang, đắp nền",
+"Dải đất nhạt mới chạy đông–tây gần tâm, đầu kỳ chưa có"
+],
+"1199_00225": [
+"Chưa thấy thi công",
+"Ruộng, làng cạnh cao tốc; không đổi so với ảnh đầu kỳ"
+]
+}
+},
+"122": {
+"asof": "2026-11-22",
+"summary": "Điểm duy nhất (1/1) đã có cầu: nhịp cầu sáng màu bắc liền qua sông, trong khi ảnh đầu kỳ mới chỉ thấy trụ và các đoạn dở dang. Đường dẫn hai đầu cầu vẫn là dải nền đất.",
+"pts": {
+"122_00008": [
+"Có mặt đường, cầu",
+"Nhịp cầu trắng nối liền hai bờ, đầu kỳ chưa liền; đường dẫn còn đất"
+]
+}
+},
+"124": {
+"asof": "2026-11-25",
+"summary": "0/3 điểm thấy thi công: hai bờ sông và cù lao giữa sông không có dải phát quang, trên mặt sông chưa thấy trụ cầu. Không có thay đổi so với ảnh đầu kỳ; trụ nhỏ dưới 10 m có thể chưa hiện trên ảnh.",
+"pts": {
+"124_00008": [
+"Chưa thấy thi công",
+"Bờ bắc vườn cây, mặt sông trống; không đổi"
+],
+"124_00022": [
+"Chưa thấy thi công",
+"Cù lao ao nuôi và vườn không đổi, không thấy trụ cầu"
+],
+"124_00038": [
+"Chưa thấy thi công",
+"Bờ nam thị tứ không đổi, chỉ có đường hiện hữu"
+]
+}
+},
+"127": {
+"asof": "2026-11-28",
+"summary": "8/9 điểm thấy mặt đường xám liền mạch đã có từ ảnh đầu kỳ, 1 điểm (km 22,5) thấy dải đất nâu dọc tuyến như đang đào đắp mở rộng. Tuyến là đường đã có mặt, nên ở 10 m không phân biệt được việc mở rộng thêm làn ở phần lớn các ô. Ảnh đầu kỳ mờ sương nên so sánh thay đổi bị hạn chế.",
+"pts": {
+"127_00025": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"127_00075": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"127_00125": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"127_00175": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"127_00225": [
+"Phát quang, đắp nền",
+"Dải đất nâu dọc đường hiện hữu, có vẻ đang mở rộng"
+],
+"127_00275": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"127_00325": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"127_00375": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"127_00425": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+]
+}
+},
+"131": {
+"asof": "2026-11-28",
+"summary": "Chỉ 2/7 điểm đầu tuyến (km 2,5 và 7,5) thấy thi công: dải đất trống đứt đoạn men thung lũng và bãi công trường, ở km 7,5 là mới so với ảnh đầu kỳ. 5 điểm còn lại (km 12,5–32,5) vẫn là rừng núi, thung lũng và đường cũ, chưa thấy dải phát quang nào. Chưa điểm nào có nền liền mạch hay mặt đường.",
+"pts": {
+"131_00025": [
+"Phát quang, đắp nền",
+"Dải đất trống và bãi công trường; có từ đầu kỳ, nay rộng hơn"
+],
+"131_00075": [
+"Phát quang, đắp nền",
+"Dải đất trống mới đứt đoạn chạy bắc–nam phía đông tâm"
+],
+"131_00125": [
+"Chưa thấy thi công",
+"Thung lũng, làng và đường cũ; không đổi"
+],
+"131_00175": [
+"Chưa thấy thi công",
+"Rừng núi, đường cũ quanh co; không có dải mới"
+],
+"131_00225": [
+"Chưa thấy thi công",
+"Đường cũ và mỏ đá có sẵn; không đổi so với đầu kỳ"
+],
+"131_00275": [
+"Chưa thấy thi công",
+"Rừng và sông; không thấy phát quang"
+],
+"131_00325": [
+"Chưa thấy thi công",
+"Thung lũng ruộng, làng; không có dải đất mới"
+]
+}
+},
+"133": {
+"asof": "2026-11-25",
+"summary": "Chỉ 2 trên 14 điểm (km 12,5 và km 17,5) có dấu hiệu phát quang mới: một mảng đất trần hình nêm và một vệt đất chéo, đầu kỳ chưa có. 12 điểm còn lại vẫn là ruộng, rừng trồng và làng xóm nguyên trạng, không thấy dải tuyến nào. Chưa điểm nào có nền đường liền mạch hay mặt đường.",
+"pts": {
+"133_00025": [
+"Chưa thấy thi công",
+"Ruộng và dân cư nguyên trạng, không có dải phát quang"
+],
+"133_00075": [
+"Chưa thấy thi công",
+"Ruộng, vườn không đổi so với đầu kỳ"
+],
+"133_00125": [
+"Phát quang, đắp nền",
+"Mảng đất trần hình nêm mới xuất hiện phía tây tâm ô"
+],
+"133_00175": [
+"Phát quang, đắp nền",
+"Vệt đất chéo mới ở góc tây nam, đầu kỳ chưa có"
+],
+"133_00225": [
+"Chưa thấy thi công",
+"Vườn cây và dân cư, không thấy dải tuyến"
+],
+"133_00275": [
+"Chưa thấy thi công",
+"Chỉ có kênh và đường hiện hữu, không đổi"
+],
+"133_00325": [
+"Chưa thấy thi công",
+"Ruộng vườn nguyên trạng, không có vệt thi công"
+],
+"133_00375": [
+"Chưa thấy thi công",
+"Chỉ một mảng đất nhỏ mới gần tâm ô, chưa thành dải"
+],
+"133_00425": [
+"Chưa thấy thi công",
+"Ruộng và dân cư không đổi so với đầu kỳ"
+],
+"133_00475": [
+"Chưa thấy thi công",
+"Nương rẫy và rừng trồng, thay đổi chỉ do mùa vụ"
+],
+"133_00525": [
+"Chưa thấy thi công",
+"Rẫy và rừng trồng, không thấy dải phát quang"
+],
+"133_00575": [
+"Chưa thấy thi công",
+"Rừng trồng, rẫy và khu dân cư nguyên trạng"
+],
+"133_00625": [
+"Chưa thấy thi công",
+"Rừng và rẫy, không có vệt thi công"
+],
+"133_00675": [
+"Chưa thấy thi công",
+"Rẫy, rừng trồng không đổi so với đầu kỳ"
+]
+}
+},
+"135": {
+"asof": "2026-11-17",
+"summary": "0/1 điểm đọc được: mây nhỏ và bóng mây nằm ngay vị trí cầu trong ảnh mới nhất nên không xác định được trạng thái kết cấu. Thấy thêm mảng đất nhạt ở đầu cầu bờ nam và trên bãi giữa sông so với ảnh đầu kỳ 12/2025, có thể là mặt bằng thi công. Cầu nằm giữa đô thị nên cần ảnh quang mây hoặc phân giải cao hơn.",
+"pts": {
+"135_00003": [
+"Không rõ (mây che)",
+"Mây, bóng mây che vị trí cầu; đất nhạt mới ở đầu cầu nam"
+]
+}
+},
+"137": {
+"asof": "2026-11-28",
+"summary": "Trong 15 điểm, 9 điểm thấy đường ven biển đã có mặt đường liền mạch từ ảnh đầu kỳ và gần như không đổi (km 12–18, 27–53, 62); chỉ km 2,5 có vệt đất trần mới. Không thấy đoạn nền đất mới nào đang mở trong 12 tháng qua. Các điểm ở đô thị (km 22, 67, 72) và mũi núi km 57 không phân biệt được ở ảnh 10 m.",
+"pts": {
+"137_00025": [
+"Phát quang, đắp nền",
+"Mảng đất trần dọc đường qua tâm, thêm vệt đất mới phía tây"
+],
+"137_00075": [
+"Chưa thấy thi công",
+"Ruộng và đầm nuôi nguyên trạng, không thấy dải đường mới"
+],
+"137_00125": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"137_00175": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"137_00225": [
+"Không rõ (mây che)",
+"Khu dân cư ven biển dày, mây che phía đông"
+],
+"137_00275": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"137_00325": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"137_00375": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"137_00425": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"137_00475": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"137_00525": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"137_00575": [
+"Không rõ (mây che)",
+"Mũi núi rừng, không tách được tuyến với đường ven biển cũ"
+],
+"137_00625": [
+"Không rõ (mây che)",
+"Đường có sẵn từ đầu kỳ, ảnh không cho thấy thay đổi"
+],
+"137_00675": [
+"Không rõ (mây che)",
+"Đô thị dày, ảnh 10 m không phân biệt được"
+],
+"137_00725": [
+"Không rõ (mây che)",
+"Đô thị dày cạnh sân bay, ảnh 10 m không phân biệt được"
+]
+}
+},
+"138": {
+"asof": "2026-11-22",
+"summary": "Khoảng 31/41 điểm thấy dấu hiệu thi công, chưa điểm nào có mặt đường: 9 điểm đã có dải nền đất liền mạch, 22 điểm mới phát quang hoặc đắp nền từng đoạn. Tiến xa nhất là km 7–38 (nền đất đỏ liên tục, có hình nút giao ở km 37,5) và các đoạn km 137, km 147–153, km 177; chưa động ở km 52–68, vùng rừng núi km 82–93, km 117, km 157 và hai điểm cuối km 197–203 chỉ thấy đường cao tốc hiện hữu. So với ảnh đầu kỳ (12/2025–1/2026) gần như toàn bộ các dải đất này là mới xuất hiện.",
+"pts": {
+"138_00025": [
+"Phát quang, đắp nền",
+"Vệt đất mới chạy bắc–nam qua tâm, còn đứt đoạn; đầu kỳ chưa có"
+],
+"138_00075": [
+"Nền đường liền mạch",
+"Dải đất đỏ liền mạch chéo qua tâm, có nhánh giao cắt; mới hoàn toàn"
+],
+"138_00125": [
+"Nền đường liền mạch",
+"Dải nền nâu liền mạch chéo qua ô, thêm dải đất đỏ phía tây; mới"
+],
+"138_00175": [
+"Phát quang, đắp nền",
+"Vệt đất mờ chéo qua khu dân cư, chưa liền; đầu kỳ chưa có"
+],
+"138_00225": [
+"Nền đường liền mạch",
+"Dải nền nhạt liền mạch, vươn tới hai bờ sông; đầu kỳ chưa có"
+],
+"138_00275": [
+"Phát quang, đắp nền",
+"Dải đất mới ở phía bắc ô, phía nam còn rừng trồng nguyên"
+],
+"138_00325": [
+"Nền đường liền mạch",
+"Dải nền nhạt liền mạch chéo qua ô; đầu kỳ là vườn rừng"
+],
+"138_00375": [
+"Nền đường liền mạch",
+"Dải nền liền mạch, có hình nhánh nút giao; mới so với đầu kỳ"
+],
+"138_00425": [
+"Phát quang, đắp nền",
+"Dải nhạt dọc tuyến phía tây bắc rộng hơn đầu kỳ, chưa rõ ràng"
+],
+"138_00475": [
+"Phát quang, đắp nền",
+"Dải đất nhạt mới chéo qua tâm, còn đứt đoạn giữa ruộng"
+],
+"138_00525": [
+"Chưa thấy thi công",
+"Ruộng đồng và xóm nhỏ, không thấy dải phát quang"
+],
+"138_00575": [
+"Chưa thấy thi công",
+"Vườn cây và dân cư, không đổi so với đầu kỳ"
+],
+"138_00625": [
+"Chưa thấy thi công",
+"Đồi vườn, không thấy dải đất mới"
+],
+"138_00675": [
+"Chưa thấy thi công",
+"Tâm ô chưa đổi; chỉ một vệt đất nhỏ mới ở rìa nam"
+],
+"138_00725": [
+"Phát quang, đắp nền",
+"Dải đất nhạt mới từ góc đông bắc vào tới tâm ô"
+],
+"138_00775": [
+"Phát quang, đắp nền",
+"Vài mảng đất trống mới ở phía đông và tây nam, chưa nối"
+],
+"138_00825": [
+"Chưa thấy thi công",
+"Rừng kín, không đổi so với đầu kỳ"
+],
+"138_00875": [
+"Phát quang, đắp nền",
+"Vệt đất nâu mới xuyên rừng từ đông bắc tới gần tâm"
+],
+"138_00925": [
+"Chưa thấy thi công",
+"Rừng kín; chỉ một vệt đất ngắn mới ở rìa tây nam"
+],
+"138_00975": [
+"Phát quang, đắp nền",
+"Dải đất đỏ mới chạy bắc–nam qua tâm, dài khoảng nửa ô"
+],
+"138_01025": [
+"Phát quang, đắp nền",
+"Dải đất nâu mới ở nửa tây ô, cạnh hồ; chưa liền"
+],
+"138_01075": [
+"Phát quang, đắp nền",
+"Các mảng đất đỏ và đường công vụ mới ở nửa nam ô"
+],
+"138_01125": [
+"Phát quang, đắp nền",
+"Mảng đất đỏ mới ở góc tây nam; tâm ô chưa đổi"
+],
+"138_01175": [
+"Chưa thấy thi công",
+"Vườn cây và dân cư rải rác, không đổi"
+],
+"138_01225": [
+"Phát quang, đắp nền",
+"Vệt đất đỏ mới chéo ở nửa bắc ô, chưa liền mạch"
+],
+"138_01275": [
+"Phát quang, đắp nền",
+"Hai đoạn dải đất nhạt mới thẳng hàng qua ô, còn hở giữa"
+],
+"138_01325": [
+"Phát quang, đắp nền",
+"Một đoạn đất đỏ mới ở rìa đông ô; phần còn lại chưa đổi"
+],
+"138_01375": [
+"Nền đường liền mạch",
+"Dải đất đỏ liền mạch ở góc đông nam, lệch tâm; mới hoàn toàn"
+],
+"138_01425": [
+"Phát quang, đắp nền",
+"Vệt đất đỏ mới qua tâm và vài mảng san gạt; có mây nhỏ"
+],
+"138_01475": [
+"Nền đường liền mạch",
+"Dải đất đỏ rộng liền mạch từ bắc xuống rìa thị trấn; mới"
+],
+"138_01525": [
+"Nền đường liền mạch",
+"Dải đất đỏ liền mạch cắt ngang ô; đầu kỳ chưa có"
+],
+"138_01575": [
+"Chưa thấy thi công",
+"Vườn cây và dân cư, không thấy dải đất mới"
+],
+"138_01625": [
+"Phát quang, đắp nền",
+"Một mảng đất đỏ nhỏ mới phía bắc tâm ô"
+],
+"138_01675": [
+"Phát quang, đắp nền",
+"Dải đất nhạt mới từ rìa tây tới tâm, có bãi công trường"
+],
+"138_01725": [
+"Phát quang, đắp nền",
+"Dải đất đỏ mới ở phía bắc ô, lệch tâm, còn một chỗ hở"
+],
+"138_01775": [
+"Nền đường liền mạch",
+"Dải đất đỏ mới liền mạch chéo từ tây nam sang đông"
+],
+"138_01825": [
+"Phát quang, đắp nền",
+"Vệt đất mới hẹp ở phía bắc tâm ô; còn lại chưa đổi"
+],
+"138_01875": [
+"Phát quang, đắp nền",
+"Dải đất nâu mới từ góc đông bắc cong về tâm, có bãi san gạt"
+],
+"138_01925": [
+"Phát quang, đắp nền",
+"Vệt đất mới ở rìa tây và một cung đất phía đông bắc"
+],
+"138_01975": [
+"Chưa thấy thi công",
+"Chỉ thấy đường cao tốc hiện hữu, không có dải đất mới"
+],
+"138_02025": [
+"Chưa thấy thi công",
+"Đường cao tốc hiện hữu, không đổi so với đầu kỳ"
+]
+}
+},
+"139": {
+"asof": "2026-11-28",
+"summary": "8/12 điểm thấy thi công, trong đó 6 điểm đã có dải nền đất liền mạch (km 2,5; 7,5; 27,5; 42,5–52,5), chưa điểm nào thấy mặt đường hoàn chỉnh. Đoạn km 42,5–52,5 tiến xa nhất với dải nền rộng mới hẳn so với ảnh đầu kỳ; km 17,5, 32,5–37,5 và 57,5 chưa động. Tuyến bám đê hiện hữu nên một số điểm chỉ nhận ra qua dải đất sáng màu hơn.",
+"pts": {
+"139_00025": [
+"Nền đường liền mạch",
+"Dải nền đất nhạt liền mạch dọc đê qua tile, đầu kỳ chưa có"
+],
+"139_00075": [
+"Nền đường liền mạch",
+"Dải nền đất mới dọc đê phía đông bắc tile, liền mạch"
+],
+"139_00125": [
+"Phát quang, đắp nền",
+"Tuyến đê sáng màu hơn đầu kỳ, có mảng đất trống; chưa rõ nền"
+],
+"139_00175": [
+"Chưa thấy thi công",
+"Làng và ruộng ven sông, không đổi so với ảnh đầu kỳ"
+],
+"139_00225": [
+"Phát quang, đắp nền",
+"Dải đất mới chỉ ở góc đông bắc, quanh tâm chưa đổi"
+],
+"139_00275": [
+"Nền đường liền mạch",
+"Dải nền đất liền mạch dọc đê bắc–nam, mới so với đầu kỳ"
+],
+"139_00325": [
+"Chưa thấy thi công",
+"Bờ sông, nhà xưởng có sẵn; không thấy dải đất mới"
+],
+"139_00375": [
+"Chưa thấy thi công",
+"Làng ven sông, vài bãi đất có từ đầu kỳ; không đổi"
+],
+"139_00425": [
+"Nền đường liền mạch",
+"Dải nền đất kéo dài liền mạch, đầu kỳ mới có một đoạn ngắn"
+],
+"139_00475": [
+"Nền đường liền mạch",
+"Dải nền đất cam rộng, liền mạch qua tile; đầu kỳ chưa có"
+],
+"139_00525": [
+"Nền đường liền mạch",
+"Dải nền đất liền mạch phía đông khu đô thị đang san lấp"
+],
+"139_00575": [
+"Chưa thấy thi công",
+"Đô thị và đê phủ cỏ, không thấy đất đắp mới"
+]
+}
+},
+"140": {
+"asof": "2026-11-25",
+"summary": "Đây là tuyến cao tốc hiện hữu đang mở rộng nên ảnh 10 m chỉ cho tín hiệu yếu: 12/19 điểm thấy dải đất sáng màu dọc hai bên đường, rộng hơn đầu kỳ (rõ nhất km 22,5; km 32,5 và km 42,5–52,5), 7 điểm không phân biệt được. Chưa điểm nào thấy rõ mặt đường mới hay cầu mới. Nhận định dựa trên chênh lệch độ rộng/tông màu dải đường nên độ tin cậy thấp.",
+"pts": {
+"140_00025": [
+"Không rõ (mây che)",
+"Nút giao hiện hữu trong đô thị, không thấy khác biệt"
+],
+"140_00075": [
+"Không rõ (mây che)",
+"Đất san nền hai bên thuộc khu đô thị, không tách được"
+],
+"140_00125": [
+"Phát quang, đắp nền",
+"Dải đường sáng và rộng hơn đầu kỳ"
+],
+"140_00175": [
+"Phát quang, đắp nền",
+"Dải đất sáng dọc đường, rộng hơn đầu kỳ"
+],
+"140_00225": [
+"Phát quang, đắp nền",
+"Dải đất nâu hai bên đường rõ, rộng hơn đầu kỳ"
+],
+"140_00275": [
+"Không rõ (mây che)",
+"Đường và nút giao hiện hữu, khác biệt không rõ"
+],
+"140_00325": [
+"Phát quang, đắp nền",
+"Dải đường sáng màu, rộng hơn hẳn đầu kỳ"
+],
+"140_00375": [
+"Không rõ (mây che)",
+"Đường cạnh khu công nghiệp, mây mỏng, khác biệt nhỏ"
+],
+"140_00425": [
+"Phát quang, đắp nền",
+"Dải đất sáng dọc tuyến, rộng hơn đầu kỳ"
+],
+"140_00475": [
+"Phát quang, đắp nền",
+"Dải đất nâu sáng dọc đường, đầu kỳ chỉ là vệt sẫm"
+],
+"140_00525": [
+"Phát quang, đắp nền",
+"Dải đất sáng dọc đường, rộng hơn đầu kỳ"
+],
+"140_00575": [
+"Không rõ (mây che)",
+"Đường và nút giao hiện hữu, thay đổi quá nhỏ"
+],
+"140_00625": [
+"Không rõ (mây che)",
+"Dải đường mảnh, chỉ hơi sáng hơn đầu kỳ"
+],
+"140_00675": [
+"Phát quang, đắp nền",
+"Dải đường nâu sáng, rộng hơn đầu kỳ"
+],
+"140_00725": [
+"Phát quang, đắp nền",
+"Dải đường sáng hơn, hơi rộng hơn đầu kỳ"
+],
+"140_00775": [
+"Phát quang, đắp nền",
+"Dải đường nâu sáng, đầu kỳ là vệt sẫm mảnh"
+],
+"140_00825": [
+"Phát quang, đắp nền",
+"Dải đường sáng màu hơn, rộng hơn đầu kỳ"
+],
+"140_00875": [
+"Phát quang, đắp nền",
+"Dải đường sáng hơn đầu kỳ, mức thay đổi nhẹ"
+],
+"140_00925": [
+"Không rõ (mây che)",
+"Mây mỏng che tâm ô, khu dân cư ven kênh"
+]
+}
+},
+"141": {
+"asof": "2026-11-05",
+"summary": "2/4 điểm thấy dấu hiệu thi công: km 5,4 có dải đất mảnh mới chạy chéo qua tâm, km 9,0 mới có một đoạn ngắn ở góc tây bắc; cả hai chưa có ở ảnh đầu kỳ. Km 1,8 và 12,6 chưa thấy thay đổi ngoài đường và nút giao hiện hữu. Chưa điểm nào có nền rộng liền mạch hay mặt đường.",
+"pts": {
+"141_00018": [
+"Chưa thấy thi công",
+"Ruộng và dân cư ven đường cũ; không có dải đất mới"
+],
+"141_00054": [
+"Phát quang, đắp nền",
+"Dải đất mảnh mới chạy chéo qua tâm, chưa kín hết ô"
+],
+"141_00090": [
+"Phát quang, đắp nền",
+"Đoạn dải đất mới ngắn ở góc tây bắc; phần còn lại chưa đổi"
+],
+"141_00126": [
+"Chưa thấy thi công",
+"Đường và nút giao cao tốc có sẵn; không thấy dải mới rõ"
+]
+}
+},
+"144": {
+"asof": "2026-11-05",
+"summary": "0/2 điểm đọc được: sông Bảo Định chảy giữa khu đô thị dày, ảnh 10 m không phân biệt được việc làm đường hai bên bờ với nhà cửa, đường phố hiện hữu. Không thấy dải đất trần rõ rệt dọc bờ sông ở cả ảnh đầu kỳ lẫn cuối kỳ.",
+"pts": {
+"144_00008": [
+"Không rõ (mây che)",
+"Đô thị dày ven sông, mây che một phần, không phân biệt được"
+],
+"144_00022": [
+"Không rõ (mây che)",
+"Đô thị dày hai bờ sông, ảnh 10 m không phân biệt được"
+]
+}
+},
+"147": {
+"asof": "2026-11-25",
+"summary": "5/6 điểm thấy dải nền đường liền mạch sáng màu (cát đắp) chạy tây bắc – đông nam, đã có từ ảnh đầu kỳ và nay gọn, sáng hơn; chưa điểm nào khẳng định được mặt đường. Rõ nhất là km 2–8 và km 22,5; ở km 17,5 và 27,5 dải nền nằm lệch về góc đông bắc ô, còn km 12,5 không thấy dải thi công nào trong ô (có thể do hình tuyến lệch).",
+"pts": {
+"147_00025": [
+"Nền đường liền mạch",
+"Dải nền liền mạch, hẹp và sáng hơn đầu kỳ; mây lẻ"
+],
+"147_00075": [
+"Nền đường liền mạch",
+"Dải nền cát sáng liền mạch, rõ hơn ảnh đầu kỳ nhiều mây"
+],
+"147_00125": [
+"Chưa thấy thi công",
+"Ruộng vườn nguyên trạng, không thấy dải thi công trong ô"
+],
+"147_00175": [
+"Nền đường liền mạch",
+"Dải nền ở góc đông bắc ô, lệch tâm; tâm ô chưa đổi"
+],
+"147_00225": [
+"Nền đường liền mạch",
+"Dải nền sáng liền mạch qua tâm, cắt qua đường ngang"
+],
+"147_00275": [
+"Nền đường liền mạch",
+"Dải nền ở góc đông bắc, lệch tâm; thêm vệt đất mới phía tây bắc"
+]
+}
+},
+"148": {
+"asof": "2026-11-25",
+"summary": "5/5 điểm đều thấy nền đất liền mạch cắt qua ruộng lúa, chưa điểm nào có mặt đường. So với đầu kỳ thay đổi rõ: km 7,5 và 12,5 từ dải ngắn đã kéo dài hết ô, km 22,5 đầu kỳ chưa có dải nền nay đã liền mạch. Tiến độ khá đồng đều dọc tuyến.",
+"pts": {
+"148_00025": [
+"Nền đường liền mạch",
+"Dải nền đông–tây liền mạch; đầu kỳ mờ và đứt đoạn"
+],
+"148_00075": [
+"Nền đường liền mạch",
+"Nền cong đã kéo dài hết ô; đầu kỳ chỉ đoạn ngắn"
+],
+"148_00125": [
+"Nền đường liền mạch",
+"Nền chéo liền mạch hết ô; đầu kỳ dừng giữa ô"
+],
+"148_00175": [
+"Nền đường liền mạch",
+"Dải nền chéo liền mạch; đầu kỳ bị mây che một phần"
+],
+"148_00225": [
+"Nền đường liền mạch",
+"Dải nền chéo mới hoàn toàn; đầu kỳ chưa có"
+]
+}
+},
+"149": {
+"asof": "2026-11-22",
+"summary": "Trong 4 điểm, 3 điểm thấy thi công: km 1,8 có dải nền mới liền mạch, km 5,4 có cầu vượt sông nối dài tới bờ nam, km 12,6 có các đoạn đào đắp dọc đường hiện hữu. Thay đổi nổi bật là dải nền km 1,8 và nhịp cầu km 5,4 đều chưa có ở đầu kỳ. Điểm km 9,0 là đường ven sông có sẵn trong khu đô thị nên không phân biệt được phần mở rộng.",
+"pts": {
+"149_00018": [
+"Nền đường liền mạch",
+"Dải nền cong mới liền mạch qua ruộng, đầu kỳ chưa có"
+],
+"149_00054": [
+"Có mặt đường, cầu",
+"Cầu vượt sông đã nối tới bờ nam; phía nam tâm ô chưa rõ nền"
+],
+"149_00090": [
+"Không rõ (mây che)",
+"Đường ven sông có sẵn trong đô thị, không phân biệt được mở rộng"
+],
+"149_00126": [
+"Phát quang, đắp nền",
+"Các đoạn đất trần dọc đường hiện hữu qua dân cư, rõ hơn đầu kỳ"
+]
+}
+},
+"150": {
+"asof": "2026-11-22",
+"summary": "3/6 điểm thấy thi công mở rộng: km 7,5 và 12,5 có dải nền đỏ nhạt rộng liền mạch thay cho vệt đường mảnh đầu kỳ, km 27,5 có đoạn đường cong được đào đắp mở rộng. Km 22,5 chưa thấy thay đổi; km 2,5 và 17,5 đi qua khu dân cư dày nên ảnh 10 m không phân biệt được mở rộng. Chưa nhận ra mặt đường mới ở điểm nào.",
+"pts": {
+"150_00025": [
+"Không rõ (mây che)",
+"Khu dân cư dày cạnh công trường sân bay; không phân biệt được mở rộng"
+],
+"150_00075": [
+"Nền đường liền mạch",
+"Dải nền đỏ nhạt rộng liền mạch; đầu kỳ chỉ là đường mảnh"
+],
+"150_00125": [
+"Nền đường liền mạch",
+"Dải nền mở rộng liền mạch từ tây nam tới mép thị trấn"
+],
+"150_00175": [
+"Không rõ (mây che)",
+"Thị trấn dày nhà, ảnh 10 m không phân biệt được mở rộng"
+],
+"150_00225": [
+"Chưa thấy thi công",
+"Dân cư thưa, đường cũ không đổi; chỉ có một ô đất trống mới"
+],
+"150_00275": [
+"Phát quang, đắp nền",
+"Đoạn đường cong cạnh khu công nghiệp ngả màu đất, rộng hơn đầu kỳ"
+]
+}
+},
+"151": {
+"asof": "2026-11-22",
+"summary": "Cả 3/3 điểm đều thấy dải đất mới dọc bờ bắc sông Cái, đầu kỳ chưa có; km 2,2–3,8 dải đất đã liền mạch theo bờ sông, km 0,8 còn ngắt quãng. Chưa thấy mặt đường; dải đất hẹp nên chưa phân biệt được nền đường với kè bờ.",
+"pts": {
+"151_00008": [
+"Phát quang, đắp nền",
+"Các mảng đất trống mới dọc bờ bắc sông, còn ngắt quãng"
+],
+"151_00022": [
+"Nền đường liền mạch",
+"Dải đất nhạt hẹp liền mạch dọc bờ bắc sông, đầu kỳ chưa có"
+],
+"151_00038": [
+"Nền đường liền mạch",
+"Dải đất nhạt liền mạch ôm bờ ngoài khúc sông cong, mới"
+]
+}
+},
+"152": {
+"asof": "2026-11-22",
+"summary": "Cả 4/4 điểm chưa thấy dấu hiệu thi công: sông ở km 1,5 không có trụ hay sàn công tác, các ô phía Nhơn Trạch (km 4,4–10,4) vẫn là đất ngập, vườn và khu dân cư như đầu kỳ. Không có thay đổi nổi bật giữa hai thời điểm.",
+"pts": {
+"152_00015": [
+"Chưa thấy thi công",
+"Khu cảng và sông, không thấy trụ cầu hay sàn thi công"
+],
+"152_00044": [
+"Chưa thấy thi công",
+"Đất ngập, kênh rạch, không có dải phát quang"
+],
+"152_00074": [
+"Chưa thấy thi công",
+"Vườn và khu dân cư, không thấy dải đất mới"
+],
+"152_00104": [
+"Chưa thấy thi công",
+"Ruộng vườn, không đổi so với đầu kỳ"
+]
+}
+},
+"154": {
+"asof": "2026-11-22",
+"summary": "0/4 điểm thấy thi công trên hành lang tuyến: chưa có dải phát quang hay trụ cầu trên sông tại km 3,7. Các bãi đất trống lớn ở km 6,2 và 8,7 nằm lệch tâm ô và đã có từ đầu kỳ, không rõ thuộc dự án. Không có thay đổi đáng kể so với ảnh đầu kỳ.",
+"pts": {
+"154_00012": [
+"Chưa thấy thi công",
+"Khu dân cư và vườn không đổi, không có dải phát quang"
+],
+"154_00037": [
+"Chưa thấy thi công",
+"Mặt sông trống, chưa thấy trụ cầu hay đường dẫn"
+],
+"154_00062": [
+"Chưa thấy thi công",
+"Hành lang không đổi; bãi đất lớn lệch đông nam có từ đầu kỳ"
+],
+"154_00087": [
+"Chưa thấy thi công",
+"Tâm ô còn cây; dải đất lệch tây nam có từ đầu kỳ"
+]
+}
+},
+"156": {
+"asof": "2026-11-22",
+"summary": "3/4 điểm (km 1,5–7,6) đã có dải nền đất liền mạch, mới hẳn so với ảnh đầu kỳ vốn chỉ có vệt mờ và một bãi ngắn; chưa thấy mặt đường. Riêng km 10,6 vẫn là dân cư và ruộng vườn, chưa thấy thi công.",
+"pts": {
+"156_00015": [
+"Nền đường liền mạch",
+"Các dải nền đất nhạt liền mạch, đầu kỳ chỉ có vệt mờ"
+],
+"156_00045": [
+"Nền đường liền mạch",
+"Dải nền đất rộng chạy chéo suốt tile, đầu kỳ chỉ một bãi ngắn"
+],
+"156_00076": [
+"Nền đường liền mạch",
+"Dải nền đất liền mạch từ bắc xuống đông nam, đầu kỳ chưa có"
+],
+"156_00106": [
+"Chưa thấy thi công",
+"Dân cư và ruộng vườn, không đổi so với ảnh đầu kỳ"
+]
+}
+},
+"157": {
+"asof": "2026-11-22",
+"summary": "Điểm duy nhất cho thấy nhịp cầu màu trắng đã nối liền hai bờ sông. Đầu kỳ mới chỉ có đường dẫn đất trần ở bờ nam, chưa thấy mặt cầu.",
+"pts": {
+"157_00001": [
+"Có mặt đường, cầu",
+"nhịp cầu trắng đã nối hai bờ; đầu kỳ chỉ có đường dẫn"
+]
+}
+},
+"158": {
+"asof": "2026-11-22",
+"summary": "Cả 4/4 điểm thấy tuyến đang được mở rộng: km 1,8 và km 8,8 đã ngả xám như có mặt đường, km 5,3 và km 12,4 còn là dải nền sáng màu liền mạch. So với đầu kỳ, dải mở rộng rõ và rộng hơn; do là đường cũ nâng cấp nên ranh giữa nền và mặt đường ở ảnh 10 m chỉ ước theo màu.",
+"pts": {
+"158_00018": [
+"Có mặt đường, cầu",
+"đường rộng xám đều; đầu kỳ hai mép còn dải đất"
+],
+"158_00053": [
+"Nền đường liền mạch",
+"dải mở rộng sáng màu dọc đường, rộng hơn đầu kỳ"
+],
+"158_00088": [
+"Có mặt đường, cầu",
+"trục qua khu công nghiệp chuyển từ nâu đất sang xám"
+],
+"158_00124": [
+"Nền đường liền mạch",
+"dải sáng mở rộng dọc đường cũ, rõ và rộng hơn đầu kỳ"
+]
+}
+},
+"161": {
+"asof": "2026-11-28",
+"summary": "Không điểm nào trong 17 điểm thấy dải phát quang hay nền đường mới của cao tốc; 16 điểm là rừng núi, nương rẫy, cánh đồng nguyên trạng so với ảnh đầu kỳ (12/2025). Riêng km 27,5 có một đường vòng cung đã chuyển từ nền đất sang mặt xám, nhưng nhiều khả năng là đường đô thị nên không xếp giai đoạn. Một vài ô có mây lẻ nhưng tâm ô vẫn đọc được.",
+"pts": {
+"161_00025": [
+"Chưa thấy thi công",
+"Đồi rừng và bản làng nguyên trạng, mây lẻ phía nam"
+],
+"161_00075": [
+"Chưa thấy thi công",
+"Chỉ thấy đường đèo và mỏ đá cũ, không đổi"
+],
+"161_00125": [
+"Chưa thấy thi công",
+"Rừng và khe suối nguyên trạng, không có dải phát quang"
+],
+"161_00175": [
+"Chưa thấy thi công",
+"Cánh đồng lúa nguyên trạng, không thấy đào đắp"
+],
+"161_00225": [
+"Chưa thấy thi công",
+"Đồi và khu dân cư nguyên trạng, mây lẻ rìa tây"
+],
+"161_00275": [
+"Không rõ (mây che)",
+"Đường vòng cung đã rải mặt, nghi là đường đô thị, không chắc thuộc tuyến"
+],
+"161_00325": [
+"Chưa thấy thi công",
+"Rừng đồi nguyên trạng, không khác đầu kỳ"
+],
+"161_00375": [
+"Chưa thấy thi công",
+"Nương rẫy nguyên trạng, không thấy dải phát quang"
+],
+"161_00425": [
+"Chưa thấy thi công",
+"Nương đồi nguyên trạng, một đám mây nhỏ gần tâm"
+],
+"161_00475": [
+"Chưa thấy thi công",
+"Bản và nương nguyên trạng, bóng mây phía nam"
+],
+"161_00525": [
+"Chưa thấy thi công",
+"Rừng đồi nguyên trạng, mây ở rìa tây"
+],
+"161_00575": [
+"Chưa thấy thi công",
+"Rừng và nương nguyên trạng, không đổi"
+],
+"161_00625": [
+"Chưa thấy thi công",
+"Nương rẫy nguyên trạng, không đổi"
+],
+"161_00675": [
+"Chưa thấy thi công",
+"Rừng và bản ven suối nguyên trạng"
+],
+"161_00725": [
+"Chưa thấy thi công",
+"Nương và thung lũng nguyên trạng, không đổi"
+],
+"161_00775": [
+"Chưa thấy thi công",
+"Rừng và nương ven đường cũ, không đổi"
+],
+"161_00825": [
+"Chưa thấy thi công",
+"Đường cũ ven suối và bản, không thấy đào đắp; ảnh hơi mù"
+]
+}
+},
+"163": {
+"asof": "2026-11-22",
+"summary": "23/23 điểm đều thấy tuyến đã mở: 14 điểm có mặt đường xám/nút giao (km 5–45, km 55–65 và km 95–115), 8 điểm là nền đất liền mạch, 1 điểm còn đào đắp dở. Đoạn núi km 45–95 chậm nhất: nền còn màu đất, có chỗ dứt giữa rừng (km 52,5 và 82,5, có thể là hầm). So với đầu kỳ, km 72,5 đã nối liền nền, km 7,5–17,5 chuyển từ nền đất nhạt sang mặt xám, km 87,5 xuất hiện các đoạn trắng.",
+"pts": {
+"163_00025": [
+"Nền đường liền mạch",
+"Dải nền liền mạch, nửa tây ngả xám, nửa đông còn màu đất"
+],
+"163_00075": [
+"Có mặt đường, cầu",
+"Dải xám liền mạch; đầu kỳ còn màu đất nhạt"
+],
+"163_00125": [
+"Có mặt đường, cầu",
+"Dải xám liền mạch qua ô; đầu kỳ còn màu đất nhạt"
+],
+"163_00175": [
+"Có mặt đường, cầu",
+"Dải xám cong liền mạch, có nhánh nối; đầu kỳ nhạt hơn"
+],
+"163_00225": [
+"Có mặt đường, cầu",
+"Dải xám nhạt liền mạch, gần như không đổi so với đầu kỳ"
+],
+"163_00275": [
+"Có mặt đường, cầu",
+"Hai làn xám rõ, có cầu vượt; không đổi nhiều"
+],
+"163_00325": [
+"Có mặt đường, cầu",
+"Dải mặt đường xám liền mạch; đầu kỳ đã có"
+],
+"163_00375": [
+"Có mặt đường, cầu",
+"Dải xám liền mạch, góc đông nam bị mây che"
+],
+"163_00425": [
+"Có mặt đường, cầu",
+"Dải mặt đường xám liền mạch; đầu kỳ đã có"
+],
+"163_00475": [
+"Nền đường liền mạch",
+"Nền đất liền mạch qua đồi, có đoạn trắng; ít đổi"
+],
+"163_00525": [
+"Nền đường liền mạch",
+"Nền đất hai đoạn, hở giữa rừng (có thể hầm); ít đổi"
+],
+"163_00575": [
+"Có mặt đường, cầu",
+"Dải xám liền mạch kèm công trình ven tuyến; đầu kỳ đã có"
+],
+"163_00625": [
+"Có mặt đường, cầu",
+"Dải xám uốn lượn liền mạch, có nhánh phụ; ít đổi"
+],
+"163_00675": [
+"Nền đường liền mạch",
+"Nền liền mạch, đoạn đông nam ngả xám; ít đổi"
+],
+"163_00725": [
+"Nền đường liền mạch",
+"Nền đã nối liền qua ô; đầu kỳ còn đứt giữa"
+],
+"163_00775": [
+"Nền đường liền mạch",
+"Nền đất liền mạch, ngả xám hơn đầu kỳ"
+],
+"163_00825": [
+"Phát quang, đắp nền",
+"Nền dứt giữa ô, bãi đào bậc thang mở rộng; mây một phần"
+],
+"163_00875": [
+"Nền đường liền mạch",
+"Nền đất liền mạch, xuất hiện đoạn trắng mới ở giữa"
+],
+"163_00925": [
+"Nền đường liền mạch",
+"Dải nền chéo liền mạch, ngả xám hơn đầu kỳ; mây mỏng"
+],
+"163_00975": [
+"Có mặt đường, cầu",
+"Dải mặt đường xám liền mạch; đầu kỳ đã có"
+],
+"163_01025": [
+"Có mặt đường, cầu",
+"Dải mặt đường xám liền mạch; không đổi"
+],
+"163_01075": [
+"Có mặt đường, cầu",
+"Nút giao hoa thị hoàn chỉnh, mặt đường xám; mây phía tây"
+],
+"163_01125": [
+"Có mặt đường, cầu",
+"Dải mặt đường thẳng liền mạch; không đổi"
+]
+}
+},
+"164": {
+"asof": "2026-11-25",
+"summary": "0/4 điểm thấy dấu hiệu thi công: đầu tuyến phía đảo (km 2,4) chưa có bãi san gạt hay đường dẫn mới, ba điểm giữa biển (km 7,1–16,7) chỉ thấy mặt nước đục, không có trụ cầu hay sà lan nhận ra được. Không khác đáng kể so với ảnh đầu kỳ 12/2025. Trụ cầu đơn lẻ có thể nhỏ hơn độ phân giải 10 m nên chưa loại trừ thi công quy mô nhỏ.",
+"pts": {
+"164_00024": [
+"Chưa thấy thi công",
+"Đảo và bờ biển không đổi, không thấy bãi san gạt hay mố cầu"
+],
+"164_00071": [
+"Chưa thấy thi công",
+"Mặt biển trống, không thấy trụ cầu hay sà lan"
+],
+"164_00119": [
+"Chưa thấy thi công",
+"Mặt biển trống; bóng mây ở rìa đông ô"
+],
+"164_00167": [
+"Chưa thấy thi công",
+"Mặt nước đục phù sa, không thấy công trình"
+]
+}
+},
+"165": {
+"asof": "2026-11-25",
+"summary": "Chỉ 3/16 điểm thấy dấu hiệu thi công, chưa có mặt đường: dải nền liền mạch ở km 77,5 và các dải đất mới ở km 52,5, km 57,5. Đoạn km 2,5–47,5 và km 62,5–72,5 vẫn là vuông tôm, kênh rạch chưa đổi so với ảnh đầu kỳ. Ba điểm (km 12,5, km 22,5, km 67,5) bị mây che, và ảnh tốt nhất của km 7,5 chụp từ tháng 6/2026 nên có thể đã cũ.",
+"pts": {
+"165_00025": [
+"Chưa thấy thi công",
+"Vuông tôm, kênh rạch không đổi; mây che một phần"
+],
+"165_00075": [
+"Chưa thấy thi công",
+"Không thấy dải phát quang; ảnh rõ gần nhất từ 6/2026"
+],
+"165_00125": [
+"Không rõ (mây che)",
+"Mù dày phủ gần hết ô, không đọc được hành lang"
+],
+"165_00175": [
+"Chưa thấy thi công",
+"Vuông tôm và sông, không đổi so với đầu kỳ"
+],
+"165_00225": [
+"Không rõ (mây che)",
+"Mây mỏng và mù phủ phần lớn ô"
+],
+"165_00275": [
+"Chưa thấy thi công",
+"Không thấy dải đất mới; mây che một góc cạnh tâm"
+],
+"165_00325": [
+"Chưa thấy thi công",
+"Vuông tôm, dân cư dọc kênh; không đổi"
+],
+"165_00375": [
+"Chưa thấy thi công",
+"Vuông tôm, không thấy dải phát quang"
+],
+"165_00425": [
+"Chưa thấy thi công",
+"Dân cư dọc kênh, không có dải đất mới; mây ở rìa bắc"
+],
+"165_00475": [
+"Chưa thấy thi công",
+"Vuông tôm, không đổi; vài cụm mây nhỏ"
+],
+"165_00525": [
+"Phát quang, đắp nền",
+"Dải đất nhạt mới từ tâm xuống tây nam; mây che một phần"
+],
+"165_00575": [
+"Phát quang, đắp nền",
+"Một đoạn dải đất mới ở góc tây bắc; tâm ô chưa đổi"
+],
+"165_00625": [
+"Chưa thấy thi công",
+"Vuông tôm và kênh, không đổi so với đầu kỳ"
+],
+"165_00675": [
+"Không rõ (mây che)",
+"Mây rải rác che vùng tâm ô"
+],
+"165_00725": [
+"Chưa thấy thi công",
+"Đường thẳng bắc–nam có sẵn từ đầu kỳ, không thấy thi công mới"
+],
+"165_00775": [
+"Nền đường liền mạch",
+"Dải nền nhạt mới, liền mạch chéo phía tây ô, lệch tâm"
+]
+}
+},
+"167": {
+"asof": "2026-11-22",
+"summary": "Cả 4 điểm đều xuất hiện vệt đất nâu mới cắt qua ruộng mà ảnh đầu kỳ (12/2025) chưa có, tức hành lang tuyến đã được phát quang, san gạt. Rõ nhất ở km 1,2–6,1; ở km 8,6 vệt còn mờ. Chưa điểm nào thấy nền đắp sáng màu hay mặt đường.",
+"pts": {
+"167_00012": [
+"Phát quang, đắp nền",
+"Vệt đất nâu mới chạy chéo qua ruộng, đầu kỳ chưa có"
+],
+"167_00037": [
+"Phát quang, đắp nền",
+"Vệt đất mới bắc–nam qua tâm, có nhánh rẽ tây nam"
+],
+"167_00061": [
+"Phát quang, đắp nền",
+"Vệt đất mới uốn cong phía bắc tâm; mây che phía nam"
+],
+"167_00086": [
+"Phát quang, đắp nền",
+"Vệt nâu mờ đông–tây qua tâm, chưa chắc chắn"
+]
+}
+},
+"172": {
+"asof": "2026-11-10",
+"summary": "Cả 2/2 điểm đều thấy công trường mới giữa biển: các bãi/sàn thi công sáng màu và một vệt thẳng nối theo tim cầu, trong khi ảnh đầu kỳ mặt nước còn trống. Chưa thấy mặt cầu liên tục.",
+"pts": {
+"172_00008": [
+"Phát quang, đắp nền",
+"Giữa biển có các sàn thi công và vệt thẳng theo tim cầu, mới"
+],
+"172_00022": [
+"Phát quang, đắp nền",
+"Các sàn thi công trên mặt nước, vệt tim cầu hướng vào bờ; mới"
+]
+}
+},
+"173": {
+"asof": "2026-11-10",
+"summary": "Cả 4/4 điểm đều có dải nền liền mạch cắt qua ruộng. Ở km 1,3–6,7 dải này rõ và liền hơn hẳn so với ảnh đầu kỳ (khi đó chỉ lộ từng đoạn mờ); ở km 9,3 dải đã có từ đầu kỳ. Chưa phân biệt được mặt đường đã rải hay chưa ở độ phân giải 10 m.",
+"pts": {
+"173_00013": [
+"Nền đường liền mạch",
+"Dải nhạt màu mới chạy chéo qua tâm; đầu kỳ chỉ lộ đoạn ngắn"
+],
+"173_00040": [
+"Nền đường liền mạch",
+"Dải nền nhạt liền mạch ở nửa nam ô, rõ hơn đầu kỳ"
+],
+"173_00067": [
+"Nền đường liền mạch",
+"Dải nền sáng liền mạch vắt ngang ô; đầu kỳ chưa rõ"
+],
+"173_00093": [
+"Nền đường liền mạch",
+"Dải tuyến cong liền mạch, đã có từ đầu kỳ; chưa rõ mặt đường"
+]
+}
+},
+"175": {
+"asof": "2026-11-17",
+"summary": "Điểm duy nhất cho thấy công trình cầu đã rõ: một dải sáng nối liền hai bờ sông, hai đầu có bãi đất trần của mố và đường dẫn. Ảnh đầu kỳ (01/2026) mới chỉ có một đoạn ngắn phía bờ nam, nên thay đổi trong kỳ là rõ rệt; chưa xác định được mặt cầu đã hoàn thiện hay chưa.",
+"pts": {
+"175_00002": [
+"Có mặt đường, cầu",
+"Dải cầu sáng nối hai bờ; đầu kỳ mới có một đoạn ngắn"
+]
+}
+},
+"178": {
+"asof": "2026-11-02",
+"summary": "Cả 4 trên 4 điểm không đọc được: tuyến là quốc lộ hiện hữu chạy qua đô thị dày ven sông Hậu, ảnh 10 m không phân biệt được việc mở rộng hay mặt đường mới. Không thấy dải đất trần hay công trường rõ rệt nào dọc tuyến so với đầu kỳ (ảnh đầu kỳ ở km 3–7 còn vướng mây).",
+"pts": {
+"178_00010": [
+"Không rõ (mây che)",
+"Đô thị dày, đường hiện hữu; ảnh 10 m không phân biệt được"
+],
+"178_00030": [
+"Không rõ (mây che)",
+"Đô thị dày ven sông, không thấy dải đào đắp; đầu kỳ có mây"
+],
+"178_00050": [
+"Không rõ (mây che)",
+"Dãy phố ven sông, không phân biệt được phần mở rộng"
+],
+"178_00070": [
+"Không rõ (mây che)",
+"Đường hiện hữu cạnh sân bay, không thấy vệt thi công rõ"
+]
+}
+},
+"184": {
+"asof": "2026-11-28",
+"summary": "Cả 3/3 điểm có dấu hiệu thi công mới so với đầu kỳ: km 3,8 thấy trụ và nhịp cầu đang hình thành giữa sông (chưa nối liền), km 2,2 có dải nền đường dẫn mới, km 0,8 mới có dải đất trần. Đầu kỳ cả ba điểm chưa có các dấu hiệu này.",
+"pts": {
+"184_00008": [
+"Phát quang, đắp nền",
+"dải đất trần mới dọc mép tây bắc đường băng"
+],
+"184_00022": [
+"Nền đường liền mạch",
+"dải nền sáng mới chạy chéo từ bãi sông vào; đầu kỳ chưa có"
+],
+"184_00038": [
+"Có mặt đường, cầu",
+"trụ và nhịp cầu đang hình thành giữa sông, chưa nối liền"
+]
+}
+},
+"23": {
+"asof": "2026-11-25",
+"summary": "8/46 điểm thấy dấu hiệu thi công, chưa điểm nào có mặt đường: nền đường liền mạch mới xuất hiện ở km 92,5 và km 217,5, phát quang – đắp nền rải rác ở km 22,5–32,5 và km 42,5–52,5. 38 điểm còn lại (nhất là km 57,5–87,5 và km 97,5–212,5) vẫn là ruộng vườn, rừng cao su, dân cư như ảnh đầu kỳ. Các vệt phát quang còn mảnh và ngắt quãng nên mức tin cậy ở những điểm này chỉ trung bình.",
+"pts": {
+"23_00025": [
+"Chưa thấy thi công",
+"Dân cư ven hồ, không đổi so với ảnh đầu kỳ"
+],
+"23_00075": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_00125": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_00175": [
+"Chưa thấy thi công",
+"Rừng cao su, nhà xưởng; không thấy dải đất mới (ảnh đầu kỳ mù)"
+],
+"23_00225": [
+"Phát quang, đắp nền",
+"Dải đất đỏ mới ở nửa dưới, thêm vệt phát quang trong rừng cao su"
+],
+"23_00275": [
+"Phát quang, đắp nền",
+"Dọc đường chéo qua tâm xuất hiện các mảng đất trống mới, chưa liền"
+],
+"23_00325": [
+"Phát quang, đắp nền",
+"Vệt đất nhạt mới dọc đường chéo phía dưới tâm, còn ngắt quãng"
+],
+"23_00375": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_00425": [
+"Phát quang, đắp nền",
+"Vệt đất nâu đỏ chạy dọc bắc–nam rõ hơn ảnh đầu kỳ, mảnh"
+],
+"23_00475": [
+"Phát quang, đắp nền",
+"Vệt đất nâu chéo ở nửa trên phía phải, ảnh đầu kỳ chưa có"
+],
+"23_00525": [
+"Phát quang, đắp nền",
+"Dải đất nâu mới chạy chéo ở góc dưới phải, lệch khỏi tâm"
+],
+"23_00575": [
+"Chưa thấy thi công",
+"Rừng trồng, đường mòn cũ; không đổi"
+],
+"23_00625": [
+"Chưa thấy thi công",
+"Sông và khu xưởng có sẵn; không thấy dải thi công mới"
+],
+"23_00675": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_00725": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_00775": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_00825": [
+"Chưa thấy thi công",
+"Rừng cao su, vài lô khai thác; không có dải tuyến"
+],
+"23_00875": [
+"Chưa thấy thi công",
+"Rừng cao su; mỏ đất góc trên trái có từ đầu kỳ"
+],
+"23_00925": [
+"Nền đường liền mạch",
+"Dải đất nhạt liền mạch mới chạy bắc–nam qua tile, đầu kỳ chưa có"
+],
+"23_00975": [
+"Chưa thấy thi công",
+"Đường lô cao su chéo có sẵn, không đổi"
+],
+"23_01025": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01075": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01125": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01175": [
+"Chưa thấy thi công",
+"Rừng cao su đồng nhất, không đổi"
+],
+"23_01225": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01275": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01325": [
+"Chưa thấy thi công",
+"Đường hiện hữu chạy qua tâm, không thấy mở rộng"
+],
+"23_01375": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01425": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01475": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01525": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01575": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01625": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01675": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01725": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01775": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01825": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01875": [
+"Chưa thấy thi công",
+"Đường/kênh thẳng hiện hữu, không thấy đất đắp mới"
+],
+"23_01925": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_01975": [
+"Chưa thấy thi công",
+"Sông và khu công nghiệp có sẵn, bờ sông không đổi"
+],
+"23_02025": [
+"Chưa thấy thi công",
+"Sông, ruộng và nhà xưởng có sẵn; không có dải thi công"
+],
+"23_02075": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_02125": [
+"Chưa thấy thi công",
+"Ruộng vườn, dân cư như ảnh đầu kỳ, không có dải phát quang"
+],
+"23_02175": [
+"Nền đường liền mạch",
+"Dải đất đắp đông–tây mới và bãi san lấp lớn phía bắc tâm"
+],
+"23_02225": [
+"Chưa thấy thi công",
+"Ngã ba sông, dân cư; chưa thấy công trình cầu"
+],
+"23_02275": [
+"Chưa thấy thi công",
+"Ao nuôi ven sông lớn, không đổi"
+]
+}
+},
+"233": {
+"asof": "2026-11-05",
+"summary": "Tuyến là cao tốc 2 làn hiện hữu đang mở rộng: 20/21 điểm thấy đất trống mới dọc hai bên mặt đường cũ, trong đó 14 điểm dải nền mở rộng liền mạch và 6 điểm mới phát quang/đắp từng đoạn; riêng km 52,5 chưa thấy rõ. Dải mở rộng rõ nhất ở km 27,5–47,5, km 57,5–67,5 và km 82,5–97,5; hầu hết đều mới xuất hiện so với ảnh đầu kỳ (khi đó chỉ thấy vệt đường xám mảnh). Chưa điểm nào phân biệt được mặt đường mới rải ở độ phân giải 10 m; ô #21 trùng khung hình với ô #13.",
+"pts": {
+"233_00025": [
+"Phát quang, đắp nền",
+"Vệt đất nhạt dọc đường cũ, rộng hơn đầu kỳ chút ít"
+],
+"233_00075": [
+"Nền đường liền mạch",
+"Dải đất nhạt rộng liền mạch dọc đường cũ, mới so với đầu kỳ"
+],
+"233_00125": [
+"Phát quang, đắp nền",
+"Đường xám cũ, có bãi đất trống mới sát tuyến ở giữa ô"
+],
+"233_00175": [
+"Nền đường liền mạch",
+"Dải đất mở rộng liền mạch; đầu kỳ chỉ là vệt đường mảnh"
+],
+"233_00225": [
+"Phát quang, đắp nền",
+"Đất trống hai đầu cầu và từng đoạn dọc tuyến"
+],
+"233_00275": [
+"Nền đường liền mạch",
+"Dải nền nhạt rộng liền mạch, rõ hơn hẳn đầu kỳ"
+],
+"233_00325": [
+"Phát quang, đắp nền",
+"Mù nhẹ; dải đất nhạt mở rộng ở nửa bắc ô"
+],
+"233_00375": [
+"Nền đường liền mạch",
+"Dải đất mở rộng liền mạch kèm bãi công trường lớn"
+],
+"233_00425": [
+"Nền đường liền mạch",
+"Dải đào đắp rộng dọc tuyến, nhiều mái taluy mới"
+],
+"233_00475": [
+"Nền đường liền mạch",
+"Dải đất nâu liền mạch dọc đường cũ, mới so với đầu kỳ"
+],
+"233_00525": [
+"Chưa thấy thi công",
+"Đường xám cũ gần như không đổi; mây che một phần"
+],
+"233_00575": [
+"Nền đường liền mạch",
+"Dải đất nâu rộng liền mạch, đầu kỳ chỉ là đường xám mảnh"
+],
+"233_00625": [
+"Nền đường liền mạch",
+"Dải nền hồng nhạt rộng liền mạch; khói mù phía tây ô"
+],
+"233_00675": [
+"Nền đường liền mạch",
+"Dải đất hồng nâu liền mạch dọc tuyến, rộng hơn đầu kỳ"
+],
+"233_00725": [
+"Phát quang, đắp nền",
+"Đường xám cũ; đất trống mới ở đầu bắc và đoạn đông nam"
+],
+"233_00775": [
+"Phát quang, đắp nền",
+"Khu nút giao, đất trống từng đoạn dọc tuyến; mây che một phần"
+],
+"233_00825": [
+"Nền đường liền mạch",
+"Dải đất nâu liền mạch theo đường cong, mới so với đầu kỳ"
+],
+"233_00875": [
+"Nền đường liền mạch",
+"Dải đất mở rộng liền mạch; mây che vài chỗ"
+],
+"233_00925": [
+"Nền đường liền mạch",
+"Dải đào đắp rộng liền mạch, đầu kỳ chỉ là đường mảnh"
+],
+"233_00975": [
+"Nền đường liền mạch",
+"Dải đất mới chạy song song sát đường xám cũ"
+],
+"233_01025": [
+"Nền đường liền mạch",
+"Khung hình trùng ô #13: dải nền rộng liền mạch, khói mù phía tây"
+]
+}
+},
+"24": {
+"asof": "2026-11-22",
+"summary": "Cả 11/11 điểm đều thấy mặt đường xám liền mạch. Đoạn km 2,5–17,5 đã có mặt đường từ đầu kỳ; đoạn km 22,5–52,5 đầu kỳ còn là nền đất nâu, nay đã phủ mặt, các nút giao ở km 32,5 và km 37,5 đã thành hình. Không còn đoạn nào chưa động.",
+"pts": {
+"24_00025": [
+"Có mặt đường, cầu",
+"Mặt đường xám liền mạch, đã có từ đầu kỳ"
+],
+"24_00075": [
+"Có mặt đường, cầu",
+"Mặt đường xám liền mạch, không đổi"
+],
+"24_00125": [
+"Có mặt đường, cầu",
+"Mặt đường xám liền mạch, đã có từ đầu kỳ"
+],
+"24_00175": [
+"Có mặt đường, cầu",
+"Mặt đường xám liền mạch, ít đổi"
+],
+"24_00225": [
+"Có mặt đường, cầu",
+"Đầu kỳ nền đất nâu, nay mặt đường xám"
+],
+"24_00275": [
+"Có mặt đường, cầu",
+"Đầu kỳ nền đất, nay mặt đường xám liền mạch"
+],
+"24_00325": [
+"Có mặt đường, cầu",
+"Mặt đường xám, nút giao hoàn chỉnh; đầu kỳ còn đất"
+],
+"24_00375": [
+"Có mặt đường, cầu",
+"Nút giao và cầu vượt đã phủ mặt; đầu kỳ còn đất"
+],
+"24_00425": [
+"Có mặt đường, cầu",
+"Đầu kỳ dải đất nâu, nay mặt đường xám"
+],
+"24_00475": [
+"Có mặt đường, cầu",
+"Mặt đường xám liền mạch; đầu kỳ còn nền đất"
+],
+"24_00525": [
+"Có mặt đường, cầu",
+"Đầu kỳ nền đất sáng, nay mặt đường xám"
+]
+}
+},
+"25": {
+"asof": "2026-11-30",
+"summary": "35/38 điểm thấy rõ tuyến đang thi công, trong đó 17 điểm đã ngả xám như có mặt đường hoặc có cầu, nút giao thành hình và 18 điểm còn là nền đường liền mạch màu đất; 3 điểm không đọc được (km 2,5–7,5 lệch khung hoặc mây, km 102,5 mây). Tiến xa nhất là các đoạn km 12,5–42,5, km 107,5–117,5 và km 157,5–172,5; chậm hơn là km 122,5–152,5 và km 177,5–187,5, vẫn màu đất. So với đầu kỳ, phần lớn dải cát sáng đã sẫm lại và không còn đoạn nào chưa động; ranh giữa lớp móng và mặt đường ở ảnh 10 m chỉ ước theo màu.",
+"pts": {
+"25_00025": [
+"Không rõ (mây che)",
+"tim tuyến lệch khỏi khung; giữa ảnh chỉ thấy ruộng, bờ kênh"
+],
+"25_00075": [
+"Không rõ (mây che)",
+"mây che góc đông bắc nơi đầu kỳ có dải đất trần"
+],
+"25_00125": [
+"Có mặt đường, cầu",
+"dải đôi màu xám ở góc đông bắc; đầu kỳ là nền cát sáng"
+],
+"25_00175": [
+"Có mặt đường, cầu",
+"nút giao đã thành hình, nhánh ngả xám; đầu kỳ còn đất trần"
+],
+"25_00225": [
+"Có mặt đường, cầu",
+"dải sẫm xám, mái taluy xanh; đầu kỳ nền cát sáng"
+],
+"25_00275": [
+"Có mặt đường, cầu",
+"tuyến chính xám, có nhánh nút giao phía nam; đầu kỳ nền sáng"
+],
+"25_00325": [
+"Nền đường liền mạch",
+"dải nền liền mạch còn sáng màu, sẫm hơn đầu kỳ"
+],
+"25_00375": [
+"Có mặt đường, cầu",
+"dải xám sẫm liền mạch, mây lốm đốm; đầu kỳ nền sáng"
+],
+"25_00425": [
+"Có mặt đường, cầu",
+"dải xám liền mạch; đầu kỳ là nền cát sáng"
+],
+"25_00475": [
+"Nền đường liền mạch",
+"nền còn màu đất, nhánh nút giao mới đắp thêm"
+],
+"25_00525": [
+"Nền đường liền mạch",
+"dải nền sáng liền mạch, ít đổi so với đầu kỳ"
+],
+"25_00575": [
+"Nền đường liền mạch",
+"dải nền sáng liền mạch, có điểm trắng như cầu nhỏ"
+],
+"25_00625": [
+"Có mặt đường, cầu",
+"nút giao có cầu vượt trắng, tuyến chính sẫm xám"
+],
+"25_00675": [
+"Nền đường liền mạch",
+"dải nền màu đất liền mạch, chưa thấy mặt xám"
+],
+"25_00725": [
+"Có mặt đường, cầu",
+"dải sẫm xám, có đoạn cầu trắng; đầu kỳ nền sáng"
+],
+"25_00775": [
+"Nền đường liền mạch",
+"nửa bắc còn màu đất, nửa nam sẫm; mây che một phần"
+],
+"25_00825": [
+"Có mặt đường, cầu",
+"dải sẫm mảnh, taluy xanh; đầu kỳ nền sáng rõ"
+],
+"25_00875": [
+"Nền đường liền mạch",
+"nửa bắc còn nền sáng, nửa nam đã sẫm xám"
+],
+"25_00925": [
+"Có mặt đường, cầu",
+"dải xám sẫm liền mạch; đầu kỳ nền cát sáng"
+],
+"25_00975": [
+"Nền đường liền mạch",
+"ảnh tốt nhất từ tháng 4; dải nền màu đất liền mạch"
+],
+"25_01025": [
+"Không rõ (mây che)",
+"mây mỏng phủ gần hết khung, chỉ thấy vệt tuyến mờ"
+],
+"25_01075": [
+"Có mặt đường, cầu",
+"dải sẫm xám liền mạch; đầu kỳ nền sáng"
+],
+"25_01125": [
+"Có mặt đường, cầu",
+"nút giao hoa thị thành hình, nhánh ngả xám; đầu kỳ đất trần"
+],
+"25_01175": [
+"Có mặt đường, cầu",
+"dải sẫm, cầu vượt trắng qua khu dân cư; mây góc bắc"
+],
+"25_01225": [
+"Nền đường liền mạch",
+"dải nền sáng, có đoạn cầu trắng; mây che nửa nam"
+],
+"25_01275": [
+"Nền đường liền mạch",
+"dải nền màu đất liền mạch, có đoạn cầu trắng"
+],
+"25_01325": [
+"Nền đường liền mạch",
+"nền màu đất, nhánh nút giao đắp rộng hơn đầu kỳ"
+],
+"25_01375": [
+"Nền đường liền mạch",
+"dải nền sáng liền mạch, gần như đầu kỳ"
+],
+"25_01425": [
+"Nền đường liền mạch",
+"dải nền màu đất liền mạch, rõ hơn đầu kỳ"
+],
+"25_01475": [
+"Nền đường liền mạch",
+"dải nền mảnh, nhạt màu, liền mạch"
+],
+"25_01525": [
+"Nền đường liền mạch",
+"dải mờ ngả xám hơn đầu kỳ; mây và bóng mây một phần"
+],
+"25_01575": [
+"Có mặt đường, cầu",
+"nút giao có cầu vượt trắng, tuyến chính ngả xám"
+],
+"25_01625": [
+"Có mặt đường, cầu",
+"dải xám rõ liền mạch; đầu kỳ còn màu đất"
+],
+"25_01675": [
+"Có mặt đường, cầu",
+"phía đông và nút giao đã xám, phía tây còn màu đất"
+],
+"25_01725": [
+"Có mặt đường, cầu",
+"đoạn giữa và đông ngả xám, đoạn tây còn nền đất"
+],
+"25_01775": [
+"Nền đường liền mạch",
+"nền màu đất liền mạch, vài đoạn ngắn ngả xám"
+],
+"25_01825": [
+"Nền đường liền mạch",
+"nền màu đất liền mạch, có cầu trắng nhỏ; như đầu kỳ"
+],
+"25_01875": [
+"Nền đường liền mạch",
+"nửa tây còn màu đất, nửa đông bắt đầu ngả xám"
+]
+}
+},
+"26": {
+"asof": "2026-11-28",
+"summary": "Không đọc được tiến độ từ ảnh: cả 4 điểm nằm trong nội đô Hà Nội dày đặc và tuyến đi ngầm nên bề mặt gần như không lộ gì ở độ phân giải 10 m. Riêng km 1,4 (khu Tây Hồ Tây) có thêm bãi đất trống ở rìa tây so với đầu kỳ nhưng không xác định được là depot hay công trình khác.",
+"pts": {
+"26_00014": [
+"Không rõ (mây che)",
+"Khu đô thị mới; bãi đất mới rìa tây, không rõ thuộc dự án"
+],
+"26_00041": [
+"Không rõ (mây che)",
+"Đô thị dày ven Hồ Tây, đoạn ngầm không lộ trên mặt"
+],
+"26_00068": [
+"Không rõ (mây che)",
+"Đô thị dày, đoạn ngầm, không thấy hố ga rõ"
+],
+"26_00095": [
+"Không rõ (mây che)",
+"Phố cổ dày đặc, đoạn ngầm, không thấy thay đổi"
+]
+}
+},
+"32": {
+"asof": "2026-11-28",
+"summary": "3/9 điểm thấy đào đắp mới dọc hành lang (km 2,5, km 7,5 phía Hòa Lạc và nút giao đang đắp ở km 27,5), nhưng ở ảnh 10 m không tách được đây là công trình metro hay đường bộ, nút giao liền kề. Đoạn km 12,5–22,5 dọc Đại lộ Thăng Long chưa thấy thay đổi ở dải giữa. Đoạn nội đô km 32,5–42,5 đô thị dày và có phần đi ngầm nên không đọc được; chưa thấy cầu cạn hay depot nào hình thành rõ.",
+"pts": {
+"32_00025": [
+"Phát quang, đắp nền",
+"Dải đất mới rộng từ tâm về đông nam, có bãi san gạt cạnh"
+],
+"32_00075": [
+"Nền đường liền mạch",
+"Dải nền nhạt rộng liền mạch qua ô; đầu kỳ mới đắp một đoạn"
+],
+"32_00125": [
+"Chưa thấy thi công",
+"Đại lộ hiện hữu, dải giữa chưa đổi; đất đỏ thuộc khu công nghiệp"
+],
+"32_00175": [
+"Chưa thấy thi công",
+"Đại lộ hiện hữu, không thấy đào đắp mới dọc tuyến"
+],
+"32_00225": [
+"Chưa thấy thi công",
+"Đại lộ hiện hữu, dải giữa không đổi so với đầu kỳ"
+],
+"32_00275": [
+"Phát quang, đắp nền",
+"Nhánh nút giao mới đang đắp hai bên đại lộ; có thể công trình khác"
+],
+"32_00325": [
+"Không rõ (mây che)",
+"Đô thị dày, ảnh 10 m không phân biệt được công trình metro"
+],
+"32_00375": [
+"Không rõ (mây che)",
+"Đô thị dày; vài bãi đất trống gần tuyến, không rõ thuộc dự án"
+],
+"32_00425": [
+"Không rõ (mây che)",
+"Nội đô dày đặc, đoạn ngầm không lộ trên mặt đất"
+]
+}
+},
+"36": {
+"asof": "2026-11-28",
+"summary": "Trong 24 điểm, 17 điểm thấy đang thi công (11 điểm nền đường liền mạch, 6 điểm mới phát quang/đắp nền rời rạc) và 3 điểm cuối tuyến (km 102–113) là đường có mặt, có cầu đã tồn tại từ đầu kỳ. Đoạn km 12–48 và km 62–68 tiến xa nhất: dải nền mới hiện rõ, nút giao và hai mố cầu vượt sông đang hình thành, trong khi đầu kỳ chỉ có vệt mờ; km 0–8 và km 82, km 117 chưa động. Đoạn km 92–113 gần như không đổi so với đầu kỳ nên không phân biệt được phần làm mới với đường có sẵn.",
+"pts": {
+"36_00025": [
+"Chưa thấy thi công",
+"Ruộng và làng xóm nguyên trạng, không có dải phát quang"
+],
+"36_00075": [
+"Chưa thấy thi công",
+"Ruộng, làng xóm không đổi so với đầu kỳ"
+],
+"36_00125": [
+"Nền đường liền mạch",
+"Dải nền đất sáng chạy chéo qua ô, đầu kỳ chỉ là vệt mờ"
+],
+"36_00175": [
+"Nền đường liền mạch",
+"Nền nút giao và nhánh rẽ đất trần mở rộng rõ; cầu cũ có sẵn"
+],
+"36_00225": [
+"Nền đường liền mạch",
+"Dải nền liền mạch qua ô, có mảng trắng công trình; đầu kỳ vệt mờ"
+],
+"36_00275": [
+"Nền đường liền mạch",
+"Dải nền liền mạch chéo qua ô, rõ hơn hẳn đầu kỳ"
+],
+"36_00325": [
+"Nền đường liền mạch",
+"Dải nền mới liền mạch ở nửa trên ô, vượt qua đường hiện hữu"
+],
+"36_00375": [
+"Nền đường liền mạch",
+"Nền tới sát bờ sông, hai mố cầu đang làm; chưa thấy nhịp cầu"
+],
+"36_00425": [
+"Phát quang, đắp nền",
+"Các đoạn nền đất rời rạc, đứt quãng khi qua khu dân cư"
+],
+"36_00475": [
+"Nền đường liền mạch",
+"Dải nền liền từ bờ sông lên đông bắc, đầu kỳ chưa có"
+],
+"36_00525": [
+"Phát quang, đắp nền",
+"Vệt phát quang mảnh chạy chéo qua ruộng, mới xuất hiện"
+],
+"36_00575": [
+"Phát quang, đắp nền",
+"Vài mảng đất sáng rời rạc dọc hướng tuyến, mới xuất hiện"
+],
+"36_00625": [
+"Nền đường liền mạch",
+"Dải nền bắc–nam liền mạch, rộng và sáng hơn đầu kỳ"
+],
+"36_00675": [
+"Nền đường liền mạch",
+"Dải nền cong mới liền mạch từ nam lên đông bắc"
+],
+"36_00725": [
+"Phát quang, đắp nền",
+"Đoạn nền đất mới ở góc đông bắc, giữa ô chỉ có vệt mờ"
+],
+"36_00775": [
+"Phát quang, đắp nền",
+"Vệt đất nhạt mờ ngang giữa ô, chưa thành dải rõ"
+],
+"36_00825": [
+"Chưa thấy thi công",
+"Chỉ thấy đường và kênh hiện hữu, không đổi so với đầu kỳ"
+],
+"36_00875": [
+"Phát quang, đắp nền",
+"Vệt đất sáng phía tây bắc dài hơn đầu kỳ; ô bị mây một phần"
+],
+"36_00925": [
+"Nền đường liền mạch",
+"Dải đất nâu nhạt chéo qua ô, đã có từ đầu kỳ, không đổi"
+],
+"36_00975": [
+"Nền đường liền mạch",
+"Dải nền sáng liền mạch kèm nhánh nút giao, gần như không đổi"
+],
+"36_01025": [
+"Có mặt đường, cầu",
+"Đường xám liền mạch chéo qua ô, có sẵn từ đầu kỳ"
+],
+"36_01075": [
+"Có mặt đường, cầu",
+"Mặt đường sáng và cầu qua sông, đã có từ đầu kỳ, không đổi"
+],
+"36_01125": [
+"Có mặt đường, cầu",
+"Mặt đường sáng, cầu qua sông; không đổi so với đầu kỳ"
+],
+"36_01175": [
+"Chưa thấy thi công",
+"Khu dân cư và ruộng, không thấy dải thi công; có mây lẻ"
+]
+}
+},
+"45": {
+"asof": "2026-11-28",
+"summary": "Cả 4/4 điểm thấy dải đường qua tâm đã có mặt đường màu xám liên tục; so với ảnh đầu kỳ (12/2025) dải này chuyển từ màu đất nhạt sang xám sẫm, rõ nhất ở km 2,4–4,0. Đây là tuyến mở rộng trên nền đường cũ nên ảnh 10 m không tách được phần làn mới với làn hiện hữu, và ảnh đầu kỳ hơi mù. Ở km 5,6 có thêm một dải nền đất mới cắt qua, nhiều khả năng thuộc công trình khác.",
+"pts": {
+"45_00008": [
+"Có mặt đường, cầu",
+"Mặt đường xám liên tục qua nút giao; đầu kỳ màu nhạt hơn"
+],
+"45_00024": [
+"Có mặt đường, cầu",
+"Dải đường chuyển từ màu đất nhạt sang xám sẫm, liên tục"
+],
+"45_00040": [
+"Có mặt đường, cầu",
+"Mặt đường xám liên tục qua sông; đầu kỳ còn màu đất nhạt"
+],
+"45_00056": [
+"Có mặt đường, cầu",
+"Mặt đường xám qua nút giao; dải đất mới phía nam là tuyến khác"
+]
+}
+},
+"47": {
+"asof": "2026-11-05",
+"summary": "1/1 điểm thấy đang thi công mở rộng: dải đường qua núi rộng và sáng hơn so với ảnh đầu kỳ 1/2026, kèm các mái đào và bãi đất mới sát tuyến. Chưa phân biệt được phần mặt đường mới với đường hiện hữu ở ảnh 10 m. Chỉ có một điểm lấy mẫu nên không đại diện cho toàn tuyến.",
+"pts": {
+"47_00001": [
+"Phát quang, đắp nền",
+"Dải đường rộng hơn đầu kỳ, thêm mái đào và bãi đất sát tuyến"
+]
+}
+},
+"55": {
+"asof": "2026-11-22",
+"summary": "Trong 19 điểm, 16 điểm thấy rõ công trình: 9 điểm đã có mặt đường hoặc cầu, nút giao và 7 điểm là nền đường liền mạch chưa thảm. Đoạn km 62–88 (cầu vượt sông, các nút giao) tiến xa nhất, nhiều đoạn chuyển từ màu đất sang xám so với đầu kỳ; đoạn km 2–28 và km 37–43 vẫn chủ yếu là nền đất. Ba điểm km 52, 57 và 92 nằm trong đô thị dày nên ảnh 10 m không đọc được.",
+"pts": {
+"55_00025": [
+"Nền đường liền mạch",
+"Dải nền chéo liền mạch, ngả xám hơn đầu kỳ"
+],
+"55_00075": [
+"Có mặt đường, cầu",
+"Dải nền bắc–nam liền, đoạn cầu vượt kênh sáng trắng mới"
+],
+"55_00125": [
+"Nền đường liền mạch",
+"Dải nền đất liền mạch bắc–nam, ít đổi so với đầu kỳ"
+],
+"55_00175": [
+"Nền đường liền mạch",
+"Dải nền liền mạch, sáng màu hơn đầu kỳ"
+],
+"55_00225": [
+"Nền đường liền mạch",
+"Dải nền bắc–nam liền, nửa dưới ô mờ hơn"
+],
+"55_00275": [
+"Nền đường liền mạch",
+"Dải nền cong liền mạch, tương tự đầu kỳ"
+],
+"55_00325": [
+"Có mặt đường, cầu",
+"Đoạn cong chuyển sang xám trắng liền mạch, đầu kỳ còn màu đất"
+],
+"55_00375": [
+"Nền đường liền mạch",
+"Dải nền đông–tây liền mạch qua khu dân cư, rõ hơn đầu kỳ"
+],
+"55_00425": [
+"Nền đường liền mạch",
+"Dải nền và nhánh nút giao màu đất, rộng hơn đầu kỳ"
+],
+"55_00475": [
+"Có mặt đường, cầu",
+"Nút giao vòng xuyến rõ mặt đường xám, hoàn chỉnh hơn đầu kỳ"
+],
+"55_00525": [
+"Không rõ (mây che)",
+"Đô thị dày, ảnh 10 m không phân biệt được phần làm mới"
+],
+"55_00575": [
+"Không rõ (mây che)",
+"Đô thị dày; chỉ thấy một mảng đất trần nhỏ gần tuyến"
+],
+"55_00625": [
+"Có mặt đường, cầu",
+"Dải chéo qua đô thị chuyển từ màu đất sang xám"
+],
+"55_00675": [
+"Có mặt đường, cầu",
+"Dải tuyến ven sông sẫm màu hơn đầu kỳ, có vẻ đã thảm"
+],
+"55_00725": [
+"Có mặt đường, cầu",
+"Tuyến liền mạch, cầu vượt sông thấy rõ; xám hơn đầu kỳ"
+],
+"55_00775": [
+"Có mặt đường, cầu",
+"Nút giao với cao tốc đã thành hình nhánh rẽ, mặt xám"
+],
+"55_00825": [
+"Có mặt đường, cầu",
+"Tuyến bắc–nam liền mạch kèm cầu, chuyển xám so với đầu kỳ"
+],
+"55_00875": [
+"Có mặt đường, cầu",
+"Nút giao bốn nhánh, mặt đường xám rõ hơn đầu kỳ"
+],
+"55_00925": [
+"Không rõ (mây che)",
+"Tâm ô là khu dân cư ven sông; cầu cạn sáng màu lệch phía bắc"
+]
+}
+},
+"56": {
+"asof": "2026-11-28",
+"summary": "22/22 điểm đều thấy thi công: 19 điểm có nền đất liền mạch, 2 điểm (km 47,5–52,5) đã thấy các đoạn bản mặt cầu trắng, 1 điểm (km 12,5, vượt sông) mới có trụ cầu giữa sông. Chưa điểm nào thấy mặt đường xám hoàn chỉnh. So với đầu kỳ, nền rộng và liền hơn ở hầu hết các ô; km 102,5 từ gần như chưa có gì đã thành nút giao đắp đất, các nút giao km 7,5, 27,5, 87,5 đang thành hình.",
+"pts": {
+"56_00025": [
+"Nền đường liền mạch",
+"Dải đất chéo liền mạch, rộng và liền hơn đầu kỳ"
+],
+"56_00075": [
+"Nền đường liền mạch",
+"Nền liền mạch, nút giao đang đắp; rõ hơn đầu kỳ"
+],
+"56_00125": [
+"Phát quang, đắp nền",
+"Trụ cầu mới giữa sông, bờ bắc phát quang; chưa có mặt cầu"
+],
+"56_00175": [
+"Nền đường liền mạch",
+"Dải nền bắc–nam liền mạch, sáng và rộng hơn đầu kỳ"
+],
+"56_00225": [
+"Nền đường liền mạch",
+"Dải nền bắc–nam ven khu dân cư liền mạch; đầu kỳ mờ sương"
+],
+"56_00275": [
+"Nền đường liền mạch",
+"Nền liền mạch, vòng nút giao phía nam mới xuất hiện"
+],
+"56_00325": [
+"Nền đường liền mạch",
+"Dải nền cong rộng liền mạch, lõi ngả xám hơn đầu kỳ"
+],
+"56_00375": [
+"Nền đường liền mạch",
+"Dải nền chéo qua khu dân cư, nút giao cắt đang đắp"
+],
+"56_00425": [
+"Nền đường liền mạch",
+"Nền chéo liền mạch, lõi ngả xám; chưa rõ mặt đường"
+],
+"56_00475": [
+"Có mặt đường, cầu",
+"Nền cong liền mạch, xuất hiện các đoạn bản mặt cầu trắng"
+],
+"56_00525": [
+"Có mặt đường, cầu",
+"Nền liền mạch, nhiều đoạn mặt cầu trắng mới so với đầu kỳ"
+],
+"56_00575": [
+"Nền đường liền mạch",
+"Nền ra tới bờ sông, có đoạn trắng; rõ hơn đầu kỳ"
+],
+"56_00625": [
+"Nền đường liền mạch",
+"Dải đất đông–tây liền mạch, sáng rõ hơn đầu kỳ"
+],
+"56_00675": [
+"Nền đường liền mạch",
+"Nền cong nối cao tốc hiện hữu, khu nút giao đào đắp rộng"
+],
+"56_00725": [
+"Nền đường liền mạch",
+"Dải nền bắc–nam hẹp liền mạch; ít đổi"
+],
+"56_00775": [
+"Nền đường liền mạch",
+"Nền chéo đã liền mạch; đầu kỳ còn đứt đoạn"
+],
+"56_00825": [
+"Nền đường liền mạch",
+"Nền cong rộng liền mạch, có đoạn trắng ở giữa"
+],
+"56_00875": [
+"Nền đường liền mạch",
+"Nền liền mạch, vòng nút giao đất đỏ mới hình thành"
+],
+"56_00925": [
+"Nền đường liền mạch",
+"Dải nền bắc–nam rộng liền mạch, bãi thi công phía nam"
+],
+"56_00975": [
+"Nền đường liền mạch",
+"Nền cong xuống bờ sông, đoạn trắng sát bờ mới có"
+],
+"56_01025": [
+"Nền đường liền mạch",
+"Nền và nhánh nút giao mới; đầu kỳ gần như chưa có"
+],
+"56_01075": [
+"Nền đường liền mạch",
+"Dải nền đông–tây ven khu công nghiệp liền mạch; ít đổi"
+]
+}
+},
+"61": {
+"asof": "2026-11-22",
+"summary": "Cả 4 điểm nằm trong đô thị dày của TP.HCM và tuyến chủ yếu đi ngầm, nên ảnh 10 m không cho thấy dấu hiệu thi công nào trên mặt đất. Không nhận ra hố đào nhà ga hay depot trong các ô, và không có khác biệt rõ so với ảnh đầu kỳ. Không thể đánh giá tiến độ tuyến này bằng ảnh Sentinel-2.",
+"pts": {
+"61_00014": [
+"Không rõ (mây che)",
+"Đô thị dày cạnh sân bay, không thấy hố đào hay công trường"
+],
+"61_00041": [
+"Không rõ (mây che)",
+"Đô thị dày, tuyến ngầm, ảnh 10 m không phân biệt được"
+],
+"61_00068": [
+"Không rõ (mây che)",
+"Đô thị dày, tuyến ngầm, không thấy hố đào nhà ga lộ thiên"
+],
+"61_00096": [
+"Không rõ (mây che)",
+"Đô thị trung tâm dày, không đổi; ảnh đầu kỳ còn mây"
+]
+}
+},
+"62": {
+"asof": "2026-11-28",
+"summary": "22/26 điểm thấy thi công: 7 điểm đã có mặt đường/cầu sáng màu (km 52–63, 72, 92–98, 112), 10 điểm nền đường liền mạch, 5 điểm mới phát quang. Đoạn km 42–128 tiến xa nhất, nền đã có từ đầu kỳ và nay nhẵn, sáng hơn; đoạn km 2–23 mới xuất hiện các vệt đất trần trong kỳ, còn km 27–38 và km 87 chưa thấy động.",
+"pts": {
+"62_00025": [
+"Phát quang, đắp nền",
+"Vệt đất trần mới dọc thung lũng phía tây, đầu kỳ chưa có"
+],
+"62_00075": [
+"Phát quang, đắp nền",
+"Vệt đất mới ngắn ở phía bắc ô, phần còn lại chưa đổi"
+],
+"62_00125": [
+"Phát quang, đắp nền",
+"Hai mảng đào đắp mới rời rạc phía đông, tâm ô chưa đổi"
+],
+"62_00175": [
+"Phát quang, đắp nền",
+"Dải đất trần mới kéo từ bắc sang đông, đầu kỳ chưa có"
+],
+"62_00225": [
+"Phát quang, đắp nền",
+"Một bãi công trường nhỏ mới gần tâm, còn lại chưa đổi"
+],
+"62_00275": [
+"Chưa thấy thi công",
+"Núi đá và ruộng nguyên trạng, không khác đầu kỳ"
+],
+"62_00325": [
+"Chưa thấy thi công",
+"Làng và ruộng nguyên trạng, không thấy dải phát quang"
+],
+"62_00375": [
+"Chưa thấy thi công",
+"Ruộng nương nguyên trạng, không khác đầu kỳ"
+],
+"62_00425": [
+"Nền đường liền mạch",
+"Dải nền liền mạch bắc–nam, bề mặt nhẵn hơn đầu kỳ"
+],
+"62_00475": [
+"Nền đường liền mạch",
+"Dải nền đất liền mạch, vẫn màu đất, ít đổi"
+],
+"62_00525": [
+"Có mặt đường, cầu",
+"Dải sáng trắng thẳng, thấy hai làn song song như cầu cạn"
+],
+"62_00575": [
+"Có mặt đường, cầu",
+"Dải sáng trắng liền mạch, đầu kỳ còn màu đất ở phía bắc"
+],
+"62_00625": [
+"Có mặt đường, cầu",
+"Nút giao có nhánh rẽ đã thành hình, mặt xám sáng"
+],
+"62_00675": [
+"Nền đường liền mạch",
+"Dải nền thẳng liền mạch, nhẵn hơn đầu kỳ, chưa rõ mặt đường"
+],
+"62_00725": [
+"Có mặt đường, cầu",
+"Dải đường chuyển từ màu đất sang xám sáng so với đầu kỳ"
+],
+"62_00775": [
+"Nền đường liền mạch",
+"Dải nền liền mạch còn màu đất, nhiều bãi đào đắp"
+],
+"62_00825": [
+"Nền đường liền mạch",
+"Dải nền liền mạch, hẹp và xám hơn đầu kỳ, chưa chắc đã rải"
+],
+"62_00875": [
+"Chưa thấy thi công",
+"Thung lũng ruộng và thị trấn, không thấy dải thi công qua tâm"
+],
+"62_00925": [
+"Có mặt đường, cầu",
+"Dải dọc sông gọn lại, nửa phía nam sáng trắng như đã rải"
+],
+"62_00975": [
+"Có mặt đường, cầu",
+"Dải liền mạch, thấy cầu vượt sông; taluy gọn hơn đầu kỳ"
+],
+"62_01025": [
+"Nền đường liền mạch",
+"Dải nền liền mạch, hẹp và xám hơn đầu kỳ"
+],
+"62_01075": [
+"Nền đường liền mạch",
+"Dải nền liền mạch dọc sông, còn bãi đất trần gần cầu"
+],
+"62_01125": [
+"Có mặt đường, cầu",
+"Dải xám sáng liền mạch dọc sông, nhẵn, ít đổi so với đầu kỳ"
+],
+"62_01175": [
+"Nền đường liền mạch",
+"Dải nền liền mạch, nút giao phía bắc đang thành hình"
+],
+"62_01225": [
+"Nền đường liền mạch",
+"Nút giao hai nhánh còn màu đất, taluy gọn hơn đầu kỳ"
+],
+"62_01275": [
+"Nền đường liền mạch",
+"Dải nền liền mạch màu đất, còn bãi đắp phía đông nam"
+]
+}
+},
+"63": {
+"asof": "2026-11-28",
+"summary": "Cả 9 trên 9 điểm đều thấy công trình: 6 điểm là nền đường liền mạch, 3 điểm (km 12,5; 27,5; 32,5) đã có đoạn mặt xám, cầu hoặc nút giao thành hình. Dải nền đã liền mạch từ đầu kỳ; thay đổi nổi bật là nhiều đoạn chuyển từ màu đất sang xám và nút giao km 27,5 có nhánh rẽ rõ. Không còn đoạn nào chưa động.",
+"pts": {
+"63_00025": [
+"Nền đường liền mạch",
+"Dải nền liền mạch qua ô, vài đoạn ngả xám hơn đầu kỳ"
+],
+"63_00075": [
+"Nền đường liền mạch",
+"Dải nền rộng liền mạch, có vài đoạn xám; mái taluy mở rộng"
+],
+"63_00125": [
+"Có mặt đường, cầu",
+"Dải tuyến liền, các đoạn cầu xám trắng thấy rõ hơn đầu kỳ"
+],
+"63_00175": [
+"Nền đường liền mạch",
+"Dải nền liền mạch, gọn và ngả xám hơn đầu kỳ"
+],
+"63_00225": [
+"Nền đường liền mạch",
+"Dải nền liền mạch chéo qua ô, có đoạn xám ở phía nam"
+],
+"63_00275": [
+"Có mặt đường, cầu",
+"Nút giao đã thành hình nhánh rẽ mặt xám, đầu kỳ còn đất trần"
+],
+"63_00325": [
+"Có mặt đường, cầu",
+"Nửa bắc tuyến chuyển xám, có đoạn cầu sáng; đầu kỳ màu đất"
+],
+"63_00375": [
+"Nền đường liền mạch",
+"Dải nền và nhánh nút giao ở phía bắc ô; đầu kỳ có mây"
+],
+"63_00425": [
+"Nền đường liền mạch",
+"Dải nền cong liền mạch, sáng hơn đầu kỳ, chưa thấy mặt xám"
+]
+}
+},
+"67": {
+"asof": "2026-11-28",
+"summary": "Trong 24 điểm có 14 điểm thấy nền đường đất liền mạch (km 12,5; km 42,5–47,5; km 62,5 và gần như liên tục km 72,5–117,5), chưa điểm nào thấy rõ mặt đường nhựa. 10 điểm còn lại (chủ yếu km 2,5–37,5 và km 52,5–67,5) tâm ô không có dải thi công, nhiều khả năng do tuyến vẽ bám quốc lộ/sông chứ không trùng tim cao tốc. So với đầu kỳ, dải nền rộng và sáng hơn, xuất hiện thêm dải đào đắp mới ở km 112,5 và nút giao ở km 62,5, km 107,5.",
+"pts": {
+"67_00025": [
+"Chưa thấy thi công",
+"Sông và đồi rừng, không có dải thi công, không đổi"
+],
+"67_00075": [
+"Chưa thấy thi công",
+"Sông, đường cũ ven làng, không thấy dải đất mới"
+],
+"67_00125": [
+"Nền đường liền mạch",
+"Dải nền đất liền mạch, đoạn giữa sáng màu hơn đầu kỳ"
+],
+"67_00175": [
+"Chưa thấy thi công",
+"Đường hiện hữu qua làng, không thấy đào đắp mới"
+],
+"67_00225": [
+"Chưa thấy thi công",
+"Thị trấn và đồi, không thấy dải thi công"
+],
+"67_00275": [
+"Chưa thấy thi công",
+"Đồi rừng, nương rẫy, không đổi so với đầu kỳ"
+],
+"67_00325": [
+"Chưa thấy thi công",
+"Chỉ có đường nhỏ hiện hữu, không thấy nền mới"
+],
+"67_00375": [
+"Chưa thấy thi công",
+"Làng ven sông, không thấy dải thi công"
+],
+"67_00425": [
+"Nền đường liền mạch",
+"Dải nền đất liền mạch, vượt sông; rõ hơn đầu kỳ"
+],
+"67_00475": [
+"Nền đường liền mạch",
+"Dải nền liền mạch chéo ô, rộng và sáng hơn"
+],
+"67_00525": [
+"Chưa thấy thi công",
+"Tâm ô không đổi; chỉ có bãi đất ở góc đông bắc"
+],
+"67_00575": [
+"Chưa thấy thi công",
+"Sông và đập hiện hữu, không thấy dải thi công"
+],
+"67_00625": [
+"Nền đường liền mạch",
+"Dải nền liền mạch phía đông bắc, có nút giao đang hình thành"
+],
+"67_00675": [
+"Chưa thấy thi công",
+"Tâm ô là đường làng ven sông; dải nền chỉ ở góc"
+],
+"67_00725": [
+"Nền đường liền mạch",
+"Dải nền bắc–nam liền mạch, có đoạn sáng màu"
+],
+"67_00775": [
+"Nền đường liền mạch",
+"Dải nền rộng, nhiều bãi đào đắp, mở rộng hơn đầu kỳ"
+],
+"67_00825": [
+"Nền đường liền mạch",
+"Dải nền đất liền mạch, rõ hơn đầu kỳ"
+],
+"67_00875": [
+"Nền đường liền mạch",
+"Dải nền đất cong liền mạch, rộng hơn đầu kỳ"
+],
+"67_00925": [
+"Nền đường liền mạch",
+"Dải nền liền mạch, giữa ô có đoạn sáng màu"
+],
+"67_00975": [
+"Nền đường liền mạch",
+"Dải nền đất liền mạch chéo ô, ít đổi"
+],
+"67_01025": [
+"Nền đường liền mạch",
+"Dải nền liền mạch, mây mỏng che một phần"
+],
+"67_01075": [
+"Nền đường liền mạch",
+"Dải nền và nút giao đã thành hình, chưa rõ mặt nhựa"
+],
+"67_01125": [
+"Nền đường liền mạch",
+"Dải đào đắp rộng mới xuất hiện bên đường cũ"
+],
+"67_01175": [
+"Nền đường liền mạch",
+"Dải nền cong đông–tây, kéo dài thêm về phía tây"
+]
+}
+},
+"77": {
+"asof": "2026-11-22",
+"summary": "Cả 4/4 điểm đều thấy công trình: km 11,0 đã có mặt cầu trắng vượt nhánh sông và đường dẫn, mới hoàn thiện so với ảnh đầu kỳ; km 2,2 có vệt cầu mảnh vắt ngang sông Hậu từ đầu kỳ. Km 6,6 và 15,4 là dải nền liền mạch, nay ngả xám nên có thể đã rải mặt một phần. Ảnh 10 m không cho biết cầu chính đã hợp long hay chưa.",
+"pts": {
+"77_00022": [
+"Có mặt đường, cầu",
+"Vệt cầu mảnh vắt ngang sông Hậu, có từ đầu kỳ; chưa rõ hợp long"
+],
+"77_00066": [
+"Nền đường liền mạch",
+"Dải nền liền mạch qua tâm, sáng và liền hơn đầu kỳ"
+],
+"77_00110": [
+"Có mặt đường, cầu",
+"Mặt cầu trắng vượt sông và đường dẫn; đầu kỳ còn dở dang"
+],
+"77_00154": [
+"Nền đường liền mạch",
+"Dải tuyến liền mạch ngả xám, có thể đã rải mặt; mây góc bắc"
+]
+}
+},
+"79": {
+"asof": "2026-11-28",
+"summary": "Cả 3/3 điểm đều thấy công trường mới so với đầu kỳ: dải đất trần dọc tim cầu chạy từ khu dân cư ra mép sông ở hai bờ (rõ nhất km 3,8 và km 2,2), có bãi thi công sát mép nước; phía Đông Anh (km 0,8) xuất hiện các dải đào đắp quanh trung tâm triển lãm. Chưa thấy trụ giữa sông hay mặt cầu.",
+"pts": {
+"79_00008": [
+"Phát quang, đắp nền",
+"Dải đất và bãi thi công mới quanh trung tâm triển lãm"
+],
+"79_00022": [
+"Phát quang, đắp nền",
+"Dải phát quang ra mép sông hai bờ, đầu kỳ chưa có"
+],
+"79_00038": [
+"Phát quang, đắp nền",
+"Dải đất trần từ khu dân cư ra bờ sông, mới hoàn toàn"
+]
+}
+},
+"85": {
+"asof": "2026-11-22",
+"summary": "Điểm duy nhất nằm giữa đô thị dày ven kênh; ảnh 10 m không phân biệt được trụ cầu hay công trường nên không đọc được giai đoạn. Không thấy thay đổi rõ so với đầu kỳ (ảnh đầu kỳ còn vướng mây).",
+"pts": {
+"85_00005": [
+"Không rõ (mây che)",
+"đô thị dày ven kênh; ảnh 10 m không thấy trụ hay công trường"
+]
+}
+},
+"87": {
+"asof": "2026-11-22",
+"summary": "Điểm duy nhất nằm giữa khu dân cư dày đặc ở trung tâm TP.HCM. Ảnh 10 m không phân biệt được việc mở rộng một tuyến phố ngắn, và không thấy khác biệt rõ so với ảnh đầu kỳ.",
+"pts": {
+"87_00002": [
+"Không rõ (mây che)",
+"Đô thị dày, ảnh 10 m không phân biệt được mở rộng phố"
+]
+}
+},
+"88": {
+"asof": "2026-11-22",
+"summary": "Cả 4 trên 4 điểm chưa thấy thi công: các ô giữa tuyến là mặt nước trống, không có trụ cầu, sà lan thi công hay dải đắp lấn. Ô đầu tuyến chỉ thấy cảng và cù lao hiện hữu (ảnh đầu kỳ bị mây nên khó so sánh); ô km 12 có một kết cấu sáng mới ở mép bờ phía tây, chưa đủ cơ sở gắn với tuyến.",
+"pts": {
+"88_00017": [
+"Chưa thấy thi công",
+"Cảng và cù lao hiện hữu, không thấy trụ cầu; đầu kỳ có mây"
+],
+"88_00051": [
+"Chưa thấy thi công",
+"Mặt nước với tàu neo đậu, không có trụ hay sà lan thi công"
+],
+"88_00085": [
+"Chưa thấy thi công",
+"Mặt nước trống, chỉ có vệt phù sa và tàu qua lại"
+],
+"88_00120": [
+"Chưa thấy thi công",
+"Mặt nước trống; kết cấu sáng mới ở mép bờ tây, chưa rõ liên quan"
+]
+}
+},
+"89": {
+"asof": "2026-11-22",
+"summary": "Không đọc được tiến độ từ ảnh: cả 4 điểm là quốc lộ hiện hữu xuyên khu dân cư dày của TP.HCM, ảnh 10 m không phân biệt được việc giải tỏa hay mở rộng. Không thấy dải đất trống mới dọc tuyến so với đầu kỳ.",
+"pts": {
+"89_00008": [
+"Không rõ (mây che)",
+"Đường và cầu hiện hữu, đầu kỳ mù, không thấy dải giải tỏa"
+],
+"89_00023": [
+"Không rõ (mây che)",
+"đô thị dày, ảnh 10 m không phân biệt được"
+],
+"89_00038": [
+"Không rõ (mây che)",
+"đô thị dày, ảnh 10 m không phân biệt được"
+],
+"89_00054": [
+"Không rõ (mây che)",
+"Đường hiện hữu qua khu dân cư, không thấy thay đổi"
+]
+}
+},
+"9": {
+"asof": "2026-11-22",
+"summary": "5/11 điểm (km 7,5–27,5, dọc đường Rừng Sác) xuất hiện vệt phát quang mảnh hoặc bãi công trường mới so với đầu kỳ, chưa có nền liền mạch và chưa có mặt đường, cầu. 3 điểm (km 2,5; 32,5; 37,5) chưa thấy thi công; 3 điểm cuối phía trung tâm (km 42,5–52,5) là đô thị dày và đoạn ngầm nên ảnh 10 m không đọc được.",
+"pts": {
+"9_00025": [
+"Chưa thấy thi công",
+"thị trấn và đường sẵn có; vài bãi đất trần nhỏ rìa đông"
+],
+"9_00075": [
+"Phát quang, đắp nền",
+"vệt phát quang mới song song đường Rừng Sác, bãi trắng phía bắc"
+],
+"9_00125": [
+"Phát quang, đắp nền",
+"vệt mảnh mờ song song đường qua rừng ngập mặn; đầu kỳ mây"
+],
+"9_00175": [
+"Phát quang, đắp nền",
+"vệt phát quang mảnh song song phía đông đường; đầu kỳ rất mờ"
+],
+"9_00225": [
+"Phát quang, đắp nền",
+"vệt nâu đỏ thẳng mới cắt qua rừng và sông; đầu kỳ chưa có"
+],
+"9_00275": [
+"Phát quang, đắp nền",
+"bãi công trường trắng mới cạnh đường phía bắc sông"
+],
+"9_00325": [
+"Chưa thấy thi công",
+"đường sẵn có; chỉ vài lô đất trần nhỏ, không có dải tuyến"
+],
+"9_00375": [
+"Chưa thấy thi công",
+"cầu và đường sẵn có qua sông; không đổi rõ"
+],
+"9_00425": [
+"Không rõ (mây che)",
+"đô thị ven sông, vài bãi đất trần mới; không phân biệt được"
+],
+"9_00475": [
+"Không rõ (mây che)",
+"đô thị dày, ảnh 10 m không phân biệt được"
+],
+"9_00525": [
+"Không rõ (mây che)",
+"đô thị trung tâm, đoạn ngầm; bề mặt không thấy gì"
+]
+}
+},
+"92": {
+"asof": "2026-11-22",
+"summary": "Chỉ 2/13 điểm thấy thi công mới: dải giải tỏa – nền đất mới cắt qua khu dân cư ở km 2,5 và liền mạch ở km 7,5, đầu kỳ chưa có. 11 điểm còn lại nằm trên các đoạn đường hiện hữu trong đô thị dày, ảnh 10 m không phân biệt được việc mở rộng; chưa thấy mặt đường hay cầu mới ở đoạn đang làm.",
+"pts": {
+"92_00025": [
+"Phát quang, đắp nền",
+"Dải giải tỏa đất nâu xuyên khu dân cư, đầu kỳ chưa có"
+],
+"92_00075": [
+"Nền đường liền mạch",
+"Dải nền đất liền mạch chéo ô, mới so với đầu kỳ"
+],
+"92_00125": [
+"Không rõ (mây che)",
+"Nút giao hiện hữu, vài bãi đất, không tách được việc mới"
+],
+"92_00175": [
+"Không rõ (mây che)",
+"Đường hiện hữu ven cảng, không thấy thay đổi"
+],
+"92_00225": [
+"Không rõ (mây che)",
+"đô thị dày, ảnh 10 m không phân biệt được"
+],
+"92_00275": [
+"Không rõ (mây che)",
+"Đường hiện hữu qua khu dân cư, không thấy đào đắp mới"
+],
+"92_00325": [
+"Không rõ (mây che)",
+"Đường hiện hữu, đầu kỳ mây che, không thấy khác biệt"
+],
+"92_00375": [
+"Không rõ (mây che)",
+"đô thị dày, ảnh 10 m không phân biệt được"
+],
+"92_00425": [
+"Không rõ (mây che)",
+"đô thị dày, ảnh 10 m không phân biệt được"
+],
+"92_00475": [
+"Không rõ (mây che)",
+"đô thị dày, ảnh 10 m không phân biệt được"
+],
+"92_00525": [
+"Không rõ (mây che)",
+"Đường và nút giao hiện hữu, không thấy thay đổi"
+],
+"92_00575": [
+"Không rõ (mây che)",
+"đô thị dày, ảnh 10 m không phân biệt được"
+],
+"92_00625": [
+"Không rõ (mây che)",
+"Cầu và đường hiện hữu qua sông, đầu kỳ mù"
+]
+}
+},
+"93": {
+"asof": "2026-11-22",
+"summary": "12/12 điểm đều thấy mặt đường xám liền mạch, cầu và nút giao đã thành hình trên toàn tuyến. Thay đổi nổi bật so với đầu kỳ: cầu lớn tại km 27,5 đã nối liền nhịp giữa sông (đầu kỳ còn hở), cầu tại km 32,5 hiện rõ liền mạch. Không còn đoạn nào thấy nền đất trần.",
+"pts": {
+"93_00025": [
+"Có mặt đường, cầu",
+"Dải mặt đường xám liền mạch; không đổi"
+],
+"93_00075": [
+"Có mặt đường, cầu",
+"Nút giao và mặt đường xám hoàn chỉnh; không đổi"
+],
+"93_00125": [
+"Có mặt đường, cầu",
+"Dải mặt đường xám liền mạch; không đổi"
+],
+"93_00175": [
+"Có mặt đường, cầu",
+"Dải mặt đường xám liền mạch; không đổi"
+],
+"93_00225": [
+"Có mặt đường, cầu",
+"Mặt đường xám liền mạch, đoạn phía đông rộng nhạt hơn"
+],
+"93_00275": [
+"Có mặt đường, cầu",
+"Cầu vượt sông đã nối liền; đầu kỳ còn hở nhịp giữa"
+],
+"93_00325": [
+"Có mặt đường, cầu",
+"Cầu vượt sông liền mạch, rõ hơn đầu kỳ"
+],
+"93_00375": [
+"Có mặt đường, cầu",
+"Mặt đường và nút giao hoàn chỉnh; không đổi"
+],
+"93_00425": [
+"Có mặt đường, cầu",
+"Dải mặt đường xám liền mạch; đầu kỳ mờ mây"
+],
+"93_00475": [
+"Có mặt đường, cầu",
+"Dải mặt đường xám liền mạch qua khu dân cư; không đổi"
+],
+"93_00525": [
+"Có mặt đường, cầu",
+"Dải mặt đường xám liền mạch; không đổi"
+],
+"93_00575": [
+"Có mặt đường, cầu",
+"Nút giao cuối tuyến hoàn chỉnh, mặt đường xám; không đổi"
+]
+}
+},
+"95": {
+"asof": "2026-11-22",
+"summary": "0/4 điểm đọc được: tuyến metro đi ngầm qua đô thị dày (Bến Thành) và khu Thủ Thiêm, ảnh 10 m không phân biệt được hố ga hay công trường metro với các công trình đô thị khác. Chỉ ghi nhận đất trống mở rộng tại Thủ Thiêm (km 2,3–3,8) so với đầu kỳ nhưng không gán được cho dự án.",
+"pts": {
+"95_00008": [
+"Không rõ (mây che)",
+"Đô thị dày, đoạn ngầm, ảnh 10 m không phân biệt được"
+],
+"95_00023": [
+"Không rõ (mây che)",
+"Vài bãi đất trống ven đại lộ, không gán được cho metro"
+],
+"95_00038": [
+"Không rõ (mây che)",
+"Đất trống trung tâm Thủ Thiêm rộng hơn, không rõ thuộc metro"
+],
+"95_00053": [
+"Không rõ (mây che)",
+"Trung tâm Bến Thành dày đặc, đoạn ngầm, không thấy công trường"
+]
+}
+},
+"97": {
+"asof": "2026-11-22",
+"summary": "Chỉ 1/2 điểm có dấu hiệu: ở km 0,8 bãi đất san lấp giữa ô mở rộng hơn đầu kỳ nhưng chưa chắc thuộc dự án; km 2,2 là khu dân cư dày ven kênh, ảnh 10 m không phân biệt được. Chưa thấy trụ cầu, cầu cạn hay mặt đường mới.",
+"pts": {
+"97_00008": [
+"Phát quang, đắp nền",
+"Bãi san lấp giữa ô rộng hơn đầu kỳ, chưa chắc thuộc dự án"
+],
+"97_00022": [
+"Không rõ (mây che)",
+"Đô thị dày ven kênh, ảnh 10 m không phân biệt được"
+]
+}
+},
+"98": {
+"asof": "2026-11-22",
+"summary": "Cả 4/4 điểm đều thấy dải đất nhạt mới dọc lòng rạch, cho thấy đã giải tỏa hai bờ và đang đào đắp; chưa thấy bờ kè hay đường ven rạch hoàn chỉnh. So với ảnh đầu kỳ (rạch còn là vệt xanh sẫm hẹp giữa nhà dân) thay đổi rõ nhất ở km 0,8–2,2. Do nằm giữa đô thị dày, ảnh 10 m không cho biết chi tiết hạng mục.",
+"pts": {
+"98_00008": [
+"Phát quang, đắp nền",
+"Dọc rạch thành dải đất nhạt, đầu kỳ còn là vệt xanh sẫm"
+],
+"98_00022": [
+"Phát quang, đắp nền",
+"Dải đất nhạt uốn theo rạch qua tâm, rộng hơn đầu kỳ"
+],
+"98_00038": [
+"Phát quang, đắp nền",
+"Dải đất nhạt dọc rạch ở phía tây bắc và phía nam tile"
+],
+"98_00052": [
+"Phát quang, đắp nền",
+"Dải đất nhạt uốn lượn dọc rạch; ảnh đầu kỳ mù nên khó so"
+]
+}
+}
+}

@@ -683,6 +683,9 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .mp-open:hover{background:var(--build);color:#fff}
 @media (max-width:760px){.map-wrap{flex-direction:column}.map-panel{width:auto;height:auto;max-height:340px}}
 @media (max-width:760px){.sat-wrap .map-panel{width:100%;max-height:none}}   /* tab Vệ tinh: khung thông tin không tràn ngang trên màn hẹp */
+/* tab Vệ tinh, màn rộng: khung thông tin giãn hết phần còn lại bên phải ảnh (trước đây cố định 400px → trống một dải lớn bên phải)
+   và cao bằng cột ảnh (JS đặt max-height theo cột trái), nội dung dài thì cuộn trong khung */
+@media (min-width:761px){.sat-wrap{flex-wrap:nowrap}.sat-left{flex:0 1 640px}.sat-wrap .map-panel{flex:1 1 360px;width:auto;min-width:320px;height:auto;overflow:auto}}
 .map-bar{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin-bottom:12px}
 .mf{display:flex;flex-direction:column;gap:5px}
 .mf>span{font-size:10px;color:var(--ink3);font-family:"Manrope",monospace;text-transform:uppercase;letter-spacing:.08em}
@@ -883,6 +886,12 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
         </div>
         <input type="range" id="sat-km" min="0" max="0" value="0" step="1" style="width:100%;margin:8px 0 2px;accent-color:var(--build);cursor:pointer">
         <div class="sat-ticks" id="sat-km-ticks"></div>
+        <div id="sat-km-assess" style="display:none;margin-top:12px">
+          <div id="sat-km-strip" style="display:flex;gap:2px;height:18px" role="group" aria-label="Giai đoạn thi công theo từng điểm dọc tuyến"></div>
+          <div id="sat-km-legend" style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--ink2);margin-top:7px"></div>
+          <p id="sat-km-here" style="font-size:12px;margin:9px 0 0;color:var(--ink)"></p>
+          <p id="sat-km-sum" style="font-size:12px;line-height:1.55;margin:7px 0 0;color:var(--ink2)"></p>
+        </div>
       </div>
     </div>
     <div class="map-panel" id="sat-panel"><div class="mp-empty">Chọn dự án để xem thông tin & tin tức.</div></div>
@@ -965,7 +974,8 @@ const TIER_VN  = {actual:'đã xảy ra', contract:'hợp đồng', directive:'c
 const NEWSFLOW = [];
 const SATELLITE = {};
 const PLAN_ZONES = {};
-const LINE_SAT = {};   // {tid:[{km,lat,lng,sat:[...]}]} — ảnh cách đều dọc tuyến (dự án dạng tuyến đang thi công)
+const LINE_SAT = {};
+const LINE_ASSESS = {};   // {tid:{asof,summary,pts:{key:[giai đoạn, ghi chú]}}} — đọc ảnh vệ tinh theo từng điểm dọc tuyến   // {tid:[{km,lat,lng,sat:[...]}]} — ảnh cách đều dọc tuyến (dự án dạng tuyến đang thi công)
 const DISB = {};
 const RE_DATA = {};   // {tid:{presales,price,listing}} — doanh số bán hàng, giá rao bán, số tin rao (dc_realestate); KHÔNG có mô hình định giá nội bộ
 const OVERVIEW = {};    // {commentary:{sections,headline,as_of}, policy:{items}, macro:{items}} — Claude viết, tự cập nhật (overview_commentary.py)
@@ -2089,6 +2099,23 @@ function _satFill(q){
 let _satPt=-1;
 function _satArr(tid){ const L=LINE_SAT[tid]; return (L&&_satPt>=0&&L[_satPt]) ? L[_satPt].sat : (SATELLITE[tid]||[]); }
 function _satPick(tid){ const L=LINE_SAT[tid]; _satPt = (L&&L.length) ? Math.floor(L.length/2) : -1; const m=document.getElementById('sat-mid'); if(m) m.checked=false; }
+// giai đoạn thi công đọc từ ảnh tại từng điểm dọc tuyến: [nhãn, màu ô]
+const LSTG=[['Chưa thấy thi công','var(--rule2)'],['Phát quang, đắp nền','var(--gpmb,#d68a54)'],['Nền đường liền mạch','var(--build)'],['Có mặt đường, cầu','var(--done,#2e9e4a)'],['Không đọc được trên ảnh','repeating-linear-gradient(45deg,var(--rule2) 0 3px,transparent 3px 6px)']];
+function _drawLineAssess(tid, LS){
+  const A=LINE_ASSESS[tid], box=document.getElementById('sat-km-assess');
+  if(!A||!A.pts){ box.style.display='none'; return; }
+  box.style.display='block';
+  const idx=s=>{ const i=LSTG.findIndex(x=>x[0]===s); return i<0?4:i; };
+  const strip=document.getElementById('sat-km-strip'), cnt=[0,0,0,0,0];
+  strip.innerHTML=LS.map(function(p,i){ const a=A.pts[p.k]||['',''], _n=a[0], j=idx(a[0]); cnt[j]++;
+    return '<button type="button" data-i="'+i+'" title="km '+String(p.km).replace('.',',')+': '+esc(LSTG[idx(a[0])][0])+(a[1]?' — '+esc(a[1]):'')+'" aria-label="km '+p.km+': '+esc(LSTG[j][0])+'" style="all:unset;cursor:pointer;flex:1 1 0;min-width:3px;height:100%;border-radius:2px;background:'+LSTG[j][1]+';box-shadow:'+(i===_satPt?'0 0 0 2px var(--ink)':'none')+'"></button>'; }).join('');
+  strip.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ const sl=document.getElementById('sat-slider'), cur=(_satArr(tid)[+sl.value]||{}).month; _satPt=+b.dataset.i; const m=document.getElementById('sat-mid'); if(m) m.checked=false; drawSat(cur); }; });
+  document.getElementById('sat-km-legend').innerHTML=LSTG.map((x,j)=>cnt[j]?'<span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:'+x[1]+'"></i>'+x[0]+': <b style="color:var(--ink)">'+cnt[j]+'</b> điểm</span>':'').join('');
+  const here=_satPt>=0&&LS[_satPt]?(A.pts[LS[_satPt].k]||null):null;
+  document.getElementById('sat-km-here').innerHTML=here?('<b>Điểm đang xem (km '+String(LS[_satPt].km).replace('.',',')+'):</b> '+esc(LSTG[idx(here[0])][0])+(here[1]?' — '+esc(here[1]):'')):'';
+  const d=(A.asof||'').split('-');
+  document.getElementById('sat-km-sum').innerHTML=esc(A.summary||'')+' <span style="color:var(--ink3)">Đọc từ ảnh vệ tinh 10 m'+(d.length===3?' đến '+d[2]+'/'+d[1]+'/'+d[0]:'')+'; thấy được phát quang, nền đường, mặt đường và cầu lớn, không thấy được hạng mục nhỏ. Lý trình tính dọc hình tuyến trên bản đồ, không phải lý trình thiết kế.</span>';
+}
 function renderSat(){
   const sel=document.getElementById('sat-proj'), slider=document.getElementById('sat-slider');
   if(!sel.dataset.init){
@@ -2128,6 +2155,7 @@ function drawSat(keepMonth){
     km.max=LS.length-1; km.disabled=!on; if(on) km.value=_satPt;
     document.getElementById('sat-mid-wrap').style.display=(SATELLITE[sel.value]||[]).length?'':'none';
     document.getElementById('sat-km-lab').textContent=on?('km '+String(LS[_satPt].km).replace('.',',')+' · điểm '+(_satPt+1)+'/'+LS.length):'khung một điểm';
+    _drawLineAssess(sel.value, LS);
     document.getElementById('sat-km-ticks').innerHTML='<span>đầu tuyến</span><span>'+LS.length+' điểm, cách nhau khoảng '+(LS.length>1?String(Math.round((LS[1].km-LS[0].km)*10)/10).replace('.',','):'—')+' km</span><span>km '+String(tot).replace('.',',')+'</span>'; }
   const m=arr[Math.min(+slider.value, arr.length-1)];
   const cap=document.getElementById('sat-cap'), img=document.getElementById('sat-img');
@@ -2140,7 +2168,14 @@ function drawSat(keepMonth){
   tk.innerHTML=arr.length?`<span>${arr[0].month}</span><span>${arr[arr.length-1].month}</span>`:'';
   satPanel(sel.value);
   drawZones(_satPt>=0?'':sel.value);
+  _satFit();
 }
+function _satFit(){              // khung thông tin cao bằng cột ảnh (màn rộng); màn hẹp xếp dọc nên bỏ giới hạn
+  const L=document.querySelector('.sat-left'), P2=document.getElementById('sat-panel'); if(!L||!P2) return;
+  const wide=window.matchMedia('(min-width:761px)').matches;
+  requestAnimationFrame(function(){ P2.style.maxHeight = wide ? Math.max(420, L.getBoundingClientRect().height)+'px' : ''; });
+}
+window.addEventListener('resize', function(){ if(!document.getElementById('view-sat').classList.contains('hidden')) _satFit(); });
 /* ranh phân khu theo quy hoạch 1/500 chồng lên ảnh vệ tinh + bảng giai đoạn thi công từng phân khu */
 const ZCOL=['#ff3b30','#ff9500','#ffcc00','#34c759','#00c7be','#0a84ff','#5e5ce6','#bf5af2','#ffffff','#ff375f'];
 function drawZones(tid){

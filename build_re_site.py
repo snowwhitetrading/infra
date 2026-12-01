@@ -205,6 +205,9 @@ def geo_match(client, projects, use_cache=True):
     return n
 
 
+import re_names as NM
+
+
 def townships(client):
     """Khu đô thị đối ứng đang theo dõi ở trang hạ tầng (kind=township + Khu đô thị Olympic): tên, chủ đầu tư,
     quy mô vốn, toạ độ (registry, lấy từ đúng dự án trên Cafeland) và ảnh vệ tinh theo tháng (manifest)."""
@@ -217,7 +220,9 @@ def townships(client):
             sat.setdefault(r["site_key"], []).append({"m": r["month"], "d": r["capture_date"], "f": r["file"],
                                                       "c": float(r["aoi_cloud_pct"] or 0), "ok": r["status"] == "OK"})
     out = []
-    for d in db["Infra_Project_Tracker"].find({"_key": "project", "$or": [{"kind": "township"}, {"id": 1280}]},
+    from step5_build_site import fetch_plan_zones
+    zones = fetch_plan_zones()                     # ranh phân khu quy hoạch — cùng tệp plan_data với trang hạ tầng
+    for d in db["Infra_Project_Tracker"].find({"_key": "project", "$or": [{"kind": "township"}, {"id": {"$in": [1280, 3]}}]},
                                               {"_id": 0, "id": 1, "name": 1, "loc": 1, "developer_groups": 1, "tmdt": 1, "status": 1,
                                                "planWin": 1, "paceWhyLLM": 1, "paceStage": 1}):
         r = reg.get(d["id"], {})
@@ -226,6 +231,11 @@ def townships(client):
                     "tmdt": d.get("tmdt"), "win": [(d.get("planWin") or {}).get("from"), (d.get("planWin") or {}).get("to")],
                     "stage": d.get("paceStage") or "", "why": d.get("paceWhyLLM") or "", "st": d.get("status") or "",
                     "lat": r.get("lat"), "lng": r.get("lon"), "sat": imgs})
+        out[-1]["g"] = NM.group_of(out[-1]["dev"])
+        if d["id"] in NM.TOWN_PN:
+            out[-1]["pn"] = NM.TOWN_PN[d["id"]]
+        if d["id"] in zones:
+            out[-1]["pz"] = zones[d["id"]]
     out.sort(key=lambda x: -(x["tmdt"] or 0))
     return out
 
@@ -248,7 +258,7 @@ def _near(a, b, m=350):
 
 def _caf_title(t):
     """Tên gọn: bỏ đuôi mô tả sau dấu hai chấm ("Khu đô thị Hưng Long: Dự án khu đô thị tại TP.HCM")."""
-    return re.sub(r"\s+", " ", (t or "").split(":")[0]).strip()[:70]
+    return NM.caf_title(t)
 
 
 def sat_sites(client):
@@ -308,9 +318,13 @@ def re_sat_sites(client, projects):
              "sat": sorted(imgs, key=lambda x: x["m"])}
         if s["dev"]:
             o["dev"] = s["dev"]
+        g = NM.group_of(s["dev"], s["name"])
+        if g:
+            o["g"] = g
         if s["members"]:
             o["members"] = s["members"]
-        pn = next((p["n"] for p in priced if _near((p["lat"], p["lng"]), (s["lat"], s["lon"]), 60)), None)
+        pn = next((p["n"] for p in priced if _near((p["lat"], p["lng"]), (s["lat"], s["lon"]), 60)
+                   and NM.same_project(p["n"], s["name"])), None)      # trùng chỗ nhưng khác tên = dự án khác, không gắn giá
         if pn:
             o["pn"] = pn
         out.append(o)
@@ -351,6 +365,12 @@ def build():
     c = MongoClient(mongo_uri(), serverSelectionTimeoutMS=20000)
     R = c["dc_realestate"]
     P, L = price_series(R), listing_series(R)
+    for D in (P, L):                                # dự án bị ghi hai tên → gộp về tên chuẩn (giữ chuỗi dài hơn)
+        for a, b in NM.PROJECT_ALIAS.items():
+            if a in D:
+                v = D.pop(a)
+                if b not in D or sum(len(x) for x in v.values() if isinstance(x, list)) > sum(len(x) for x in D[b].values() if isinstance(x, list)):
+                    D[b] = v
     names = sorted(set(P) | set(L))
     projects = []
     for nm in names:
@@ -358,6 +378,7 @@ def build():
         projects.append({"n": nm, "dev": p.get("dev") or l.get("brand") or "", "ticker": p.get("ticker") or "",
                          "city": p.get("city") or l.get("prov") or "", "sale": p.get("sale") or [], "rent": p.get("rent") or [],
                          "list": l.get("list") or []})
+        projects[-1]["g"] = NM.group_of(projects[-1]["dev"], nm)
     ngeo = geo_match(c, projects)
     towns = townships(c)
     satx = re_sat_sites(c, projects)
