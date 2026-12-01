@@ -1,0 +1,171 @@
+{
+ "_note": "Phân khu Cảng hàng không Phan Thiết – hạng mục hàng không dân dụng, gom theo chức năng từ 'Bản vẽ quy hoạch tổng mặt bằng dự án CHK Phan Thiết – hạng mục hàng không dân dụng' (phụ lục báo cáo ĐTM, src/dtm.pdf trang 272; cắt và thu nhỏ thành work/tmb_plan.png 1155x635, khoảng 1,6 m/px). Toạ độ đỉnh theo px của work/tmb_plan.png. LƯU Ý CHUỖI ẢNH: fit này đúng cho khung 3 km (320 px, ~9,4 m/px) của các ảnh 9–11/2026; 20 ảnh từ 1/2025 đến 8/2026 trong satellite_export/airport_phanthiet là khung 2 km (cùng tâm, phóng 1,5 lần) nên ranh vẽ theo fit này sẽ LỆCH trên các ảnh đó cho tới khi xuất lại ảnh cũ với bán kính 1,5 km. Fit tương đương cho khung 2 km: sat_px [150,72; 304,29], scale 0,2543, cùng góc xoay.",
+ "site_key": "airport_phanthiet",
+ "tid": 73,
+ "plan_image": "work/tmb_plan.png",
+ "plan": "Bản vẽ quy hoạch tổng mặt bằng dự án Cảng hàng không Phan Thiết – hạng mục hàng không dân dụng (phụ lục báo cáo đánh giá tác động môi trường của Công ty TNHH Cảng hàng không Mặt Trời Phan Thiết), khoảng 74,6 ha tại phường Mũi Né, tỉnh Lâm Đồng — theo Điều chỉnh quy hoạch chi tiết CHK Phan Thiết giai đoạn đến 2020, định hướng đến 2030 (cấp 4E, 2 triệu khách/năm)",
+ "fit": {
+  "plan_px": [
+   27.5,
+   580.5
+  ],
+  "sat_px": [
+   153.81,
+   256.19
+  ],
+  "scale": 0.1695,
+  "rot_deg": -59.68,
+  "sat_size": [
+   320,
+   320
+  ],
+  "_": "khớp bằng toạ độ VN-2000 của 5 mốc ranh dự án (Bảng 1.1 báo cáo ĐTM, kinh tuyến trục 108°30', múi 3°) đổi sang WGS84 bằng 7 tham số rồi sang px khung ảnh UTM 49N; mốc M5 (góc nam, điểm E) của bản vẽ đặt vào (153,81; 256,19), cạnh M5–M4 dài 1.750,5 m theo số ghi trên bản vẽ (1.093,75 px) cho scale 0,1695 và hướng 30° đông bắc cho rot −59,68°; góc tây M6 (điểm A) tính ra lệch dưới 1 px so với toạ độ. Kiểm tra trên ảnh: cạnh đông nam trùng mép đường và hàng rào dọc ranh cảng; cạnh đông bắc trùng mép khu quân sự (hai hồ nước chữ nhật nằm ngay ngoài ranh); cạnh tây bắc trùng mép đường lăn song song; cạnh tây nam trùng vệt đường đất ranh cảng. Kiểm tra được trên cả khung 3 km (9, 11/2026) và khung 2 km (1/2025–8/2026, fit nhân 1,5 quanh tâm). Nếu bỏ phép đổi hệ toạ độ thì ranh lệch khoảng 220 m, không khớp đường — nên đã dùng 7 tham số"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Sân đỗ tàu bay và đường lăn nối",
+   "lots": "3A (sân đỗ máy bay hàng không dân dụng 454x188 m), 2f (hai đường lăn nối từ đường lăn song song vào sân đỗ)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     552,
+     66
+    ],
+    [
+     892,
+     66
+    ],
+    [
+     892,
+     253
+    ],
+    [
+     552,
+     253
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Nửa đông đã là nền đất đỏ từ trước 1/2025, nửa tây còn cây bụi đến 4/2026; từ 7/2026 phát quang, san gạt lan ra và đến 8–11/2026 cả khu là nền đất phẳng. Chưa thấy mặt bê tông sân đỗ hay đường lăn nối."
+  },
+  {
+   "id": "B",
+   "name": "Nhà ga hành khách",
+   "lots": "4A (nhà ga hành khách 333x120 m), 5 (khu tập kết xe máy, thiết bị) và dải đất hai đầu nhà ga",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     552,
+     253
+    ],
+    [
+     916,
+     253
+    ],
+    [
+     916,
+     333
+    ],
+    [
+     552,
+     333
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Là nền đất trống suốt 2025 đến giữa 2026; trên ảnh 9/2026 và rõ hơn ở 11/2026 xuất hiện một khung chữ nhật dài màu nhạt đúng vị trí nhà ga, nhiều khả năng là hố móng hoặc nền móng. Chưa thấy khối nhà hay mái."
+  },
+  {
+   "id": "C",
+   "name": "Sân đỗ ô tô, đường trước nhà ga và hồ điều hoà",
+   "lots": "4B (sân đỗ ô tô trước nhà ga), 4C (hồ điều hoà), 10 (đường giao thông nội bộ), 29 (đường trục kết nối)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     552,
+     333
+    ],
+    [
+     916,
+     333
+    ],
+    [
+     916,
+     580
+    ],
+    [
+     552,
+     580
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Đến 11/2026 phần lớn vẫn là cây bụi bao quanh một bãi đất và vệt đường đất có từ trước 2025; chỉ mép tây bắc giáp nhà ga được san gạt thêm từ 8/2026."
+  },
+  {
+   "id": "D",
+   "name": "Khu kỹ thuật, điều hành phía đông bắc",
+   "lots": "6 (khẩn nguy, cứu hoả), 7 (đài chỉ huy), 8A–8C (điều hành, cảng vụ, an ninh), 9A–9B (trạm điện, nước), 11–16, 30, 31 (suất ăn, văn phòng hãng, nhiên liệu, kiểm dịch, hải quan, công an) và các ô dự trữ xen giữa",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     892,
+     222
+    ],
+    [
+     1121,
+     222
+    ],
+    [
+     1121,
+     580
+    ],
+    [
+     916,
+     580
+    ],
+    [
+     916,
+     253
+    ],
+    [
+     892,
+     253
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Nửa bắc đã là nền đất đỏ phẳng từ trước 1/2025; từ 7/2026 có dấu đào đắp, đống vật liệu và nền đất lan thêm về phía nam, đến 11/2026 mảng cây bụi ở giữa đã bị dọn. Chưa thấy công trình."
+  },
+  {
+   "id": "E",
+   "name": "Dải tây nam: hồ điều hoà, xử lý chất thải",
+   "lots": "4C (hồ điều hoà phía tây), 17–18 (xử lý chất thải lỏng, rắn), đoạn tây của đường trục kết nối",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     28,
+     432
+    ],
+    [
+     380,
+     432
+    ],
+    [
+     380,
+     580
+    ],
+    [
+     28,
+     580
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Bãi đất trống có vũng trũng ở giữa đã có từ 1/2025 và gần như không đổi đến 11/2026; không thấy hoạt động thi công mới."
+  }
+ ],
+ "assess_asof": "2026-11-02",
+ "assess_note": "Toàn bộ khu đất 1.750 x 826 m của hạng mục dân dụng nằm trong khung ảnh 3 km. Không lập phân khu cho 7 khu dự trữ không thuộc dự án (khoảng 70 ha: sân đỗ dự trữ, nhà ga hàng hoá, hangar, sân đỗ ô tô dự trữ ở nửa tây nam; sân đỗ dự trữ góc đông bắc) — trên ảnh nửa tây nam vẫn là cây bụi; đường cất hạ cánh, đường lăn song song và khu quân sự (đã hoạt động từ 19/12/2025) nằm ngoài phạm vi hạng mục này. Khớp bản vẽ bằng toạ độ mốc ranh VN-2000 nên sai lệch ước 15–30 m; ranh phân khu gom theo chức năng, không phải ranh lô. CHUỖI ẢNH KHÔNG ĐỒNG NHẤT: ảnh 1/2025–8/2026 là khung 2 km, ảnh 9–11/2026 là khung 3 km; ranh trong tệp này khớp khung 3 km, nhận xét các tháng trước đó được đọc bằng fit quy đổi riêng. Ảnh 10 m (ảnh cũ là 10 m phóng to) chỉ cho biết giai đoạn của cả phân khu, không cho biết chi tiết kết cấu; đất đỏ ở nửa đông bắc đã có từ trước khi hạng mục dân dụng khởi công nên 'San nền' không đồng nghĩa mới thi công. Ảnh 10/2026 mây 73%, không dùng. Mốc đã công bố: khởi công hạng mục dân dụng 27/4/2026, tiến độ trong báo cáo ĐTM trải 2026–2027, mục tiêu khai thác trong năm 2027."
+}

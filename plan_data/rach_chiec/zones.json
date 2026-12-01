@@ -1,0 +1,337 @@
+{
+ "_note": "Phân khu Khu liên hợp TDTT quốc gia Rạch Chiếc gom theo chức năng từ sơ đồ tổ chức không gian (src/to-chuc-khong-gian.png, 642x796) của đồ án quy hoạch chi tiết 1/500. Toạ độ đỉnh theo px của ảnh này. Số trong tên phân khu là số chú thích trên sơ đồ; chỉ biết chắc 1 = sân vận động, 2 = nhà thi đấu, 3 = thể thao dưới nước.",
+ "site_key": "rach_chiec",
+ "tid": 6,
+ "plan_image": "src/to-chuc-khong-gian.png",
+ "plan": "Quy hoạch chi tiết 1/500 Khu liên hợp thể dục thể thao quốc gia Rạch Chiếc (186,78 ha) theo QĐ 4651/QĐ-UBND ngày 30/12/2025 của UBND phường Bình Trưng (số quyết định theo một nguồn báo chí); ranh phân khu lấy từ sơ đồ tổ chức không gian minh hoạ, không phải bản đồ địa chính",
+ "fit": {
+  "plan_px": [
+   510,
+   425
+  ],
+  "sat_px": [
+   268,
+   300
+  ],
+  "scale": 0.33,
+  "rot_deg": 2,
+  "sat_size": [
+   396,
+   400
+  ],
+  "_": "bắc ở trên (xoay 2°); khớp theo cầu Rạch Chiếc trên đường Võ Nguyên Giáp và khúc cong rạch Chiếc phía bắc – đông bắc, cầu đường Liên Phường qua rạch Mương Kinh, tuyến cao tốc TP.HCM – Long Thành – Dầu Giây ở ranh nam; scale 0,33 px ảnh/px bản vẽ ≈ 3,0 m/px bản vẽ, phù hợp diện tích 186,78 ha"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Sân vận động trung tâm và quảng trường",
+   "lots": "sân vận động (1), quảng trường (10), sân phụ",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     262,
+     82
+    ],
+    [
+     300,
+     55
+    ],
+    [
+     380,
+     45
+    ],
+    [
+     422,
+     70
+    ],
+    [
+     432,
+     150
+    ],
+    [
+     425,
+     205
+    ],
+    [
+     370,
+     235
+    ],
+    [
+     330,
+     265
+    ],
+    [
+     290,
+     255
+    ],
+    [
+     235,
+     250
+    ],
+    [
+     250,
+     150
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Từ 1/2025 đến 11/2026 không đổi: cây xanh và ao rạch, có sân tập cũ và vài nhà mái nhỏ sẵn có ở phía tây; chưa thấy phát quang hay san nền."
+  },
+  {
+   "id": "B",
+   "name": "Nhà thi đấu",
+   "lots": "nhà thi đấu (2) và cây xanh quanh nút Võ Nguyên Giáp – Liên Phường",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     235,
+     250
+    ],
+    [
+     290,
+     255
+    ],
+    [
+     330,
+     265
+    ],
+    [
+     322,
+     335
+    ],
+    [
+     305,
+     378
+    ],
+    [
+     195,
+     345
+    ],
+    [
+     215,
+     275
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Vẫn là cụm nhà dân, nhà xưởng hiện hữu sát đường Liên Phường; đến 11/2026 chưa thấy giải toả hay san nền."
+  },
+  {
+   "id": "C",
+   "name": "Thể thao dưới nước và dịch vụ đông bắc",
+   "lots": "thể thao dưới nước (3), các khối công trình số 12 ven rạch Chiếc",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     425,
+     45
+    ],
+    [
+     470,
+     60
+    ],
+    [
+     482,
+     130
+    ],
+    [
+     500,
+     228
+    ],
+    [
+     440,
+     240
+    ],
+    [
+     410,
+     385
+    ],
+    [
+     345,
+     370
+    ],
+    [
+     335,
+     300
+    ],
+    [
+     345,
+     240
+    ],
+    [
+     425,
+     205
+    ],
+    [
+     432,
+     150
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Rừng cây và bãi ven rạch Chiếc, không thay đổi suốt 1/2025–11/2026."
+  },
+  {
+   "id": "D",
+   "name": "Tây nam đường Liên Phường",
+   "lots": "các khối công trình số 12, 13 dọc đường Mai Chí Thọ",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     190,
+     352
+    ],
+    [
+     320,
+     387
+    ],
+    [
+     320,
+     455
+    ],
+    [
+     270,
+     480
+    ],
+    [
+     240,
+     520
+    ],
+    [
+     150,
+     520
+    ],
+    [
+     140,
+     410
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Nhà dân thưa xen vườn cây hiện hữu dọc đường Mai Chí Thọ và Liên Phường; đến 11/2026 chưa thấy tháo dỡ hay san nền."
+  },
+  {
+   "id": "E",
+   "name": "Cụm sân tập luyện trung tâm phía nam",
+   "lots": "cụm sân và nhà tập số 4, 5, sân cỏ lớn",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     150,
+     520
+    ],
+    [
+     240,
+     520
+    ],
+    [
+     270,
+     480
+    ],
+    [
+     320,
+     455
+    ],
+    [
+     345,
+     500
+    ],
+    [
+     350,
+     560
+    ],
+    [
+     355,
+     640
+    ],
+    [
+     170,
+     640
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Vườn cây rậm, không đổi từ 1/2025 đến 11/2026."
+  },
+  {
+   "id": "F",
+   "name": "Dải công trình ven cao tốc",
+   "lots": "các khối công trình số 8, 11, 14, 15 giáp cao tốc TP.HCM – Long Thành – Dầu Giây",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     170,
+     640
+    ],
+    [
+     355,
+     640
+    ],
+    [
+     350,
+     692
+    ],
+    [
+     250,
+     722
+    ],
+    [
+     180,
+     735
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Dải cây xanh giáp cao tốc, không đổi từ 1/2025 đến 11/2026."
+  },
+  {
+   "id": "G",
+   "name": "Đông nam (giữa rạch trong và rạch Mương Kinh)",
+   "lots": "các khối công trình số 6, 7, 9, 12, 16 và công viên ven rạch",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     345,
+     397
+    ],
+    [
+     505,
+     432
+    ],
+    [
+     490,
+     520
+    ],
+    [
+     500,
+     640
+    ],
+    [
+     480,
+     662
+    ],
+    [
+     370,
+     690
+    ],
+    [
+     365,
+     600
+    ],
+    [
+     350,
+     500
+    ],
+    [
+     330,
+     440
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Ao nuôi, ruộng và vườn cây hiện hữu; đến 11/2026 chưa thấy san nền dù đã khởi công 15/1/2026."
+  }
+ ],
+ "assess_asof": "2026-11-22",
+ "assess_note": "Khung ảnh 4 km phủ gần trọn khu 186,78 ha; chỉ mép góc tây nam (nút Mai Chí Thọ – cao tốc) chạm đáy khung. Khu Saigon Sport City ở phía đông (đang san nền) là dự án khác, không tính. Ranh phân khu vẽ theo sơ đồ tổ chức không gian minh hoạ của đồ án 1/500 (ảnh cỡ nhỏ, không phải bản đồ địa chính), khớp theo cầu và khúc cong rạch Chiếc, cầu Liên Phường qua rạch Mương Kinh và tuyến cao tốc; lệch cỡ 50–80 m, phía đường Võ Nguyên Giáp có thể tới 100 m vì sơ đồ hơi co theo chiều ngang. Ảnh 10 m cho biết giai đoạn của cả phân khu, không cho biết chi tiết công trình; nhà cửa thấy trong ảnh là hiện trạng chưa giải toả. Mốc đã công bố: khởi công 15/1/2026; giải phóng mặt bằng — kiểm đếm trước 30/5/2026, chi trả 30/8/2026, bàn giao đất 30/9–10/2026; chưa công bố năm hoàn thành. Đến ảnh 22/11/2026 chưa thấy dấu hiệu giải toả hay san nền trên diện rộng."
+}

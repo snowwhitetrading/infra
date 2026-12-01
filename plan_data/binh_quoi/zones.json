@@ -1,0 +1,286 @@
+{
+ "_note": "Phân khu Khu đô thị mới Bình Quới – Thanh Đa gom theo chức năng từ bản đồ sử dụng đất dạng CAD (src/su-dung-dat.png, 1100x547). Toạ độ đỉnh theo px của ảnh này. Bản vẽ nhiều khả năng là phương án quy hoạch CŨ, chưa phải đồ án điều chỉnh 2025–2026; dùng làm ranh nền theo dõi, sẽ phải vẽ lại khi đồ án điều chỉnh được công bố. src/mat-bang.png (phối cảnh tổng thể của nhà đầu tư, vị trí 4 cầu) chỉ dùng để đối chiếu.",
+ "site_key": "town_9202",
+ "tid": 1299,
+ "plan_image": "src/su-dung-dat.png",
+ "plan": "Quy hoạch phân khu 1/2000 Khu đô thị mới Bình Quới – Thanh Đa (khoảng 423,6 ha đất, gần 550 ha kể cả mặt nước), nhiệm vụ điều chỉnh được UBND TP.HCM duyệt ngày 30/6/2025 (chưa công bố số quyết định của đồ án điều chỉnh); ranh phân khu lấy từ bản đồ sử dụng đất dạng CAD, nhiều khả năng là phương án cũ",
+ "fit": {
+  "plan_px": [
+   575,
+   290
+  ],
+  "sat_px": [
+   256,
+   257
+  ],
+  "scale": 0.52,
+  "rot_deg": 0,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "bắc ở trên; khớp theo đường bờ bán đảo trong khúc uốn sông Sài Gòn: mũi bắc, bờ đông, bờ nam và hai bờ cổ bán đảo phía tây; scale 0,52 px ảnh/px bản vẽ ≈ 5,4 m/px bản vẽ (ảnh 10,4 m/px), bán đảo dài bắc–nam khoảng 2,7 km"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Mũi bắc",
+   "lots": "nhóm nhà ở, dịch vụ ven sông phía bắc",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     515,
+     35
+    ],
+    [
+     570,
+     38
+    ],
+    [
+     560,
+     90
+    ],
+    [
+     542,
+     150
+    ],
+    [
+     450,
+     150
+    ],
+    [
+     448,
+     90
+    ],
+    [
+     470,
+     60
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Vườn cây, ao rạch xen nhà dân thưa; không thay đổi từ 1/2026 đến 11/2026."
+  },
+  {
+   "id": "B",
+   "name": "Đông bắc (đầu cầu số 2)",
+   "lots": "nhóm nhà ở, hỗn hợp, dịch vụ",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     575,
+     40
+    ],
+    [
+     640,
+     72
+    ],
+    [
+     690,
+     130
+    ],
+    [
+     710,
+     200
+    ],
+    [
+     710,
+     240
+    ],
+    [
+     640,
+     245
+    ],
+    [
+     560,
+     235
+    ],
+    [
+     545,
+     150
+    ],
+    [
+     560,
+     90
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Nhà dân rải rác giữa ruộng vườn, kênh mương; đến 11/2026 chưa thấy giải toả hay san nền."
+  },
+  {
+   "id": "C",
+   "name": "Phía tây và cổ bán đảo Thanh Đa",
+   "lots": "nhóm nhà ở, hỗn hợp dọc trục vào từ cầu Kinh – Bình Quới",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     445,
+     150
+    ],
+    [
+     490,
+     150
+    ],
+    [
+     490,
+     300
+    ],
+    [
+     440,
+     330
+    ],
+    [
+     420,
+     315
+    ],
+    [
+     300,
+     300
+    ],
+    [
+     210,
+     355
+    ],
+    [
+     182,
+     320
+    ],
+    [
+     330,
+     248
+    ],
+    [
+     400,
+     197
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Khu dân cư hiện hữu dày dọc đường Bình Quới và cổ bán đảo Thanh Đa; không thay đổi trong năm 2026."
+  },
+  {
+   "id": "D",
+   "name": "Công viên và mặt nước trung tâm",
+   "lots": "cây xanh, mặt nước, công trình biểu tượng",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     490,
+     150
+    ],
+    [
+     545,
+     150
+    ],
+    [
+     560,
+     235
+    ],
+    [
+     640,
+     245
+    ],
+    [
+     640,
+     300
+    ],
+    [
+     590,
+     330
+    ],
+    [
+     490,
+     335
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Ruộng, vườn và cụm nhà dân hiện hữu ở giữa bán đảo; đến 11/2026 chưa thấy đào hồ hay san nền."
+  },
+  {
+   "id": "E",
+   "name": "Dải phía đông (đầu cầu số 3)",
+   "lots": "dịch vụ, đầu mối hạ tầng ven sông",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     640,
+     245
+    ],
+    [
+     710,
+     240
+    ],
+    [
+     712,
+     340
+    ],
+    [
+     700,
+     360
+    ],
+    [
+     640,
+     330
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Nhà dân thưa và vườn cây ven bờ đông; không thay đổi từ 1/2026 đến 11/2026."
+  },
+  {
+   "id": "F",
+   "name": "Phía nam",
+   "lots": "nhóm nhà ở, công cộng, hỗn hợp (đầu cầu số 4)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     490,
+     335
+    ],
+    [
+     590,
+     330
+    ],
+    [
+     640,
+     330
+    ],
+    [
+     700,
+     360
+    ],
+    [
+     705,
+     440
+    ],
+    [
+     620,
+     518
+    ],
+    [
+     530,
+     518
+    ],
+    [
+     470,
+     470
+    ],
+    [
+     440,
+     400
+    ],
+    [
+     440,
+     335
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Ruộng vườn, ao và nhà dân rải rác; đến 11/2026 chưa thấy giải toả diện rộng hay san nền."
+  }
+ ],
+ "assess_asof": "2026-11-22",
+ "assess_note": "Khung ảnh 5 km phủ trọn bán đảo; không có phần nào nằm ngoài khung. Ranh phân khu gom theo chức năng từ bản đồ sử dụng đất dạng CAD (ảnh chụp màn hình cỡ nhỏ), nhiều khả năng là phương án quy hoạch cũ chứ chưa phải đồ án điều chỉnh 2025–2026, nên ranh chỉ là lưới nền để theo dõi và cần vẽ lại khi đồ án điều chỉnh được công bố. Khớp theo đường bờ bán đảo trong khúc uốn sông Sài Gòn (mũi bắc, bờ đông, bờ nam, cổ bán đảo phía tây); lệch cỡ 30–50 m. Ảnh 10 m cho biết giai đoạn của cả phân khu, không cho biết chi tiết công trình; nhà cửa thấy trong ảnh là dân cư hiện hữu chưa giải toả. Lịch đã công bố: bàn giao đất sạch trước 31/10/2026 (Kế hoạch 257/KH-UBND ngày 1/6/2026), hạ tầng và tái định cư đến quý 4/2027, xây nhà ở từ quý 1/2028, toàn dự án khoảng 10 năm. Đến ảnh 22/11/2026 chưa thấy giải toả diện rộng hay san nền ở phân khu nào."
+}

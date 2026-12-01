@@ -1,0 +1,371 @@
+{
+ "_note": "Phân khu Cảng hàng không quốc tế Phú Quốc gom theo chức năng từ bản vẽ QH07A 'Tổng mặt bằng quy hoạch Cảng HKQT Phú Quốc thời kỳ 2021-2030' (src/QH07A.pdf dựng thành work/QH07A.png 2200x1557; ký hiệu công trình đối chiếu thêm QH09A). Toạ độ đỉnh theo px của work/QH07A.png. Khung ảnh dùng là chuỗi 02_pq_airport (440x444 px, 10 m/px).",
+ "site_key": "pq_airport",
+ "tid": 2,
+ "plan_image": "work/QH07A.png",
+ "plan": "Quy hoạch Cảng hàng không quốc tế Phú Quốc thời kỳ 2021–2030, tầm nhìn đến năm 2050 — bản vẽ tổng mặt bằng giai đoạn đến 2030 (QH07A, tỷ lệ 1/6000) kèm QĐ 427/QĐ-BXD ngày 15/4/2025 của Bộ Xây dựng, khoảng 1.050 ha",
+ "fit": {
+  "plan_px": [
+   1077,
+   715.6
+  ],
+  "sat_px": [
+   183,
+   108.25
+  ],
+  "scale": 0.3089,
+  "rot_deg": 5.9,
+  "sat_size": [
+   440,
+   444
+  ],
+  "_": "bản vẽ đặt trục đường băng nằm ngang, mũi tên bắc lệch khoảng 5,6° về trái; trục đường băng trên ảnh dốc 5,9° (đo theo đường lăn song song và đường CHC số 2) nên rot = +5,9°. Scale 0,3089 px ảnh/px bản vẽ (≈3,09 m/px bản vẽ) suy từ chiều dài đường CHC số 1 = 3.500 m (1.133 px) và số 2 = 3.300 m (1.068 px), khoảng cách tim hai đường băng 116,4 px = 360 m; thước tỷ lệ in trên bản vẽ không khớp nên không dùng. Neo vào tâm đường CHC số 2 (hai đầu mặt bê tông trên ảnh 11/2026 ở khoảng (19;91) và (347;125)). Kiểm tra độc lập: tim đường CHC số 1 hiện hữu cách tim đường số 2 364 m trên ảnh (bản vẽ 360 m); nhà ga T1 dự báo ở (219;215), trên ảnh ở (220;217); sân đỗ T1 cũ, đường ĐT973 ôm ranh đông và tuyến đường ranh bắc trùng với bản vẽ trên ảnh 1/2025"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Đường cất hạ cánh số 1 (hiện hữu, quy hoạch kéo dài 3.500 m)",
+   "lots": "A-01: đường CHC số 1 10-28 hiện hữu dài 3.000 m, quy hoạch kéo dài hai đầu thành 3.500x45 m",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     495,
+     814
+    ],
+    [
+     1611,
+     814
+    ],
+    [
+     1611,
+     850
+    ],
+    [
+     495,
+     850
+    ]
+   ],
+   "stage": "Đã hoàn thành",
+   "obs": "Đường băng hiện hữu khai thác bình thường, không đổi suốt 1/2025–11/2026. Đến 11/2026 chưa thấy mặt đường nối dài ở cả hai đầu: đầu đông còn dải đất khoảng 250 m giữa cuối đường băng cũ và đường lăn đầu đông mới, đầu tây vẫn như cũ."
+  },
+  {
+   "id": "B",
+   "name": "Đường cất hạ cánh số 2 (mới)",
+   "lots": "A-01: đường CHC số 2 dài 3.300x45 m, cách tim đường số 1 360 m về phía bắc",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     543,
+     698
+    ],
+    [
+     1611,
+     698
+    ],
+    [
+     1611,
+     734
+    ],
+    [
+     543,
+     734
+    ]
+   ],
+   "stage": "Đã hoàn thành",
+   "obs": "Phát quang, san nền từ giữa 2025; 12/2025 đã có dải nền suốt chiều dài; 4/2026 đổ mặt từng đoạn; từ ảnh 7/2026 mặt đường trắng liền suốt khoảng 3,3 km và đến 11/2026 đã thấy vạch sơn ở hai đầu."
+  },
+  {
+   "id": "C",
+   "name": "Đường lăn giữa hai đường băng",
+   "lots": "A-02, A-03: đường lăn song song giữa hai đường CHC (cách 180 m), đường lăn thoát nhanh, đường lăn nối và đường lăn hai đầu",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     495,
+     734
+    ],
+    [
+     1625,
+     734
+    ],
+    [
+     1625,
+     814
+    ],
+    [
+     495,
+     814
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "San nền từ cuối 2025; từ 7/2026 hiện dần các nhánh đường lăn; đến 11/2026 mặt bê tông trắng đã có ở cụm đường lăn đầu tây, đường nối giữa, các nhánh thoát nhanh phía đông và đường lăn đầu đông chạy xuống tới đường lăn cũ. Đoạn giữa của đường lăn song song còn là nền đất."
+  },
+  {
+   "id": "D",
+   "name": "Đường lăn song song phía nam và sân đỗ nhà ga T1",
+   "lots": "A-02 (đường lăn song song hiện hữu), B-03 (sân đỗ nhà ga T1), B-03-A (đất dự trữ phát triển sân đỗ)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     620,
+     850
+    ],
+    [
+     1625,
+     850
+    ],
+    [
+     1625,
+     905
+    ],
+    [
+     1330,
+     905
+    ],
+    [
+     1330,
+     1030
+    ],
+    [
+     1105,
+     1030
+    ],
+    [
+     1105,
+     905
+    ],
+    [
+     620,
+     905
+    ]
+   ],
+   "stage": "Đã hoàn thành",
+   "obs": "Đường lăn song song và sân đỗ T1 cũ khai thác bình thường. Hai ô cỏ giữa sân đỗ và đường lăn đã được đổ thành sân đỗ mới: ô phía tây trắng kín từ 4–7/2026, ô phía đông thi công giữa 2026 và trắng kín ở ảnh 11/2026."
+  },
+  {
+   "id": "E",
+   "name": "Sân đỗ tàu bay nhà ga T2",
+   "lots": "B-03: sân đỗ tàu bay phía đông (quanh nhà ga T2) và đường lăn vào sân đỗ",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     1330,
+     905
+    ],
+    [
+     1613,
+     905
+    ],
+    [
+     1613,
+     1003
+    ],
+    [
+     1557,
+     1125
+    ],
+    [
+     1470,
+     1095
+    ],
+    [
+     1462,
+     1075
+    ],
+    [
+     1405,
+     1063
+    ],
+    [
+     1362,
+     1037
+    ],
+    [
+     1330,
+     1030
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Còn là bãi cỏ đến 8/2025, san nền kín trong cuối 2025; từ 4/2026 đổ mặt sân theo từng dải. Đến 11/2026 phần lớn khu đã có các dải mặt sân màu xám – trắng nhưng còn xen bãi đất và công trường, chưa liền thành sân hoàn chỉnh."
+  },
+  {
+   "id": "F",
+   "name": "Nhà ga hành khách T2",
+   "lots": "B-01 (nhà ga hành khách T2, công suất khoảng 6 triệu khách/năm) và B-01-A (đất dự trữ phát triển nhà ga)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     1312,
+     1070
+    ],
+    [
+     1362,
+     1037
+    ],
+    [
+     1405,
+     1063
+    ],
+    [
+     1462,
+     1075
+    ],
+    [
+     1470,
+     1095
+    ],
+    [
+     1442,
+     1152
+    ],
+    [
+     1384,
+     1114
+    ],
+    [
+     1330,
+     1105
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "8/2025 mới là bãi đất san nền; 12/2025–1/2026 thấy khối công trình bắt đầu lên; mái trắng phủ dần từ 5/2026 và đến 11/2026 đã che gần hết khối nhà, xung quanh vẫn là công trường. Khối nhà thực tế lệch về phía tây so với ô nhà ga trên bản vẽ, trùm cả ô đất dự trữ."
+  },
+  {
+   "id": "G",
+   "name": "Nhà ga T1 và khu trước nhà ga",
+   "lots": "B-01 (nhà ga T1 hiện hữu, 4 triệu khách/năm), C-01/C-02 (nhà ga, kho hàng hoá), F-01…F-05 (đường trục vào cảng, nhà để xe, bãi đỗ xe)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     1105,
+     1030
+    ],
+    [
+     1330,
+     1030
+    ],
+    [
+     1362,
+     1037
+    ],
+    [
+     1312,
+     1070
+    ],
+    [
+     1330,
+     1105
+    ],
+    [
+     1384,
+     1114
+    ],
+    [
+     1442,
+     1152
+    ],
+    [
+     1420,
+     1200
+    ],
+    [
+     1330,
+     1250
+    ],
+    [
+     1230,
+     1250
+    ],
+    [
+     1150,
+     1150
+    ],
+    [
+     1105,
+     1100
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Nhà ga T1 và bãi xe hình ô-van phía trước vẫn hoạt động, không đổi. Phần đất phía nam và đông nam bãi xe bị đào đắp từ cuối 2025; đến 11/2026 có các tuyến đường cong mới, hai ô nền lớn màu đất và vài công trình mái sáng, chưa thành hình bãi xe mới."
+  },
+  {
+   "id": "H",
+   "name": "Khu kỹ thuật, phụ trợ phía đông nam",
+   "lots": "D-01…D-14 (trụ sở các cơ quan, nhà điều hành), E-06…E-09 (suất ăn, xăng dầu, bảo dưỡng phương tiện, điều hành hãng)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     1270,
+     1250
+    ],
+    [
+     1340,
+     1250
+    ],
+    [
+     1445,
+     1190
+    ],
+    [
+     1510,
+     1190
+    ],
+    [
+     1500,
+     1330
+    ],
+    [
+     1290,
+     1300
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Đến 11/2026 phần lớn vẫn là cây xanh và cụm nhà dân cũ; chỉ mép bắc giáp công trường nhà ga T2 và một mảng phía đông bị phát quang trong nửa cuối 2026, chưa thấy nền hay công trình."
+  },
+  {
+   "id": "I",
+   "name": "Sân đỗ và nhà khách VIP, hàng không chung",
+   "lots": "B-04 (sân đỗ hàng không chung/nhà khách VIP), B-02 (nhà ga hàng không chung/nhà khách VIP) ở góc tây nam",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     512,
+     925
+    ],
+    [
+     625,
+     925
+    ],
+    [
+     625,
+     1012
+    ],
+    [
+     612,
+     1072
+    ],
+    [
+     522,
+     1072
+    ],
+    [
+     514,
+     1012
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "San nền từ 8/2025; mặt sân đỗ trắng xuất hiện ở nửa bắc từ 12/2025–4/2026 và một khối mái trắng (vị trí nhà khách VIP) thấy rõ từ 4/2026; đến 11/2026 sân đỗ đã trắng kín nửa bắc, quanh khối nhà còn là nền đất."
+  }
+ ],
+ "assess_asof": "2026-11-18",
+ "assess_note": "Khung ảnh 4,4 x 4,4 km phủ gần hết khu bay và khu nhà ga; nằm ngoài khung: khoảng 50 m cuối đầu tây đường CHC số 1 kéo dài cùng dải bảo hiểm, đèn tiếp cận và hồ điều hoà phía tây, mép tây sân đỗ VIP, và phần đất phía bắc trên bản vẽ. Dải đất phía bắc đường CHC số 2 (đường công vụ, hồ điều hoà, đất dự trữ hangar – chưa thuộc hạng mục xây đến 2030) không lập phân khu; trên ảnh dải này bị san gạt mạnh từ giữa 2025. Nguồn là bản vẽ tổng mặt bằng quy hoạch chính thức kèm QĐ 427/QĐ-BXD (15/4/2025); bản điều chỉnh sau đó theo QĐ 1672/QĐ-BXD (mùa thu 2026: thêm đường lăn, sân đỗ, khoảng 87 vị trí đỗ, 1.040,43 ha) CHƯA có trong bản vẽ này nên ranh sân đỗ, đường lăn thực tế có thể khác. Sai lệch khớp ước 30–50 m ở khu bay, tới khoảng 100 m ở khu nhà ga T2 (khối nhà thi công không trùng hẳn ô quy hoạch). Ảnh 10 m cho biết giai đoạn của cả phân khu (san nền, đổ mặt đường, mái công trình), không cho biết chi tiết kết cấu hay mức hoàn thiện bên trong; 'Đã hoàn thành' ở đây nghĩa là mặt đường nhìn thấy đã liền, không khẳng định đã nghiệm thu, khai thác. Mốc đã công bố: hai giai đoạn 2025–2027 và 2027–2030; mục tiêu khai thác đồng thời hai đường CHC và nhà ga T2 từ 5/2027; đường CHC số 2 được đưa tin hoàn thành, bay hiệu chuẩn ngày 27/7/2026."
+}
