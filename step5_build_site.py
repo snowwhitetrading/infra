@@ -828,6 +828,26 @@ def build_projects(c):
     return projects, groups, tid2cat
 
 
+def fetch_video(c):
+    """Infra_Tracker_Video (tracker.py): Gemini đọc video YouTube công trường → bản ghi mới nhất mỗi dự án."""
+    out = {}
+    for d in c["dc_commodity"]["Infra_Tracker_Video"].find({"pid": {"$ne": None}}).sort("report_month", 1):
+        a = d.get("assessment") or {}
+        frames = []
+        for f in d.get("web_images") or []:
+            m = re.match(r"(.{11})_frame_\d+_(\d+)s\.jpg$", os.path.basename(f))
+            frames.append([f, m.group(1) if m else "", int(m.group(2)) if m else 0])
+        out[d["pid"]] = {
+            "m": d.get("report_month"), "at": (d.get("checked_at") or "")[:10],
+            "st": a.get("overall_status") or "", "d": a.get("month_over_month_delta") or "",
+            "z": [[z.get("zone_or_item", ""), z.get("current_stage", ""), z.get("observed_details", "")]
+                  for z in a.get("zones_breakdown") or []],
+            "r": a.get("blockers_and_risks") or [], "n": a.get("visual_vs_claim_notes") or [],
+            "v": d.get("video_urls") or [], "f": frames,
+        }
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(HERE, "vn-infra-tracker.built.html"))
@@ -911,6 +931,7 @@ def main():
     out = out.replace("const SATELLITE = {}", "const SATELLITE = " + json.dumps(satellite, ensure_ascii=False), 1)
     out = out.replace("const PLAN_ZONES = {}", "const PLAN_ZONES = " + json.dumps(fetch_plan_zones(), ensure_ascii=False), 1)
     out = out.replace("const LINE_SAT = {}", "const LINE_SAT = " + json.dumps(fetch_line_sat(), ensure_ascii=False), 1)
+    out = out.replace("const VIDEO = {}", "const VIDEO = " + json.dumps(fetch_video(c), ensure_ascii=False), 1)
     out = out.replace("const LINE_ASSESS = {}", "const LINE_ASSESS = " + json.dumps(fetch_line_assess(), ensure_ascii=False), 1)
     out = out.replace("const CAT_ORDER = []", "const CAT_ORDER = " + json.dumps([c[0] for c in CAT_META], ensure_ascii=False), 1)
     out = out.replace("const CAF_LINES = []", "const CAF_LINES = " + json.dumps(caf_lines, ensure_ascii=False), 1)

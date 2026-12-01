@@ -40,3 +40,8 @@ plan_data/*/work/
 pace_new/
 pace_new_only.json
 line_work/
+session_logs/
+
+# video YouTube (tracker.py): khung hình gốc giữ local; bản nén cho web nằm ở video_export/ (commit)
+images/
+_tmp_videos/
