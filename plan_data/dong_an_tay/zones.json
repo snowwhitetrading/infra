@@ -1,0 +1,308 @@
+{
+ "_note": "Phân khu Khu đô thị Đông An Tây (thuộc tổ hợp đô thị – dịch vụ – cảng An Tây) gom theo chức năng từ Bản đồ quy hoạch tổng mặt bằng sử dụng đất của đồ án quy hoạch chi tiết 1/500 (ảnh cỡ nhỏ đăng trên Cafeland). Toạ độ đỉnh theo px của src/su-dung-dat.png (752x800). Ranh phân khu là ranh gom theo các trục đường chính trên bản vẽ, không phải ranh lô.",
+ "site_key": "town_9207",
+ "tid": 1305,
+ "plan_image": "src/su-dung-dat.png",
+ "plan": "Bản đồ quy hoạch tổng mặt bằng sử dụng đất, đồ án quy hoạch chi tiết 1/500 Khu đô thị Đông An Tây (TP Bến Cát, Bình Dương cũ; nay thuộc TP.HCM) — 2.888.356,94 m² (≈288,84 ha) ghi trên bản vẽ; theo các trang tổng hợp, đồ án được UBND TP Bến Cát duyệt tại QĐ 1969/QĐ-UBND ngày 20/6/2025 (chưa đối chiếu văn bản gốc). Ảnh bản vẽ lấy từ trang dự án trên Cafeland (cập nhật 5/2026).",
+ "fit": {
+  "plan_px": [
+   269.2,
+   411.2
+  ],
+  "sat_px": [
+   232.3,
+   232.0
+  ],
+  "scale": 0.366,
+  "rot_deg": -2.4,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "Khớp hai bước: (1) 9 đỉnh ranh dự án trên bản vẽ ↔ cùng 9 đỉnh trên ảnh 'vị trí triển khai dự án' (ranh đỏ vẽ trên nền ảnh vệ tinh, cùng nguồn Cafeland; ảnh này bị giãn dọc ~8% nên dùng phép affine, dư 1–8 px); (2) ảnh đó ↔ ảnh Sentinel theo 4 mốc (ao chữ nhật ở cạnh nam, bãi trắng sát bờ sông phía tây nam, nhà mái trắng lớn cạnh đỉnh bắc, đầu đường ra bờ sông phía đông; dư 1–6 px). Gộp lại rồi giải đồng dạng bình phương tối thiểu trên 9 đỉnh: scale 0,3667, xoay −2,4°, dư 0,3–4,9 px ảnh (≈3–50 m). Kiểm độc lập: scale suy từ diện tích 288,84 ha ghi trên bản vẽ là 0,3654 (lệch 0,4%); dải sông Sài Gòn vẽ ở mép phải và góc trái dưới bản vẽ trùng lòng sông trên ảnh."
+ },
+ "assess_asof": "2026-11-22",
+ "assess_note": "Cả khu 288,84 ha nằm trọn trong khung ảnh 5 km. Ranh phân khu gom theo chức năng và trục đường chính từ bản đồ sử dụng đất 1/500 (ảnh công khai cỡ nhỏ, mỗi px khoảng 3,8 m); khớp gián tiếp qua ảnh ranh dự án trên nền vệ tinh, lệch ước 30–50 m. Diện tích và tầng cao từng phân khu không đọc được trên ảnh bản vẽ nên để trống. Ảnh 10 m cho biết giai đoạn của cả phân khu, không cho biết chi tiết công trình; nhà cửa thấy trong ảnh (nhất là phần phía bắc) là dân cư hiện hữu. Các ô đất nâu, tím sẫm đổi màu theo tháng là ruộng, vườn canh tác theo mùa, không phải san nền. Ảnh 5, 7, 8/2026 nhiều mây, không dùng. Mốc đã công bố: lễ khởi động 19/12/2025; theo báo cáo môi trường (8/2025) thi công 1/2026–12/2027 gồm cả bồi thường, giải phóng mặt bằng, san nền, hạ tầng. Đến ảnh 22/11/2026 chưa thấy giải toả hay san nền diện rộng ở phân khu nào.",
+ "zones": [
+  {
+   "id": "A",
+   "name": "Nhà ở liền kề phía tây bắc",
+   "lots": "nhà ở liền kề thương mại, liền kề phố, cây xanh, đất giáo dục ở mũi bắc",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     300,
+     60
+    ],
+    [
+     245,
+     85
+    ],
+    [
+     185,
+     125
+    ],
+    [
+     110,
+     182
+    ],
+    [
+     205,
+     272
+    ],
+    [
+     352,
+     128
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Từ 12/2025 đến 11/2026 không đổi: nhà dân mái sáng xen vườn cây dọc các đường hiện hữu. Chưa thấy giải toả hay san nền."
+  },
+  {
+   "id": "B",
+   "name": "Nhà ở liền kề và thương mại dịch vụ phía đông bắc",
+   "lots": "nhà ở liền kề, các lô thương mại dịch vụ, trường học, cây xanh",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     352,
+     128
+    ],
+    [
+     205,
+     272
+    ],
+    [
+     352,
+     403
+    ],
+    [
+     478,
+     322
+    ],
+    [
+     400,
+     205
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Vườn cây, ruộng và vài cụm nhà lẻ; lưới bờ thửa giữ nguyên từ 12/2025 đến 11/2026. Chưa thấy vệt đường mới hay mặt bằng san gạt."
+  },
+  {
+   "id": "C",
+   "name": "Nhà ở xã hội",
+   "lots": "lô nhà ở xã hội phía tây",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     205,
+     272
+    ],
+    [
+     110,
+     355
+    ],
+    [
+     203,
+     428
+    ],
+    [
+     290,
+     347
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Suốt kỳ là vườn và ruộng chia thửa dài; một ô đất nâu ở mép tây có từ 12/2025, không lan rộng. Chưa thấy san nền."
+  },
+  {
+   "id": "D",
+   "name": "Dải công cộng – thương mại dịch vụ phía tây",
+   "lots": "đất giáo dục, thương mại dịch vụ, công viên, bãi xe",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     290,
+     347
+    ],
+    [
+     203,
+     428
+    ],
+    [
+     100,
+     510
+    ],
+    [
+     352,
+     403
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Ruộng vườn xen các ô đất sẫm màu; hình thửa không đổi giữa 12/2025 và 11/2026. Chưa thấy thi công."
+  },
+  {
+   "id": "E",
+   "name": "Công viên trung tâm và kênh cảnh quan",
+   "lots": "công viên trung tâm, kênh đào vòng quanh, các lô thương mại dịch vụ ven công viên",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     100,
+     510
+    ],
+    [
+     352,
+     403
+    ],
+    [
+     395,
+     475
+    ],
+    [
+     420,
+     530
+    ],
+    [
+     440,
+     587
+    ],
+    [
+     350,
+     595
+    ],
+    [
+     250,
+     585
+    ],
+    [
+     155,
+     550
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Ruộng thấp, có các ô nâu – tím đổi màu theo mùa vụ nhưng bờ thửa giữ nguyên. Chưa thấy đào kênh, hồ hay san nền."
+  },
+  {
+   "id": "F",
+   "name": "Nhà ở thấp tầng phía đông nam",
+   "lots": "nhà ở liền kề, tái định cư, biệt thự, trường học, kênh cảnh quan",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     352,
+     403
+    ],
+    [
+     478,
+     322
+    ],
+    [
+     535,
+     420
+    ],
+    [
+     578,
+     527
+    ],
+    [
+     447,
+     592
+    ],
+    [
+     440,
+     587
+    ],
+    [
+     420,
+     530
+    ],
+    [
+     395,
+     475
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Ruộng vườn; các ô đất sẫm ở giữa khu có từ 12/2025 và vẫn giữ hình thửa canh tác ở 11/2026. Chưa thấy đường mới hay mặt bằng san gạt."
+  },
+  {
+   "id": "G",
+   "name": "Nhà ở thấp tầng phía nam",
+   "lots": "biệt thự, nhà ở liền kề, trường học, kênh cảnh quan",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     155,
+     550
+    ],
+    [
+     250,
+     585
+    ],
+    [
+     350,
+     595
+    ],
+    [
+     440,
+     587
+    ],
+    [
+     447,
+     592
+    ],
+    [
+     450,
+     700
+    ],
+    [
+     340,
+     707
+    ],
+    [
+     230,
+     695
+    ],
+    [
+     105,
+     640
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Vườn cây chia thửa đều, có ao nuôi hình chữ nhật ở mép nam; không đổi từ 12/2025 đến 11/2026."
+  },
+  {
+   "id": "H",
+   "name": "Thương mại dịch vụ và hạ tầng kỹ thuật góc tây nam",
+   "lots": "các lô thương mại dịch vụ, trạm xử lý nước thải, kênh",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     100,
+     510
+    ],
+    [
+     20,
+     585
+    ],
+    [
+     105,
+     640
+    ],
+    [
+     155,
+     550
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Vườn và ruộng sát đường hiện hữu ra bờ sông; không thấy thay đổi giữa 12/2025 và 11/2026."
+  }
+ ]
+}

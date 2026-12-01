@@ -1,0 +1,377 @@
+{
+ "_note": "Phân khu Khu 3 của Khu đô thị ven vịnh Cam Ranh (phần nằm trong khung ảnh vệ tinh) gom theo Sơ đồ tổ chức không gian kiến trúc cảnh quan (Khu 3). Toạ độ đỉnh theo px của khung bên trái (x 0–385) trong src/so-do-khong-gian-khu-3.jpg (1200x675); hai khung phóng to bên phải chỉ dùng để đọc chú thích. Khung ảnh vệ tinh không phủ Khu 1 và Khu 2 của dự án.",
+ "site_key": "town_9104",
+ "tid": 1300,
+ "plan_image": "src/so-do-khong-gian-khu-3.jpg",
+ "plan": "Sơ đồ tổ chức không gian kiến trúc cảnh quan (Khu 3) của đồ án quy hoạch chi tiết 1/500 Khu đô thị ven vịnh Cam Ranh, bản ảnh nhỏ đăng lại trên một trang giới thiệu bán hàng (vinhomescamranh.com.vn), không phải tệp hồ sơ gốc. Theo báo chí, Khu 3 rộng khoảng 314,88 ha tại Cam Phúc Nam, Cam Phúc Bắc, Cam Nghĩa (3A 10,26 ha; 3B 147,57 ha; 3C 157,05 ha), UBND tỉnh Khánh Hòa duyệt đầu năm 2024; chưa tìm được số quyết định của Khu 3",
+ "fit": {
+  "plan_px": [
+   138.83,
+   227.5
+  ],
+  "sat_px": [
+   227.0,
+   190.17
+  ],
+  "scale": 0.895,
+  "rot_deg": 1.98,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "sơ đồ vẽ trên nền ảnh vệ tinh, bắc ở trên (xoay 2,0°); khớp bình phương tối thiểu trên 6 điểm (ba góc khu đất có hào bao phía tây bắc, hai đầu cầu Long Hồ, mũi đất khu dân cư ven đầm), sai số dư 1,3–6,9 px ảnh; scale 0,895 px ảnh/px bản vẽ. Khung ảnh rộng 8 km nên 1 px ảnh ≈ 16,7 m, 1 px bản vẽ ≈ 18,6 m; chồng nền ảnh của sơ đồ lên ảnh vệ tinh thấy đường bờ, sân bay và cầu trùng nhau"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "poly": [
+    [
+     135,
+     178
+    ],
+    [
+     168,
+     178
+    ],
+    [
+     168,
+     222
+    ],
+    [
+     152,
+     222
+    ],
+    [
+     152,
+     210
+    ],
+    [
+     131,
+     208
+    ],
+    [
+     133,
+     190
+    ]
+   ],
+   "name": "Cụm bắc – nhà ở xã hội",
+   "lots": "nhà ở xã hội và dãy lô thấp tầng phía bắc",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "Chưa động thổ",
+   "obs": "Suốt 1/2026–11/2026 vẫn là các ô ao nuôi, cây và nhà dân dọc đường phía tây; không thấy san lấp."
+  },
+  {
+   "id": "B",
+   "poly": [
+    [
+     168,
+     178
+    ],
+    [
+     192,
+     178
+    ],
+    [
+     193,
+     200
+    ],
+    [
+     190,
+     217
+    ],
+    [
+     180,
+     230
+    ],
+    [
+     175,
+     238
+    ],
+    [
+     168,
+     228
+    ],
+    [
+     168,
+     222
+    ]
+   ],
+   "name": "Cụm bắc – nhà ở thấp tầng ven đầm",
+   "lots": "nhà ở thấp tầng và công viên, phần lớn trên mặt nước ven đầm hiện nay",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "Chưa động thổ",
+   "obs": "Suốt kỳ vẫn là ao nuôi và mặt nước đầm; chưa thấy bờ bao hay bãi đắp mới."
+  },
+  {
+   "id": "C",
+   "poly": [
+    [
+     131,
+     208
+    ],
+    [
+     152,
+     210
+    ],
+    [
+     152,
+     222
+    ],
+    [
+     168,
+     222
+    ],
+    [
+     168,
+     228
+    ],
+    [
+     175,
+     238
+    ],
+    [
+     173,
+     248
+    ],
+    [
+     165,
+     247
+    ],
+    [
+     127,
+     235
+    ],
+    [
+     128,
+     220
+    ]
+   ],
+   "name": "Cụm bắc – công cộng, thương mại dịch vụ và khu phía nam",
+   "lots": "công trình công cộng + thương mại dịch vụ; các lô phía nam sơ đồ không ghi chú thích",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "Chưa động thổ",
+   "obs": "Là khu nhà dân và vườn cây hiện hữu, không đổi giữa 1/2026 và 11/2026."
+  },
+  {
+   "id": "D",
+   "poly": [
+    [
+     210,
+     302
+    ],
+    [
+     220,
+     305
+    ],
+    [
+     221,
+     330
+    ],
+    [
+     213,
+     345
+    ],
+    [
+     200,
+     357
+    ],
+    [
+     190,
+     370
+    ],
+    [
+     182,
+     383
+    ],
+    [
+     165,
+     377
+    ],
+    [
+     180,
+     365
+    ],
+    [
+     195,
+     350
+    ],
+    [
+     207,
+     337
+    ],
+    [
+     210,
+     320
+    ]
+   ],
+   "name": "Dải ven đầm phía nam cầu Long Hồ",
+   "lots": "đất hạ tầng kỹ thuật + bãi đỗ xe, các dãy nhà ở thấp tầng",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "Chưa động thổ",
+   "obs": "Suốt kỳ là các ô ao nuôi và bãi nước nông ven đầm; không thấy san lấp."
+  },
+  {
+   "id": "E",
+   "poly": [
+    [
+     165,
+     377
+    ],
+    [
+     182,
+     383
+    ],
+    [
+     183,
+     405
+    ],
+    [
+     183,
+     425
+    ],
+    [
+     177,
+     434
+    ],
+    [
+     170,
+     425
+    ],
+    [
+     160,
+     412
+    ],
+    [
+     152,
+     400
+    ],
+    [
+     153,
+     385
+    ]
+   ],
+   "name": "Dải ven đầm có công viên",
+   "lots": "nhà ở thấp tầng quanh một công viên, sát mũi khu dân cư",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "Chưa động thổ",
+   "obs": "Vẫn là ao nuôi, cây ngập nước và mặt nước; không đổi giữa đầu kỳ và cuối kỳ."
+  },
+  {
+   "id": "F",
+   "poly": [
+    [
+     173,
+     428
+    ],
+    [
+     177,
+     434
+    ],
+    [
+     167,
+     447
+    ],
+    [
+     150,
+     460
+    ],
+    [
+     137,
+     473
+    ],
+    [
+     123,
+     487
+    ],
+    [
+     113,
+     495
+    ],
+    [
+     108,
+     483
+    ],
+    [
+     113,
+     467
+    ],
+    [
+     123,
+     453
+    ],
+    [
+     140,
+     443
+    ],
+    [
+     160,
+     433
+    ]
+   ],
+   "name": "Dải tái định cư và công cộng",
+   "lots": "khu nhà ở tái định cư, trường THPT, công trình công cộng + thương mại dịch vụ, nhà ở thấp tầng",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "Chưa động thổ",
+   "obs": "Nửa phía tây là khu dân cư hiện hữu dày đặc, nửa ven nước là ao và bãi nông; chưa thấy giải toả hay san nền."
+  },
+  {
+   "id": "G",
+   "poly": [
+    [
+     108,
+     483
+    ],
+    [
+     113,
+     495
+    ],
+    [
+     110,
+     510
+    ],
+    [
+     100,
+     527
+    ],
+    [
+     93,
+     543
+    ],
+    [
+     90,
+     550
+    ],
+    [
+     63,
+     547
+    ],
+    [
+     72,
+     527
+    ],
+    [
+     83,
+     510
+    ],
+    [
+     97,
+     497
+    ]
+   ],
+   "name": "Dải phía nam trong khung ảnh",
+   "lots": "trường học, công trình công cộng + thương mại dịch vụ, nhà ở thấp tầng",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "Chưa động thổ",
+   "obs": "Là nhà dân hiện hữu và các ô ao ven đầm, không đổi suốt kỳ. Ranh phía nam bị cắt theo mép khung ảnh."
+  }
+ ],
+ "assess_asof": "2026-11-02",
+ "assess_note": "Khung ảnh vệ tinh (tâm 11,985°B 109,195°Đ, cạnh 8 km) chỉ phủ phần bắc Khu 3; Khu 1 (Cam Lập, Cam Thịnh Đông) và Khu 2 (trung tâm Cam Ranh) nằm ngoài khung, nên đánh giá này KHÔNG nói gì về tiến độ ở hai khu đó. Khu biệt thự và cụm thấp tầng ở cuối phía nam Khu 3 cũng ngoài khung. Ranh phân khu vẽ theo sơ đồ ảnh nhỏ (1 px ≈ 19 m), sai số khớp ước 20–115 m trong khi các dải đất chỉ rộng 150–250 m, nên ranh chỉ là gần đúng; tên phân khu do người lập đặt theo vị trí và chú thích trên sơ đồ, không phải ký hiệu 3A/3B/3C chính thức. Diện tích từng phân khu không có nguồn nên để 0. Ảnh 1 px ≈ 17 m: chỉ thấy được san lấp diện rộng, không thấy được cắm mốc hay giải phóng mặt bằng lẻ. Ảnh tháng 12/2025 và 1/2026 là cùng một lần chụp (1/1/2026); ảnh 8/2026 có mây 16%."
+}

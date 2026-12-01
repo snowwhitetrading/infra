@@ -1,0 +1,334 @@
+{
+ "_note": "Phân khu Charmora City (Khu đô thị hỗn hợp Nha Trang) gom theo bản vẽ mặt bằng tổng thể đăng trên Cafeland (ảnh nhỏ 800x349, hướng bắc quay sang trái). Toạ độ đỉnh theo px của src/cafeland-mat-bang-tong-the.png. Khung ảnh vệ tinh chỉ phủ đảo nam và đảo giữa; đảo bắc (trung tâm hành chính, thương mại) nằm ngoài khung nên không chia phân khu.",
+ "site_key": "town_9211",
+ "tid": 1313,
+ "plan_image": "src/cafeland-mat-bang-tong-the.png",
+ "plan": "Bản vẽ mặt bằng tổng thể dự án Charmora City (có ranh dự án, đường và lô đất) đăng trên Cafeland ngày 28/10/2025 với chú thích \"Mặt bằng dự án Charmora City\"; bản đăng không ghi số quyết định, không có chú giải và thước tỷ lệ. Theo báo chí, quy hoạch chi tiết 1/500 duyệt tại QĐ 456/QĐ-UBND ngày 12/6/2025 của UBND TP Nha Trang (chưa đối chiếu văn bản gốc); quy mô khoảng 226,7 ha; khởi công 19/8/2025",
+ "fit": {
+  "plan_px": [
+   641.0,
+   96.4
+  ],
+  "sat_px": [
+   297.6,
+   280.8
+  ],
+  "scale": 0.724,
+  "rot_deg": 83.4,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "bản vẽ xoay 83,4° (bắc của bản vẽ ở bên trái); khớp bình phương tối thiểu trên 5 điểm (chỗ đường đắp phía nam nối vào đảo nam, mũi đông đảo nam, mép cong phía nam đảo nam, đầu tây hai cầu qua sông Quán Trường), sai số dư 4–9 px ảnh ở ba điểm trên đảo nam; hai điểm đầu cầu lệch 10–15 px dọc theo cầu (đầu nhánh đường trên bản vẽ không phải mố cầu) nhưng khớp 1–2 px theo chiều bắc–nam. scale 0,724 px ảnh/px bản vẽ ≈ 4,5 m/px bản vẽ. Đường bờ đảo nam trên ảnh 2/2026 trùng ranh trong khoảng 5 px"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "poly": [
+    [
+     575,
+     175
+    ],
+    [
+     600,
+     165
+    ],
+    [
+     625,
+     152
+    ],
+    [
+     697,
+     205
+    ],
+    [
+     640,
+     240
+    ],
+    [
+     625,
+     245
+    ],
+    [
+     600,
+     225
+    ],
+    [
+     578,
+     203
+    ]
+   ],
+   "name": "Đảo nam – đầu tây",
+   "lots": "khu đầu đảo phía tây trục đường nối cầu: các lô công trình lớn và dải cây xanh ven sông",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "Hạ tầng, móng",
+   "obs": "2/2026 còn là các ô ao có bờ cát đang lấp; từ 5/2026 đã lấp kín thành nền cát. 10/2026 có các mảng sáng hình chữ nhật và hai đốm xanh ngọc, chưa thấy dãy công trình rõ; dải ven sông phía tây vẫn là cây và nước."
+  },
+  {
+   "id": "B",
+   "poly": [
+    [
+     625,
+     152
+    ],
+    [
+     655,
+     120
+    ],
+    [
+     683,
+     85
+    ],
+    [
+     752,
+     150
+    ],
+    [
+     740,
+     165
+    ],
+    [
+     697,
+     205
+    ]
+   ],
+   "name": "Đảo nam – khu thấp tầng giữa đảo",
+   "lots": "các dãy lô nhà thấp tầng (biệt thự, nhà phố) từ trục đường nối cầu về phía đông",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "Công trình đang lên",
+   "obs": "2–3/2026 là nền cát xen các ô nước tối xếp hàng; 6/2026 hiện các vệt thẳng song song; 10/2026 các dãy khối xám trắng xếp hàng kín gần hết phân khu."
+  },
+  {
+   "id": "C",
+   "poly": [
+    [
+     683,
+     85
+    ],
+    [
+     700,
+     60
+    ],
+    [
+     712,
+     35
+    ],
+    [
+     770,
+     45
+    ],
+    [
+     775,
+     90
+    ],
+    [
+     765,
+     130
+    ],
+    [
+     752,
+     150
+    ]
+   ],
+   "name": "Đảo nam – khu thấp tầng phía đông",
+   "lots": "các dãy lô nhà thấp tầng nửa phía đông đảo",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "Hạ tầng, móng",
+   "obs": "2–3/2026 nền cát còn nhiều mảng tối chưa lấp; từ 5/2026 lấp kín. 10/2026 thấy các vệt đường và dãy khối nhỏ ở nửa bắc, nửa nam còn các ô chữ nhật màu xanh và đất trống."
+  },
+  {
+   "id": "D",
+   "poly": [
+    [
+     712,
+     35
+    ],
+    [
+     715,
+     10
+    ],
+    [
+     740,
+     3
+    ],
+    [
+     752,
+     5
+    ],
+    [
+     770,
+     45
+    ]
+   ],
+   "name": "Đảo nam – mũi đông",
+   "lots": "khu đầu mũi: lô cao tầng (báo chí nêu tháp căn hộ The Charm ở mũi đảo) và công viên",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "San nền",
+   "obs": "2–3/2026 phần lớn còn cây và mặt nước tối; từ 5/2026 là nền cát sáng. 10/2026 vẫn là bãi đất trống, ảnh 10 m không thấy công trình nổi."
+  },
+  {
+   "id": "E",
+   "poly": [
+    [
+     402,
+     97
+    ],
+    [
+     450,
+     105
+    ],
+    [
+     500,
+     112
+    ],
+    [
+     555,
+     95
+    ],
+    [
+     585,
+     92
+    ],
+    [
+     600,
+     120
+    ],
+    [
+     622,
+     150
+    ],
+    [
+     600,
+     165
+    ],
+    [
+     575,
+     175
+    ],
+    [
+     583,
+     195
+    ],
+    [
+     575,
+     205
+    ],
+    [
+     600,
+     225
+    ],
+    [
+     612,
+     255
+    ],
+    [
+     597,
+     285
+    ],
+    [
+     560,
+     283
+    ],
+    [
+     515,
+     250
+    ],
+    [
+     495,
+     275
+    ],
+    [
+     455,
+     293
+    ],
+    [
+     418,
+     220
+    ],
+    [
+     395,
+     150
+    ]
+   ],
+   "name": "Đảo giữa – phần nam trục đường ngang",
+   "lots": "bản vẽ thể hiện mảng cây xanh, mặt nước lớn",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "San nền",
+   "obs": "2–3/2026 là ao nuôi và một khúc sông uốn; 6/2026 khúc sông đã bị lấp, đất đào đắp loang khắp nửa đông. 10/2026 là công trường đất rộng có hai hồ nước lớn được giữ lại, vài hố tối hình chữ nhật và đường công vụ; chưa thấy công trình."
+  },
+  {
+   "id": "F",
+   "poly": [
+    [
+     275,
+     90
+    ],
+    [
+     398,
+     97
+    ],
+    [
+     392,
+     150
+    ],
+    [
+     415,
+     220
+    ],
+    [
+     452,
+     292
+    ],
+    [
+     410,
+     295
+    ],
+    [
+     405,
+     278
+    ],
+    [
+     372,
+     277
+    ],
+    [
+     368,
+     290
+    ],
+    [
+     325,
+     282
+    ],
+    [
+     322,
+     265
+    ],
+    [
+     268,
+     288
+    ],
+    [
+     250,
+     255
+    ],
+    [
+     275,
+     195
+    ]
+   ],
+   "name": "Đảo giữa – phần bắc trục đường ngang",
+   "lots": "bản vẽ thể hiện mảng cây xanh nhạt và mặt nước",
+   "area_m2": 0,
+   "max_floors": 0,
+   "stage": "Chưa động thổ",
+   "obs": "Suốt 2–10/2026 phần lớn vẫn là ao nuôi, ruộng và hồ móng ngựa. Riêng dải sát trục đường ngang phía nam có đất đào đắp và đường cát từ 6/2026, rộng hơn ở 10/2026."
+  }
+ ],
+ "assess_asof": "2026-10-23",
+ "assess_note": "Ranh phân khu lấy từ bản vẽ mặt bằng tổng thể đăng trên báo (ảnh nhỏ, không chú giải), không phải hồ sơ quy hoạch 1/500 gốc; tên phân khu do người lập đặt theo vị trí, chức năng từng lô không đọc được trên bản vẽ. Sai số khớp ước 30–55 m nên ranh giữa hai phân khu kề nhau chỉ là gần đúng. Đảo bắc nằm ngoài khung ảnh, không đánh giá. Dải đất mới đắp dọc bờ tây sông Quán Trường nằm ngoài ranh dự án trên bản vẽ, không tính vào phân khu nào. Ảnh 10 m cho biết giai đoạn của cả phân khu, không cho biết số tầng. Ảnh 12/2025–1/2026 và 11/2026 nhiều mây, không dùng; kỳ so sánh là 2/2026–10/2026."
+}

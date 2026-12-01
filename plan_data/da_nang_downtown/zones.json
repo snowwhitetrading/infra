@@ -1,0 +1,419 @@
+{
+ "_note": "Phân khu Da Nang Downtown (khu Asia Park cũ, ven sông Hàn) gom theo loại chức năng trong chú giải của sơ đồ tổ chức không gian kiến trúc cảnh quan đăng trên CafeLand; không phải bản vẽ phân lô 1/500 có đóng dấu. Toạ độ đỉnh theo px của src/so-do-khong-gian.png (801x804).",
+ "site_key": "town_9203",
+ "tid": 1298,
+ "plan_image": "src/so-do-khong-gian.png",
+ "plan": "Sơ đồ tổ chức không gian kiến trúc cảnh quan dự án Da Nang Downtown (Công ty TNHH Công viên Châu Á – Sun Group), ảnh đăng trên trang dự án của CafeLand, có chú giải 12 loại chức năng; trên ảnh không ghi số quyết định. Theo CafeLand: tổng diện tích 769.262,46 m², điều chỉnh quy hoạch chi tiết 1/500 duyệt tại QĐ 392/QĐ-UBND ngày 15/8/2025 của UBND phường Hòa Cường; khởi công 19/8/2025",
+ "fit": {
+  "plan_px": [
+   325.2,
+   334.6
+  ],
+  "sat_px": [
+   260.1,
+   157.4
+  ],
+  "scale": 0.5416,
+  "rot_deg": 0.89,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "bắc gần như ở trên (xoay 0,9°); khớp bình phương tối thiểu trên 8 điểm trong ranh (mũi nam, mép tây và mép đông đảo công trình hiện hữu; mũi bắc bán đảo phía đông; đáy nam hồ trong; công trình hiện hữu cạnh vòng quay; chỗ đại lộ Phan Đăng Lưu gặp đường ven sông; mép tây hồ), sai số dư 2–7,5 px ảnh (trung bình bình phương 4,6 px ≈ 19 m); scale 0,54 px ảnh/px bản vẽ ≈ 2,3 m/px bản vẽ. Nền đô thị ngoài ranh trên sơ đồ (nhà thi đấu phía nam) lệch khoảng 10 px nên không dùng làm mốc"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Dải cao tầng ven sông Hàn",
+   "lots": "01 – thương mại dịch vụ cao tầng, dải phía đông giữa kênh nước và công viên ven sông",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     417,
+     305
+    ],
+    [
+     430,
+     305
+    ],
+    [
+     467,
+     400
+    ],
+    [
+     507,
+     500
+    ],
+    [
+     540,
+     557
+    ],
+    [
+     520,
+     580
+    ],
+    [
+     490,
+     540
+    ],
+    [
+     450,
+     470
+    ],
+    [
+     425,
+     400
+    ],
+    [
+     410,
+     330
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "1/2026 là bãi cát san phẳng. Từ 9/2026 thấy một kênh nước dài đã đào dọc mép tây và các vệt đường cắt ngang; 11/2026 vẫn là nền đất, chưa thấy khối công trình."
+  },
+  {
+   "id": "B",
+   "name": "Nhà hát và mũi bắc bán đảo",
+   "lots": "02 – nhà hát kết hợp thương mại dịch vụ",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     375,
+     245
+    ],
+    [
+     407,
+     227
+    ],
+    [
+     430,
+     305
+    ],
+    [
+     417,
+     305
+    ],
+    [
+     410,
+     330
+    ],
+    [
+     380,
+     300
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Suốt 1–11/2026 là nền đất trống. Từ 9/2026 có vệt đường cong nối sang đập ngăn nước ở phía tây; chưa thấy công trình."
+  },
+  {
+   "id": "C",
+   "name": "Khu phố thương mại ven sông Hàn",
+   "lots": "05, 06 – khu phố thương mại trên bán đảo giữa hồ trong và kênh nước",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     353,
+     320
+    ],
+    [
+     400,
+     345
+    ],
+    [
+     407,
+     427
+    ],
+    [
+     433,
+     493
+    ],
+    [
+     467,
+     540
+    ],
+    [
+     493,
+     573
+    ],
+    [
+     400,
+     590
+    ],
+    [
+     365,
+     560
+    ],
+    [
+     365,
+     505
+    ],
+    [
+     373,
+     480
+    ],
+    [
+     345,
+     430
+    ],
+    [
+     325,
+     370
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "1/2026 là bãi cát trống; 5/2026 có các vệt đường dọc. 9–11/2026 hiện nhiều dải thẳng sẫm màu xen mảng sáng chạy dọc bán đảo, kiểu hố móng hoặc dãy nhà đang làm; ảnh 10 m không tách được phần đã lên khỏi mặt đất."
+  },
+  {
+   "id": "D",
+   "name": "Khu phố thương mại phía tây",
+   "lots": "05, 06 – khu phố thương mại giai đoạn 1 và 2 quanh hồ cảnh quan; 11 – trạm điện & BOH dọc mép tây",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     180,
+     395
+    ],
+    [
+     300,
+     395
+    ],
+    [
+     310,
+     440
+    ],
+    [
+     300,
+     480
+    ],
+    [
+     325,
+     500
+    ],
+    [
+     320,
+     560
+    ],
+    [
+     300,
+     600
+    ],
+    [
+     323,
+     627
+    ],
+    [
+     217,
+     640
+    ],
+    [
+     217,
+     573
+    ],
+    [
+     180,
+     573
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "1/2026 còn cây và các mái nhà của công viên cũ; đến 5/2026 đã dọn thành nền đất trống. 9–11/2026 thấy hồ cảnh quan hình cong mới đào và các dãy cong chạy quanh hồ, chưa phân biệt được khối nhà."
+  },
+  {
+   "id": "E",
+   "name": "Trục trung tâm và quảng trường",
+   "lots": "04 – công trình hiện hữu cạnh vòng quay; quảng trường hình bầu dục giáp đại lộ Phan Đăng Lưu",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     325,
+     500
+    ],
+    [
+     365,
+     505
+    ],
+    [
+     365,
+     560
+    ],
+    [
+     400,
+     590
+    ],
+    [
+     390,
+     625
+    ],
+    [
+     323,
+     627
+    ],
+    [
+     300,
+     600
+    ],
+    [
+     320,
+     560
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Hai cụm công trình mái sáng có từ 1/2026 vẫn còn. Xung quanh từ nền đất trống (1–6/2026) chuyển sang có một nhánh kênh cong mới đào ở phía nam (9–11/2026)."
+  },
+  {
+   "id": "F",
+   "name": "Khu hỗn hợp phía nam Phan Đăng Lưu",
+   "lots": "12 – hỗn hợp, nửa phía tây của dải đất phía nam đại lộ",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     323,
+     657
+    ],
+    [
+     455,
+     628
+    ],
+    [
+     460,
+     675
+    ],
+    [
+     323,
+     693
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "1/2026 và 9–11/2026 là thảm cỏ xanh; giữa năm (6/2026) cỏ ngả màu đất. Không thấy đào đắp hay công trình."
+  },
+  {
+   "id": "G",
+   "name": "Tháp cao tầng",
+   "lots": "03 – tháp cao tầng (theo CafeLand: 69 tầng) và phần hỗn hợp kề bên",
+   "area_m2": 0,
+   "max_floors": 69,
+   "poly": [
+    [
+     455,
+     628
+    ],
+    [
+     580,
+     597
+    ],
+    [
+     603,
+     657
+    ],
+    [
+     460,
+     675
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "1/2026 là bãi cỏ; từ 5–6/2026 chuyển thành nền đất. Từ 9/2026 có hai mái trắng lớn (không rõ nhà tạm hay công trình chính) và bãi đất đang làm ở góc đông; chưa thấy khối tháp."
+  },
+  {
+   "id": "H",
+   "name": "Bờ tây hồ",
+   "lots": "01 – thương mại dịch vụ cao tầng; 11 – trạm điện & BOH; 08 – bãi đỗ xe",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     145,
+     245
+    ],
+    [
+     175,
+     255
+    ],
+    [
+     197,
+     300
+    ],
+    [
+     200,
+     325
+    ],
+    [
+     215,
+     395
+    ],
+    [
+     180,
+     395
+    ],
+    [
+     165,
+     330
+    ],
+    [
+     150,
+     260
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Các công trình mái đỏ và mảng cây có từ 1/2026 gần như không đổi đến 11/2026."
+  },
+  {
+   "id": "I",
+   "name": "Đảo công trình hiện hữu",
+   "lots": "phần công viên hiện hữu trên đảo phía bắc, sơ đồ giữ nguyên hiện trạng",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     230,
+     130
+    ],
+    [
+     290,
+     125
+    ],
+    [
+     320,
+     160
+    ],
+    [
+     330,
+     215
+    ],
+    [
+     315,
+     280
+    ],
+    [
+     270,
+     310
+    ],
+    [
+     245,
+     295
+    ],
+    [
+     240,
+     230
+    ],
+    [
+     203,
+     180
+    ],
+    [
+     205,
+     150
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Cụm công trình, trò chơi hiện có trên đảo không đổi suốt 1–11/2026; đập ngăn nước cong phía nam đảo hiện rõ hơn từ 9/2026."
+  }
+ ],
+ "assess_asof": "2026-11-17",
+ "assess_note": "Ranh phân khu gom theo chức năng từ sơ đồ không gian kiến trúc cảnh quan (ảnh công khai cỡ nhỏ), không phải ranh lô chính thức; mặt nước và dải công viên ven sông ngoài ranh không chia phân khu. Sai số khớp ước 20–30 m nên ranh giữa hai phân khu kề nhau chỉ là gần đúng. Ảnh 10 m cho biết giai đoạn của cả phân khu, không cho biết số tầng, không tách được hố móng với dãy nhà thấp tầng đang xây. Ảnh kỳ 12/2025 (chụp 1/1/2026) nhiều mây và ảnh 10/2026 trống dữ liệu, không dùng. Số tầng tháp lấy theo CafeLand, sơ đồ không ghi. Chưa có lịch cam kết theo phân khu được công bố; mốc đã biết: khởi công 19/8/2025."
+}

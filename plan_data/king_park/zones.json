@@ -1,0 +1,564 @@
+{
+ "_note": "Phân khu Vinhomes King Park (Khu đô thị mới phía Tây Bắc thành phố Bắc Ninh – Khu 1) gom theo vị trí và hình dạng lô trên bản vẽ giao thông QH-06 của đồ án quy hoạch chi tiết 1/500. Tên phân khu do người lập tệp đặt theo vị trí, không phải tên trong đồ án hay tên thương mại. Toạ độ đỉnh theo px của src/qh-1-500-tham-khao.jpg (1600x1131).",
+ "site_key": "town_9107",
+ "tid": 1308,
+ "plan_image": "src/qh-1-500-tham-khao.jpg",
+ "plan": "Bản đồ quy hoạch hệ thống công trình giao thông, chỉ giới đường đỏ, chỉ giới xây dựng (bản vẽ QH-06) của Quy hoạch chi tiết tỷ lệ 1/500 Khu đô thị mới phía Tây Bắc thành phố Bắc Ninh (Khu 1), phường Kinh Bắc, tỉnh Bắc Ninh — kèm theo Quyết định số 656/QĐ-UBND ngày 20/5/2026 của UBND phường Kinh Bắc; tổng diện tích đất quy hoạch 2.688.056,4 m² (khoảng 268,8 ha). Ảnh bản vẽ lấy lại từ một trang môi giới (vietgoldenland.vn), độ phân giải thấp; khởi công 16/9/2026",
+ "fit": {
+  "plan_px": [
+   462.2,
+   562.2
+  ],
+  "sat_px": [
+   173.5,
+   253.5
+  ],
+  "scale": 0.2707,
+  "rot_deg": 0.0,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "tỷ lệ lấy từ thước tỷ lệ trên bản vẽ (300 m = 133 px, tức 2,26 m/px bản vẽ; ảnh 8,33 m/px); không xoay vì mũi tên bắc của bản vẽ chỉ thẳng lên; tịnh tiến giải bình phương tối thiểu trên 4 điểm (góc tây nam khu lưới ô phố trung tâm, bãi đất của nhánh tây nam dải ven sông, mép tây và mép đông vòng hồ quanh bán đảo), sai số dư 2,1–5,2 px ảnh (khoảng 20–45 m). Giải tự do cả tỷ lệ và góc trên cùng 4 điểm cho 0,266 và +0,7°, sai số dư 1,2–3,8 px. Kiểm bằng mắt: ranh phía bắc bám bờ nam sông Cầu, dải phía tây bám tuyến đê, ranh vòng tránh hai làng hiện hữu, đường vành nam hồ trùng bờ nam hồ móng ngựa"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Bán đảo Hòa Long và vòng hồ",
+   "lots": "công viên, công trình thể thao trên bán đảo; vòng hồ cảnh quan; dải đất ven sông phía bắc",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     345,
+     100
+    ],
+    [
+     400,
+     57
+    ],
+    [
+     480,
+     43
+    ],
+    [
+     560,
+     48
+    ],
+    [
+     640,
+     62
+    ],
+    [
+     720,
+     100
+    ],
+    [
+     800,
+     140
+    ],
+    [
+     858,
+     160
+    ],
+    [
+     825,
+     300
+    ],
+    [
+     800,
+     385
+    ],
+    [
+     770,
+     440
+    ],
+    [
+     700,
+     485
+    ],
+    [
+     600,
+     500
+    ],
+    [
+     500,
+     490
+    ],
+    [
+     420,
+     460
+    ],
+    [
+     385,
+     440
+    ],
+    [
+     350,
+     400
+    ],
+    [
+     320,
+     340
+    ],
+    [
+     313,
+     300
+    ],
+    [
+     325,
+     220
+    ],
+    [
+     370,
+     160
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Từ 12/2025 đến 11/2026 bán đảo vẫn là ruộng và cây, vòng hồ móng ngựa giữ nguyên hình; chưa thấy đường mới hay bãi san lấp. Các mảng trắng trên ảnh 6/2026 và 8/2026 là mây."
+  },
+  {
+   "id": "B",
+   "name": "Dải ven sông phía tây bắc",
+   "lots": "nhà thấp tầng giữa đê sông Cầu và bờ tây hồ, quanh đầu cầu quy hoạch qua sông",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     345,
+     100
+    ],
+    [
+     300,
+     165
+    ],
+    [
+     258,
+     232
+    ],
+    [
+     225,
+     290
+    ],
+    [
+     205,
+     345
+    ],
+    [
+     180,
+     395
+    ],
+    [
+     150,
+     440
+    ],
+    [
+     120,
+     490
+    ],
+    [
+     105,
+     520
+    ],
+    [
+     240,
+     520
+    ],
+    [
+     280,
+     487
+    ],
+    [
+     330,
+     457
+    ],
+    [
+     385,
+     440
+    ],
+    [
+     350,
+     400
+    ],
+    [
+     320,
+     340
+    ],
+    [
+     313,
+     300
+    ],
+    [
+     325,
+     220
+    ],
+    [
+     370,
+     160
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Dải giữa đê sông Cầu và bờ tây hồ vẫn là cây và ruộng suốt 12/2025–11/2026; chỉ thấy tuyến đê có sẵn, chưa thấy dấu thi công."
+  },
+  {
+   "id": "C",
+   "name": "Dải ven sông phía tây nam",
+   "lots": "nhà thấp tầng dọc đê sông Cầu, phía tây làng hiện hữu; có nhánh nhô về phía đông",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     105,
+     520
+    ],
+    [
+     90,
+     545
+    ],
+    [
+     65,
+     620
+    ],
+    [
+     50,
+     700
+    ],
+    [
+     47,
+     800
+    ],
+    [
+     50,
+     880
+    ],
+    [
+     62,
+     940
+    ],
+    [
+     90,
+     935
+    ],
+    [
+     95,
+     900
+    ],
+    [
+     100,
+     850
+    ],
+    [
+     120,
+     835
+    ],
+    [
+     150,
+     800
+    ],
+    [
+     155,
+     790
+    ],
+    [
+     185,
+     770
+    ],
+    [
+     170,
+     737
+    ],
+    [
+     105,
+     755
+    ],
+    [
+     110,
+     720
+    ],
+    [
+     130,
+     650
+    ],
+    [
+     150,
+     600
+    ],
+    [
+     170,
+     560
+    ],
+    [
+     200,
+     545
+    ],
+    [
+     240,
+     520
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Dải dọc đê vẫn là cây và ruộng. Nhánh nhô về phía đông đổi màu nâu – xanh theo mùa vụ (nâu ở 12/2025 và 11/2026, xanh ở 10/2026), chưa thấy san lấp hay đường mới."
+  },
+  {
+   "id": "D",
+   "name": "Khu trung tâm nam hồ, dọc trục chính",
+   "lots": "dải công trình sát bờ nam hồ; trục chính bắc–nam với các khối cao tầng hai bên; ô phố thấp tầng phía tây trục",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     470,
+     522
+    ],
+    [
+     600,
+     507
+    ],
+    [
+     700,
+     488
+    ],
+    [
+     745,
+     465
+    ],
+    [
+     725,
+     600
+    ],
+    [
+     722,
+     700
+    ],
+    [
+     735,
+     843
+    ],
+    [
+     555,
+     877
+    ],
+    [
+     500,
+     590
+    ],
+    [
+     483,
+     555
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Đến 8/2026 còn là ruộng với một đường bắc–nam có sẵn. Ảnh 10/2026 hiện các dải nền song song ở nửa phía tây; 11/2026 lưới đường ô phố đã kín gần hết khu, mép bắc có một mái xanh lam lớn và vài mái trắng mới. Chưa thấy khối công trình có bóng đổ."
+  },
+  {
+   "id": "E",
+   "name": "Khu thấp tầng giữa trục chính và kênh",
+   "lots": "các ô phố thấp tầng phía đông trục chính, tới bờ tây nam kênh cảnh quan",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     745,
+     465
+    ],
+    [
+     790,
+     405
+    ],
+    [
+     830,
+     500
+    ],
+    [
+     880,
+     590
+    ],
+    [
+     960,
+     640
+    ],
+    [
+     1050,
+     695
+    ],
+    [
+     1060,
+     770
+    ],
+    [
+     1050,
+     800
+    ],
+    [
+     970,
+     877
+    ],
+    [
+     895,
+     800
+    ],
+    [
+     880,
+     805
+    ],
+    [
+     735,
+     843
+    ],
+    [
+     722,
+     700
+    ],
+    [
+     725,
+     600
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Đến 8/2026 còn là ruộng. Ảnh 10/2026 hiện các nhánh đường đất cát hình răng lược ở phía bắc và một đường cong sẫm màu từ trục chính sang đông; 11/2026 mảng cát san lấp phía bắc rộng thêm, các dải nền song song lan sang phía đông nam. Chưa thấy công trình."
+  },
+  {
+   "id": "F",
+   "name": "Kênh cảnh quan và dải bờ đông bắc",
+   "lots": "kênh cảnh quan chạy tây bắc–đông nam, cây xanh ven kênh và các lô công trình bờ đông bắc",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     790,
+     405
+    ],
+    [
+     850,
+     420
+    ],
+    [
+     950,
+     465
+    ],
+    [
+     1000,
+     490
+    ],
+    [
+     1090,
+     445
+    ],
+    [
+     1110,
+     472
+    ],
+    [
+     1175,
+     560
+    ],
+    [
+     1135,
+     650
+    ],
+    [
+     1085,
+     660
+    ],
+    [
+     1150,
+     780
+    ],
+    [
+     1110,
+     800
+    ],
+    [
+     1060,
+     740
+    ],
+    [
+     1050,
+     695
+    ],
+    [
+     960,
+     640
+    ],
+    [
+     880,
+     590
+    ],
+    [
+     830,
+     500
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Vẫn là ruộng từ 12/2025 đến 11/2026, chưa thấy kênh đào. Riêng mép tây giáp phân khu E có vệt đất cát lấn sang ở 11/2026."
+  },
+  {
+   "id": "G",
+   "name": "Khu phía đông",
+   "lots": "các ô phố ở mũi đông của dự án, bên kia kênh",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     1175,
+     560
+    ],
+    [
+     1240,
+     527
+    ],
+    [
+     1365,
+     617
+    ],
+    [
+     1250,
+     752
+    ],
+    [
+     1135,
+     650
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Ruộng chia ô, không đổi từ 12/2025 đến 11/2026."
+  },
+  {
+   "id": "H",
+   "name": "Khu đông bắc",
+   "lots": "ô phố phía bắc làng hiện hữu, cạnh đường ra cầu quy hoạch qua sông Cầu",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     858,
+     160
+    ],
+    [
+     968,
+     200
+    ],
+    [
+     933,
+     282
+    ],
+    [
+     895,
+     268
+    ],
+    [
+     882,
+     298
+    ],
+    [
+     825,
+     298
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Ruộng và vườn phía bắc làng, không đổi từ 12/2025 đến 11/2026."
+  }
+ ],
+ "assess_asof": "2026-11-28",
+ "assess_note": "Ranh lấy từ bản vẽ giao thông QH-06 của đồ án 1/500 (ảnh chụp lại cỡ 1600 px, khoảng 2,3 m/px), không phải bản đồ sử dụng đất, nên chức năng từng phân khu ghi theo hình dạng lô nhìn thấy trên bản vẽ; tên phân khu đặt theo vị trí, không phải tên trong đồ án (đồ án dùng ký hiệu A1, A2, A3 nhưng nguồn đang có không cho biết ranh của chúng). Diện tích và số tầng từng phân khu không có trong nguồn nên để 0. Sai số khớp ước 20–45 m. Hồ trong bản vẽ dẹt hơn hồ móng ngựa hiện có (bờ nam hồ thiết kế lùi vào khoảng 100 m), nên mép bắc phân khu D đang phủ lên một phần mặt nước hiện hữu. Ảnh 10 m cho biết giai đoạn của cả phân khu, không cho biết số tầng. Ảnh 7/2026 và 9/2026 nhiều mây (23–26%), không dùng; ảnh ghép từ hai dải chụp nên có đường nối dọc giữa khung. Mốc đối chiếu: quy hoạch 1/500 duyệt 20/5/2026, khởi công 16/9/2026 — khớp với việc ảnh 8/2026 chưa có gì và ảnh 10/2026 bắt đầu thấy đường nội khu."
+}

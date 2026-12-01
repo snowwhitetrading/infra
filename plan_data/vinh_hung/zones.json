@@ -1,0 +1,251 @@
+{
+ "_note": "Phân khu của dự án cải tạo, chỉnh trang, tái thiết đô thị Vĩnh Hưng (Hà Nội) do người dựng dữ liệu gom theo hai trục đường chính vẽ trên bản đồ (trục đông–tây và đại lộ bắc–nam); bản vẽ không đặt tên hay đánh số phân khu. Toạ độ đỉnh theo px của src/ban-quy-hoach-niem-yet.png (1362x920).",
+ "site_key": "town_9201",
+ "tid": 1302,
+ "plan_image": "src/ban-quy-hoach-niem-yet.png",
+ "plan": "Bản đồ không gian kiến trúc cảnh quan thuộc bản vẽ xin ý kiến cộng đồng dân cư đối với quy hoạch chi tiết tỷ lệ 1/500 dự án cải tạo, chỉnh trang, tái thiết đô thị Vĩnh Hưng — DỰ THẢO niêm yết tại UBND phường Vĩnh Hưng từ 12/10 đến 1/11/2026, chưa phải quy hoạch được duyệt (chưa có số quyết định); khoảng 447 ha, trong đó khoảng 206 ha tái thiết và 241 ha cải tạo, chỉnh trang; ảnh chụp bản niêm yết do phường Vĩnh Hưng cung cấp, đăng trên báo Dân Việt ngày 23/10/2026",
+ "fit": {
+  "plan_px": [
+   604.7,
+   552.7
+  ],
+  "sat_px": [
+   182.1,
+   261.3
+  ],
+  "scale": 0.4344,
+  "rot_deg": -0.26,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "bản vẽ vẽ trên nền ảnh hàng không, bắc ở trên; khớp bình phương tối thiểu trên 7 điểm mốc (hồ chữ nhật phía tây giáp Times City, cụm tháp Times City, nhà mái đỏ góc tây nam, nút Vành đai 3 – đường đê, nút Vành đai 3 – đường Lĩnh Nam, mép sông Hồng phía bắc, cụm nhà xưởng phía nam đường Lĩnh Nam), sai số dư 1–3,7 px ảnh (khoảng 8–30 m); scale 0,4344 px ảnh/px bản vẽ ≈ 3,62 m/px bản vẽ, trùng thước tỷ lệ in trên bản vẽ (500 m ≈ 138 px)"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Khu tây bắc",
+   "lots": "từ chân cầu Vĩnh Tuy xuống trục đông–tây; bản vẽ thể hiện chủ yếu công trình xây mới, hai hồ nước và công viên",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     455,
+     165
+    ],
+    [
+     560,
+     180
+    ],
+    [
+     690,
+     222
+    ],
+    [
+     690,
+     509
+    ],
+    [
+     470,
+     455
+    ],
+    [
+     478,
+     380
+    ],
+    [
+     465,
+     300
+    ],
+    [
+     440,
+     250
+    ],
+    [
+     420,
+     230
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Suốt 12/2025–11/2026 vẫn là khu dân cư dày xen nhà xưởng mái sáng, ao và bãi cỏ; chưa thấy mảng phá dỡ hay san nền lớn. Một lô đất trống ở giữa khu sáng màu hơn vào 11/2026, không rõ thuộc dự án hay không."
+  },
+  {
+   "id": "B",
+   "name": "Khu bắc ven sông Hồng",
+   "lots": "giữa khu tây bắc và đại lộ bắc–nam, từ đường ven đê xuống trục đông–tây",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     690,
+     222
+    ],
+    [
+     800,
+     200
+    ],
+    [
+     900,
+     235
+    ],
+    [
+     935,
+     290
+    ],
+    [
+     880,
+     420
+    ],
+    [
+     845,
+     548
+    ],
+    [
+     690,
+     509
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Nhà dân dày ở phía bắc, ruộng và ao ở phía nam, không đổi giữa 12/2025 và 11/2026. Sát đại lộ bắc–nam có một công trường đất trống đã có từ 12/2025, sáng màu hơn ở 11/2026."
+  },
+  {
+   "id": "C",
+   "name": "Khu đông bắc",
+   "lots": "phía đông đại lộ bắc–nam, giáp đường đê",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     935,
+     290
+    ],
+    [
+     960,
+     285
+    ],
+    [
+     1000,
+     340
+    ],
+    [
+     1010,
+     440
+    ],
+    [
+     1048,
+     548
+    ],
+    [
+     845,
+     548
+    ],
+    [
+     880,
+     420
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Khu dân cư dày và cụm nhà xưởng mái trắng sát đê, 11/2026 gần như giống 12/2025; chưa thấy phá dỡ."
+  },
+  {
+   "id": "D",
+   "name": "Khu tây nam",
+   "lots": "phía nam trục đông–tây, phía tây đại lộ bắc–nam; bản vẽ giữ phần lớn khu dân cư hiện hữu, thêm dải công viên mặt nước",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     470,
+     455
+    ],
+    [
+     690,
+     509
+    ],
+    [
+     845,
+     548
+    ],
+    [
+     800,
+     700
+    ],
+    [
+     775,
+     805
+    ],
+    [
+     760,
+     808
+    ],
+    [
+     600,
+     745
+    ],
+    [
+     450,
+     690
+    ],
+    [
+     330,
+     640
+    ],
+    [
+     395,
+     590
+    ],
+    [
+     465,
+     480
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Khu dân cư dày đặc và dải ruộng, ao ở mép đông không đổi giữa 12/2025 và 11/2026. Đường Lĩnh Nam ở mép nam hiện rõ dải đất màu nâu sáng hơn trong 2026."
+  },
+  {
+   "id": "E",
+   "name": "Khu đông nam",
+   "lots": "phía đông đại lộ bắc–nam, giáp đường đê và Vành đai 3",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     845,
+     548
+    ],
+    [
+     1048,
+     548
+    ],
+    [
+     1085,
+     645
+    ],
+    [
+     1000,
+     740
+    ],
+    [
+     920,
+     850
+    ],
+    [
+     840,
+     838
+    ],
+    [
+     775,
+     805
+    ],
+    [
+     800,
+     700
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Nhà dân xen ruộng và vài khuôn viên công trình có sẵn; 11/2026 không khác 12/2025, chưa thấy san nền."
+  }
+ ],
+ "assess_asof": "2026-11-28",
+ "assess_note": "Ranh lấy từ bản vẽ dự thảo đang lấy ý kiến (chưa được duyệt), ảnh chụp lại bản niêm yết nên độ nét thấp; việc chia năm khu theo hai trục đường là của người dựng dữ liệu, không phải phân khu chính thức. Sai số khớp ước 10–30 m; riêng mép tây nam ranh dự án đi theo tuyến đường quy hoạch mới, lệch về phía bắc đường Lĩnh Nam hiện hữu. Bản vẽ không ghi diện tích hay số tầng từng khu. Đây là khu dân cư hiện hữu rất dày, ảnh 10 m chỉ cho thấy các mảng phá dỡ hoặc san nền lớn; đến 28/11/2026 chưa thấy mảng nào như vậy. Ảnh 5–7/2026 có mây, không dùng để so sánh."
+}

@@ -1,0 +1,143 @@
+{
+ "_note": "Chỉ có sơ đồ cắm mốc ranh giới dự án (ba khu: chân núi, nhà ga trung gian, đỉnh núi) đăng trên báo; chưa tìm được bản vẽ quy hoạch sử dụng đất 1/500 chia ô chức năng. Khung ảnh vệ tinh (4 x 4 km) chỉ bao khu chân núi cạnh đập hồ Thác Chuối; khu nhà ga trung gian (cách khoảng 2 km về phía tây) và khu đỉnh núi U Bò (cách khoảng 7 km về phía tây) nằm ngoài khung nên không vẽ. Toạ độ đỉnh theo px của src/so-do-ranh-gioi-1590.png (1590x1022).",
+ "site_key": "town_9212",
+ "tid": 1315,
+ "plan_image": "src/so-do-ranh-gioi-1590.png",
+ "plan": "Sơ đồ cắm mốc ranh giới dự án Quần thể du lịch, nghỉ dưỡng, giải trí núi U Bò – hồ Thác Chuối (Sun Group) đăng trên báo chí/Cafeland, độ phân giải thấp — không phải bản đồ quy hoạch sử dụng đất. Quy hoạch chi tiết 1/500 do UBND tỉnh Quảng Trị duyệt tháng 10/2026 (báo nêu QĐ 4406/QĐ-UBND ngày 13/10/2026): toàn dự án khoảng 167,48 ha, trong đó khu chân núi 76,58 ha, khu đỉnh núi 81,96 ha; tầng cao tối đa 6 tầng; khởi công 30/10/2026",
+ "fit": {
+  "plan_px": [
+   1400,
+   500
+  ],
+  "sat_px": [
+   259.0,
+   259.0
+  ],
+  "scale": 0.7636,
+  "rot_deg": -0.77,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "tỷ lệ và góc xoay: bình phương tối thiểu trên 6 điểm mốc nhận ra trên nền ảnh của sơ đồ và ảnh vệ tinh (ao nhỏ phía tây bắc, ngã ba đường phía bắc, bán đảo đất trống cạnh đập, hai điểm trên đường từ đập đi đông bắc, xóm phía nam), sai số dư 0,7–2,4 px ảnh; scale 0,76 px ảnh/px bản vẽ ≈ 6,4 m/px bản vẽ, đa giác khu chân núi ra 77,3 ha so với 76,58 ha công bố. Tịnh tiến: lớp nét vẽ của sơ đồ (ranh dự án, mặt hồ) lệch so với chính nền ảnh của sơ đồ khoảng 235 m về phía tây và 125 m về phía bắc, nên vị trí lấy theo khớp đường bờ hồ vẽ trên sơ đồ với mặt hồ thật trên ảnh 10/2026 (dịch 28 px đông, 15 px nam; mặt hồ thật nằm gọn trong mặt hồ vẽ, IoU 0,54). Sau khi dịch, góc tây của ranh chạm vai nam đập, cạnh đông bắc chạy dọc con đường đi về xóm phía đông nam. Sơ đồ độ phân giải thấp và có độ lệch lớp nói trên nên ranh có thể sai tới khoảng 50–100 m."
+ },
+ "assess_asof": "2026-10-01",
+ "assess_note": "Ảnh 10 m/px, 2/2026–10/2026 (ảnh 1/2026, 7/2026 và 11/2026 bị mây che khu đất). Ảnh rõ gần nhất chụp 1/10/2026, trước lễ khởi công 30/10/2026; ảnh 2/11/2026 mây 56% không đọc được. Chỉ đánh giá khu chân núi; khu nhà ga trung gian và khu đỉnh núi nằm ngoài khung ảnh.",
+ "zones": [
+  {
+   "id": "A",
+   "name": "Khu chân núi",
+   "lots": "biệt thự nghỉ dưỡng, khách sạn, dịch vụ thương mại, clubhouse, ga cáp treo, cây xanh và mặt nước (theo quy hoạch được duyệt)",
+   "area_m2": 765800,
+   "max_floors": 6,
+   "poly": [
+    [
+     1362,
+     398
+    ],
+    [
+     1395,
+     396
+    ],
+    [
+     1400,
+     415
+    ],
+    [
+     1398,
+     437
+    ],
+    [
+     1408,
+     446
+    ],
+    [
+     1432,
+     458
+    ],
+    [
+     1440,
+     470
+    ],
+    [
+     1448,
+     490
+    ],
+    [
+     1462,
+     510
+    ],
+    [
+     1482,
+     530
+    ],
+    [
+     1440,
+     560
+    ],
+    [
+     1368,
+     607
+    ],
+    [
+     1350,
+     600
+    ],
+    [
+     1325,
+     592
+    ],
+    [
+     1318,
+     575
+    ],
+    [
+     1296,
+     535
+    ],
+    [
+     1288,
+     520
+    ],
+    [
+     1300,
+     512
+    ],
+    [
+     1330,
+     500
+    ],
+    [
+     1350,
+     492
+    ],
+    [
+     1358,
+     480
+    ],
+    [
+     1375,
+     470
+    ],
+    [
+     1385,
+     455
+    ],
+    [
+     1372,
+     440
+    ],
+    [
+     1362,
+     436
+    ],
+    [
+     1358,
+     420
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Từ 2/2026 đến 1/10/2026 trong ranh gần như toàn rừng cây kín, chỉ có một lối mòn và vài khoảng trống nhỏ có sẵn, không thấy mảng đất mới san. Dải đất trống lớn dần ở phía bắc nằm ngoài ranh; ảnh 11/2026 (sau khởi công) bị mây che."
+  }
+ ]
+}

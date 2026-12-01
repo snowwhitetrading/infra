@@ -1,0 +1,136 @@
+{
+ "_note": "Phân khu Hanoi Seasons Garden (khu Cao Xà Lá, 233–233B–235 Nguyễn Trãi, Hà Nội) gom theo các khối trên mặt bằng tổng thể dạng quảng cáo (không phải bản vẽ quy hoạch 1/500 chính thức); chỉ The Bloom là tên phân khu đã công bố, các tên còn lại là mô tả vị trí. Toạ độ đỉnh theo px của src/mat-bang-the-bloom.jpeg (1100x869).",
+ "site_key": "town_9302",
+ "tid": 1314,
+ "plan_image": "src/mat-bang-the-bloom.jpeg",
+ "plan": "Mặt bằng tổng thể Hanoi Seasons Garden (Masterise Homes) theo tài liệu bán hàng phân khu The Bloom do đại lý phân phối phát hành, đăng trên Cafeland — không phải bản vẽ quy hoạch chính thức; dự án khoảng 8,28 ha, 10 tòa cao 35–46 tầng, 3 tầng hầm; đất thu hồi theo QĐ 4998/QĐ-UBND ngày 6/10/2025 của UBND TP Hà Nội (110.084,1 m²)",
+ "fit": {
+  "plan_px": [
+   547.0,
+   372.5
+  ],
+  "sat_px": [
+   246.6,
+   256.0
+  ],
+  "scale": 0.1238,
+  "rot_deg": -32.34,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "cạnh trên bản vẽ là đường Nguyễn Trãi; khớp bình phương tối thiểu trên 4 góc khu đất đã giải toả (hai góc sát đường Nguyễn Trãi, hai góc phía sau có tường rào sáng màu thấy rõ ở ảnh 8/2026), sai số dư 1,5–3,6 px ảnh (khoảng 6–15 m); bản vẽ không có thước tỷ lệ và không có mốc nào ngoài ranh khu đất; scale 0,1238 px ảnh/px bản vẽ ≈ 0,52 m/px bản vẽ, cho khu đất khoảng 345 × 300 m, phù hợp diện tích thu hồi 11 ha"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "The Bloom",
+   "lots": "hai tòa tháp 43–46 tầng giáp đường Nguyễn Trãi, phía đông bắc",
+   "area_m2": 15000,
+   "max_floors": 46,
+   "poly": [
+    [
+     510,
+     85
+    ],
+    [
+     880,
+     85
+    ],
+    [
+     880,
+     283
+    ],
+    [
+     510,
+     283
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "12/2025 đã là đất trống; từ 7–8/2026 hiện các mảng và vệt sáng màu thẳng hàng trên nền đất, còn thấy ở 10/2026. Chưa thấy khối công trình hay bóng đổ."
+  },
+  {
+   "id": "B",
+   "name": "Khối tháp tây bắc",
+   "lots": "khối tháp giáp đường Nguyễn Trãi, phía tây nam The Bloom",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     213,
+     85
+    ],
+    [
+     510,
+     85
+    ],
+    [
+     510,
+     283
+    ],
+    [
+     213,
+     283
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "12/2025 còn nhà xưởng cũ mái đỏ; 3/2026 đã phá dỡ hết. Đến 10/2026 là nền đất nâu trống, chưa thấy công trình."
+  },
+  {
+   "id": "C",
+   "name": "Dải trường học và công viên trung tâm",
+   "lots": "hai lô trường học và công viên giữa dự án",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     213,
+     283
+    ],
+    [
+     880,
+     283
+    ],
+    [
+     880,
+     405
+    ],
+    [
+     213,
+     405
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "12/2025 nửa tây còn nhà xưởng, nửa đông là đất trống; từ 3/2026 trống toàn dải. 10/2026 nửa đông có vài vệt sáng màu, chưa thấy công trình."
+  },
+  {
+   "id": "D",
+   "name": "Các khối tháp phía nam",
+   "lots": "các khối tháp nửa sau khu đất",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     213,
+     405
+    ],
+    [
+     880,
+     405
+    ],
+    [
+     880,
+     660
+    ],
+    [
+     213,
+     660
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "12/2025 nửa tây còn nhà xưởng và cây, nửa đông là đất trống; từ 3/2026 toàn khu là đất trống. Đến 10/2026 vẫn là nền đất nâu có tường rào bao quanh, chưa thấy công trình."
+  }
+ ],
+ "assess_asof": "2026-10-09",
+ "assess_note": "Ranh lấy từ mặt bằng quảng cáo của đại lý bán hàng, không phải bản vẽ quy hoạch chính thức; chỉ khớp được bằng bốn góc khu đất, bản vẽ vẽ khu đất hình chữ nhật trong khi khu đất thật hơi hình thang nên ranh lệch tới khoảng 15 m, cạnh đông bắc lệch nhiều nhất. Mỗi phân khu chỉ rộng 20–40 px ảnh nên nhận xét là cho cả khối, không tách được từng tòa. Ảnh 10 m không phân biệt được hố đào, móng và mặt bằng thi công. Diện tích và số tầng The Bloom (khoảng 1,5 ha, 43–46 tầng) theo thông tin báo chí của chủ đầu tư. Ảnh 4/2026 mù, không dùng; chưa có ảnh 11/2026."
+}
