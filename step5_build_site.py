@@ -844,6 +844,10 @@ def fetch_video(c):
                   for z in a.get("zones_breakdown") or []],
             "r": a.get("blockers_and_risks") or [], "n": a.get("visual_vs_claim_notes") or [],
             "v": d.get("video_urls") or [], "f": frames,
+            # Gemini xem thẳng video: danh sách video + đoạn đáng xem [video (1..), giây, thấy gì]
+            "vv": [[v.get("id", ""), v.get("title") or "", v.get("channel") or "", v.get("date") or ""]
+                   for v in (d.get("videos") or [])],
+            "km": [[k.get("video", 1), k.get("second", 0), k.get("what", "")] for k in (a.get("key_moments") or [])],
         }
     return out
 

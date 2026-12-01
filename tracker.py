@@ -113,6 +113,16 @@ class DetailedProgressReport(BaseModel):
     visual_vs_claim_notes: list[str]
     blockers_and_risks: list[str]
     referenced_urls: list[str]
+    key_moments: list["KeyMoment"] = []   # đoạn video đáng xem (chỉ khi Gemini xem thẳng video)
+
+
+class KeyMoment(BaseModel):
+    video: int        # số thứ tự video (1, 2...) theo danh sách trong prompt
+    second: int       # giây trong video
+    what: str         # thấy gì ở đoạn đó
+
+
+DetailedProgressReport.model_rebuild()
 
 
 def extract_youtube_watch_urls(urls: list[str], limit: int = 2) -> list[str]:
@@ -360,6 +370,53 @@ def analyze_project(
     return json.loads(response.text)
 
 
+def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0.2) -> dict:
+    """Gemini xem thẳng các video YouTube qua link (máy chủ Google đọc, máy này không tải gì → không bị YouTube chặn).
+    fps thấp + độ phân giải thấp để tiết kiệm token (~50-120 nghìn token cho 2 video 10-30 phút)."""
+    lst = "\n".join(f"{i}. {v.get('date') or ''} · {v.get('title') or v['id']} ({v.get('channel') or ''})"
+                    for i, v in enumerate(videos, 1))
+    prompt = f"""Bạn là chuyên viên giám sát tiến độ hạ tầng và bất động sản. Dự án: "{project_name}".
+Đính kèm là các video YouTube gần đây về công trường, theo thứ tự:
+{lst}
+
+- Chỉ dựa vào những gì NHÌN THẤY trong video (tiêu đề, lời bình chỉ để biết vị trí; phần lớn video do môi giới đăng,
+  không tin lời quảng cáo). Video không phải dự án này thì bỏ qua và nói rõ trong visual_vs_claim_notes.
+- overall_status: 1-2 câu nhận định tiến độ chính. Bóc tách từng phân khu/hạng mục (giai đoạn, số tầng/khối lượng, thiết bị).
+- So sánh với kỳ trước: "{prev_summary}".
+- visual_vs_claim_notes: chỗ hình ảnh khớp / vênh với tiêu đề, lời bình.
+- key_moments: 4-8 đoạn đáng xem nhất (số thứ tự video, giây, thấy gì).
+- referenced_urls: link các video đã xem."""
+    parts = [types.Part.from_text(text=prompt)]
+    for v in videos:
+        parts.append(types.Part(file_data=types.FileData(file_uri="https://www.youtube.com/watch?v=" + v["id"]),
+                                video_metadata=types.VideoMetadata(fps=fps)))
+    response = gemini_client.models.generate_content(
+        model="gemini-3.8-flash",
+        contents=types.Content(parts=parts),
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json",
+            response_schema=DetailedProgressReport,
+            media_resolution=types.MediaResolution.MEDIA_RESOLUTION_LOW,
+            temperature=0.2,
+        ),
+    )
+    out = json.loads(response.text)
+    out["_tokens"] = getattr(response.usage_metadata, "total_token_count", None)
+    return out
+
+
+def find_videos(gemini_client, proj, prev_summary, n=2):
+    """Video tiến độ gần đây của dự án. Có YOUTUBE_API_KEY → YouTube Data API (45 ngày gần nhất, lọc video rao bán);
+    không có → Gemini tìm qua Google rồi lấy link YouTube trong kết quả. Trả (videos, assessment_tìm_kiếm_hoặc_None)."""
+    import yt_api
+    if yt_api.has_key():
+        q = re.sub(r"\s*mới nhất youtube$", "", proj["search_query"])
+        rows = yt_api.search_recent(q, days=45)
+        return yt_api.pick_progress_videos(rows, n), None
+    a = analyze_project(gemini_client, proj["project_name"], proj["search_query"], prev_summary, image_paths=[])
+    return [{"id": u.split("v=")[-1]} for u in extract_youtube_watch_urls(a.get("referenced_urls", []), limit=n)], a
+
+
 VIDEO_EXPORT_ROOT = BASE_DIR / "video_export"   # ảnh nén (800px) để web hiển thị — commit vào repo, CI copy sang dist
 
 
@@ -407,7 +464,7 @@ def build_project_list(mongo, args) -> list[dict]:
     return projects
 
 
-def process_project(gemini, collection, proj, report_month, now):
+def process_project(gemini, collection, proj, report_month, now, use_frames=False):
     name = proj["project_name"]
     slug = proj["folder_slug"]
     pid = proj.get("pid")
@@ -421,6 +478,26 @@ def process_project(gemini, collection, proj, report_month, now):
         or "Chưa có dữ liệu kỳ trước"
     )
 
+    if not use_frames:
+        # Cách mặc định: tìm video (Data API hoặc Gemini+Google) → Gemini xem thẳng link YouTube
+        videos, search_assessment = find_videos(gemini, proj, prev_summary)
+        if videos:
+            assessment = analyze_with_videos(gemini, name, prev_summary, videos)
+        elif search_assessment:
+            assessment = search_assessment
+        else:                                       # Data API không ra video tiến độ nào → nhận định từ tìm kiếm Google
+            assessment = analyze_project(gemini, name, proj["search_query"], prev_summary, image_paths=[])
+        document = {
+            "project_name": name, "pid": pid, "group": proj.get("group"), "category": proj["category"],
+            "report_month": report_month, "checked_at": now.isoformat(), "search_query": proj["search_query"],
+            "source": "youtube_api" if (videos and not search_assessment) else "gemini_search",
+            "video_urls": ["https://www.youtube.com/watch?v=" + v["id"] for v in videos],
+            "videos": videos, "local_images": [], "web_images": [], "assessment": assessment,
+        }
+        collection.update_one({**key, "report_month": report_month}, {"$set": document}, upsert=True)
+        return document
+
+    # Cách cũ (--frames): tự cắt khung hình bằng yt-dlp + ffmpeg — dễ bị YouTube chặn khi chạy nhiều
     assessment = analyze_project(
         gemini, name, proj["search_query"], prev_summary, image_paths=[]
     )
@@ -474,6 +551,7 @@ def main():
     ap.add_argument("--ids", help="lọc theo id dự án, ví dụ 1297,1298")
     ap.add_argument("--limit", type=int, default=0, help="chỉ xử lý N dự án đầu")
     ap.add_argument("--force", action="store_true", help="chạy lại cả dự án đã có bản ghi tháng này")
+    ap.add_argument("--frames", action="store_true", help="cách cũ: tự cắt khung hình bằng yt-dlp + ffmpeg")
     ap.add_argument("--export", action="store_true", help="chỉ xuất lại ảnh nén cho web từ các bản ghi đã có")
     ap.add_argument("--dry-run", action="store_true", help="chỉ in danh sách, không gọi Gemini")
     args = ap.parse_args()
@@ -515,8 +593,9 @@ def main():
     for i, proj in enumerate(todo, 1):
         print(f"\n-> [{i}/{len(todo)}] {proj['project_name']}...", flush=True)
         try:
-            doc = process_project(gemini, collection, proj, report_month, now)
-            print(f"   Khung hình: {len(doc['local_images'])} | video: {len(doc['video_urls'])}")
+            doc = process_project(gemini, collection, proj, report_month, now, use_frames=args.frames)
+            print(f"   Video: {len(doc['video_urls'])} ({doc.get('source', 'frames')}) | khung hình: {len(doc['local_images'])}"
+                  f" | đoạn đáng xem: {len(doc['assessment'].get('key_moments') or [])} | token: {doc['assessment'].get('_tokens')}")
             print(f"   Trạng thái: {str(doc['assessment'].get('overall_status'))[:160]}", flush=True)
         except Exception as e:
             failed.append(proj["project_name"])

@@ -405,6 +405,11 @@ table.fin td:last-child{text-align:right;font-family:"Manrope",monospace;font-we
 .vid-grid button[aria-pressed="true"]{border-color:var(--build)}
 .vid-grid button span{position:absolute;right:2px;bottom:2px;background:rgba(0,0,0,.7);color:#fff;font-size:10px;padding:0 3px;border-radius:2px}
 @media(max-width:760px){.vid-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vid-km{display:flex;flex-direction:column;gap:4px;max-width:640px}
+.vid-km button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;text-align:left;font:inherit;font-size:12.5px;line-height:1.45;padding:6px 8px;border:1px solid var(--rule2);border-radius:3px;background:var(--card);color:var(--ink);cursor:pointer}
+.vid-km button:hover{border-color:var(--ink3)}
+.vid-km button[aria-pressed="true"]{border-color:var(--build);background:var(--build-bg)}
+.vid-km .t{font-variant-numeric:tabular-nums;font-weight:600;color:var(--build)}
 .vp-head{font-size:13.5px;line-height:1.55;color:var(--ink);margin:2px 0 8px}
 .vp-more summary{cursor:pointer;font-size:12px;color:var(--build);margin-bottom:6px}
 .vp-more p{font-size:12px;line-height:1.6;color:var(--ink2);margin:0 0 8px}
@@ -2176,8 +2181,31 @@ function _imgView(t){                            // chế độ hiển thị: th
   return v;
 }
 function _ytFmt(s){ s=+s||0; return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function _vidIds(V){                            // id video theo thứ tự: danh sách videos, nếu không có thì lấy từ link
+  if((V.vv||[]).length) return V.vv.map(v=>v[0]);
+  return (V.v||[]).map(u=>(String(u).match(/[?&]v=([\w-]{11})/)||[])[1]).filter(Boolean);
+}
+function _drawMoments(t,V){
+  const ids=_vidIds(V), KM=(V.km||[]).filter(k=>ids[k[0]-1]);
+  if(_vidIdx>=KM.length) _vidIdx=0;
+  const cur=KM[_vidIdx], vid=cur?ids[cur[0]-1]:ids[0];
+  const img=document.getElementById('vid-img'), op=document.getElementById('vid-open');
+  if(vid){ img.src='https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg'; img.style.display='';
+    op.href='https://www.youtube.com/watch?v='+vid+(cur?'&t='+cur[1]+'s':''); op.textContent=cur?'▶ Mở YouTube tại '+_ytFmt(cur[1]):'▶ Xem video trên YouTube'; op.style.display=''; }
+  else { img.removeAttribute('src'); img.style.display='none'; op.style.display='none'; }
+  document.getElementById('sat-cap').textContent='Video tháng '+(V.m||'').split('-').reverse().join('/')+' · Gemini xem '+ids.length+' video'+(KM.length?' · '+KM.length+' đoạn đáng xem':'');
+  const meta=i=>{ const v=(V.vv||[])[i]; return v?(' <span class="cap">'+esc(v[2]||'')+(v[3]?' · '+esc(v[3].slice(6,8)+'/'+v[3].slice(4,6)):'')+'</span>'):''; };
+  document.getElementById('vid-thumbs').innerHTML = ids.map((id,k)=>{
+    const rows=KM.map((m,i)=>[m,i]).filter(x=>x[0][0]===k+1);
+    const title=((V.vv||[])[k]||[])[1]||'';
+    return '<div class="vid-src"><b>Video '+(k+1)+'</b><a href="https://www.youtube.com/watch?v='+esc(id)+'" target="_blank" rel="noopener">'+esc(title?title.slice(0,70):'xem trên YouTube')+' ↗</a>'+meta(k)+'</div>'
+      +(rows.length?'<div class="vid-km">'+rows.map(([m,i])=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===_vidIdx)+'"><span class="t">'+_ytFmt(m[1])+'</span><span>'+esc(m[2])+'</span></button>').join('')+'</div>':'');
+  }).join('') || '<p class="cap">Chưa tìm được video công trường cho dự án này tháng này.</p>';
+  document.querySelectorAll('#vid-thumbs .vid-km button').forEach(b=>b.onclick=()=>{ _vidIdx=+b.dataset.i; drawVideo(t); });
+}
 function drawVideo(t){
   const V=VIDEO[t]||{}, F=V.f||[];
+  if(!F.length && (_vidIds(V).length || (V.km||[]).length)) _drawMoments(t,V); else {
   if(_vidIdx>=F.length) _vidIdx=0;
   const cur=F[_vidIdx], img=document.getElementById('vid-img'), op=document.getElementById('vid-open');
   if(cur){ img.src=cur[0]; img.style.display=''; op.href='https://www.youtube.com/watch?v='+cur[1]+'&t='+cur[2]+'s'; op.textContent='▶ Mở YouTube tại '+_ytFmt(cur[2]); op.style.display=''; }
@@ -2190,6 +2218,7 @@ function drawVideo(t){
       + '</div>').join('')
     : '<p class="cap">Không cắt được khung hình từ video tháng này'+((V.v||[]).length?' — xem video gốc: '+V.v.map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">video '+(i+1)+'</a>').join(' · '):'')+'.</p>';
   document.querySelectorAll('#vid-thumbs .vid-grid button').forEach(b=>b.onclick=()=>{ _vidIdx=+b.dataset.i; drawVideo(t); });
+  }
   const st=String(V.st||''), cut=st.search(/[.!?]\s/), head=cut>40?st.slice(0,cut+1):st, rest=cut>40?st.slice(cut+1).trim():'';
   const delta=(V.d&&V.d!==V.st&&!/^Chưa có dữ liệu/.test(V.d))?V.d:'';
   const lst=a=>'<ul class="vp-list">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
