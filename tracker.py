@@ -435,6 +435,9 @@ def process_project(gemini, collection, proj, report_month, now):
         frames_per_video=6,
     )
 
+    if yt_urls and not saved_frames:              # có video mà không cắt được ảnh → thường do YouTube chặn tạm (nghi bot)
+        raise RuntimeError("không cắt được khung hình từ video (YouTube có thể đang chặn) — chưa lưu, chạy lại sau")
+
     if saved_frames:
         assessment = analyze_project(
             gemini, name, proj["search_query"], prev_summary, image_paths=saved_frames
