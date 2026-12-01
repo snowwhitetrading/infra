@@ -381,6 +381,7 @@ function renderSat(){
     +'<tr><td>Số ảnh dùng được</td><td class="n">'+ok.length+' / '+A.length+'</td></tr></table>'
     +(t.members&&t.members.length?'<p class="cap" style="margin:6px 0 0">Khung ảnh này gồm cả dự án nằm sát bên: '+t.members.map(esc).join(', ')+'.</p>':'')
     +(!t.re&&t.why?'<p class="narr" style="margin-top:12px">'+esc(t.why)+'</p>':'')
+    +(!t.re&&t.so?'<p class="narr" style="margin-top:10px">🛰 <b>Đọc từ ảnh vệ tinh — '+esc(t.str)+'.</b> '+esc(t.so)+' <span class="cap">(ảnh tới '+esc(mLab(t.sl||''))+(t.sc==='thấp'?'; độ tin cậy thấp':'')+')</span></p>':'')
     +zonesHtml(t.pz)
     +(first&&last&&first!==last?'<p style="margin:14px 0 0"><b>So sánh đầu kỳ và cuối kỳ</b></p><div class="sat-cmp">'
       +'<div><img loading="lazy" src="'+esc(src(first))+'" alt=""><p class="cap" style="margin:4px 0 0">'+esc(first.d)+'</p></div>'

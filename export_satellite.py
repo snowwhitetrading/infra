@@ -98,6 +98,9 @@ def render_rgb(item, bbox_ll, px):
     return (rgb * 255).astype("uint8").transpose(1, 2, 0)
 
 
+MIN_COVER = 0.95      # phần khung tối thiểu (các mảnh cùng ngày) phải phủ; dưới mức này không lấy ngày đó
+
+
 def pick_scene(client, bbox_ll, month, candidates):
     """Chọn NGÀY chụp tốt nhất trong tháng: ít mây trong AOI và phủ đủ AOI. Các mảnh (ô lưới MGRS) chụp cùng ngày
     được gộp lại khi chấm, nên AOI vắt qua hai ô vẫn có ảnh đủ. Trả (item chính có .mates = mảnh cùng ngày, % mây)."""
@@ -140,6 +143,8 @@ def pick_scene(client, bbox_ll, month, candidates):
         cover = float(valid.mean())                          # phần AOI mà (các mảnh của) ngày này phủ tới
         c = 100.0 * np.isin(scl, list(CLOUD_SCL)).sum() / valid.sum() if valid.any() else 100.0
         score = c + (0 if cover >= 0.98 else 1000 * (1 - cover))   # ngày phủ thiếu AOI xếp sau mọi ngày phủ đủ
+        if cover < MIN_COVER:
+            continue                                         # phủ thiếu khung → ảnh đen một mảng; thà bỏ tháng
         if score < best_s:
             used[0].mates = used[1:]
             best, best_c, best_s = used[0], c, score

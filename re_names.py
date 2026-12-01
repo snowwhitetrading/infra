@@ -90,3 +90,38 @@ TOWN_PN = {                             # tid ở trang hạ tầng → dự án
     1297: "Vinhomes Green Paradise",
     1306: "Vinhomes Saigon Park",
 }
+
+
+# Tên hiển thị CHUẨN của khu đô thị theo dõi (cả hai trang): "<tên thương mại / tên gọi> (<địa danh>)".
+# Dự án Vingroup có tên thương mại thì dùng "Vinhomes <tên>"; còn lại "Khu đô thị <tên gọi>", bỏ tính từ chung
+# (mới, hỗn hợp, đa mục tiêu...). Tên gốc trong DB giữ nguyên (tin tức và bí danh khớp theo tên gốc).
+TOWN_NAME = {
+    3: "Khu đô thị Bãi Đất Đỏ (Phú Quốc)",
+    1280: "Khu đô thị thể thao Olympic (Thượng Phúc, Hà Nội)",
+    1296: "Vinhomes Hạ Long Xanh (Quảng Ninh)",
+    1297: "Vinhomes Green Paradise (Cần Giờ, TP.HCM)",
+    1298: "Da Nang Downtown (Đà Nẵng)",
+    1299: "Khu đô thị Bình Quới - Thanh Đa (TP.HCM)",
+    1300: "Khu đô thị vịnh Cam Ranh (Khánh Hòa)",
+    1301: "Khu đô thị Tam Hưng - Bình Minh (Hà Nội)",
+    1302: "Khu đô thị Vĩnh Hưng (Hà Nội)",
+    1303: "Khu đô thị Cam Lâm (Khánh Hòa)",
+    1304: "Sun Elite City (Bãi Cháy, Quảng Ninh)",
+    1305: "Khu đô thị - cảng An Tây (TP.HCM)",
+    1306: "Vinhomes Saigon Park (Hóc Môn, TP.HCM)",
+    1307: "Blanca City (Vũng Tàu, TP.HCM)",
+    1308: "Vinhomes King Park (Bắc Ninh)",
+    1309: "Khu đô thị Bà Nà - Suối Mơ (Đà Nẵng)",
+    1310: "Tổ hợp nghỉ dưỡng casino Vân Đồn (Quảng Ninh)",
+    1311: "Ba khu đô thị Sun Group (Quảng Trị)",
+    1312: "Khu đô thị sân bay Gia Bình 1 (Bắc Ninh)",
+    1313: "Khu đô thị Nha Trang (Khánh Hòa)",
+    1314: "Hanoi Seasons Garden (Cao Xà Lá, Hà Nội)",
+    1315: "Khu nghỉ dưỡng U Bò - Thác Chuối (Quảng Trị)",
+    1316: "Khu đô thị Tu Bông (Khánh Hòa)",
+    1317: "Khu nghỉ dưỡng vịnh Cát Bà (Hải Phòng)",
+}
+
+
+def town_name(tid, name):
+    return TOWN_NAME.get(tid, name)

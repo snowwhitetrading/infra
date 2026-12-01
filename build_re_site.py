@@ -224,13 +224,15 @@ def townships(client):
     zones = fetch_plan_zones()                     # ranh phân khu quy hoạch — cùng tệp plan_data với trang hạ tầng
     for d in db["Infra_Project_Tracker"].find({"_key": "project", "$or": [{"kind": "township"}, {"id": {"$in": [1280, 3]}}]},
                                               {"_id": 0, "id": 1, "name": 1, "loc": 1, "developer_groups": 1, "tmdt": 1, "status": 1,
-                                               "planWin": 1, "paceWhyLLM": 1, "paceStage": 1}):
+                                               "planWin": 1, "paceWhyLLM": 1, "paceStage": 1,
+                                               "satObs": 1, "satTrend": 1, "satLast": 1, "satConf": 1}):
         r = reg.get(d["id"], {})
         imgs = sorted(sat.get(r.get("id"), []), key=lambda x: x["m"])
-        out.append({"id": d["id"], "n": d["name"], "loc": d.get("loc") or "", "dev": ", ".join(d.get("developer_groups") or []) or "Vingroup",
+        out.append({"id": d["id"], "n": NM.town_name(d["id"], d["name"]), "loc": d.get("loc") or "", "dev": ", ".join(d.get("developer_groups") or []) or "Vingroup",
                     "tmdt": d.get("tmdt"), "win": [(d.get("planWin") or {}).get("from"), (d.get("planWin") or {}).get("to")],
                     "stage": d.get("paceStage") or "", "why": d.get("paceWhyLLM") or "", "st": d.get("status") or "",
-                    "lat": r.get("lat"), "lng": r.get("lon"), "sat": imgs})
+                    "lat": r.get("lat"), "lng": r.get("lon"), "sat": imgs,
+                    "so": d.get("satObs") or "", "str": d.get("satTrend") or "", "sl": d.get("satLast") or "", "sc": d.get("satConf") or ""})
         out[-1]["g"] = NM.group_of(out[-1]["dev"])
         if d["id"] in NM.TOWN_PN:
             out[-1]["pn"] = NM.TOWN_PN[d["id"]]

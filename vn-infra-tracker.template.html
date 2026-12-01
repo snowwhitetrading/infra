@@ -2116,6 +2116,7 @@ function _drawLineAssess(tid, LS){
   const d=(A.asof||'').split('-');
   document.getElementById('sat-km-sum').innerHTML=esc(A.summary||'')+' <span style="color:var(--ink3)">Đọc từ ảnh vệ tinh 10 m'+(d.length===3?' đến '+d[2]+'/'+d[1]+'/'+d[0]:'')+'; thấy được phát quang, nền đường, mặt đường và cầu lớn, không thấy được hạng mục nhỏ. Lý trình tính dọc hình tuyến trên bản đồ, không phải lý trình thiết kế.</span>';
 }
+function _satLastOk(a){ for(let i=a.length-1;i>=0;i--) if(a[i].ok) return i; return Math.max(0,a.length-1); }   // mặc định: ảnh rõ mới nhất, không phải ảnh mây/hỏng cuối cùng
 function renderSat(){
   const sel=document.getElementById('sat-proj'), slider=document.getElementById('sat-slider');
   if(!sel.dataset.init){
@@ -2129,9 +2130,9 @@ function renderSat(){
     if(so) so.onchange=()=>{ _order(); const ss=document.getElementById('sat-search'); _satFill(ss?ss.value:''); };
     _satFill('');
     sel.dataset.init='1';
-    sel.onchange=()=>{_satPick(sel.value); slider.value=_satArr(sel.value).length-1; drawSat();};
+    sel.onchange=()=>{_satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value)); drawSat();};
     slider.oninput=drawSat;
-    _satPick(sel.value); slider.value=_satArr(sel.value).length-1;
+    _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value));
     const km=document.getElementById('sat-km'), mid=document.getElementById('sat-mid');
     const go=function(i){ const L=LINE_SAT[sel.value]||[]; _satPt=Math.max(0,Math.min(L.length-1,i)); const cur=(_satArr(sel.value)[+slider.value]||{}).month; drawSat(cur); };
     km.oninput=function(){ go(+km.value); };
@@ -2139,7 +2140,7 @@ function renderSat(){
     document.getElementById('sat-km-next').onclick=function(){ go(_satPt+1); };
     mid.onchange=function(){ _satPt=mid.checked?-1:Math.floor(((LINE_SAT[sel.value]||[]).length)/2); slider.value=1e9; drawSat(); };
     const ss=document.getElementById('sat-search');
-    if(ss) ss.oninput=()=>{_satFill(ss.value); _satPick(sel.value); slider.value=_satArr(sel.value).length-1; drawSat();};
+    if(ss) ss.oninput=()=>{_satFill(ss.value); _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value)); drawSat();};
   }
   drawSat();
 }
@@ -2289,7 +2290,7 @@ function _focusSat(id){                          // mở dự án ở tab Vệ t
   const t=document.querySelector('.tab[data-view="sat"]'); if(t) t.click();
   const ss=document.getElementById('sat-search'); if(ss) ss.value=''; _satFill('');
   const sel=document.getElementById('sat-proj'); if(sel){ sel.value=id;
-    _satPick(id); const sl=document.getElementById('sat-slider'); if(sl) sl.value=_satArr(id).length-1; drawSat(); }
+    _satPick(id); const sl=document.getElementById('sat-slider'); if(sl) sl.value=_satLastOk(_satArr(id)); drawSat(); }
 }
 function _focusNews(id){                         // mở tab Dòng tin, lọc sẵn theo dự án
   const p=P.find(x=>x.id==id); if(!p) return;

@@ -36,7 +36,7 @@ def run(maximg, out="sat_bundles.json"):
     c = MongoClient(mongo_uri(), serverSelectionTimeoutMS=20000)
     sat = fetch_satellite(c)                       # {str(tid): [{month,date,cloud,ok,file}] sắp theo tháng}
     tr = {p["id"]: p for p in c[DB]["Infra_Project_Tracker"].find(
-          {"_key": "project"}, {"id": 1, "name": 1, "phases": 1, "marks": 1})}
+          {"_key": "project"}, {"id": 1, "name": 1, "phases": 1, "marks": 1, "status": 1})}
     today = __import__("datetime").date.today().strftime("%Y-%m")
     bundles = {}
     for tid_s, imgs in sat.items():
@@ -45,7 +45,7 @@ def run(maximg, out="sat_bundles.json"):
         if not p or len(imgs) < 2:
             continue
         started = any(ph.get("kind") in ("build", "gpmb") and ph.get("from") and ph["from"] <= today
-                      for ph in p.get("phases", []))
+                      for ph in p.get("phases", [])) or p.get("status") == "thi công"   # khu đô thị không có phases
         if not started:                            # chưa khởi công → ảnh chưa nói được tiến độ thi công
             continue
         chosen = _pick(imgs, maximg)

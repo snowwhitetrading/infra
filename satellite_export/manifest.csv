@@ -1399,13 +1399,15 @@ project_no,project_name,site_key,lat,lon,month,capture_date,aoi_cloud_pct,status
 20,Đường sắt tốc độ cao Bắc - Nam,hsr_bac_nam,16.05,108.2,2026-09,2026-09-30,0.0,OK,hsr_bac_nam/2026-09_2026-09-30_cloud0pct_OK.jpg
 20,Đường sắt tốc độ cao Bắc - Nam,hsr_bac_nam,16.05,108.2,2026-10,2026-10-03,2.0,OK,hsr_bac_nam/2026-10_2026-10-03_cloud2pct_OK.jpg
 20,Đường sắt tốc độ cao Bắc - Nam,hsr_bac_nam,16.05,108.2,2026-11,2026-11-17,17.6,OK,hsr_bac_nam/2026-11_2026-11-17_cloud18pct_OK.jpg
+149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2025-12,2026-01-01,0.0,OK,huong_lo_2/2025-12_2026-01-01_cloud0pct_OK.jpg
+149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2026-01,2026-01-26,0.0,OK,huong_lo_2/2026-01_2026-01-26_cloud0pct_OK.jpg
 149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2026-02,2026-02-10,100.0,CLOUDY,huong_lo_2/2026-02_2026-02-10_cloud100pct_CLOUDY.jpg
 149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2026-03,2026-04-01,0.0,OK,huong_lo_2/2026-03_2026-04-01_cloud0pct_OK.jpg
 149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2026-04,2026-05-01,0.0,OK,huong_lo_2/2026-04_2026-05-01_cloud0pct_OK.jpg
 149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2026-05,2026-05-01,0.0,OK,huong_lo_2/2026-05_2026-05-01_cloud0pct_OK.jpg
 149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2026-06,2026-06-22,40.3,CLOUDY,huong_lo_2/2026-06_2026-06-22_cloud40pct_CLOUDY.jpg
 149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2026-07,2026-07-20,30.3,CLOUDY,huong_lo_2/2026-07_2026-07-20_cloud30pct_CLOUDY.jpg
-149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2026-08,2026-08-21,33.0,CLOUDY,huong_lo_2/2026-08_2026-08-21_cloud33pct_CLOUDY.jpg
+149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2026-08,2026-08-21,46.4,CLOUDY,huong_lo_2/2026-08_2026-08-21_cloud46pct_CLOUDY.jpg
 149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2026-09,2026-09-28,7.5,OK,huong_lo_2/2026-09_2026-09-28_cloud8pct_OK.jpg
 149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2026-10,2026-10-03,100.0,CLOUDY,huong_lo_2/2026-10_2026-10-03_cloud100pct_CLOUDY.jpg
 149,Hương Lộ 2,huong_lo_2,10.840468774272068,106.8708208274991,2026-11,2026-11-22,0.0,OK,huong_lo_2/2026-11_2026-11-22_cloud0pct_OK.jpg
@@ -1666,13 +1668,15 @@ project_no,project_name,site_key,lat,lon,month,capture_date,aoi_cloud_pct,status
 108,Nút Giao Phạm Tu - Xa La,nut_giao_pham_tu_xa_la,20.961713735806057,105.79450804042146,2026-08,2026-08-10,0.0,OK,nut_giao_pham_tu_xa_la/2026-08_2026-08-10_cloud0pct_OK.jpg
 108,Nút Giao Phạm Tu - Xa La,nut_giao_pham_tu_xa_la,20.961713735806057,105.79450804042146,2026-09,2026-09-04,54.9,CLOUDY,nut_giao_pham_tu_xa_la/2026-09_2026-09-04_cloud55pct_CLOUDY.jpg
 108,Nút Giao Phạm Tu - Xa La,nut_giao_pham_tu_xa_la,20.961713735806057,105.79450804042146,2026-10,2026-10-06,0.0,OK,nut_giao_pham_tu_xa_la/2026-10_2026-10-06_cloud0pct_OK.jpg
+201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2025-12,2025-12-17,10.0,OK,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2025-12_2025-12-17_cloud10pct_OK.jpg
+201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2026-01,2026-01-31,2.1,OK,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2026-01_2026-01-31_cloud2pct_OK.jpg
 201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2026-02,2026-02-10,83.9,CLOUDY,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2026-02_2026-02-10_cloud84pct_CLOUDY.jpg
 201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2026-03,2026-03-22,0.0,OK,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2026-03_2026-03-22_cloud0pct_OK.jpg
 201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2026-04,2026-04-01,0.0,OK,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2026-04_2026-04-01_cloud0pct_OK.jpg
 201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2026-05,2026-05-01,0.0,OK,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2026-05_2026-05-01_cloud0pct_OK.jpg
 201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2026-06,2026-06-22,47.2,CLOUDY,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2026-06_2026-06-22_cloud47pct_CLOUDY.jpg
 201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2026-07,2026-07-20,34.0,CLOUDY,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2026-07_2026-07-20_cloud34pct_CLOUDY.jpg
-201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2026-08,2026-08-21,26.3,OK,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2026-08_2026-08-21_cloud26pct_OK.jpg
+201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2026-08,2026-08-21,27.4,OK,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2026-08_2026-08-21_cloud27pct_OK.jpg
 201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2026-09,2026-09-28,14.6,OK,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2026-09_2026-09-28_cloud15pct_OK.jpg
 201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2026-10,2026-10-13,72.1,CLOUDY,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2026-10_2026-10-13_cloud72pct_CLOUDY.jpg
 201,Nút Giao ĐT770B Với Cao Tốc Phan Thiết - Dầu Giây,nut_giao_t770b_voi_cao_toc_phan_thiet_da,10.838609039009409,107.15171847908,2026-11,2026-11-22,0.0,OK,nut_giao_t770b_voi_cao_toc_phan_thiet_da/2026-11_2026-11-22_cloud0pct_OK.jpg
@@ -1995,17 +1999,12 @@ project_no,project_name,site_key,lat,lon,month,capture_date,aoi_cloud_pct,status
 236,Sân vận động VinFast - Trống Đồng,svd_trong_dong,21.0071085,105.8274308,2026-08,2026-08-10,0.0,OK,svd_trong_dong/2026-08_2026-08-10_cloud0pct_OK.jpg
 236,Sân vận động VinFast - Trống Đồng,svd_trong_dong,21.0071085,105.8274308,2026-09,2026-09-04,100.0,CLOUDY,svd_trong_dong/2026-09_2026-09-04_cloud100pct_CLOUDY.jpg
 236,Sân vận động VinFast - Trống Đồng,svd_trong_dong,21.0071085,105.8274308,2026-10,2026-10-06,0.0,OK,svd_trong_dong/2026-10_2026-10-06_cloud0pct_OK.jpg
-1296,Khu đô thị Hạ Long Xanh (Vinhomes Global Gate Hạ Long),town_9101,20.956,106.928,2025-12,2025-12-05,58.1,CLOUDY,town_9101/2025-12_2025-12-05_cloud58pct_CLOUDY.jpg
 1296,Khu đô thị Hạ Long Xanh (Vinhomes Global Gate Hạ Long),town_9101,20.956,106.928,2026-01,2026-01-14,0.0,OK,town_9101/2026-01_2026-01-14_cloud0pct_OK.jpg
-1296,Khu đô thị Hạ Long Xanh (Vinhomes Global Gate Hạ Long),town_9101,20.956,106.928,2026-02,2026-02-03,100.0,CLOUDY,town_9101/2026-02_2026-02-03_cloud100pct_CLOUDY.jpg
 1296,Khu đô thị Hạ Long Xanh (Vinhomes Global Gate Hạ Long),town_9101,20.956,106.928,2026-03,2026-03-10,0.0,OK,town_9101/2026-03_2026-03-10_cloud0pct_OK.jpg
-1296,Khu đô thị Hạ Long Xanh (Vinhomes Global Gate Hạ Long),town_9101,20.956,106.928,2026-04,2026-04-09,79.2,CLOUDY,town_9101/2026-04_2026-04-09_cloud79pct_CLOUDY.jpg
 1296,Khu đô thị Hạ Long Xanh (Vinhomes Global Gate Hạ Long),town_9101,20.956,106.928,2026-05,2026-05-26,0.0,OK,town_9101/2026-05_2026-05-26_cloud0pct_OK.jpg
-1296,Khu đô thị Hạ Long Xanh (Vinhomes Global Gate Hạ Long),town_9101,20.956,106.928,2026-07,2026-07-18,10.0,OK,town_9101/2026-07_2026-07-18_cloud10pct_OK.jpg
 1296,Khu đô thị Hạ Long Xanh (Vinhomes Global Gate Hạ Long),town_9101,20.956,106.928,2026-08,2026-08-12,7.5,OK,town_9101/2026-08_2026-08-12_cloud7pct_OK.jpg
 1296,Khu đô thị Hạ Long Xanh (Vinhomes Global Gate Hạ Long),town_9101,20.956,106.928,2026-09,2026-09-21,0.0,OK,town_9101/2026-09_2026-09-21_cloud0pct_OK.jpg
 1296,Khu đô thị Hạ Long Xanh (Vinhomes Global Gate Hạ Long),town_9101,20.956,106.928,2026-10,2026-10-11,14.0,OK,town_9101/2026-10_2026-10-11_cloud14pct_OK.jpg
-1296,Khu đô thị Hạ Long Xanh (Vinhomes Global Gate Hạ Long),town_9101,20.956,106.928,2026-11,2026-11-10,100.0,CLOUDY,town_9101/2026-11_2026-11-10_cloud100pct_CLOUDY.jpg
 1297,Vinhomes Green Paradise Cần Giờ,town_9102,10.381,106.951,2025-12,2026-01-01,0.0,OK,town_9102/2025-12_2026-01-01_cloud0pct_OK.jpg
 1297,Vinhomes Green Paradise Cần Giờ,town_9102,10.381,106.951,2026-01,2026-01-26,0.0,OK,town_9102/2026-01_2026-01-26_cloud0pct_OK.jpg
 1297,Vinhomes Green Paradise Cần Giờ,town_9102,10.381,106.951,2026-02,2026-02-15,67.2,CLOUDY,town_9102/2026-02_2026-02-15_cloud67pct_CLOUDY.jpg
@@ -2254,7 +2253,8 @@ project_no,project_name,site_key,lat,lon,month,capture_date,aoi_cloud_pct,status
 90,Tuyến Metro Số 1 Bến Thành - Suối Tiên,tuyen_metro_so_1_ben_thanh_suoi_tien,10.8267268259191,106.7592965542127,2026-09,2026-09-08,80.3,CLOUDY,tuyen_metro_so_1_ben_thanh_suoi_tien/2026-09_2026-09-08_cloud80pct_CLOUDY.jpg
 90,Tuyến Metro Số 1 Bến Thành - Suối Tiên,tuyen_metro_so_1_ben_thanh_suoi_tien,10.8267268259191,106.7592965542127,2026-10,2026-10-03,100.0,CLOUDY,tuyen_metro_so_1_ben_thanh_suoi_tien/2026-10_2026-10-03_cloud100pct_CLOUDY.jpg
 90,Tuyến Metro Số 1 Bến Thành - Suối Tiên,tuyen_metro_so_1_ben_thanh_suoi_tien,10.8267268259191,106.7592965542127,2026-11,2026-11-22,0.0,OK,tuyen_metro_so_1_ben_thanh_suoi_tien/2026-11_2026-11-22_cloud0pct_OK.jpg
-139,Tuyến Đường Kết Nối Di Sản Văn Hoá Du Lịch Và Phát Triển Kinh Tế Dọc Sông Hồng,tuyen_uong_ket_noi_di_san_van_hoa_du_lic,20.790284780527443,106.01095446774715,2026-02,2026-02-16,76.8,CLOUDY,tuyen_uong_ket_noi_di_san_van_hoa_du_lic/2026-02_2026-02-16_cloud77pct_CLOUDY.jpg
+139,Tuyến Đường Kết Nối Di Sản Văn Hoá Du Lịch Và Phát Triển Kinh Tế Dọc Sông Hồng,tuyen_uong_ket_noi_di_san_van_hoa_du_lic,20.790284780527443,106.01095446774715,2025-12,2025-12-08,0.0,OK,tuyen_uong_ket_noi_di_san_van_hoa_du_lic/2025-12_2025-12-08_cloud0pct_OK.jpg
+139,Tuyến Đường Kết Nối Di Sản Văn Hoá Du Lịch Và Phát Triển Kinh Tế Dọc Sông Hồng,tuyen_uong_ket_noi_di_san_van_hoa_du_lic,20.790284780527443,106.01095446774715,2026-01,2026-01-07,0.0,OK,tuyen_uong_ket_noi_di_san_van_hoa_du_lic/2026-01_2026-01-07_cloud0pct_OK.jpg
 139,Tuyến Đường Kết Nối Di Sản Văn Hoá Du Lịch Và Phát Triển Kinh Tế Dọc Sông Hồng,tuyen_uong_ket_noi_di_san_van_hoa_du_lic,20.790284780527443,106.01095446774715,2026-03,2026-03-13,0.0,OK,tuyen_uong_ket_noi_di_san_van_hoa_du_lic/2026-03_2026-03-13_cloud0pct_OK.jpg
 139,Tuyến Đường Kết Nối Di Sản Văn Hoá Du Lịch Và Phát Triển Kinh Tế Dọc Sông Hồng,tuyen_uong_ket_noi_di_san_van_hoa_du_lic,20.790284780527443,106.01095446774715,2026-04,2026-04-07,0.0,OK,tuyen_uong_ket_noi_di_san_van_hoa_du_lic/2026-04_2026-04-07_cloud0pct_OK.jpg
 139,Tuyến Đường Kết Nối Di Sản Văn Hoá Du Lịch Và Phát Triển Kinh Tế Dọc Sông Hồng,tuyen_uong_ket_noi_di_san_van_hoa_du_lic,20.790284780527443,106.01095446774715,2026-05,2026-05-27,0.0,OK,tuyen_uong_ket_noi_di_san_van_hoa_du_lic/2026-05_2026-05-27_cloud0pct_OK.jpg
@@ -2268,7 +2268,6 @@ project_no,project_name,site_key,lat,lon,month,capture_date,aoi_cloud_pct,status
 94,Tuyến Đường Sắt Nhẹ Thủ Thiêm - Long Thành,tuyen_uong_sat_nhe_thu_thiem_long_thanh,10.768309655830793,106.92256620105944,2026-03,2026-04-01,0.0,OK,tuyen_uong_sat_nhe_thu_thiem_long_thanh/2026-03_2026-04-01_cloud0pct_OK.jpg
 94,Tuyến Đường Sắt Nhẹ Thủ Thiêm - Long Thành,tuyen_uong_sat_nhe_thu_thiem_long_thanh,10.768309655830793,106.92256620105944,2026-04,2026-05-01,0.0,OK,tuyen_uong_sat_nhe_thu_thiem_long_thanh/2026-04_2026-05-01_cloud0pct_OK.jpg
 94,Tuyến Đường Sắt Nhẹ Thủ Thiêm - Long Thành,tuyen_uong_sat_nhe_thu_thiem_long_thanh,10.768309655830793,106.92256620105944,2026-05,2026-05-01,0.0,OK,tuyen_uong_sat_nhe_thu_thiem_long_thanh/2026-05_2026-05-01_cloud0pct_OK.jpg
-94,Tuyến Đường Sắt Nhẹ Thủ Thiêm - Long Thành,tuyen_uong_sat_nhe_thu_thiem_long_thanh,10.768309655830793,106.92256620105944,2026-06,2026-06-22,2.6,OK,tuyen_uong_sat_nhe_thu_thiem_long_thanh/2026-06_2026-06-22_cloud3pct_OK.jpg
 94,Tuyến Đường Sắt Nhẹ Thủ Thiêm - Long Thành,tuyen_uong_sat_nhe_thu_thiem_long_thanh,10.768309655830793,106.92256620105944,2026-07,2026-07-20,15.4,OK,tuyen_uong_sat_nhe_thu_thiem_long_thanh/2026-07_2026-07-20_cloud15pct_OK.jpg
 94,Tuyến Đường Sắt Nhẹ Thủ Thiêm - Long Thành,tuyen_uong_sat_nhe_thu_thiem_long_thanh,10.768309655830793,106.92256620105944,2026-08,2026-08-14,98.7,CLOUDY,tuyen_uong_sat_nhe_thu_thiem_long_thanh/2026-08_2026-08-14_cloud99pct_CLOUDY.jpg
 94,Tuyến Đường Sắt Nhẹ Thủ Thiêm - Long Thành,tuyen_uong_sat_nhe_thu_thiem_long_thanh,10.768309655830793,106.92256620105944,2026-09,2026-09-03,100.0,CLOUDY,tuyen_uong_sat_nhe_thu_thiem_long_thanh/2026-09_2026-09-03_cloud100pct_CLOUDY.jpg
@@ -2422,11 +2421,12 @@ project_no,project_name,site_key,lat,lon,month,capture_date,aoi_cloud_pct,status
 107,Đường Tam Tân,uong_tam_tan,10.929231122603934,106.50839399087192,2026-09,2026-09-16,40.9,CLOUDY,uong_tam_tan/2026-09_2026-09-16_cloud41pct_CLOUDY.jpg
 107,Đường Tam Tân,uong_tam_tan,10.929231122603934,106.50839399087192,2026-10,2026-10-16,51.2,CLOUDY,uong_tam_tan/2026-10_2026-10-16_cloud51pct_CLOUDY.jpg
 107,Đường Tam Tân,uong_tam_tan,10.929231122603934,106.50839399087192,2026-11,2026-11-05,19.4,OK,uong_tam_tan/2026-11_2026-11-05_cloud19pct_OK.jpg
+158,Đường Tỉnh 25B,uong_tinh_25b,10.729409354227538,106.91139496646932,2025-12,2026-01-01,0.0,OK,uong_tinh_25b/2025-12_2026-01-01_cloud0pct_OK.jpg
+158,Đường Tỉnh 25B,uong_tinh_25b,10.729409354227538,106.91139496646932,2026-01,2026-01-26,0.0,OK,uong_tinh_25b/2026-01_2026-01-26_cloud0pct_OK.jpg
 158,Đường Tỉnh 25B,uong_tinh_25b,10.729409354227538,106.91139496646932,2026-02,2026-02-15,97.3,CLOUDY,uong_tinh_25b/2026-02_2026-02-15_cloud97pct_CLOUDY.jpg
 158,Đường Tỉnh 25B,uong_tinh_25b,10.729409354227538,106.91139496646932,2026-03,2026-03-22,0.0,OK,uong_tinh_25b/2026-03_2026-03-22_cloud0pct_OK.jpg
 158,Đường Tỉnh 25B,uong_tinh_25b,10.729409354227538,106.91139496646932,2026-04,2026-05-01,0.0,OK,uong_tinh_25b/2026-04_2026-05-01_cloud0pct_OK.jpg
 158,Đường Tỉnh 25B,uong_tinh_25b,10.729409354227538,106.91139496646932,2026-05,2026-05-01,0.0,OK,uong_tinh_25b/2026-05_2026-05-01_cloud0pct_OK.jpg
-158,Đường Tỉnh 25B,uong_tinh_25b,10.729409354227538,106.91139496646932,2026-06,2026-06-22,24.9,OK,uong_tinh_25b/2026-06_2026-06-22_cloud25pct_OK.jpg
 158,Đường Tỉnh 25B,uong_tinh_25b,10.729409354227538,106.91139496646932,2026-07,2026-07-20,40.6,CLOUDY,uong_tinh_25b/2026-07_2026-07-20_cloud41pct_CLOUDY.jpg
 158,Đường Tỉnh 25B,uong_tinh_25b,10.729409354227538,106.91139496646932,2026-08,2026-08-14,99.9,CLOUDY,uong_tinh_25b/2026-08_2026-08-14_cloud100pct_CLOUDY.jpg
 158,Đường Tỉnh 25B,uong_tinh_25b,10.729409354227538,106.91139496646932,2026-09,2026-09-03,100.0,CLOUDY,uong_tinh_25b/2026-09_2026-09-03_cloud100pct_CLOUDY.jpg

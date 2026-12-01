@@ -721,6 +721,9 @@ def build_projects(c):
     active = {d["tid"] for d in c[DB]["Infra_Projects_Registry"].find(
              {"active": True}, {"tid": 1}) if d.get("tid")}
     projects = [p for p in projects if p.get("id") in active]   # bỏ dự án đã tắt trong registry
+    import re_names as _NM
+    for p in projects:                    # tên hiển thị chuẩn "<tên> (<địa danh>)" cho khu đô thị
+        p["name"] = _NM.town_name(p.get("id"), p.get("name", ""))
     for p in projects:                    # default an toàn (entry AI có thể thiếu vài field) → tránh lỗi JS khi bung
         p.setdefault("capex", {}); p.setdefault("huyDong", 0)
         p.setdefault("items", []); p.setdefault("marks", []); p.setdefault("phases", [])
