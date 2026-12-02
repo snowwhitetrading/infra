@@ -24,6 +24,11 @@ def _key():
     return k
 
 
+def _hdr():
+    """Key gửi qua header (không nằm trong URL → không lộ trong log/thông báo lỗi)."""
+    return {"X-goog-api-key": _key()}
+
+
 def _iso_dur(s):
     """PT1H2M3S → giây."""
     m = re.fullmatch(r"P(?:\d+D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", s or "")
@@ -84,17 +89,17 @@ def search_month(query, month, max_results=25):
 
 def _search(query, after, before, max_results):
     r = requests.get(f"{API}/search", params={
-        "key": _key(), "part": "snippet", "type": "video", "q": query, "maxResults": max_results,
+        "part": "snippet", "type": "video", "q": query, "maxResults": max_results,
         "order": "relevance", "regionCode": "VN", "relevanceLanguage": "vi",
         "publishedAfter": after, "publishedBefore": before,
-    }, timeout=30)
+    }, headers=_hdr(), timeout=30)
     r.raise_for_status()
     items = r.json().get("items", [])
     ids = [it["id"]["videoId"] for it in items if it.get("id", {}).get("videoId")]
     if not ids:
         return []
     d = requests.get(f"{API}/videos", params={
-        "key": _key(), "part": "contentDetails,snippet,statistics", "id": ",".join(ids)}, timeout=30)
+        "part": "contentDetails,snippet,statistics", "id": ",".join(ids)}, headers=_hdr(), timeout=30)
     d.raise_for_status()
     out = []
     for v in d.json().get("items", []):

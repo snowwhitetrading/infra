@@ -197,8 +197,17 @@ def main():
             prev = f"{a['completion_pct']}% · {a['stage']} · {a['headline']}"
             continue
         if args.source == "api":
+            import requests
             import yt_api
-            pool = [r for r in yt_api.search_month(args.query, month) if score(r["title"], r["dur"]) >= 0]
+            try:
+                found = yt_api.search_month(args.query, month)
+            except requests.HTTPError as e:
+                if e.response is not None and e.response.status_code == 403:
+                    save(out_file, args, name, points + [p for m2, p in have.items() if m2 > month])
+                    print("   ! HẾT HẠN MỨC YouTube Data API hôm nay — dừng, mai chạy lại sẽ làm tiếp", flush=True)
+                    sys.exit(3)
+                raise
+            pool = [r for r in found if score(r["title"], r["dur"]) >= 0]
             pool.sort(key=lambda r: -score(r["title"], r["dur"]))   # sort ổn định: điểm bằng nhau giữ thứ tự liên quan
         else:
             ym = month.replace("-", "")

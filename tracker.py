@@ -113,7 +113,8 @@ class DetailedProgressReport(BaseModel):
     visual_vs_claim_notes: list[str]
     blockers_and_risks: list[str]
     referenced_urls: list[str]
-    key_moments: list["KeyMoment"] = []   # đoạn video đáng xem (chỉ khi Gemini xem thẳng video)
+    key_moments: list["KeyMoment"] = []   # cảnh công trường thật (giây) — dùng để cắt khung hình
+    off_topic_videos: list[int] = []      # video không thuộc dự án (bỏ khung hình của chúng)
 
 
 class KeyMoment(BaseModel):
@@ -384,7 +385,12 @@ def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0
 - overall_status: 1-2 câu nhận định tiến độ chính. Bóc tách từng phân khu/hạng mục (giai đoạn, số tầng/khối lượng, thiết bị).
 - So sánh với kỳ trước: "{prev_summary}".
 - visual_vs_claim_notes: chỗ hình ảnh khớp / vênh với tiêu đề, lời bình.
-- key_moments: 4-8 đoạn đáng xem nhất (số thứ tự video, giây, thấy gì).
+- key_moments: với MỖI video thuộc dự án, chọn 4-6 thời điểm (giây) mà khung hình là CẢNH CÔNG TRƯỜNG THẬT của dự án
+  này, rõ nét: flycam toàn cảnh, cận cảnh hạng mục đang thi công, máy móc, kết cấu. KHÔNG chọn: người dẫn/môi giới nói
+  trước máy quay, ảnh bìa hoặc màn hình chữ to, bản đồ, sơ đồ, phối cảnh 3D, nhà mẫu, văn phòng bán hàng, logo, cảnh
+  chuyển, cảnh của dự án khác. Rải đều các thời điểm qua các hạng mục khác nhau. what = 1 câu mô tả cảnh đó.
+- off_topic_videos: số thứ tự các video KHÔNG phải dự án này (ví dụ watermark/địa danh của dự án khác) — không chọn
+  key_moments từ các video đó.
 - referenced_urls: link các video đã xem."""
     parts = [types.Part.from_text(text=prompt)]
     for v in videos:
@@ -405,14 +411,130 @@ def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0
     return out
 
 
-def find_videos(gemini_client, proj, prev_summary, n=2):
+def stream_url(video_id):
+    """Link luồng video (720p, không tiếng) + thời lượng — 1 lần gọi YouTube cho mỗi video."""
+    out = subprocess.run(
+        ["yt-dlp", "--no-update", "--no-playlist", "--no-warnings",
+         "-f", "bv*[height<=720][vcodec^=avc1][protocol=https]/bv*[height<=720][protocol=https]/b[height<=720]/b",
+         "--print", "%(duration)s", "--print", "%(urls)s", "https://www.youtube.com/watch?v=" + video_id],
+        capture_output=True, text=True, timeout=120, check=False,
+    ).stdout.strip().splitlines()
+    if len(out) < 2 or not out[1].startswith("http"):
+        return None, 0
+    try:
+        return out[1].strip(), float(out[0])
+    except ValueError:
+        return out[1].strip(), 0
+
+
+def cut_frames_at(videos, assessment, report_month, slug, pause=4):
+    """Cắt khung hình ĐÚNG các giây Gemini chọn là cảnh công trường (key_moments), bỏ video lạc đề.
+    Trả [{path, vid, t, what}]. Gọi YouTube 1 lần/video, nghỉ giữa các video để không bị chặn."""
+    import time
+    off = set(assessment.get("off_topic_videos") or [])
+    out_dir = IMAGES_ROOT / report_month / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+    frames = []
+    for i, v in enumerate(videos, 1):
+        moments = [k for k in assessment.get("key_moments") or [] if k.get("video") == i]
+        if i in off or not moments:
+            continue
+        need = [k for k in moments if not (out_dir / f"{v['id']}_t{int(k.get('second') or 0):05d}.jpg").exists()]
+        url, dur = stream_url(v["id"]) if need else (None, 0)   # ảnh đã cắt sẵn trên máy → không gọi YouTube
+        if need and not url:
+            continue
+        for k in moments:
+            t = int(k.get("second") or 0)
+            f = out_dir / f"{v['id']}_t{t:05d}.jpg"
+            if f.exists() and f.stat().st_size > 1000:
+                frames.append({"path": f, "vid": v["id"], "t": t, "what": k.get("what", "")})
+                continue
+            if dur and t > dur - 1:
+                continue
+            try:
+                subprocess.run([str(FFMPEG_EXE), "-y", "-ss", str(t), "-i", url, "-frames:v", "1", "-q:v", "2", str(f)],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90, check=False)
+            except subprocess.TimeoutExpired:
+                continue
+            if f.exists() and f.stat().st_size > 1000:
+                frames.append({"path": f, "vid": v["id"], "t": t, "what": k.get("what", "")})
+        if need:
+            time.sleep(pause)
+    return frames
+
+
+class FrameVerdict(BaseModel):
+    index: int        # số thứ tự ảnh (1, 2...)
+    keep: bool        # True = ảnh công trường thật của dự án, rõ nét
+    caption: str      # 1 câu mô tả ngắn thấy gì (tiếng Việt)
+
+
+class FrameReview(BaseModel):
+    frames: list[FrameVerdict]
+
+
+def review_frames(gemini_client, project_name, frames, max_keep=12):
+    """Gemini duyệt lại từng khung hình đã cắt: bỏ ảnh môi giới/chữ/bản đồ/phối cảnh/mờ; viết chú thích."""
+    if not frames:
+        return []
+    prompt = f"""Dự án: "{project_name}". Dưới đây là {len(frames)} khung hình cắt từ video YouTube, đánh số theo thứ tự.
+Video đã được xác nhận là của dự án này — KHÔNG cần phán ảnh thuộc dự án nào, chỉ xét chất lượng cảnh.
+keep = true nếu ảnh là cảnh công trường/hiện trạng thật, nhìn rõ (flycam, mặt bằng, hạng mục đang thi công, máy móc,
+kết cấu). Logo kênh, watermark, dải số điện thoại hoặc chữ nhỏ ở mép ảnh KHÔNG phải lý do loại.
+keep = false CHỈ KHI: người dẫn/môi giới chiếm phần lớn khung hình; chữ, bảng số liệu hoặc ảnh bìa che phần lớn cảnh;
+bản đồ, sơ đồ, phối cảnh 3D/render; nhà mẫu, văn phòng bán hàng; cảnh chuyển, mờ hoặc tối; hoặc gần như y hệt một ảnh
+khác (giữ ảnh rõ hơn). caption: 1 câu ngắn mô tả cảnh (hạng mục, giai đoạn thi công)."""
+    parts = [types.Part.from_text(text=prompt)]
+    for i, fr in enumerate(frames, 1):
+        parts.append(types.Part.from_text(text=f"Ảnh {i}:"))
+        parts.append(types.Part.from_bytes(data=fr["path"].read_bytes(), mime_type="image/jpeg"))
+    r = gemini_client.models.generate_content(
+        model="gemini-3.8-flash", contents=types.Content(parts=parts),
+        config=types.GenerateContentConfig(response_mime_type="application/json", response_schema=FrameReview,
+                                           media_resolution=types.MediaResolution.MEDIA_RESOLUTION_LOW, temperature=0.1))
+    verdict = {v["index"]: v for v in json.loads(r.text).get("frames", [])}
+    kept = []
+    for i, fr in enumerate(frames, 1):
+        v = verdict.get(i)
+        if v and v.get("keep"):
+            kept.append({**fr, "what": v.get("caption") or fr["what"]})
+    return kept[:max_keep]
+
+
+def frames_for_web(kept, pid, report_month):
+    """Nén ảnh đã duyệt → video_export/<pid>/<tháng>/; trả [[đường_dẫn_web, video_id, giây, chú_thích]]."""
+    web = export_frames_for_web([str(fr["path"].relative_to(BASE_DIR)) for fr in kept], pid, report_month)
+    return [[w, fr["vid"], fr["t"], fr["what"]] for w, fr in zip(web, kept)]
+
+
+def attach_frames(gemini, collection, doc):
+    """Cắt + duyệt khung hình cho một bản ghi đã có assessment (key_moments) rồi ghi lại vào Mongo."""
+    videos = doc.get("videos") or [{"id": u.split("v=")[-1]} for u in doc.get("video_urls") or []]
+    raw = cut_frames_at(videos, doc["assessment"], doc["report_month"], f"{doc['pid']}_{slugify(doc['project_name'])}")
+    kept = review_frames(gemini, doc["project_name"], raw)
+    frames = frames_for_web(kept, doc["pid"], doc["report_month"])
+    doc["frames"] = frames
+    doc["local_images"] = [str(fr["path"].relative_to(BASE_DIR)).replace("\\", "/") for fr in kept]
+    doc["web_images"] = [f[0] for f in frames]
+    collection.update_one({"_id": doc["_id"]} if doc.get("_id") else {"pid": doc["pid"], "report_month": doc["report_month"]},
+                          {"$set": {"frames": frames, "local_images": doc["local_images"], "web_images": doc["web_images"]}})
+    return len(raw), len(kept)
+
+
+def find_videos(gemini_client, proj, prev_summary, n=2, skip_api=False):
     """Video tiến độ gần đây của dự án. Có YOUTUBE_API_KEY → YouTube Data API (45 ngày gần nhất, lọc video rao bán);
-    không có → Gemini tìm qua Google rồi lấy link YouTube trong kết quả. Trả (videos, assessment_tìm_kiếm_hoặc_None)."""
+    API không ra video (hoặc skip_api) → Gemini tìm qua Google rồi lấy link YouTube trong kết quả.
+    Trả (videos, assessment_tìm_kiếm_hoặc_None)."""
     import yt_api
-    if yt_api.has_key():
+    if yt_api.has_key() and not skip_api:
         q = re.sub(r"\s*mới nhất youtube$", "", proj["search_query"])
-        rows = yt_api.search_recent(q, days=45)
-        return yt_api.pick_progress_videos(rows, n), None
+        try:
+            picked = yt_api.pick_progress_videos(yt_api.search_recent(q, days=45), n)
+        except Exception as e:                       # hết hạn mức (403/429) hoặc lỗi mạng → dùng Gemini + Google
+            print(f"   ! YouTube Data API lỗi ({type(e).__name__}: {str(e)[:80]}) → tìm qua Gemini", flush=True)
+            picked = []
+        if picked:
+            return picked, None
     a = analyze_project(gemini_client, proj["project_name"], proj["search_query"], prev_summary, image_paths=[])
     return [{"id": u.split("v=")[-1]} for u in extract_youtube_watch_urls(a.get("referenced_urls", []), limit=n)], a
 
@@ -483,6 +605,12 @@ def process_project(gemini, collection, proj, report_month, now, use_frames=Fals
         videos, search_assessment = find_videos(gemini, proj, prev_summary)
         if videos:
             assessment = analyze_with_videos(gemini, name, prev_summary, videos)
+            off = set(assessment.get("off_topic_videos") or [])
+            if search_assessment is None and len(off) >= len(videos):   # Data API ra toàn video lạc đề → thử Gemini + Google
+                v2, s2 = find_videos(gemini, proj, prev_summary, skip_api=True)
+                if v2:
+                    videos, search_assessment = v2, s2
+                    assessment = analyze_with_videos(gemini, name, prev_summary, videos)
         elif search_assessment:
             assessment = search_assessment
         else:                                       # Data API không ra video tiến độ nào → nhận định từ tìm kiếm Google
@@ -495,6 +623,12 @@ def process_project(gemini, collection, proj, report_month, now, use_frames=Fals
             "videos": videos, "local_images": [], "web_images": [], "assessment": assessment,
         }
         collection.update_one({**key, "report_month": report_month}, {"$set": document}, upsert=True)
+        if videos and assessment.get("key_moments"):
+            try:
+                n_raw, n_kept = attach_frames(gemini, collection, document)
+                print(f"   Khung hình: cắt {n_raw}, giữ {n_kept} sau khi Gemini duyệt", flush=True)
+            except Exception as e:                      # không cắt được ảnh vẫn giữ nhận định
+                print(f"   ! không cắt được khung hình: {type(e).__name__}: {str(e)[:200]}", flush=True)
         return document
 
     # Cách cũ (--frames): tự cắt khung hình bằng yt-dlp + ffmpeg — dễ bị YouTube chặn khi chạy nhiều
@@ -553,6 +687,8 @@ def main():
     ap.add_argument("--force", action="store_true", help="chạy lại cả dự án đã có bản ghi tháng này")
     ap.add_argument("--frames", action="store_true", help="cách cũ: tự cắt khung hình bằng yt-dlp + ffmpeg")
     ap.add_argument("--export", action="store_true", help="chỉ xuất lại ảnh nén cho web từ các bản ghi đã có")
+    ap.add_argument("--recut", action="store_true",
+                    help="cắt lại khung hình tại các cảnh Gemini đã chọn (key_moments) cho bản ghi tháng này, không xem lại video")
     ap.add_argument("--dry-run", action="store_true", help="chỉ in danh sách, không gọi Gemini")
     args = ap.parse_args()
 
@@ -566,6 +702,21 @@ def main():
 
     if args.export:
         export_all(collection)
+        mongo.close()
+        return
+
+    if args.recut:                                   # cắt lại ảnh tại cảnh Gemini đã chọn, không xem lại video
+        q = {"report_month": report_month, "pid": {"$ne": None}, "assessment.key_moments.0": {"$exists": True}}
+        if args.ids:
+            q["pid"] = {"$in": [int(x) for x in args.ids.split(",")]}
+        gemini = genai.Client(api_key=GEMINI_API_KEY)
+        docs = list(collection.find(q))
+        for i, d in enumerate(docs, 1):
+            try:
+                n_raw, n_kept = attach_frames(gemini, collection, d)
+                print(f"[{i}/{len(docs)}] {d['project_name'][:60]}: cắt {n_raw}, giữ {n_kept}", flush=True)
+            except Exception as e:
+                print(f"[{i}/{len(docs)}] {d['project_name'][:60]}: LỖI {type(e).__name__}: {str(e)[:200]}", flush=True)
         mongo.close()
         return
 

@@ -397,6 +397,8 @@ table.fin td:last-child{text-align:right;font-family:"Manrope",monospace;font-we
 .vid-main img{width:100%;height:100%;object-fit:cover;display:block}
 #vid-open{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:5px 10px;border-radius:3px;text-decoration:none}
 #vid-open:hover{background:#c00}
+#vid-caption{max-width:640px;margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--ink)}
+#vid-caption:empty{display:none}
 .vid-src{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px;font-size:12px;color:var(--ink2)}
 .vid-src b{color:var(--ink)}.vid-src a{color:var(--build)}
 .vid-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:640px}
@@ -905,6 +907,7 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
   <div class="sat-wrap" id="vid-wrap" style="display:none">
     <div class="sat-left">
       <div class="vid-main"><img id="vid-img" alt="Khung hình video công trường"><a id="vid-open" target="_blank" rel="noopener"></a></div>
+      <p id="vid-caption"></p>
       <div id="vid-thumbs"></div>
     </div>
     <div class="map-panel" id="vid-panel"></div>
@@ -2190,6 +2193,7 @@ function _drawMoments(t,V){
   if(_vidIdx>=KM.length) _vidIdx=0;
   const cur=KM[_vidIdx], vid=cur?ids[cur[0]-1]:ids[0];
   const img=document.getElementById('vid-img'), op=document.getElementById('vid-open');
+  document.getElementById('vid-caption').textContent = cur ? cur[2] : '';
   if(vid){ img.src='https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg'; img.style.display='';
     op.href='https://www.youtube.com/watch?v='+vid+(cur?'&t='+cur[1]+'s':''); op.textContent=cur?'▶ Mở YouTube tại '+_ytFmt(cur[1]):'▶ Xem video trên YouTube'; op.style.display=''; }
   else { img.removeAttribute('src'); img.style.display='none'; op.style.display='none'; }
@@ -2210,11 +2214,15 @@ function drawVideo(t){
   const cur=F[_vidIdx], img=document.getElementById('vid-img'), op=document.getElementById('vid-open');
   if(cur){ img.src=cur[0]; img.style.display=''; op.href='https://www.youtube.com/watch?v='+cur[1]+'&t='+cur[2]+'s'; op.textContent='▶ Mở YouTube tại '+_ytFmt(cur[2]); op.style.display=''; }
   else { img.removeAttribute('src'); img.style.display='none'; op.style.display='none'; }
-  const vids=[...new Set(F.map(f=>f[1]))];
+  document.getElementById('vid-caption').textContent = (cur && cur[3]) || '';
+  const vids=[...new Set(F.map(f=>f[1]))], allIds=_vidIds(V);
+  const vhead=(vid,k)=>{ const j=allIds.indexOf(vid), v=(V.vv||[])[j]; const title=v&&v[1]?v[1].slice(0,70):'xem trên YouTube';
+    return '<div class="vid-src"><b>Video '+(k+1)+'</b><a href="https://www.youtube.com/watch?v='+esc(vid)+'" target="_blank" rel="noopener">'+esc(title)+' ↗</a>'
+      +(v?' <span class="cap">'+esc(v[2]||'')+(v[3]?' · '+esc(v[3].slice(6,8)+'/'+v[3].slice(4,6)):'')+'</span>':'')+'</div>'; };
   document.getElementById('sat-cap').textContent = 'Video tháng '+(V.m||'').split('-').reverse().join('/')+' · '+F.length+' khung hình từ '+Math.max(vids.length,(V.v||[]).length)+' video';
   document.getElementById('vid-thumbs').innerHTML = F.length ? vids.map((vid,k)=>
-      '<div class="vid-src"><b>Video '+(k+1)+'</b><a href="https://www.youtube.com/watch?v='+esc(vid)+'" target="_blank" rel="noopener">xem trên YouTube ↗</a></div><div class="vid-grid">'
-      + F.map((f,i)=>[f,i]).filter(x=>x[0][1]===vid).map(([f,i])=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===_vidIdx)+'" title="Khung '+_ytFmt(f[2])+'"><img loading="lazy" src="'+esc(f[0])+'" alt=""><span>'+_ytFmt(f[2])+'</span></button>').join('')
+      vhead(vid,k)+'<div class="vid-grid">'
+      + F.map((f,i)=>[f,i]).filter(x=>x[0][1]===vid).map(([f,i])=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===_vidIdx)+'" title="'+esc((f[3]?f[3]+' · ':'')+_ytFmt(f[2]))+'"><img loading="lazy" src="'+esc(f[0])+'" alt=""><span>'+_ytFmt(f[2])+'</span></button>').join('')
       + '</div>').join('')
     : '<p class="cap">Không cắt được khung hình từ video tháng này'+((V.v||[]).length?' — xem video gốc: '+V.v.map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">video '+(i+1)+'</a>').join(' · '):'')+'.</p>';
   document.querySelectorAll('#vid-thumbs .vid-grid button').forEach(b=>b.onclick=()=>{ _vidIdx=+b.dataset.i; drawVideo(t); });

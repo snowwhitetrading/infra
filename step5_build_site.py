@@ -833,10 +833,12 @@ def fetch_video(c):
     out = {}
     for d in c["dc_commodity"]["Infra_Tracker_Video"].find({"pid": {"$ne": None}}).sort("report_month", 1):
         a = d.get("assessment") or {}
-        frames = []
-        for f in d.get("web_images") or []:
-            m = re.match(r"(.{11})_frame_\d+_(\d+)s\.jpg$", os.path.basename(f))
-            frames.append([f, m.group(1) if m else "", int(m.group(2)) if m else 0])
+        # ảnh đã được Gemini duyệt (cảnh công trường thật) kèm chú thích: [ảnh, video_id, giây, chú thích]
+        frames = [list(f) for f in d.get("frames") or []]
+        if not frames:                              # bản ghi cũ: khung hình cắt đều theo thời lượng, không chú thích
+            for f in d.get("web_images") or []:
+                m = re.match(r"(.{11})_frame_\d+_(\d+)s\.jpg$", os.path.basename(f))
+                frames.append([f, m.group(1) if m else "", int(m.group(2)) if m else 0, ""])
         out[d["pid"]] = {
             "m": d.get("report_month"), "at": (d.get("checked_at") or "")[:10],
             "st": a.get("overall_status") or "", "d": a.get("month_over_month_delta") or "",
