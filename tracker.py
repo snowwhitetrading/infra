@@ -72,11 +72,28 @@ def load_chaebol_projects(mongo) -> list[dict]:
         {"_key": "project", "developer_groups": {"$exists": True, "$ne": []}},
         {"_id": 0, "id": 1, "name": 1, "kind": 1, "developer_groups": 1, "loc": 1, "status": 1},
     )
+    import re_names
+    reg_alias = {d["tid"]: d.get("aliases") or [] for d in db["Infra_Projects_Registry"].find(
+        {"tid": {"$ne": None}}, {"tid": 1, "aliases": 1})}
     out = []
     for r in sorted(rows, key=lambda r: (r["developer_groups"][0], r["id"])):
         if (r.get("status") or "") not in CHAEBOL_STATUSES:
             continue
         name = re.sub(r"\s+", " ", r["name"]).strip()
+        # Truy vấn tìm video YouTube: tên chuẩn (bỏ phần trong ngoặc) trước, rồi các bí danh trong registry
+        # (tên chính thức, tên thường gọi) — thử lần lượt, chỉ tìm thêm khi lần trước không ra video.
+        base = re.sub(r"\s*\(([^)]*)\)",            # giữ phần trong ngoặc nếu ngắn (thường là địa danh), bỏ nếu dài
+                      lambda m: " " + m.group(1).replace(",", "") if len(m.group(1).split()) <= 3 else "",
+                      re_names.display_name(r["id"], name)).strip()
+        yt_q, seen = [], set()
+        for cand in [base] + sorted(reg_alias.get(r["id"], []), key=len):
+            k = re_names.norm(cand)
+            if len(k) < 6 or k in seen or any(k in s or s in k for s in seen):
+                continue
+            seen.add(k)
+            yt_q.append("tiến độ " + cand)
+            if len(yt_q) == 3:
+                break
         group = r["developer_groups"][0]
         loc = re.split(r"[—,(;–]", r.get("loc") or "")[0].strip()
         if len(loc) > 25:                          # mô tả vị trí dài → bỏ, chỉ giữ tỉnh/thành ngắn gọn
@@ -95,6 +112,7 @@ def load_chaebol_projects(mongo) -> list[dict]:
             "folder_slug": f"{r['id']}_{slugify(name)}",
             "category": "real_estate" if r.get("kind") == "township" else "infrastructure",
             "search_query": q + " mới nhất youtube",
+            "yt_queries": yt_q,
         })
     return out
 
@@ -527,12 +545,18 @@ def find_videos(gemini_client, proj, prev_summary, n=2, skip_api=False):
     Trả (videos, assessment_tìm_kiếm_hoặc_None)."""
     import yt_api
     if yt_api.has_key() and not skip_api:
-        q = re.sub(r"\s*mới nhất youtube$", "", proj["search_query"])
-        try:
-            picked = yt_api.pick_progress_videos(yt_api.search_recent(q, days=45), n)
-        except Exception as e:                       # hết hạn mức (403/429) hoặc lỗi mạng → dùng Gemini + Google
-            print(f"   ! YouTube Data API lỗi ({type(e).__name__}: {str(e)[:80]}) → tìm qua Gemini", flush=True)
-            picked = []
+        queries = proj.get("yt_queries") or [re.sub(r"\s*mới nhất youtube$", "", proj["search_query"])]
+        picked = []
+        for q in queries:                            # tên chuẩn → bí danh; dừng khi đủ video
+            try:
+                rows = yt_api.search_recent(q, days=45)
+            except Exception as e:                   # hết hạn mức (403/429) hoặc lỗi mạng → dùng Gemini + Google
+                print(f"   ! YouTube Data API lỗi ({type(e).__name__}: {str(e)[:80]}) → tìm qua Gemini", flush=True)
+                break
+            have = {v["id"] for v in picked}
+            picked += [v for v in yt_api.pick_progress_videos(rows, n) if v["id"] not in have][: n - len(picked)]
+            if len(picked) >= n:
+                break
         if picked:
             return picked, None
     a = analyze_project(gemini_client, proj["project_name"], proj["search_query"], prev_summary, image_paths=[])

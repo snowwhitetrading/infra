@@ -47,7 +47,7 @@ def main():
         p = projects.get(pid)
         if not p:
             continue
-        q = re.sub(r"\s*mới nhất youtube$", "", p["search_query"])
+        q = (p.get("yt_queries") or [re.sub(r"\s*mới nhất youtube$", "", p["search_query"])])[0]
         print(f"\n##### [{n}/{len(ids)}] {pid} {p['project_name']}", flush=True)
         r = subprocess.run([sys.executable, "-u", "video_series_demo.py", "--pid", str(pid),
                             "--name", p["project_name"], "--query", q, "--from", args.frm, "--to", args.to])

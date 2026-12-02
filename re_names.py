@@ -123,5 +123,171 @@ TOWN_NAME = {
 }
 
 
+# Tên hiển thị CHUẨN cho các dự án hạ tầng (cả hai trang). Quy ước:
+#  - gọi theo cách phổ biến: "Sân bay X" (tên chính thức "Cảng hàng không ..." để trong bí danh), "Cao tốc A – B",
+#    "Metro số N <thành phố> (<đoạn>)", "Nhiệt điện ...", "Thủy điện ...", "Quốc lộ N", "Vành đai N <thành phố>";
+#  - chỉ viết hoa chữ đầu và tên riêng; bỏ tiền tố "Dự án", "Đầu tư";
+#  - phạm vi/địa danh để trong ngoặc ở cuối: "(mở rộng)", "(giai đoạn 2)", "(nhà ga T3)", "(TP.HCM)";
+#  - một kiểu gạch "–" giữa hai địa danh; bỏ tên tập đoàn trong ngoặc (đã có cột tập đoàn).
+# Tên gốc trong DB giữ nguyên (tin tức và bí danh khớp theo tên gốc). Dự án mới chưa có ở đây → display_name() tự
+# sửa những lỗi phổ biến (viết hoa từng chữ, "Dự án", viết tắt NMNĐ/NMTĐ...).
+DISPLAY_NAME = {
+    # sân bay
+    2: "Sân bay Phú Quốc (mở rộng)",
+    11: "Sân bay Gia Bình",
+    12: "Đài kiểm soát không lưu sân bay Gia Bình",
+    19: "Sân bay Long Thành",
+    1329: "Sân bay Long Thành (giai đoạn 2)",
+    40: "Sân bay Tân Sơn Nhất (nhà ga T3)",
+    250: "Sân bay Tân Sơn Nhất",
+    192: "Sân bay Phù Cát (đường cất hạ cánh số 2)",
+    258: "Sân bay Phù Cát",
+    209: "Sân bay Rạch Giá",
+    208: "Sân bay Thổ Chu",
+    185: "Sân bay Tây Ninh",
+    190: "Sân bay Liên Khương",
+    269: "Sân bay Vân Đồn (mở rộng giai đoạn 2)",
+    75: "Sân bay Nội Bài (mở rộng)",
+    205: "Sân bay Cà Mau (nâng cấp, mở rộng)",
+    7: "Đường kết nối sân bay Gia Bình – Hà Nội (đoạn Hà Nội)",
+    8: "Đường kết nối sân bay Gia Bình – Hà Nội (đoạn Bắc Ninh)",
+    13: "BT1 – Đường kết nối trực tiếp sân bay Gia Bình",
+    14: "BT2 – Khu tái định cư sân bay Gia Bình",
+    15: "BT3 – Hoàn trả hạ tầng sân bay Gia Bình (sông, điện, trường học)",
+    16: "Dự án đối ứng BT1 (sân bay Gia Bình)",
+    17: "Dự án đối ứng BT2 (sân bay Gia Bình)",
+    18: "Dự án đối ứng BT3 (sân bay Gia Bình)",
+    # Phú Quốc
+    1: "Trung tâm hội nghị APEC (Phú Quốc)",
+    4: "Khu du lịch sinh thái Núi Ông Quán (Phú Quốc)",
+    5: "Tàu điện LRT Phú Quốc (đoạn 1)",
+    1326: "Nhà máy suất ăn hàng không (Phú Quốc)",
+    6: "Khu liên hợp thể thao quốc gia Rạch Chiếc (TP.HCM)",
+    # metro
+    26: "Metro số 2 Hà Nội (Nam Thăng Long – Trần Hưng Đạo)",
+    27: "Metro số 4 TP.HCM",
+    32: "Metro số 5 Hà Nội (Văn Cao – Hòa Lạc)",
+    34: "Metro TP.HCM – Bình Dương",
+    61: "Metro số 2 TP.HCM (Bến Thành – Tham Lương)",
+    90: "Metro số 1 TP.HCM (Bến Thành – Suối Tiên)",
+    95: "Metro số 2A TP.HCM (Bến Thành – Thủ Thiêm)",
+    109: "Metro số 2A Hà Nội (Cát Linh – Hà Đông)",
+    112: "Metro số 3 Hà Nội (Nhổn – ga Hà Nội)",
+    253: "Metro số 1 TP.HCM kéo dài (Suối Tiên – Long Thành)",
+    1196: "Metro số 1 Hà Nội (Thường Tín – Ngọc Hồi – Yên Viên – Nội Bài)",
+    1197: "Metro số 8 Hà Nội (Hòa Lạc – Sơn Đồng – Mai Dịch – Dương Xá)",
+    1198: "Metro số 10 Hà Nội (Cổ Loa – Võ Chí Công – Times City)",
+    1199: "Metro số 14 Hà Nội (cầu Thăng Long – Hồng Hà – Ocean Park)",
+    1286: "Metro số 3 Hà Nội (ga Hà Nội – Hoàng Mai)",
+    1262: "Metro số 3 TP.HCM (An Hạ – Hiệp Bình Phước)",
+    1266: "Đường sắt đô thị nối hai sân bay quốc tế (TP.HCM)",
+    1267: "Đường sắt đô thị Đà Nẵng",
+    # đường bộ, cầu, nút giao — sửa viết hoa từng chữ, tiền tố, phạm vi
+    85: "Cầu đường Nguyễn Khoái (TP.HCM)",
+    87: "Đường Trần Bình Trọng (mở rộng, TP.HCM)",
+    88: "Đường vượt biển Cần Giờ – Vũng Tàu",
+    89: "Quốc lộ 13 (mở rộng)",
+    91: "Đường Võ Văn Kiệt nối dài",
+    92: "Vành đai 2 TP.HCM",
+    97: "Cầu đường Bình Tiên (TP.HCM)",
+    98: "Rạch Xuyên Tâm (TP.HCM)",
+    99: "Đường liên phường Thới An – Thạnh Xuân (TP.HCM)",
+    100: "Cải tạo kênh Tham Lương – Bến Cát – rạch Nước Lên (TP.HCM)",
+    106: "Đường liên cảng Cát Lái – Vành đai 3 (TP.HCM)",
+    108: "Nút giao Phạm Tu – Xa La (Hà Nội)",
+    113: "Trục không gian Quốc lộ 1A (Vành đai 1 – nút giao Cầu Giẽ, Hà Nội)",
+    125: "Cao tốc CT.33",
+    129: "Cầu vượt biển Thuận An",
+    130: "Cao tốc Bắc Kạn – Cao Bằng",
+    131: "Cao tốc Chợ Mới – Bắc Kạn",
+    132: "Đường nối Long An – Tân Ninh",
+    133: "Cao tốc Gò Dầu – Xa Mát",
+    137: "Đường ven biển Nghi Sơn – Cửa Lò",
+    138: "Cao tốc Dầu Giây – Liên Khương",
+    139: "Đường kết nối di sản văn hóa, du lịch dọc sông Hồng",
+    140: "Cao tốc TP.HCM – Trung Lương – Mỹ Thuận (mở rộng)",
+    141: "Đường phát triển vùng Đồng Tháp Mười",
+    142: "Đường Cao Lãnh – Lộ Tẻ",
+    144: "Đường giao thông hai bên bờ sông Bảo Định",
+    146: "Trục giao thông đô thị TP.HCM – Long An – Tiền Giang",
+    147: "Cao tốc Cao Lãnh – An Hữu",
+    150: "Đường tỉnh 769 (nâng cấp, mở rộng)",
+    151: "Đường ven sông Cái",
+    155: "Cầu Mã Đà và đường kết nối",
+    156: "Đường liên cảng Nhơn Trạch",
+    158: "Đường tỉnh 25B",
+    159: "Đường Bưng Môn",
+    161: "Cao tốc Sơn La – Điện Biên – cửa khẩu Tây Trang",
+    162: "Cao tốc Chí Thạnh – Vân Phong",
+    163: "Cao tốc Khánh Hòa – Buôn Ma Thuột",
+    164: "Cầu vượt biển ra đảo Hòn Khoai",
+    165: "Cao tốc Cà Mau – Đất Mũi",
+    167: "Đường vành đai ngoài Bạc Liêu",
+    170: "Đường tỉnh ĐT.978 (nâng cấp)",
+    173: "Đường tỉnh 941 (đoạn nối dài)",
+    174: "Đường trục chính ven biển vào trung tâm Hà Tiên",
+    178: "Quốc lộ 91 (nâng cấp, mở rộng)",
+    180: "Cao tốc Lộ Tẻ – Rạch Sỏi",
+    182: "Đường ven biển (đoạn qua Bạc Liêu)",
+    186: "Cầu sông Lô",
+    191: "Quốc lộ 28B (cải tạo, nâng cấp)",
+    193: "Cầu vượt ngã tư Đồng Tâm",
+    194: "Đường tỉnh 878",
+    198: "Đường tỉnh ĐT.753 (nâng cấp, mở rộng)",
+    200: "Quốc lộ 51",
+    204: "Quốc lộ 1 (nâng cấp, mở rộng, Cà Mau)",
+    213: "Đường tránh nam Hải Vân (nâng cấp, mở rộng)",
+    215: "Quốc lộ 60 (nâng cấp, mở rộng)",
+    219: "Đường 991B",
+    220: "Cảng cạn Cái Mép",
+    222: "Khu vực cảng Nhà Rồng – Khánh Hội",
+    223: "Nút giao Gò Công",
+    226: "Nút giao Mỹ Thủy",
+    230: "Cao tốc Pháp Vân – Cầu Giẽ",
+    231: "Cao tốc Vĩnh Hảo – Phan Thiết",
+    232: "Hầm đường bộ qua đèo Hoàng Liên",
+    233: "Cao tốc Cam Lộ – La Sơn",
+    234: "Quảng trường trung tâm Gia Nghĩa",
+    297: "Cao tốc Quảng Ngãi – Kon Tum",
+    1071: "Nút giao Tân Vạn",
+    1258: "Đường Hồ Chí Minh (các đoạn cao tốc, nâng cấp)",
+    1261: "Cao tốc Long Thành – Hồ Tràm",
+    1281: "Nút giao cao tốc Bến Lức – Long Thành với Quốc lộ 50",
+    1282: "Công viên văn hóa Bến Nhà Rồng – Khánh Hội, bến Bạch Đằng và đường Nguyễn Tất Thành (TP.HCM)",
+    1283: "Tổ hợp cảng Cái Mép Hạ hạ lưu, trung tâm logistics và khu công nghiệp – đô thị – dịch vụ",
+    1284: "Cải tạo khu vực Hồ Tây và đường ven hồ (Hà Nội)",
+}
+
+_ABBR = [  # viết tắt khó đọc → chữ đầy đủ (áp cho cả dự án chưa có trong DISPLAY_NAME)
+    (r"^NMNĐ LNG\b", "Nhiệt điện LNG"), (r"^NMNĐ\b", "Nhiệt điện"), (r"^NMTĐ\b", "Thủy điện"),
+    (r"^NMĐ Hạt nhân\b", "Điện hạt nhân"), (r"\bNMĐ Hạt nhân\b", "điện hạt nhân"), (r"\bNMĐ\b", "nhà máy điện"), (r"^ĐD 500kV\b", "Đường dây 500kV"),
+]
+_COMMON = ("Cao Tốc", "Sân Bay", "Cầu Vượt", "Quốc Lộ", "Đường Tỉnh", "Nút Giao", "Vành Đai", "Mở Rộng", "Nâng Cấp",
+           "Nối Dài", "Đường Ven Biển", "Ven Biển", "Kết Nối", "Cải Tạo", "Đoạn", "Và", "Liên Cảng", "Đường Bộ")
+
+
+def display_name(tid, name):
+    """Tên hiển thị chuẩn: khu đô thị (TOWN_NAME) → dự án hạ tầng (DISPLAY_NAME) → tự sửa lỗi phổ biến."""
+    if tid in TOWN_NAME:
+        return re.sub(r"\s+-\s+", " – ", TOWN_NAME[tid])
+    if tid in DISPLAY_NAME:
+        return DISPLAY_NAME[tid]
+    s = re.sub(r"\s+", " ", name or "").strip()
+    s = re.sub(r"^(Dự [Áá]n|Đầu tư)\s+", "", s)
+    s = re.sub(r"^Cảng [Hh]àng [Kk]hông( [Qq]uốc [Tt]ế)?\s+", "Sân bay ", s)
+    for pat, rep in _ABBR:
+        s = re.sub(pat, rep, s)
+    for w in _COMMON:                               # "Cao Tốc Gò Dầu" → "Cao tốc Gò Dầu" (giữ hoa ở chữ đầu câu)
+        s = re.sub(r"(?<=\S )" + w + r"\b", w.lower(), s)
+        if s.startswith(w):
+            s = w[0] + w[1:].lower() + s[len(w):]
+    s = re.sub(r"\s+\((Sun Group|Vingroup|Masterise|THACO|Sovico)\)$", "", s)
+    s = re.sub(r"\s+-\s+", " – ", s)
+    if "(" not in s:                                # phạm vi ở cuối tên → trong ngoặc: "... mở rộng" → "... (mở rộng)"
+        s = re.sub(r"\s+((?:mở rộng|giai đoạn [0-9IV]+)(?:,? (?:mở rộng|giai đoạn [0-9IV]+))*)$", r" (\1)", s)
+    return s[:1].upper() + s[1:]
+
+
 def town_name(tid, name):
-    return TOWN_NAME.get(tid, name)
+    """(giữ tên hàm cũ) — giờ áp quy ước tên chuẩn cho mọi dự án, không chỉ khu đô thị."""
+    return display_name(tid, name)
