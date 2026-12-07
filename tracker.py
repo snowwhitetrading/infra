@@ -825,14 +825,7 @@ def process_months(gemini, collection, proj, months, now, force=False, search_on
     prev, line = "Chưa có dữ liệu kỳ trước", []
     for mo in months:
         ex = collection.find_one({"pid": pid, "report_month": mo})
-        if ex and not ex.get("frames") and not force:   # tháng chưa có ảnh (video sai dự án…) → thử video khác, bỏ video đã thử
-            tried = {v.get("id") for v in ex.get("videos") or []}
-            if not [r for r in by_m.get(mo, []) if r["id"] not in tried]:
-                line.append(f"{mo[5:]}:0ảnh")
-                continue
-            ex = None
-        else:
-            tried = set()
+        tried = set()                                  # tháng đã thử (kể cả 0 ảnh) thì thôi — thử lại tốn token mà ít khi ra ảnh
         pool = [r for r in by_m.get(mo, []) if r["id"] not in tried]
         if cheap:                                     # tiết kiệm: bỏ video tiêu đề không nhắc tới dự án (MV, ẩm thực, dự án khác…)
             keys = _title_keys(proj)
