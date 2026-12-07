@@ -85,7 +85,8 @@ def load_chaebol_projects(mongo, state=False) -> list[dict]:
     )
     import re_names
     reg_alias = {d["tid"]: d.get("aliases") or [] for d in db["Infra_Projects_Registry"].find(
-        {"tid": {"$ne": None}}, {"tid": 1, "aliases": 1})}
+        {"tid": {"$ne": None}, "active": True}, {"tid": 1, "aliases": 1})}   # bỏ dự án đã tắt/gộp vào dự án mẹ
+    rows = [r for r in rows if r["id"] in reg_alias]
     out = []
     for r in sorted(rows, key=lambda r: ((r.get("developer_groups") or ["Nhà nước"])[0], r["id"])):
         if (r.get("status") or "") not in CHAEBOL_STATUSES:
