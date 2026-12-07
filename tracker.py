@@ -67,7 +67,8 @@ def slugify(s: str) -> str:
 
 
 MIN_TMDT = 10000   # tỷ đồng — chỉ làm thước phim cho dự án tổng mức đầu tư trên 10 nghìn tỷ
-FRAMES_MAX = 6     # mỗi thước phim (1 dự án × 1 tháng) giữ 5-6 ảnh quan trọng nhất về tiến độ
+FRAMES_MAX = 10    # mỗi thước phim (1 dự án × 1 tháng) giữ tối đa 10 ảnh quan trọng nhất về tiến độ
+BURST = (0, -4, 4)  # mỗi cảnh Gemini chọn: cắt thêm 2 khung lân cận (giây Gemini báo hay lệch sang cảnh MC/slide)
 
 
 # Dự án nhà nước quan trọng / sắp xong cũng làm thước phim (--state): sân bay, metro, vành đai, cao tốc cửa ngõ, cảng
@@ -418,7 +419,7 @@ def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0
 - overall_status: 1-2 câu nhận định tiến độ chính. Bóc tách từng phân khu/hạng mục (giai đoạn, số tầng/khối lượng, thiết bị).
 - So sánh với kỳ trước: "{prev_summary}".
 - visual_vs_claim_notes: chỗ hình ảnh khớp / vênh với tiêu đề, lời bình.
-- key_moments: với MỖI video thuộc dự án, chọn 4-6 thời điểm (giây) mà khung hình cho thấy TIẾN ĐỘ THI CÔNG của dự án
+- key_moments: với MỖI video thuộc dự án, chọn 6-10 thời điểm (giây) mà khung hình cho thấy TIẾN ĐỘ THI CÔNG của dự án
   này, rõ nét: flycam toàn cảnh công trường, mặt bằng san lấp, móng/cọc, kết cấu đang lên tầng, cầu/đường đang làm,
   máy móc thi công. KHÔNG chọn: người dẫn/môi giới nói trước máy quay; người đi bộ, đi xe đạp, xe máy, ô tô trên đường;
   cảnh phố xá, hàng quán, cây cối, bầu trời, mặt nước không có công trình; ảnh bìa hoặc màn hình chữ to, bản đồ, sơ đồ,
@@ -474,12 +475,17 @@ def cut_frames_at(videos, assessment, report_month, slug, pause=4):
         moments = [k for k in assessment.get("key_moments") or [] if k.get("video") == i]
         if i in off or not moments:
             continue
-        need = [k for k in moments if not (out_dir / f"{v['id']}_t{int(k.get('second') or 0):05d}.jpg").exists()]
+        secs = []                                      # mỗi cảnh: giây Gemini chọn + 2 khung lân cận (bỏ trùng)
+        for k in moments:
+            for o in BURST:
+                t = int(k.get("second") or 0) + o
+                if t >= 0 and t not in [x[0] for x in secs]:
+                    secs.append((t, k))
+        need = [t for t, _ in secs if not (out_dir / f"{v['id']}_t{t:05d}.jpg").exists()]
         url, dur = stream_url(v["id"]) if need else (None, 0)   # ảnh đã cắt sẵn trên máy → không gọi YouTube
         if need and not url:
             continue
-        for k in moments:
-            t = int(k.get("second") or 0)
+        for t, k in secs:
             f = out_dir / f"{v['id']}_t{t:05d}.jpg"
             if f.exists() and f.stat().st_size > 1000:
                 frames.append({"path": f, "vid": v["id"], "t": t, "what": k.get("what", "")})
@@ -516,9 +522,10 @@ def review_frames(gemini_client, project_name, frames, max_keep=FRAMES_MAX):
     prompt = f"""Dự án: "{project_name}". Dưới đây là {len(frames)} khung hình cắt từ video YouTube, đánh số theo thứ tự.
 Video đã được xác nhận là của dự án này — KHÔNG cần phán ảnh thuộc dự án nào, chỉ xét chất lượng cảnh.
 keep = true nếu ảnh là cảnh công trường/hiện trạng thật, nhìn rõ (flycam, mặt bằng, hạng mục đang thi công, máy móc,
-kết cấu). Logo kênh, watermark, dải số điện thoại hoặc chữ nhỏ ở mép ảnh KHÔNG phải lý do loại.
+kết cấu). Logo kênh, watermark, số điện thoại, phụ đề, tiêu đề hay nhãn chữ chèn lên ảnh KHÔNG phải lý do loại, miễn là
+vẫn nhìn rõ công trường ở phần lớn khung hình. Các ảnh cùng một cảnh cách nhau vài giây: giữ ảnh rõ nhất, loại ảnh kia.
 keep = false KHI: người dẫn/môi giới chiếm phần lớn khung hình; người đi bộ, đi xe đạp, xe máy, ô tô là chủ thể; cảnh
-phố xá, hàng quán, cây cối, bầu trời, mặt nước không thấy công trình; chữ, bảng số liệu hoặc ảnh bìa che phần lớn cảnh;
+phố xá, hàng quán, cây cối, bầu trời, mặt nước không thấy công trình; màn hình chữ/slide/bảng số liệu/ảnh bìa chiếm phần lớn khung hình;
 bản đồ, sơ đồ, phối cảnh 3D/render; nhà mẫu, văn phòng bán hàng; cảnh chuyển, mờ hoặc tối; hoặc gần như y hệt một ảnh
 khác (giữ ảnh rõ hơn).
 importance (1-5): ảnh cho thấy tiến độ thi công đến mức nào — 5: toàn cảnh công trường hoặc hạng mục chính thấy rõ khối
@@ -935,13 +942,19 @@ def main():
         q = {"report_month": report_month, "pid": {"$ne": None}, "assessment.key_moments.0": {"$exists": True}}
         if args.retrim:
             q = {"pid": {"$ne": None}, "assessment.key_moments.0": {"$exists": True}, f"frames.{FRAMES_MAX}": {"$exists": True}}
+        if args.recut and args.months:              # cắt lại mọi tháng trong khoảng (vd 2026-07:2026-12)
+            q = {"pid": {"$ne": None}, "assessment.key_moments.0": {"$exists": True},
+                 "report_month": {"$in": month_range(args.months)}, "recut_v": {"$ne": 2}}
+            live = {r["tid"] for r in mongo["dc_commodity"]["Infra_Projects_Registry"].find({"active": True}, {"tid": 1})}
+            q["pid"] = {"$in": sorted(live)}           # bỏ dự án đã gộp/ngừng theo dõi
         if args.ids:
             q["pid"] = {"$in": [int(x) for x in args.ids.split(",")]}
-        gemini = genai.Client(api_key=GEMINI_API_KEY)
+        gemini = genai.Client(api_key=GEMINI_API_KEY, http_options=types.HttpOptions(timeout=180_000))  # tránh treo vô hạn
         docs = list(collection.find(q))
         for i, d in enumerate(docs, 1):
             try:
                 n_raw, n_kept = attach_frames(gemini, collection, d)
+                collection.update_one({"_id": d["_id"]}, {"$set": {"recut_v": 2}})   # đánh dấu → chạy lại thì bỏ qua
                 print(f"[{i}/{len(docs)}] {d['project_name'][:60]}: cắt {n_raw}, giữ {n_kept}", flush=True)
             except Exception as e:
                 print(f"[{i}/{len(docs)}] {d['project_name'][:60]}: LỖI {type(e).__name__}: {str(e)[:200]}", flush=True)
