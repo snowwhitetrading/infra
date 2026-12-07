@@ -392,7 +392,12 @@ table.fin td:last-child{text-align:right;font-family:"Manrope",monospace;font-we
 .schedbox.s-ahead{border-color:var(--done)} .schedbox.s-ahead b{color:var(--done)}
 .schedbox.s-late{border-color:var(--alert)} .schedbox.s-late b{color:var(--alert)}
 .schedbox.s-unknown{border-style:dashed}
-/* tab Hình ảnh — chế độ Video công trường */
+/* tab Hình ảnh — chế độ Thước phim */
+.vid-months{display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:640px;margin:0 0 10px}
+.vid-months .cap{margin-right:4px}
+.vid-months button{font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--rule2);border-radius:3px;background:var(--card);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.vid-months button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.vid-months button:disabled{cursor:default;color:var(--ink3);background:transparent;border-style:dashed;opacity:.6}
 .vid-main{position:relative;width:100%;max-width:640px;aspect-ratio:16/9;background:var(--sunk);border:1px solid var(--rule2);border-radius:3px;overflow:hidden}
 .vid-main img{width:100%;height:100%;object-fit:cover;display:block}
 #vid-open{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:5px 10px;border-radius:3px;text-decoration:none}
@@ -901,12 +906,13 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
     </select></div>
     <div class="grp"><span>Dự án</span><select id="sat-proj"></select></div>
     <div class="grp"><span>Tìm</span><input id="sat-search" type="search" placeholder="Tên dự án" autocomplete="off"></div>
-    <div class="grp" id="im-grp"><span>Xem</span><button type="button" class="chip" id="im-sat" aria-pressed="true">🛰 Vệ tinh</button><button type="button" class="chip" id="im-vid" aria-pressed="false">📹 Video công trường</button></div>
+    <div class="grp" id="im-grp"><span>Xem</span><button type="button" class="chip" id="im-sat" aria-pressed="true">🛰 Vệ tinh</button><button type="button" class="chip" id="im-vid" aria-pressed="false">🎞 Thước phim</button></div>
     <span class="sat-cap" id="sat-cap"></span>
   </div>
   <div class="sat-wrap" id="vid-wrap" style="display:none">
     <div class="sat-left">
-      <div class="vid-main"><img id="vid-img" alt="Khung hình video công trường"><a id="vid-open" target="_blank" rel="noopener"></a></div>
+      <div class="vid-months" id="vid-months"></div>
+      <div class="vid-main"><img id="vid-img" alt="Khung hình thước phim"><a id="vid-open" target="_blank" rel="noopener"></a></div>
       <p id="vid-caption"></p>
       <div id="vid-thumbs"></div>
     </div>
@@ -1926,7 +1932,7 @@ function videoHTML(p){
   const vids=(V.v||[]).map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">video ${i+1}</a>`).join(' · ');
   const z=(V.z||[]).length?`<details><summary>Theo hạng mục (${V.z.length})</summary><table>${V.z.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table></details>`:'';
   const lst=(t,a)=>(a||[]).length?`<details><summary>${t} (${a.length})</summary><ul style="margin:4px 0 0 16px;font-size:12px">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'';
-  return `<div class="vidbox">📹 <b>Video công trường — ${esc(V.m||'')}.</b> ${esc(V.st)}${V.d&&V.d!==V.st&&!/^Chưa có dữ liệu/.test(V.d)?` <span class="cap">${esc(V.d)}</span>`:''}
+  return `<div class="vidbox">📹 <b>Thước phim — ${esc(V.m||'')}.</b> ${esc(V.st)}${V.d&&V.d!==V.st&&!/^Chưa có dữ liệu/.test(V.d)?` <span class="cap">${esc(V.d)}</span>`:''}
     ${fr?`<div class="vidframes">${fr}</div>`:''}${z}${lst('Hình ảnh so với lời bình',V.n)}${lst('Vướng mắc, rủi ro',V.r)}
     <div class="cap" style="margin-top:4px">Gemini đọc video YouTube${vids?': '+vids:''} · kiểm tra ${esc(V.at||'')}</div></div>`;
 }
@@ -2011,7 +2017,7 @@ function render(){
     rows.forEach(p=>{
       const isOpen = open.has(p.id);
       const sc = schedOf(p);
-      const jumps = `${newsN(p)?`<button class="tabjump txt" onclick="event.stopPropagation();_focusNews(${p.id})" title="Xem ${newsN(p)} tin của dự án ở tab Dòng tin">Dòng tin</button>`:''}${(SATELLITE[p.id]||LINE_SAT[p.id]||VIDEO[p.id])?`<button class="tabjump txt" onclick="event.stopPropagation();_focusSat(${p.id})" title="Xem ảnh vệ tinh và video công trường">Hình ảnh</button>`:''}${_mapByPid()[p.id]?`<button class="tabjump txt" onclick="event.stopPropagation();_focusMap(${p.id})" title="Xem trên bản đồ">Bản đồ</button>`:''}`;
+      const jumps = `${newsN(p)?`<button class="tabjump txt" onclick="event.stopPropagation();_focusNews(${p.id})" title="Xem ${newsN(p)} tin của dự án ở tab Dòng tin">Dòng tin</button>`:''}${(SATELLITE[p.id]||LINE_SAT[p.id]||VIDEO[p.id])?`<button class="tabjump txt" onclick="event.stopPropagation();_focusSat(${p.id})" title="Xem ảnh vệ tinh và thước phim">Hình ảnh</button>`:''}${_mapByPid()[p.id]?`<button class="tabjump txt" onclick="event.stopPropagation();_focusMap(${p.id})" title="Xem trên bản đồ">Bản đồ</button>`:''}`;
       h += `<div class="row">
           <div class="lbl"><button class="pname ${isOpen?'open':''}" data-id="${p.id}" aria-expanded="${isOpen}">
             <span class="caret">▶</span><span class="ptxt">${esc(p.name)}</span></button>${jumps?`<div class="pjumps">${jumps}</div>`:''}</div>
@@ -2146,7 +2152,7 @@ function _satFill(q){
   const sel=document.getElementById('sat-proj'), nq=_norm(q);
   const list=_satTids.filter(t=>!nq||_norm(satName(t)).includes(nq));
   const cur=sel.value;
-  sel.innerHTML=list.length?list.map(t=>`<option value="${t}">${esc(satName(t))}${VIDEO[t]?' 📹':''}</option>`).join('')
+  sel.innerHTML=list.length?list.map(t=>`<option value="${t}">${esc(satName(t))}${VIDEO[t]?' 🎞':''}</option>`).join('')
                            :'<option value="">— không có dự án khớp —</option>';
   if(list.map(String).includes(cur)) sel.value=cur; else if(list.length) sel.value=list[0];
 }
@@ -2183,6 +2189,24 @@ function _imgView(t){                            // chế độ hiển thị: th
   document.getElementById('vid-wrap').style.display = v==='vid' ? '' : 'none';
   return v;
 }
+// THƯỚC PHIM theo tháng: VIDEO[t].ms = [bản ghi từng tháng, cũ → mới]; _vidM = tháng đang xem (-1 = mới nhất)
+let _vidM=-1;
+function _vMs(t){ const V=VIDEO[t]; return V ? (V.ms||[V]) : []; }
+function _vCur(t){ const n=_vMs(t).length; return (_vidM<0||_vidM>=n) ? n-1 : _vidM; }
+function _V(t){ const ms=_vMs(t); return ms.length ? ms[_vCur(t)] : {}; }
+function _drawMonths(t){                         // dải tháng từ 01/2026 → tháng mới nhất; tháng không có thước phim thì mờ
+  const el=document.getElementById('vid-months'), ms=_vMs(t); if(!el) return;
+  if(!ms.length){ el.innerHTML=''; return; }
+  const idx={}; ms.forEach((r,i)=>idx[r.m]=i);
+  const first=ms[0].m<'2026-01'?ms[0].m:'2026-01', last=ms[ms.length-1].m, all=[];
+  let [y,m]=first.split('-').map(Number);
+  while(true){ const k=y+'-'+String(m).padStart(2,'0'); if(k>last) break; all.push(k); m++; if(m>12){m=1;y++;} }
+  const cur=_vCur(t);
+  el.innerHTML='<span class="cap">Thước phim tháng</span>'+all.map(k=>{ const i=idx[k];
+    return '<button type="button"'+(i===undefined?' disabled title="Chưa có video công trường tháng này"':' data-i="'+i+'" title="'+ms[i].f.length+' ảnh"')
+      +' aria-pressed="'+(i===cur)+'">'+(+k.slice(5))+'/'+k.slice(2,4)+'</button>'; }).join('');
+  el.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{ _vidM=+b.dataset.i; _vidIdx=0; drawVideo(t); });
+}
 function _ytFmt(s){ s=+s||0; return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 function _vidIds(V){                            // id video theo thứ tự: danh sách videos, nếu không có thì lấy từ link
   if((V.vv||[]).length) return V.vv.map(v=>v[0]);
@@ -2204,11 +2228,12 @@ function _drawMoments(t,V){
     const title=((V.vv||[])[k]||[])[1]||'';
     return '<div class="vid-src"><b>Video '+(k+1)+'</b><a href="https://www.youtube.com/watch?v='+esc(id)+'" target="_blank" rel="noopener">'+esc(title?title.slice(0,70):'xem trên YouTube')+' ↗</a>'+meta(k)+'</div>'
       +(rows.length?'<div class="vid-km">'+rows.map(([m,i])=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===_vidIdx)+'"><span class="t">'+_ytFmt(m[1])+'</span><span>'+esc(m[2])+'</span></button>').join('')+'</div>':'');
-  }).join('') || '<p class="cap">Chưa tìm được video công trường cho dự án này tháng này.</p>';
+  }).join('') || '<p class="cap">Chưa có thước phim cho dự án này tháng này.</p>';
   document.querySelectorAll('#vid-thumbs .vid-km button').forEach(b=>b.onclick=()=>{ _vidIdx=+b.dataset.i; drawVideo(t); });
 }
 function drawVideo(t){
-  const V=VIDEO[t]||{}, F=V.f||[];
+  _drawMonths(t);
+  const V=_V(t), F=V.f||[];
   if(!F.length && (_vidIds(V).length || (V.km||[]).length)) _drawMoments(t,V); else {
   if(_vidIdx>=F.length) _vidIdx=0;
   const cur=F[_vidIdx], img=document.getElementById('vid-img'), op=document.getElementById('vid-open');
@@ -2219,7 +2244,7 @@ function drawVideo(t){
   const vhead=(vid,k)=>{ const j=allIds.indexOf(vid), v=(V.vv||[])[j]; const title=v&&v[1]?v[1].slice(0,70):'xem trên YouTube';
     return '<div class="vid-src"><b>Video '+(k+1)+'</b><a href="https://www.youtube.com/watch?v='+esc(vid)+'" target="_blank" rel="noopener">'+esc(title)+' ↗</a>'
       +(v?' <span class="cap">'+esc(v[2]||'')+(v[3]?' · '+esc(v[3].slice(6,8)+'/'+v[3].slice(4,6)):'')+'</span>':'')+'</div>'; };
-  document.getElementById('sat-cap').textContent = 'Video tháng '+(V.m||'').split('-').reverse().join('/')+' · '+F.length+' khung hình từ '+Math.max(vids.length,(V.v||[]).length)+' video';
+  document.getElementById('sat-cap').textContent = 'Thước phim tháng '+(V.m||'').split('-').reverse().join('/')+' · '+F.length+' ảnh từ '+Math.max(vids.length,(V.v||[]).length)+' video';
   document.getElementById('vid-thumbs').innerHTML = F.length ? vids.map((vid,k)=>
       vhead(vid,k)+'<div class="vid-grid">'
       + F.map((f,i)=>[f,i]).filter(x=>x[0][1]===vid).map(([f,i])=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===_vidIdx)+'" title="'+esc((f[3]?f[3]+' · ':'')+_ytFmt(f[2]))+'"><img loading="lazy" src="'+esc(f[0])+'" alt=""><span>'+_ytFmt(f[2])+'</span></button>').join('')
@@ -2233,8 +2258,8 @@ function drawVideo(t){
   const p=P.find(x=>x.id==t)||{};
   document.getElementById('vid-panel').innerHTML =
     '<p class="mp-title">'+esc(satName(t))+'</p>'
-    +'<div class="mp-tags">'+(p.g?'<span class="mp-tag">'+esc(p.g)+'</span>':'')+'<span class="mp-tag">📹 '+esc(V.m||'')+'</span></div>'
-    +'<p class="mp-nh">Nhận định từ video</p><p class="vp-head">'+esc(head)+'</p>'
+    +'<div class="mp-tags">'+(p.g?'<span class="mp-tag">'+esc(p.g)+'</span>':'')+'<span class="mp-tag">🎞 '+esc((V.m||'').split('-').reverse().join('/'))+'</span></div>'
+    +'<p class="mp-nh">Nhận định từ thước phim tháng '+esc((V.m||'').split('-').reverse().join('/'))+'</p><p class="vp-head">'+esc(head)+'</p>'
     +((rest||delta)?'<details class="vp-more"><summary>Đọc thêm</summary>'+(rest?'<p>'+esc(rest)+'</p>':'')+(delta?'<p><b>So với kỳ trước:</b> '+esc(delta)+'</p>':'')+'</details>':'')
     +((V.z||[]).length?'<p class="mp-nh" style="margin-top:12px">Theo hạng mục</p>'+V.z.map(z=>'<div class="vp-z"><b>'+esc(z[0])+'</b>'+(z[1]?'<span class="stg">'+esc(z[1])+'</span>':'')+(z[2]?'<p>'+esc(z[2])+'</p>':'')+'</div>').join(''):'')
     +((V.r||[]).length?'<p class="mp-nh" style="margin-top:12px">Vướng mắc, rủi ro</p>'+lst(V.r):'')
@@ -2249,7 +2274,7 @@ function renderSat(){
     const _pj=t=>P.find(p=>p.id==t), so=document.getElementById('sat-sort');
     const _order=()=>{                             // mặc định cùng thứ tự tab Tiến độ: nhiều tin → ít, rồi theo tên
       const byName=(a,b)=>satName(a).localeCompare(satName(b),'vi');
-      _satTids=[...new Set(Object.keys(SATELLITE).concat(Object.keys(LINE_SAT),Object.keys(VIDEO)))].filter(t=>P.some(p=>p.id==t))                     // chỉ dự án đang theo dõi (bỏ ảnh dự án đã tắt)
+      _satTids=[...new Set(Object.keys(SATELLITE).concat(Object.keys(LINE_SAT),Object.keys(VIDEO)))].filter(t=>{ const p=_pj(t); return p && _shown(p) && (_showOldDone || !_isOldDone(p)); })   // cùng danh sách tab Tiến độ (ẩn dự án ít tin như ở đó)
         .sort((so&&so.value==='name') ? byName : ((a,b)=>newsN(_pj(b))-newsN(_pj(a)) || byName(a,b)));
     };
     _order();
@@ -2258,7 +2283,7 @@ function renderSat(){
     sel.dataset.init='1';
     document.getElementById('im-sat').onclick=()=>{ _imgMode='sat'; drawSat(); };
     document.getElementById('im-vid').onclick=()=>{ _imgMode='vid'; _vidIdx=0; drawSat(); };
-    sel.onchange=()=>{ _vidIdx=0; _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value)); drawSat();};
+    sel.onchange=()=>{ _vidIdx=0; _vidM=-1; _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value)); drawSat();};
     slider.oninput=drawSat;
     _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value));
     const km=document.getElementById('sat-km'), mid=document.getElementById('sat-mid');
@@ -2268,7 +2293,7 @@ function renderSat(){
     document.getElementById('sat-km-next').onclick=function(){ go(_satPt+1); };
     mid.onchange=function(){ _satPt=mid.checked?-1:Math.floor(((LINE_SAT[sel.value]||[]).length)/2); slider.value=1e9; drawSat(); };
     const ss=document.getElementById('sat-search');
-    if(ss) ss.oninput=()=>{_satFill(ss.value); _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value)); drawSat();};
+    if(ss) ss.oninput=()=>{_vidM=-1; _satFill(ss.value); _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value)); drawSat();};
   }
   drawSat();
 }

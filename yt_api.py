@@ -87,17 +87,33 @@ def search_month(query, month, max_results=25):
     return _search(query, f"{y:04d}-{m:02d}-01T00:00:00Z", f"{y:04d}-{m:02d}-{last:02d}T23:59:59Z", max_results)
 
 
-def _search(query, after, before, max_results):
-    r = requests.get(f"{API}/search", params={
+def search_range(query, after, before, pages=2):
+    """Video khớp query đăng trong [after, before] ('YYYY-MM-DD'), tối đa 50×pages video.
+    Một lần tìm cho cả khoảng thời gian (thay vì mỗi tháng một lần) → tiết kiệm hạn mức: 100 đơn vị/trang."""
+    out, token = [], None
+    for _ in range(pages):
+        rows, token = _search(query, after + "T00:00:00Z", before + "T23:59:59Z", 50, page_token=token, with_token=True)
+        out += rows
+        if not token:
+            break
+    return out
+
+
+def _search(query, after, before, max_results, page_token=None, with_token=False):
+    params = {
         "part": "snippet", "type": "video", "q": query, "maxResults": max_results,
         "order": "relevance", "regionCode": "VN", "relevanceLanguage": "vi",
         "publishedAfter": after, "publishedBefore": before,
-    }, headers=_hdr(), timeout=30)
+    }
+    if page_token:
+        params["pageToken"] = page_token
+    r = requests.get(f"{API}/search", params=params, headers=_hdr(), timeout=30)
     r.raise_for_status()
+    nxt = r.json().get("nextPageToken")
     items = r.json().get("items", [])
     ids = [it["id"]["videoId"] for it in items if it.get("id", {}).get("videoId")]
     if not ids:
-        return []
+        return ([], nxt) if with_token else []
     d = requests.get(f"{API}/videos", params={
         "part": "contentDetails,snippet,statistics", "id": ",".join(ids)}, headers=_hdr(), timeout=30)
     d.raise_for_status()
@@ -112,4 +128,5 @@ def _search(query, after, before, max_results):
             "thumb": (sn.get("thumbnails", {}).get("high") or sn.get("thumbnails", {}).get("medium") or {}).get("url", ""),
         })
     order = {vid: i for i, vid in enumerate(ids)}               # giữ thứ tự liên quan của search
-    return sorted(out, key=lambda x: order.get(x["id"], 99))
+    out = sorted(out, key=lambda x: order.get(x["id"], 99))
+    return (out, nxt) if with_token else out

@@ -66,11 +66,15 @@ def slugify(s: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "_", t).strip("_")[:60]
 
 
+MIN_TMDT = 10000   # tỷ đồng — chỉ làm thước phim cho dự án tổng mức đầu tư trên 10 nghìn tỷ
+FRAMES_MAX = 6     # mỗi thước phim (1 dự án × 1 tháng) giữ 5-6 ảnh quan trọng nhất về tiến độ
+
+
 def load_chaebol_projects(mongo) -> list[dict]:
     db = mongo["dc_commodity"]
     rows = db["Infra_Project_Tracker"].find(
         {"_key": "project", "developer_groups": {"$exists": True, "$ne": []}},
-        {"_id": 0, "id": 1, "name": 1, "kind": 1, "developer_groups": 1, "loc": 1, "status": 1},
+        {"_id": 0, "id": 1, "name": 1, "kind": 1, "developer_groups": 1, "loc": 1, "status": 1, "tmdt": 1},
     )
     import re_names
     reg_alias = {d["tid"]: d.get("aliases") or [] for d in db["Infra_Projects_Registry"].find(
@@ -78,6 +82,8 @@ def load_chaebol_projects(mongo) -> list[dict]:
     out = []
     for r in sorted(rows, key=lambda r: (r["developer_groups"][0], r["id"])):
         if (r.get("status") or "") not in CHAEBOL_STATUSES:
+            continue
+        if float(r.get("tmdt") or 0) <= MIN_TMDT:      # thước phim chỉ cho dự án quy mô lớn
             continue
         name = re.sub(r"\s+", " ", r["name"]).strip()
         # Truy vấn tìm video YouTube: tên chuẩn (bỏ phần trong ngoặc) trước, rồi các bí danh trong registry
@@ -113,6 +119,7 @@ def load_chaebol_projects(mongo) -> list[dict]:
             "category": "real_estate" if r.get("kind") == "township" else "infrastructure",
             "search_query": q + " mới nhất youtube",
             "yt_queries": yt_q,
+            "tmdt": float(r.get("tmdt") or 0),
         })
     return out
 
@@ -389,13 +396,13 @@ def analyze_project(
     return json.loads(response.text)
 
 
-def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0.2) -> dict:
+def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0.2, period="gần đây") -> dict:
     """Gemini xem thẳng các video YouTube qua link (máy chủ Google đọc, máy này không tải gì → không bị YouTube chặn).
     fps thấp + độ phân giải thấp để tiết kiệm token (~50-120 nghìn token cho 2 video 10-30 phút)."""
     lst = "\n".join(f"{i}. {v.get('date') or ''} · {v.get('title') or v['id']} ({v.get('channel') or ''})"
                     for i, v in enumerate(videos, 1))
     prompt = f"""Bạn là chuyên viên giám sát tiến độ hạ tầng và bất động sản. Dự án: "{project_name}".
-Đính kèm là các video YouTube gần đây về công trường, theo thứ tự:
+Đính kèm là các video YouTube {period} về công trường, theo thứ tự:
 {lst}
 
 - Chỉ dựa vào những gì NHÌN THẤY trong video (tiêu đề, lời bình chỉ để biết vị trí; phần lớn video do môi giới đăng,
@@ -403,10 +410,12 @@ def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0
 - overall_status: 1-2 câu nhận định tiến độ chính. Bóc tách từng phân khu/hạng mục (giai đoạn, số tầng/khối lượng, thiết bị).
 - So sánh với kỳ trước: "{prev_summary}".
 - visual_vs_claim_notes: chỗ hình ảnh khớp / vênh với tiêu đề, lời bình.
-- key_moments: với MỖI video thuộc dự án, chọn 4-6 thời điểm (giây) mà khung hình là CẢNH CÔNG TRƯỜNG THẬT của dự án
-  này, rõ nét: flycam toàn cảnh, cận cảnh hạng mục đang thi công, máy móc, kết cấu. KHÔNG chọn: người dẫn/môi giới nói
-  trước máy quay, ảnh bìa hoặc màn hình chữ to, bản đồ, sơ đồ, phối cảnh 3D, nhà mẫu, văn phòng bán hàng, logo, cảnh
-  chuyển, cảnh của dự án khác. Rải đều các thời điểm qua các hạng mục khác nhau. what = 1 câu mô tả cảnh đó.
+- key_moments: với MỖI video thuộc dự án, chọn 4-6 thời điểm (giây) mà khung hình cho thấy TIẾN ĐỘ THI CÔNG của dự án
+  này, rõ nét: flycam toàn cảnh công trường, mặt bằng san lấp, móng/cọc, kết cấu đang lên tầng, cầu/đường đang làm,
+  máy móc thi công. KHÔNG chọn: người dẫn/môi giới nói trước máy quay; người đi bộ, đi xe đạp, xe máy, ô tô trên đường;
+  cảnh phố xá, hàng quán, cây cối, bầu trời, mặt nước không có công trình; ảnh bìa hoặc màn hình chữ to, bản đồ, sơ đồ,
+  phối cảnh 3D, nhà mẫu, văn phòng bán hàng, logo, cảnh chuyển, cảnh của dự án khác. Rải đều các thời điểm qua các hạng
+  mục khác nhau. what = 1 câu mô tả cảnh đó.
 - off_topic_videos: số thứ tự các video KHÔNG phải dự án này (ví dụ watermark/địa danh của dự án khác) — không chọn
   key_moments từ các video đó.
 - referenced_urls: link các video đã xem."""
@@ -484,6 +493,7 @@ def cut_frames_at(videos, assessment, report_month, slug, pause=4):
 class FrameVerdict(BaseModel):
     index: int        # số thứ tự ảnh (1, 2...)
     keep: bool        # True = ảnh công trường thật của dự án, rõ nét
+    importance: int   # 1-5: ảnh nói lên tiến độ thi công đến mức nào (5 = toàn cảnh/hạng mục chính rõ nhất)
     caption: str      # 1 câu mô tả ngắn thấy gì (tiếng Việt)
 
 
@@ -491,7 +501,7 @@ class FrameReview(BaseModel):
     frames: list[FrameVerdict]
 
 
-def review_frames(gemini_client, project_name, frames, max_keep=12):
+def review_frames(gemini_client, project_name, frames, max_keep=FRAMES_MAX):
     """Gemini duyệt lại từng khung hình đã cắt: bỏ ảnh môi giới/chữ/bản đồ/phối cảnh/mờ; viết chú thích."""
     if not frames:
         return []
@@ -499,9 +509,13 @@ def review_frames(gemini_client, project_name, frames, max_keep=12):
 Video đã được xác nhận là của dự án này — KHÔNG cần phán ảnh thuộc dự án nào, chỉ xét chất lượng cảnh.
 keep = true nếu ảnh là cảnh công trường/hiện trạng thật, nhìn rõ (flycam, mặt bằng, hạng mục đang thi công, máy móc,
 kết cấu). Logo kênh, watermark, dải số điện thoại hoặc chữ nhỏ ở mép ảnh KHÔNG phải lý do loại.
-keep = false CHỈ KHI: người dẫn/môi giới chiếm phần lớn khung hình; chữ, bảng số liệu hoặc ảnh bìa che phần lớn cảnh;
+keep = false KHI: người dẫn/môi giới chiếm phần lớn khung hình; người đi bộ, đi xe đạp, xe máy, ô tô là chủ thể; cảnh
+phố xá, hàng quán, cây cối, bầu trời, mặt nước không thấy công trình; chữ, bảng số liệu hoặc ảnh bìa che phần lớn cảnh;
 bản đồ, sơ đồ, phối cảnh 3D/render; nhà mẫu, văn phòng bán hàng; cảnh chuyển, mờ hoặc tối; hoặc gần như y hệt một ảnh
-khác (giữ ảnh rõ hơn). caption: 1 câu ngắn mô tả cảnh (hạng mục, giai đoạn thi công)."""
+khác (giữ ảnh rõ hơn).
+importance (1-5): ảnh cho thấy tiến độ thi công đến mức nào — 5: toàn cảnh công trường hoặc hạng mục chính thấy rõ khối
+lượng đã làm; 3: cận cảnh một hạng mục đang thi công; 1: chỉ thấy công trường mờ nhạt/xa.
+caption: 1 câu ngắn mô tả cảnh (hạng mục, giai đoạn thi công)."""
     parts = [types.Part.from_text(text=prompt)]
     for i, fr in enumerate(frames, 1):
         parts.append(types.Part.from_text(text=f"Ảnh {i}:"))
@@ -515,8 +529,10 @@ khác (giữ ảnh rõ hơn). caption: 1 câu ngắn mô tả cảnh (hạng m�
     for i, fr in enumerate(frames, 1):
         v = verdict.get(i)
         if v and v.get("keep"):
-            kept.append({**fr, "what": v.get("caption") or fr["what"]})
-    return kept[:max_keep]
+            kept.append({**fr, "what": v.get("caption") or fr["what"], "_imp": int(v.get("importance") or 0), "_i": i})
+    # giữ các ảnh quan trọng nhất về tiến độ, rồi trả lại theo thứ tự trong video
+    kept = sorted(kept, key=lambda f: (-f["_imp"], f["_i"]))[:max_keep]
+    return [{k: v for k, v in f.items() if not k.startswith("_")} for f in sorted(kept, key=lambda f: f["_i"])]
 
 
 def frames_for_web(kept, pid, report_month):
@@ -701,6 +717,132 @@ def process_project(gemini, collection, proj, report_month, now, use_frames=Fals
     return document
 
 
+# ---------------- Thước phim theo tháng ----------------
+YT_CACHE = BASE_DIR / "yt_cache"   # kết quả tìm YouTube cả năm cho từng dự án (không commit) — tránh tìm lại, tốn hạn mức
+
+
+class GeminiOutOfCredit(RuntimeError):
+    pass
+
+
+def _gemini_dead(e):
+    t = str(e)
+    return "402" in t or "prepayment credits" in t or "RESOURCE_EXHAUSTED" in t and "credit" in t
+
+
+def month_range(spec):
+    """'2026-01:2026-12' → ['2026-01', ..., '2026-12']."""
+    a, b = (spec.split(":") + [spec])[:2]
+    y, m = map(int, a.split("-"))
+    out = []
+    while f"{y:04d}-{m:02d}" <= b:
+        out.append(f"{y:04d}-{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def period_videos(proj, start, end):
+    """Mọi video YouTube của dự án đăng trong [start, end] ('YYYY-MM-DD') — tìm 1 lần cho cả khoảng (100 đơn vị/trang
+    50 video) rồi lưu yt_cache/<pid>.json; lần sau chỉ tìm thêm phần ngày mới."""
+    import datetime as dt
+    import yt_api
+    f = YT_CACHE / f"{proj['pid']}.json"
+    c = json.loads(f.read_text("utf-8")) if f.exists() else {}
+    rows = c.get("rows") or []
+    queries = (proj.get("yt_queries") or [re.sub(r"\s*mới nhất youtube$", "", proj["search_query"])])[:2]
+    if c.get("start") == start and c.get("end", "") >= end:
+        return rows
+    after = start
+    if c.get("start") == start and c.get("end"):      # đã có đến ngày c.end → chỉ tìm phần mới
+        after = (dt.date.fromisoformat(c["end"]) + dt.timedelta(days=1)).isoformat()
+    else:
+        rows = []
+    seen = {r["id"] for r in rows}
+    for qi, q in enumerate(queries):
+        new = [r for r in yt_api.search_range(q, after, end, pages=2 if qi == 0 and after == start else 1)
+               if r["id"] not in seen]
+        seen |= {r["id"] for r in new}
+        rows += [{**r, "q": q} for r in new]
+        months_ok = {r["date"][:6] for r in rows if yt_api.score(r["title"], r["dur"]) >= 0}
+        if len(months_ok) >= 8:                       # tên chuẩn đã phủ đủ các tháng → không cần tìm bằng bí danh
+            break
+    YT_CACHE.mkdir(exist_ok=True)
+    f.write_text(json.dumps({"start": start, "end": end, "queries": queries, "rows": rows},
+                            ensure_ascii=False, indent=1), "utf-8")
+    return rows
+
+
+def process_months(gemini, collection, proj, months, now, force=False, search_only=False):
+    """Mỗi tháng một thước phim: video đăng trong tháng đó → Gemini xem → 5-6 ảnh tiến độ quan trọng nhất."""
+    import calendar
+    import yt_api
+    pid, name = proj["pid"], proj["project_name"]
+    y, m = map(int, months[-1].split("-"))
+    end = min(f"{months[-1]}-{calendar.monthrange(y, m)[1]:02d}", now.strftime("%Y-%m-%d"))
+    rows = period_videos(proj, months[0] + "-01", end)
+    by_m = {}
+    for r in rows:
+        by_m.setdefault(f"{r['date'][:4]}-{r['date'][4:6]}", []).append(r)
+    prev, line = "Chưa có dữ liệu kỳ trước", []
+    for mo in months:
+        ex = collection.find_one({"pid": pid, "report_month": mo})
+        vids = yt_api.pick_progress_videos(by_m.get(mo, []), 2)
+        if ex and not force:
+            prev = (ex.get("assessment") or {}).get("overall_status") or prev
+            line.append(f"{mo[5:]}:có")
+            continue
+        if not vids:
+            line.append(f"{mo[5:]}:-")
+            continue
+        if search_only:
+            line.append(f"{mo[5:]}:{len(vids)}v")
+            continue
+        try:
+            a = analyze_with_videos(gemini, name, prev, vids, period=f"đăng trong tháng {int(mo[5:])}/{mo[:4]}")
+        except Exception as e:
+            if _gemini_dead(e):
+                raise GeminiOutOfCredit(str(e)[:200])
+            print(f"   {mo}: LỖI Gemini {type(e).__name__}: {str(e)[:160]}", flush=True)
+            continue
+        doc = {
+            "project_name": name, "pid": pid, "group": proj.get("group"), "category": proj["category"],
+            "report_month": mo, "checked_at": now.isoformat(), "search_query": vids[0].get("q") or "",
+            "source": "youtube_api", "monthly": True,
+            "video_urls": ["https://www.youtube.com/watch?v=" + v["id"] for v in vids],
+            "videos": [{k: v[k] for k in ("id", "title", "channel", "date", "dur") if k in v} for v in vids],
+            "local_images": [], "web_images": [], "frames": [], "assessment": a,
+        }
+        collection.update_one({"pid": pid, "report_month": mo}, {"$set": doc}, upsert=True)
+        kept = 0
+        if a.get("key_moments"):
+            try:
+                _, kept = attach_frames(gemini, collection, doc)
+            except Exception as e:
+                if _gemini_dead(e):
+                    raise GeminiOutOfCredit(str(e)[:200])
+                print(f"   {mo}: ! không cắt được khung hình: {type(e).__name__}: {str(e)[:160]}", flush=True)
+        prev = a.get("overall_status") or prev
+        line.append(f"{mo[5:]}:{kept}ảnh")
+        print(f"   {mo}: {len(vids)} video · {kept} ảnh · {a.get('_tokens')} token", flush=True)
+    print("   " + "  ".join(line), flush=True)
+
+
+def relabel_to_video_month(collection):
+    """Bản ghi cũ (tìm 45 ngày gần nhất) đang gắn tháng chạy (2026-12) → gắn lại theo tháng đăng video mới nhất,
+    để mỗi thước phim đúng tháng của nó. Không gọi Gemini."""
+    n = 0
+    for d in collection.find({"monthly": {"$ne": True}, "videos.0.date": {"$exists": True}}):
+        ds = sorted(v.get("date") or "" for v in d["videos"] if v.get("date"))
+        if not ds:
+            continue
+        mo = f"{ds[-1][:4]}-{ds[-1][4:6]}"
+        if mo == d["report_month"] or collection.find_one({"pid": d["pid"], "report_month": mo}):
+            continue
+        collection.update_one({"_id": d["_id"]}, {"$set": {"report_month": mo, "relabeled_from": d["report_month"]}})
+        n += 1
+    print(f"Đã gắn lại tháng cho {n} bản ghi theo ngày đăng video")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Theo dõi tiến độ qua video YouTube + Gemini")
     ap.add_argument("--chaebol", action="store_true", help="thêm dự án các tập đoàn từ Infra_Project_Tracker")
@@ -714,6 +856,10 @@ def main():
     ap.add_argument("--recut", action="store_true",
                     help="cắt lại khung hình tại các cảnh Gemini đã chọn (key_moments) cho bản ghi tháng này, không xem lại video")
     ap.add_argument("--dry-run", action="store_true", help="chỉ in danh sách, không gọi Gemini")
+    ap.add_argument("--months", help="thước phim theo tháng, ví dụ 2026-01:2026-12 (mỗi tháng một bản ghi)")
+    ap.add_argument("--search-only", action="store_true", help="với --months: chỉ tìm video (YouTube API), không gọi Gemini")
+    ap.add_argument("--relabel", action="store_true", help="gắn lại tháng bản ghi cũ theo ngày đăng video")
+    ap.add_argument("--retrim", action="store_true", help=f"duyệt lại ảnh các bản ghi có hơn {FRAMES_MAX} ảnh, giữ ảnh quan trọng nhất")
     args = ap.parse_args()
 
     if not GEMINI_API_KEY or not MONGODB_URI:
@@ -729,8 +875,15 @@ def main():
         mongo.close()
         return
 
-    if args.recut:                                   # cắt lại ảnh tại cảnh Gemini đã chọn, không xem lại video
+    if args.relabel:
+        relabel_to_video_month(collection)
+        mongo.close()
+        return
+
+    if args.recut or args.retrim:                    # cắt lại ảnh tại cảnh Gemini đã chọn, không xem lại video
         q = {"report_month": report_month, "pid": {"$ne": None}, "assessment.key_moments.0": {"$exists": True}}
+        if args.retrim:
+            q = {"pid": {"$ne": None}, "assessment.key_moments.0": {"$exists": True}, f"frames.{FRAMES_MAX}": {"$exists": True}}
         if args.ids:
             q["pid"] = {"$in": [int(x) for x in args.ids.split(",")]}
         gemini = genai.Client(api_key=GEMINI_API_KEY)
@@ -764,6 +917,26 @@ def main():
         return
 
     gemini = genai.Client(api_key=GEMINI_API_KEY)
+    if args.months:
+        months = month_range(args.months)
+        projects.sort(key=lambda p: -p.get("tmdt", 0))
+        if args.limit:
+            projects = projects[: args.limit]
+        print(f"=== THƯỚC PHIM {months[0]} → {months[-1]}: {len(projects)} dự án ===", flush=True)
+        for i, proj in enumerate(projects, 1):
+            print(f"\n-> [{i}/{len(projects)}] {proj['pid']} {proj['project_name']}", flush=True)
+            try:
+                process_months(gemini, collection, proj, months, now, force=args.force, search_only=args.search_only)
+            except GeminiOutOfCredit as e:
+                print(f"\n!!! Gemini hết tiền nạp trước — dừng. ({e})")
+                break
+            except Exception as e:
+                print(f"   LỖI: {type(e).__name__}: {str(e)[:200]}", flush=True)
+                if "429" in str(e) or "403" in str(e) or "quota" in str(e).lower():
+                    print("\n!!! Hết hạn mức YouTube Data API hôm nay — dừng, chạy lại lệnh này ngày mai để làm tiếp.")
+                    break
+        mongo.close()
+        return
     failed = []
     for i, proj in enumerate(todo, 1):
         print(f"\n-> [{i}/{len(todo)}] {proj['project_name']}...", flush=True)

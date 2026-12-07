@@ -46,3 +46,4 @@ session_logs/
 images/
 _tmp_videos/
 video_series/*_search.json
+yt_cache/

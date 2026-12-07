@@ -828,10 +828,15 @@ def build_projects(c):
     return projects, groups, tid2cat
 
 
-def fetch_video(c):
-    """Infra_Tracker_Video (tracker.py): Gemini đọc video YouTube công trường → bản ghi mới nhất mỗi dự án."""
+VIDEO_MIN_TMDT = 10000   # thước phim chỉ cho dự án tổng mức đầu tư trên 10 nghìn tỷ
+
+
+def fetch_video(c, projects):
+    """Infra_Tracker_Video (tracker.py): mỗi dự án × mỗi tháng một THƯỚC PHIM (ảnh cắt từ video YouTube công trường).
+    VIDEO[pid] = bản ghi tháng mới nhất + "ms": danh sách các tháng (cũ → mới) để so sánh qua từng tháng."""
+    big = {p["id"] for p in projects if float(p.get("tmdt") or 0) > VIDEO_MIN_TMDT}
     out = {}
-    for d in c["dc_commodity"]["Infra_Tracker_Video"].find({"pid": {"$ne": None}}).sort("report_month", 1):
+    for d in c["dc_commodity"]["Infra_Tracker_Video"].find({"pid": {"$in": list(big)}}).sort("report_month", 1):
         a = d.get("assessment") or {}
         # ảnh đã được Gemini duyệt (cảnh công trường thật) kèm chú thích: [ảnh, video_id, giây, chú thích]
         frames = [list(f) for f in d.get("frames") or []]
@@ -839,7 +844,9 @@ def fetch_video(c):
             for f in d.get("web_images") or []:
                 m = re.match(r"(.{11})_frame_\d+_(\d+)s\.jpg$", os.path.basename(f))
                 frames.append([f, m.group(1) if m else "", int(m.group(2)) if m else 0, ""])
-        out[d["pid"]] = {
+        if not frames:                              # tháng không có ảnh công trường dùng được → không thành thước phim
+            continue
+        rec = {
             "m": d.get("report_month"), "at": (d.get("checked_at") or "")[:10],
             "st": a.get("overall_status") or "", "d": a.get("month_over_month_delta") or "",
             "z": [[z.get("zone_or_item", ""), z.get("current_stage", ""), z.get("observed_details", "")]
@@ -851,7 +858,8 @@ def fetch_video(c):
                    for v in (d.get("videos") or [])],
             "km": [[k.get("video", 1), k.get("second", 0), k.get("what", "")] for k in (a.get("key_moments") or [])],
         }
-    return out
+        out.setdefault(d["pid"], []).append(rec)
+    return {pid: {**ms[-1], "ms": ms} for pid, ms in out.items()}
 
 
 def main():
@@ -937,7 +945,7 @@ def main():
     out = out.replace("const SATELLITE = {}", "const SATELLITE = " + json.dumps(satellite, ensure_ascii=False), 1)
     out = out.replace("const PLAN_ZONES = {}", "const PLAN_ZONES = " + json.dumps(fetch_plan_zones(), ensure_ascii=False), 1)
     out = out.replace("const LINE_SAT = {}", "const LINE_SAT = " + json.dumps(fetch_line_sat(), ensure_ascii=False), 1)
-    out = out.replace("const VIDEO = {}", "const VIDEO = " + json.dumps(fetch_video(c), ensure_ascii=False), 1)
+    out = out.replace("const VIDEO = {}", "const VIDEO = " + json.dumps(fetch_video(c, projects), ensure_ascii=False), 1)
     out = out.replace("const LINE_ASSESS = {}", "const LINE_ASSESS = " + json.dumps(fetch_line_assess(), ensure_ascii=False), 1)
     out = out.replace("const CAT_ORDER = []", "const CAT_ORDER = " + json.dumps([c[0] for c in CAT_META], ensure_ascii=False), 1)
     out = out.replace("const CAF_LINES = []", "const CAF_LINES = " + json.dumps(caf_lines, ensure_ascii=False), 1)
