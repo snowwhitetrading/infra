@@ -17,7 +17,9 @@ A) NHỊP ĐỘ (pace): "vượt tiến độ" / "đúng tiến độ" / "chậm
    - KẾT HỢP THÊM 2 TÍN HIỆU nếu có trong dữ liệu (TỔNG HỢP, không để riêng):
      * "disbursement" = giải ngân vốn (Bộ Tài chính): pct = đã giải ngân/kế hoạch NĂM, kèm trend theo kỳ. Giải ngân **rất thấp so với thời điểm trong năm** (vd cuối năm mà <30%) hoặc trend ì ạch → thiên về CHẬM; giải ngân cao/bứt tốc → củng cố ĐÚNG/VƯỢT. Lưu ý pct là % vốn năm, KHÔNG phải % hoàn thành công trình; dự án PPP giải ngân vốn NN thường thấp — đừng chỉ vì thế mà kết luận chậm nếu tin nói khác.
      * "satellite" = quan sát ảnh vệ tinh (obs + trend). "ít thay đổi/chưa khởi công" củng cố CHẬM; "tiến triển" củng cố ĐÚNG/VƯỢT.
-   - Khi các nguồn MÂU THUẪN: ưu tiên bằng chứng CỤ THỂ + MỚI NHẤT; nêu rõ trong "why" đã dựa vào nguồn nào (tin/giải ngân/vệ tinh). Ưu tiên tin MỚI NHẤT.
+     * "satellite_zones" = giai đoạn thi công TỪNG PHÂN KHU quy hoạch đọc từ ảnh vệ tinh; "satellite_line" = tình trạng dọc tuyến (dự án đường) đọc từ ảnh vệ tinh.
+     * "footage" = mô tả công trường từ video YouTube theo tháng (status, change, items theo hạng mục). Video có thể chèn cảnh dự án khác: chỉ dùng chi tiết cụ thể, khớp với tin/vệ tinh.
+   - Khi các nguồn MÂU THUẪN: ưu tiên bằng chứng CỤ THỂ + MỚI NHẤT; chọn kết luận theo bằng chứng mạnh hơn. Ưu tiên tin MỚI NHẤT.
    - ĐIỂM (score): số NGUYÊN -5..+5 lượng hoá mức độ, 0 = ĐÚNG tiến độ. Âm = chậm (càng âm càng trễ nặng), dương = vượt (càng dương càng sớm).
      Gợi ý: 0 = bám đúng; -1/-2 = chậm nhẹ/cục bộ; -3 = chậm rõ; -4 = quá hạn, khối lượng thấp; -5 = quá hạn lâu, gần đình trệ. +1/+2 = nhanh hơn chút; +3 = về đích sớm rõ; +4/+5 = sớm nhiều. Để null nếu pace rỗng (chưa đủ căn cứ).
    - % HOÀN THÀNH (progress) — ước lượng TỐT NHẤT của một chuyên gia theo dõi dự án, trên MỘT THANG CHUNG 0..100 cho mọi dự án (KHÁC score):
@@ -55,12 +57,15 @@ A) NHỊP ĐỘ (pace): "vượt tiến độ" / "đúng tiến độ" / "chậm
        · Giữa hai thời điểm có căn cứ, PHÂN BỔ mức tăng theo cường độ thi công mà tin phản ánh — công trường chạy liên tục thì tăng dần từng tháng, KHÔNG đứng yên nhiều tháng rồi nhảy vọt.
        · Chỉ đi ngang ở những tháng có bằng chứng dừng/chờ/chưa khởi công. Tháng chưa có bất kỳ thông tin nào về dự án → null.
 
-   - LÝ DO (why) — 1–2 câu TỔNG HỢP ở tầm dự án, KHÔNG phải tóm tắt một bài báo:
-     * Dựng kết luận theo thứ tự: (1) khối lượng/mốc đã đạt so với kế hoạch và hạn; (2) xu hướng NHIỀU THÁNG (đang tăng tốc, đứng yên hay lùi hạn); (3) giải ngân so với thời điểm trong năm; (4) quan sát vệ tinh; (5) vướng mắc mang tính HỆ THỐNG (mặt bằng, vốn, vật liệu, thủ tục, nhà thầu).
-     * Có dữ liệu chiều nào thì PHẢI nhắc chiều đó (kể cả khi chỉ để nói nó khớp). Khi các chiều MÂU THUẪN, nói rõ mâu thuẫn và vì sao nghiêng về kết luận đã chọn.
-     * Tin lẻ (huỷ/đấu lại một gói thầu, một phát biểu, một chỉ đạo, một sự cố) chỉ là dẫn chứng phụ: KHÔNG đủ để đổi kết luận, KHÔNG làm nội dung chính của why.
-     * KHÔNG ghi tên báo, ngày đăng hay trích nguyên văn trong why (nguồn đã có ở "src"). Viết bằng số liệu và sự kiện của dự án.
-     * Ví dụ SAI: "Baodauthau 28/10/2026 nêu phải hủy 2 gói thầu tư vấn khiến 'áp lực tiến độ lớn dần'". Ví dụ ĐÚNG: "Sản lượng mới khoảng 30% khi đã qua hai phần ba thời gian hợp đồng, mặt bằng còn 6% chưa bàn giao và ba tháng gần đây gần như không tăng; giải ngân 41% vốn năm tới hết tháng 10 và ảnh vệ tinh ít thay đổi cùng xác nhận chậm."
+   - LÝ DO (why) — MỘT nhận xét DUY NHẤT, 3–4 câu, trả lời câu hỏi "công trường đang ở đâu, kịp hạn không". Người đọc KHÔNG xem tab khác, nên đây phải là bức tranh đầy đủ:
+     * Câu 1: kết luận + mức hoàn thành tổng thể (nói rõ % của cái gì: sản lượng xây lắp toàn dự án, gói nào…) so với hạn hiện tại; hạn đã lùi thì nói lùi từ đâu sang đâu.
+     * Câu 2–3: TỪNG HẠNG MỤC CHÍNH đang ở giai đoạn nào, cụ thể và có số khi có (vd "đường băng phía bắc đã trải mặt liền khoảng 2,7 km kèm đường lăn; khu nhà ga mới giải toả xong, đang san nền, chưa lên kết cấu; cặp đường băng phía nam và sân đỗ phía đông chưa động thổ"). GỘP tin, ảnh vệ tinh (satellite / satellite_zones / satellite_line), thước phim (footage) và hạng mục (items) thành MỘT bức tranh — không tách theo nguồn.
+     * Câu cuối: chuyển biến mấy tháng gần đây (tăng tốc/chững) + điểm nghẽn chính quyết định việc kịp hạn (mặt bằng, vốn, vật liệu, nhân lực, thanh toán…).
+     * KHÔNG viết câu về nguồn dữ liệu ("ảnh vệ tinh khớp với tin", "theo video", "chưa có dữ liệu giải ngân", "đã bay hiệu chuẩn" không giải thích). KHÔNG nhắc chiều không có dữ liệu. KHÔNG tên báo, ngày đăng, trích nguyên văn (nguồn đã ở "src"). Giải ngân chỉ nhắc khi nó nói lên điều gì (vd "mới giải ngân 30% vốn năm dù đã hết tháng 10").
+     * Tin lẻ (huỷ/đấu lại một gói thầu, một phát biểu, một chỉ đạo, một sự cố) chỉ là dẫn chứng phụ, không làm nội dung chính.
+     * Ví dụ SAI: "Sản lượng đi từ 64% lên 81%, đã bay hiệu chuẩn, nhưng mốc khai thác lùi; ảnh vệ tinh khớp với tin; chưa có dữ liệu giải ngân."
+       Ví dụ ĐÚNG (minh hoạ, KHÔNG phải dữ liệu thật — đừng chép chi tiết): "Sản lượng xây lắp toàn tuyến khoảng 55% khi đã qua 80% thời gian hợp đồng, hạn hoàn thành đã lùi từ 6/2026 sang 12/2027. Đoạn đầu tuyến dài khoảng 20 km đã thảm lớp bê tông nhựa dưới; đoạn giữa mới đắp nền khoảng 60%, 3 cầu lớn đang thi công trụ; nút giao cuối tuyến chưa có mặt bằng. Ba tháng gần đây sản lượng chỉ nhích 2–3 điểm mỗi tháng vì thiếu cát đắp nền; giải ngân mới 35% vốn năm dù đã hết tháng 10."
+
    - VƯỚNG MẮC (blockers): danh sách nhóm vướng mắc ĐANG cản tiến độ, chọn trong: "mặt bằng" · "vốn" · "vật liệu" · "thủ tục" · "nhà thầu" · "kỹ thuật" · "khác". Chỉ ghi nhóm có căn cứ trong dữ liệu; không vướng → [].
 
    - THÁO GỠ (remedies): danh sách biện pháp ĐANG được áp dụng để gỡ vướng/bù tiến độ, chọn trong: "bàn giao mặt bằng" · "bổ sung vốn" · "điều chỉnh chủ trương/hạn" · "tăng nhân lực thiết bị" · "cấp mỏ vật liệu" · "thay/bổ sung nhà thầu" · "chỉ đạo cấp cao" · "khác". Chỉ ghi biện pháp có căn cứ trong dữ liệu; không có → [].
@@ -93,7 +98,7 @@ E) MỐC KẾ HOẠCH THẬT (plan_points) — tiến độ mà chủ đầu tư
   "progress_conf": "cao|vừa|thấp|",
   "history": {"YYYY-MM": <0..100 hoặc null>, ...}   (chỉ khi dữ liệu có "history_months"; không có thì bỏ trường này),
   "items": [{"name": "<đúng tên hạng mục trong dữ liệu>", "pct": <0..100 hoặc null>, "basis": "reported|milestone|activity|"}],
-  "why": "<1–2 câu tổng hợp đa chiều theo hướng dẫn LÝ DO; không tên báo, không trích một bài>",
+  "why": "<3–4 câu: kết luận + % của cái gì so với hạn; từng hạng mục chính đang ở đâu; chuyển biến gần đây + điểm nghẽn — theo hướng dẫn LÝ DO>",
   "blockers": ["mặt bằng|vốn|vật liệu|thủ tục|nhà thầu|kỹ thuật|khác", ...],
   "remedies": ["bàn giao mặt bằng|bổ sung vốn|điều chỉnh chủ trương/hạn|tăng nhân lực thiết bị|cấp mỏ vật liệu|thay/bổ sung nhà thầu|chỉ đạo cấp cao|khác", ...],
   "src": "<source> <YYYY-MM>",

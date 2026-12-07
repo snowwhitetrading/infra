@@ -84,6 +84,49 @@ def pick_news(arts, maxn):
     return sorted(out, key=lambda x: x["date"], reverse=True)
 
 
+def _zones_by_tid():
+    """Nhận xét giai đoạn thi công theo phân khu quy hoạch (đọc từ ảnh vệ tinh) — plan_data/<khu>/zones.json."""
+    out, root = {}, os.path.join(HERE, "plan_data")
+    for d in (sorted(os.listdir(root)) if os.path.isdir(root) else []):
+        fp = os.path.join(root, d, "zones.json")
+        if not os.path.exists(fp):
+            continue
+        try:
+            z = json.load(open(fp, encoding="utf-8"))
+            out[int(z["tid"])] = {"asof": z.get("assess_asof", ""),
+                                  "zones": [f"{q['name']}: {q.get('stage', '')} — {q.get('obs', '')}"[:420]
+                                            for q in z["zones"] if q.get("stage") or q.get("obs")]}
+        except Exception:
+            pass
+    return out
+
+
+def _line_assess():
+    """Nhận xét dọc tuyến đọc từ ảnh vệ tinh (line_assess.json) → {tid: {asof, summary}}."""
+    try:
+        A = json.load(open(os.path.join(HERE, "line_assess.json"), encoding="utf-8"))
+        return {int(k): {"asof": v.get("asof", ""), "summary": v.get("summary", "")} for k, v in A.items() if v.get("summary")}
+    except Exception:
+        return {}
+
+
+def _footage(c, asof=None):
+    """Thước phim công trường theo tháng (Gemini xem video YouTube) → {tid: [2 tháng gần nhất]}; bỏ phần lời bình/rủi ro."""
+    by = defaultdict(list)
+    q = {"monthly": True}
+    if asof:
+        q["report_month"] = {"$lte": asof}
+    for d in c[DB]["Infra_Tracker_Video"].find(q, {"pid": 1, "report_month": 1, "assessment": 1, "frames": 1}):
+        a = d.get("assessment") or {}
+        if not d.get("frames") or not a:
+            continue
+        by[d["pid"]].append({"month": d.get("report_month"), "status": (a.get("overall_status") or "")[:400],
+                             "change": (a.get("month_over_month_delta") or "")[:300],
+                             "items": [f"{z.get('zone_or_item', '')}: {z.get('current_stage', '')} — {z.get('observed_details', '')}"[:300]
+                                       for z in (a.get("zones_breakdown") or [])][:8]})
+    return {k: sorted(v, key=lambda x: x["month"])[-2:] for k, v in by.items()}
+
+
 def run(months, maxn, out, only=None, asof=None, history=0):
     import datetime as dt
     only_set = None
@@ -108,6 +151,7 @@ def run(months, maxn, out, only=None, asof=None, history=0):
                 "paceProgress": 1, "satObs": 1, "satTrend": 1, "satPace": 1, "satStage": 1,
                 "satLast": 1, "satConf": 1, "tmdt": 1, "tmdtLLM": 1, "tuCo": 1, "huyDong": 1})}
     disb = {d["tid"]: d for d in c[DB]["Infra_Disbursement"].find({}, {"_id": 0})}   # giải ngân BTC
+    zones, lines, foot = _zones_by_tid(), _line_assess(), _footage(c, asof)
     _kys = [_ky_ym(d.get("as_of")) for d in disb.values() if _ky_ym(d.get("as_of"))]
     last_ky = max(_kys) if _kys else ""                      # kỳ giải ngân mới nhất của cả danh mục
     news_by_tid = defaultdict(list)
@@ -167,6 +211,12 @@ def run(months, maxn, out, only=None, asof=None, history=0):
                 "pace": p.get("satPace"),            # nhịp gần đây: tăng tốc/đều/chậm lại/đứng yên
                 "stage": p.get("satStage"),          # chặng thi công thấy trên ảnh mới nhất
                 "last_image": p.get("satLast"), "conf": p.get("satConf")}.items() if v}
+        if tid in zones and (not asof or zones[tid]["asof"][:7] <= asof):   # vệ tinh theo phân khu quy hoạch
+            b["satellite_zones"] = zones[tid]
+        if tid in lines and (not asof or lines[tid]["asof"][:7] <= asof):   # vệ tinh dọc tuyến
+            b["satellite_line"] = lines[tid]
+        if tid in foot:                                  # thước phim công trường (2 tháng gần nhất)
+            b["footage"] = foot[tid]
         bundles[str(tid)] = b
 
     with open(os.path.join(HERE, out), "w", encoding="utf-8") as f:

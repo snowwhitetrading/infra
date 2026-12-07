@@ -98,7 +98,7 @@ button.chip:focus-visible{outline:2px solid var(--build);outline-offset:2px}
 
 /* ---------- gantt ---------- */
 .scroller{overflow-x:auto;border:1px solid var(--rule);border-top:none;background:var(--card)}
-:root{--gcols:206px 108px 58px 86px 126px 90px 78px 132px}   /* name · status · form · type · owner · investment · deadline · location */
+:root{--gcols:206px 108px 74px 58px 86px 126px 90px 78px 132px}   /* name · status · sector · form · type · owner · investment · deadline · location */
 .chart{min-width:1440px}
 .row{display:grid;grid-template-columns:var(--gcols) 1fr;border-top:1px solid var(--rule)}
 .row:first-child{border-top:none}
@@ -116,7 +116,7 @@ button.chip:focus-visible{outline:2px solid var(--build);outline-offset:2px}
 .ghead .track{color:rgba(255,255,255,.85);padding-left:8px}
 
 .grp-row{background:var(--sunk);border-top:1px solid var(--rule2)}
-.grp-row .lbl{grid-column:1 / 9;padding:7px 14px;border-right:1px solid var(--rule2)}
+.grp-row .lbl{grid-column:1 / 10;padding:7px 14px;border-right:1px solid var(--rule2)}
 .grp-name{font-size:12px;font-weight:600;letter-spacing:.01em}
 .grp-meta{font-size:11px;color:var(--ink3);font-family:"Manrope",monospace;margin-top:1px}
 .grp-sum{font-size:11px;color:var(--ink3);font-family:"Manrope",monospace}
@@ -313,7 +313,7 @@ button.chip:focus-visible{outline:2px solid var(--build);outline-offset:2px}
 
 /* sub rows (hạng mục) */
 .sub-row{display:grid;grid-template-columns:var(--gcols) 1fr;max-width:none;border-top:1px dotted var(--rule2);background:var(--card)}
-.sub-row .lbl{grid-column:1 / 9;padding:5px 12px 5px 34px;border-right:1px solid var(--rule2)}
+.sub-row .lbl{grid-column:1 / 10;padding:5px 12px 5px 34px;border-right:1px solid var(--rule2)}
 .sub-row .track{min-height:30px}
 .sub-row .lbl{display:flex;flex-direction:column;justify-content:center}
 .sname{font-size:12px;color:var(--ink2)}
@@ -407,11 +407,15 @@ table.fin td:last-child{text-align:right;font-family:"Manrope",monospace;font-we
 .vid-src{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px;font-size:12px;color:var(--ink2)}
 .vid-src b{color:var(--ink)}.vid-src a{color:var(--build)}
 .vid-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:640px}
+.vid-grid.strip1{display:flex;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.vid-grid.strip1 button{flex:0 0 100px}
+.vid-srcs{max-width:640px;margin:6px 0 0}
+.vid-srcs a{color:var(--ink2)}
 .vid-grid button{position:relative;padding:0;border:2px solid transparent;border-radius:3px;background:none;cursor:pointer;aspect-ratio:16/9;overflow:hidden}
 .vid-grid button img{width:100%;height:100%;object-fit:cover;display:block}
 .vid-grid button[aria-pressed="true"]{border-color:var(--build)}
 .vid-grid button span{position:absolute;right:2px;bottom:2px;background:rgba(0,0,0,.7);color:#fff;font-size:10px;padding:0 3px;border-radius:2px}
-@media(max-width:760px){.vid-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.vid-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.vid-grid.strip1 button{flex-basis:84px}}
 .vid-km{display:flex;flex-direction:column;gap:4px;max-width:640px}
 .vid-km button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;text-align:left;font:inherit;font-size:12.5px;line-height:1.45;padding:6px 8px;border:1px solid var(--rule2);border-radius:3px;background:var(--card);color:var(--ink);cursor:pointer}
 .vid-km button:hover{border-color:var(--ink3)}
@@ -964,6 +968,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
     <div class="grp" id="im-grp"><span>Xem</span><button type="button" class="chip" id="im-sat" aria-pressed="true">🛰 Vệ tinh</button><button type="button" class="chip" id="im-vid" aria-pressed="false">🎞 Thước phim</button></div>
     <span class="sat-cap" id="sat-cap"></span>
   </div>
+  <div id="re-sat-wrap" class="re-x" style="display:none"><div id="re-sat-body"></div></div>
   <div class="sat-wrap" id="vid-wrap" style="display:none">
     <div class="sat-left">
       <div class="vid-months" id="vid-months"></div>
@@ -1080,17 +1085,6 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
     </select></div>
   </div>
   <div id="re-news-list"></div>
-</div>
-<div id="re-sat-wrap" class="re-x hidden" data-with="sat">
-<h2 class="re-h">Ảnh vệ tinh dự án bất động sản đang triển khai (Cafeland)</h2>
-
-  <div class="map-bar">
-    <div class="mf"><span>Loại hình</span><select id="re-s-type"></select></div>
-    <div class="mf"><span>Tỉnh, thành</span><select id="re-s-city"></select></div>
-    <div class="mf"><span>Tìm tên</span><input id="re-s-q" type="search" placeholder="tên dự án, chủ đầu tư" style="padding:6px 8px;border:1px solid var(--line,#cbd5e1);border-radius:6px;font:inherit;min-width:180px"></div>
-    <div class="mf"><span>Dự án</span><select id="re-s-proj" style="max-width:340px"></select></div>
-  </div>
-  <div id="re-sat-body"></div>
 </div>
 <div id="re-eco" class="re-x hidden" data-with="eco">
 <h2 class="re-h">Bất động sản của tập đoàn: giá, tin rao, doanh số</h2>
@@ -2024,23 +2018,9 @@ function _sigSat(p){
   return {tone:(p.satPace==='tăng tốc'?'pos':tone), head:t+(extra?' · '+esc(extra):''), body:esc(o.length>cutAt ? o.slice(0,cutAt).replace(/[\s,;.]+\S*$/,'')+'…' : o)
           +(p.satAt?' <span class="cap">(ảnh tới '+esc(String(p.satAt).slice(0,7))+')</span>':'')};
 }
-function _signalsHTML(p){
-  const v=_sigVol(p), d=_sigDisb(p), t=_sigSat(p), have=[v,d,t].filter(Boolean), all=have.filter(x=>x.tone!=='na');
-  const card=(k,x)=>'<div class="sig-c t-'+x.tone+'"><p class="sig-k">'+k+'</p><p class="sig-h">'+x.head+'</p><p class="sig-b">'+x.body+'</p></div>';
-  let sum='';
-  if(stageOf(p)==='active'){
-    const neg=all.filter(x=>x.tone==='neg').length, pos=all.filter(x=>x.tone==='pos').length;
-    if(have.length<2) sum='';                                        // chỉ có khối lượng → không cần câu tổng hợp
-    else if(all.length<2) sum='';
-    else if(neg===all.length) sum='<b>'+all.length+' chiều cùng chỉ về phía chậm.</b>';
-    else if(pos===all.length) sum='<b>'+all.length+' chiều cùng tích cực.</b>';
-    else if(neg && pos) sum='<b>Tín hiệu trái chiều</b> ('+pos+' tích cực, '+neg+' đáng lo'+(all.length-pos-neg?', '+(all.length-pos-neg)+' cần theo dõi':'')+') — nên đọc cả ba trước khi kết luận.';
-    else sum=(neg?neg+' chiều đáng lo':pos+' chiều tích cực')+', phần còn lại cần theo dõi.';
-  }
+function _signalsHTML(p){         // chỉ giữ MỘT nhận xét tổng hợp (tin + vệ tinh + thước phim + giải ngân) — bỏ các thẻ tín hiệu rời
   const sc=schedOf(p);
-  return '<div class="sig-wrap"><p class="sig-why"><span class="sched s-'+SCHED_CLS2[sc]+'">'+esc(sc)+'</span> '+esc(schedWhyOf(p))+'</p>'
-    +'<div class="sig" style="grid-template-columns:repeat('+have.length+',minmax(0,1fr))">'+card('Khối lượng so với kế hoạch',v)+(d?card('Giải ngân so với nhịp thời gian năm',d):'')+(t?card('Ảnh vệ tinh',t):'')+'</div>'
-    +(sum?'<p class="sig-sum">'+sum+'</p>':'')+'</div>';
+  return '<div class="sig-wrap"><p class="sig-why"><span class="sched s-'+SCHED_CLS2[sc]+'">'+esc(sc)+'</span> '+esc(schedWhyOf(p))+'</p></div>';
 }
 function _itemBar(it,p){        // % hoàn thành của 1 hạng mục (+ vạch kế hoạch nếu hạng mục có hạn có nguồn)
   const v=(typeof it.pct==='number') ? Math.max(0,Math.min(100,it.pct)) : null;
@@ -2075,7 +2055,7 @@ function videoHTML(p){
   const z=(V.z||[]).length?`<details><summary>Theo hạng mục (${V.z.length})</summary><table>${V.z.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table></details>`:'';
   const lst=(t,a)=>(a||[]).length?`<details><summary>${t} (${a.length})</summary><ul style="margin:4px 0 0 16px;font-size:12px">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'';
   return `<div class="vidbox">📹 <b>Thước phim — ${esc(V.m||'')}.</b> ${esc(V.st)}${V.d&&V.d!==V.st&&!/^Chưa có dữ liệu/.test(V.d)?` <span class="cap">${esc(V.d)}</span>`:''}
-    ${fr?`<div class="vidframes">${fr}</div>`:''}${z}${lst('Hình ảnh so với lời bình',V.n)}${lst('Vướng mắc, rủi ro',V.r)}
+    ${fr?`<div class="vidframes">${fr}</div>`:''}${z}
     <div class="cap" style="margin-top:4px">Gemini đọc video YouTube${vids?': '+vids:''} · kiểm tra ${esc(V.at||'')}</div></div>`;
 }
 function detailHTML(p){
@@ -2146,7 +2126,7 @@ function sections(){                          // nhóm theo chế độ SẮP X�
 
 function render(){
   let h = '', shown = 0;
-  h += `<div class="ghead"><div>Dự án</div><div>Tiến độ</div><div>Hình thức</div><div>Loại hình</div>
+  h += `<div class="ghead"><div>Dự án</div><div>Tiến độ</div><div>Lĩnh vực</div><div>Hình thức</div><div>Loại hình</div>
         <div>Đơn vị ĐT</div><div class="num">TMĐT (tỷ)</div><div>Thời hạn</div><div>Vị trí</div><div class="track">% hoàn thành · thực tế so với kế hoạch</div></div>`;
   sections().forEach(g=>{
     const rows = g.rows;
@@ -2164,6 +2144,7 @@ function render(){
           <div class="lbl"><button class="pname ${isOpen?'open':''}" data-id="${p.id}" aria-expanded="${isOpen}">
             <span class="caret">▶</span><span class="ptxt">${esc(p.name)}</span></button>${jumps?`<div class="pjumps">${jumps}</div>`:''}</div>
           <div class="gcell gc-stat"><span class="sched s-${SCHED_CLS2[sc]}" title="${esc(schedWhyOf(p))}">${esc(sc)}</span>${stageOf(p)==='done'?'':`<span class="matcap" title="Mức độ trưởng thành của dự án">${MAT_VN[_maturity(p)].toLowerCase()}</span>`}</div>
+          <div class="gcell">${_secOf(p)==='re'?'Bất động sản':'Hạ tầng'}</div>
           <div class="gcell">${_form(p)}</div>
           <div class="gcell">${esc(p.g||'—')}</div>
           <div class="gcell" title="${esc(p.owner||'')}">${esc(p.owner||'—')}</div>
@@ -2279,7 +2260,10 @@ function renderNews(){
     document.getElementById('nf-list').scrollIntoView({block:'start',behavior:'smooth'}); });
 }
 /* ---------- satellite (tab Vệ tinh) ---------- */
-function satName(tid){const p=P.find(x=>x.id==tid);return p?p.name:('Dự án '+tid);}
+function _reSat(){ return (typeof RE!=='undefined' && RE.satx) || []; }
+function _isRe(t){ return String(t).slice(0,3)==='re:'; }
+function satName(tid){ if(_isRe(tid)){ const x=_reSat().find(r=>'re:'+r.id===String(tid)); return x?x.n:String(tid); }
+  const p=P.find(x=>x.id==tid);return p?p.name:('Dự án '+tid);}
 function satPanel(tid){                         // bảng thông tin dự án bên phải (đồng bộ với Bản đồ/Tiến độ)
   const el=document.getElementById('sat-panel'); if(!el) return;
   const p=P.find(x=>x.id==tid);
@@ -2295,7 +2279,7 @@ function _satFill(q){
   const sel=document.getElementById('sat-proj'), nq=_norm(q);
   const list=_satTids.filter(t=>!nq||_norm(satName(t)).includes(nq));
   const cur=sel.value;
-  sel.innerHTML=list.length?list.map(t=>`<option value="${t}">${esc(satName(t))}${VIDEO[t]?' 🎞':''}</option>`).join('')
+  sel.innerHTML=list.length?list.map(t=>`<option value="${t}">${esc(satName(t))}${VIDEO[t]?' 🎞':''}${_isRe(t)?' · BĐS':''}</option>`).join('')
                            :'<option value="">— không có dự án khớp —</option>';
   if(list.map(String).includes(cur)) sel.value=cur; else if(list.length) sel.value=list[0];
 }
@@ -2324,6 +2308,10 @@ function _satLastOk(a){ for(let i=a.length-1;i>=0;i--) if(a[i].ok) return i; ret
 let _imgMode='sat', _vidIdx=0;
 function _hasSat(t){ return !!((SATELLITE[t]||[]).length || (LINE_SAT[t]||[]).length); }
 function _imgView(t){                            // chế độ hiển thị: theo nút bấm; dự án thiếu dữ liệu chế độ đó thì dùng chế độ còn lại
+  const rw=document.getElementById('re-sat-wrap'), ig=document.getElementById('im-grp');
+  if(rw) rw.style.display = _isRe(t) ? '' : 'none';
+  if(ig) ig.style.display = _isRe(t) ? 'none' : '';
+  if(_isRe(t)){ document.getElementById('sat-wrap').style.display='none'; document.getElementById('vid-wrap').style.display='none'; return 're'; }
   const v = (_imgMode==='vid' && VIDEO[t]) ? 'vid' : (_hasSat(t) ? 'sat' : (VIDEO[t] ? 'vid' : 'sat'));
   const bs=document.getElementById('im-sat'), bv=document.getElementById('im-vid');
   if(bs){ bs.setAttribute('aria-pressed', v==='sat'); bs.disabled=!_hasSat(t); bs.style.opacity=_hasSat(t)?'':'.4'; }
@@ -2384,14 +2372,10 @@ function drawVideo(t){
   else { img.removeAttribute('src'); img.style.display='none'; op.style.display='none'; }
   document.getElementById('vid-caption').textContent = (cur && cur[3]) || '';
   const vids=[...new Set(F.map(f=>f[1]))], allIds=_vidIds(V);
-  const vhead=(vid,k)=>{ const j=allIds.indexOf(vid), v=(V.vv||[])[j]; const title=v&&v[1]?v[1].slice(0,70):'xem trên YouTube';
-    return '<div class="vid-src"><b>Video '+(k+1)+'</b><a href="https://www.youtube.com/watch?v='+esc(vid)+'" target="_blank" rel="noopener">'+esc(title)+' ↗</a>'
-      +(v?' <span class="cap">'+esc(v[2]||'')+(v[3]?' · '+esc(v[3].slice(6,8)+'/'+v[3].slice(4,6)):'')+'</span>':'')+'</div>'; };
   document.getElementById('sat-cap').textContent = 'Thước phim tháng '+(V.m||'').split('-').reverse().join('/')+' · '+F.length+' ảnh từ '+Math.max(vids.length,(V.v||[]).length)+' video';
-  document.getElementById('vid-thumbs').innerHTML = F.length ? vids.map((vid,k)=>
-      vhead(vid,k)+'<div class="vid-grid">'
-      + F.map((f,i)=>[f,i]).filter(x=>x[0][1]===vid).map(([f,i])=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===_vidIdx)+'" title="'+esc((f[3]?f[3]+' · ':'')+_ytFmt(f[2]))+'"><img loading="lazy" src="'+esc(f[0])+'" alt=""><span>'+_ytFmt(f[2])+'</span></button>').join('')
-      + '</div>').join('')
+  document.getElementById('vid-thumbs').innerHTML = F.length ?          // gọn: MỘT dải ảnh cuộn ngang + dòng nguồn video nhỏ
+      '<div class="vid-grid strip1">'+F.map((f,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===_vidIdx)+'" title="'+esc((f[3]?f[3]+' · ':'')+_ytFmt(f[2]))+'"><img loading="lazy" src="'+esc(f[0])+'" alt=""><span>'+_ytFmt(f[2])+'</span></button>').join('')+'</div>'
+      +'<p class="cap vid-srcs">Nguồn: '+vids.map((vid,k)=>{ const j=allIds.indexOf(vid), v=(V.vv||[])[j]; return '<a href="https://www.youtube.com/watch?v='+esc(vid)+'" target="_blank" rel="noopener" title="'+esc(v&&v[1]?v[1]:'')+'">'+esc(v&&v[2]?v[2]:'video '+(k+1))+' ↗</a>'; }).join(' · ')+'</p>'
     : '<p class="cap">Không cắt được khung hình từ video tháng này'+((V.v||[]).length?' — xem video gốc: '+V.v.map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">video '+(i+1)+'</a>').join(' · '):'')+'.</p>';
   document.querySelectorAll('#vid-thumbs .vid-grid button').forEach(b=>b.onclick=()=>{ _vidIdx=+b.dataset.i; drawVideo(t); });
   }
@@ -2404,9 +2388,7 @@ function drawVideo(t){
     +'<div class="mp-tags">'+(p.g?'<span class="mp-tag">'+esc(p.g)+'</span>':'')+'<span class="mp-tag">🎞 '+esc((V.m||'').split('-').reverse().join('/'))+'</span></div>'
     +'<p class="mp-nh">Nhận định từ thước phim tháng '+esc((V.m||'').split('-').reverse().join('/'))+'</p><p class="vp-head">'+esc(head)+'</p>'
     +((rest||delta)?'<details class="vp-more"><summary>Đọc thêm</summary>'+(rest?'<p>'+esc(rest)+'</p>':'')+(delta?'<p><b>So với kỳ trước:</b> '+esc(delta)+'</p>':'')+'</details>':'')
-    +((V.z||[]).length?'<p class="mp-nh" style="margin-top:12px">Theo hạng mục</p>'+V.z.map(z=>'<div class="vp-z"><b>'+esc(z[0])+'</b>'+(z[1]?'<span class="stg">'+esc(z[1])+'</span>':'')+(z[2]?'<p>'+esc(z[2])+'</p>':'')+'</div>').join(''):'')
-    +((V.r||[]).length?'<p class="mp-nh" style="margin-top:12px">Vướng mắc, rủi ro</p>'+lst(V.r):'')
-    +((V.n||[]).length?'<details class="vp-more"><summary>Hình ảnh so với lời bình ('+V.n.length+')</summary>'+lst(V.n)+'</details>':'')
+    +((V.z||[]).length?'<details class="vp-more"><summary>Theo hạng mục ('+V.z.length+')</summary>'+V.z.map(z=>'<div class="vp-z"><b>'+esc(z[0])+'</b>'+(z[1]?'<span class="stg">'+esc(z[1])+'</span>':'')+(z[2]?'<p>'+esc(z[2])+'</p>':'')+'</div>').join('')+'</details>':'')
     +'<p class="cap" style="margin-top:10px">Gemini đọc khung hình video YouTube công trường, kiểm tra '+esc(V.at||'')+'. Video do bên thứ ba đăng — dùng để tham khảo cùng tin tức và ảnh vệ tinh.</p>';
   const L=document.querySelector('#vid-wrap .sat-left'), P2=document.getElementById('vid-panel');
   requestAnimationFrame(()=>{ P2.style.maxHeight = window.matchMedia('(min-width:761px)').matches ? Math.max(420,L.getBoundingClientRect().height)+'px' : ''; });
@@ -2419,6 +2401,11 @@ function renderSat(){
       const byName=(a,b)=>satName(a).localeCompare(satName(b),'vi');
       _satTids=[...new Set(Object.keys(SATELLITE).concat(Object.keys(LINE_SAT),Object.keys(VIDEO)))].filter(t=>{ const p=_pj(t); return p && _shown(p) && (_showOldDone || !_isOldDone(p)); })   // cùng danh sách tab Tiến độ (ẩn dự án ít tin như ở đó)
         .sort((so&&so.value==='name') ? byName : ((a,b)=>newsN(_pj(b))-newsN(_pj(a)) || byName(a,b)));
+      if(_sector!=='infra'){                       // + dự án bất động sản đang triển khai có ảnh vệ tinh (Cafeland), xếp sau
+        const have=new Set(_satTids.map(String));
+        _satTids=_satTids.concat(_reSat().filter(t=>!have.has(String(t.id))).map(t=>'re:'+t.id)
+          .sort((a,b)=>satName(a).localeCompare(satName(b),'vi')));
+      }
     };
     _order();
     if(so) so.onchange=()=>{ _order(); const ss=document.getElementById('sat-search'); _satFill(ss?ss.value:''); };
@@ -2442,7 +2429,9 @@ function renderSat(){
 }
 function drawSat(keepMonth){
   const sel=document.getElementById('sat-proj'), slider=document.getElementById('sat-slider');
-  if(_imgView(sel.value)==='vid'){ drawVideo(sel.value); return; }
+  const _iv=_imgView(sel.value);
+  if(_iv==='re'){ REX.showSat(sel.value.slice(3)); document.getElementById('sat-cap').textContent=''; return; }
+  if(_iv==='vid'){ drawVideo(sel.value); return; }
   const arr=_satArr(sel.value);
   slider.max=Math.max(0,arr.length-1);
   if(typeof keepMonth==='string'){ let k=-1; arr.forEach(function(x,i){ if(x.month<=keepMonth) k=i; }); slider.value=k<0?0:k; }   // đổi điểm dọc tuyến: giữ nguyên tháng đang xem
@@ -2728,7 +2717,7 @@ function _showView(v){
   if(v==='reprice') REX.renderProj();
   if(v==='resales') REX.renderSales();
   if(v==='news'){ renderNews(); if(reOn) REX.renderNews(); }
-  if(v==='sat'){ renderSat(); if(reOn) REX.renderSat(); }
+  if(v==='sat') renderSat();                      // ảnh BĐS nằm chung danh sách dự án (mục 're:<id>')
   if(v==='disb') renderDisb();
   if(v==='eco'){ renderEco(); if(reOn){ REX.setEco(_ecoCur); REX.renderEco(); } }
   if(v==='map'){ if(_sector!=='re') renderMap(); if(reOn) REX.renderMap(); }
@@ -3670,31 +3659,10 @@ function satList(){
   // CHỈ dự án đang triển khai: khu đô thị đối ứng đã khởi công + dự án Cafeland đang triển khai (RE.satx đã lọc ở bước dựng)
   return RE.satx||[];
 }
-function satFill(){
-  const T=satList(), tp=document.getElementById('re-s-type').value, ct=document.getElementById('re-s-city').value;
-  const q=(document.getElementById('re-s-q').value||'').trim().toLowerCase();
-  const F=T.filter(t=>(!tp||t.tp===tp)&&(!ct||t.loc===ct)&&(!q||(t.n+' '+(t.dev||'')+' '+(t.members||[]).join(' ')).toLowerCase().indexOf(q)>=0));
-  const sel=document.getElementById('re-s-proj');
-  sel.innerHTML=F.length?F.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.n)+'</option>').join(''):'<option value="">(không có dự án khớp)</option>';
-  if(F.length){ if(!F.some(t=>String(t.id)===String(sCur))) sCur=String(F[0].id); sel.value=sCur; }
-  return F;
-}
 function renderSat(){
-  const T=satList(), sel=document.getElementById('re-s-proj'), body=document.getElementById('re-sat-body');
+  const T=satList(), body=document.getElementById('re-sat-body'), F=T;
   if(!T.length){ body.innerHTML='<div class="mp-empty">Chưa có ảnh vệ tinh.</div>'; return; }
-  if(!sel.dataset.init){ sel.dataset.init=1;
-    const cnt=(k)=>{ const m={}; T.forEach(t=>{ const v=t[k]||''; if(v) m[v]=(m[v]||0)+1; }); return m; };
-    const ct=cnt('tp'), cc=cnt('loc');
-    document.getElementById('re-s-type').innerHTML='<option value="">Tất cả ('+T.length+')</option>'
-      +Object.keys(ct).sort((a,b)=>(b===TOWN_TP)-(a===TOWN_TP)||ct[b]-ct[a]).map(k=>'<option value="'+esc(k)+'">'+esc(k)+' ('+ct[k]+')</option>').join('');
-    document.getElementById('re-s-city').innerHTML='<option value="">Cả nước</option>'
-      +Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(k=>'<option value="'+esc(k)+'">'+esc(k)+' ('+cc[k]+')</option>').join('');
-    const again=function(){ sIdx=-1; renderSat(); };
-    document.getElementById('re-s-type').onchange=again; document.getElementById('re-s-city').onchange=again;
-    document.getElementById('re-s-q').oninput=again;
-    sel.onchange=function(){ sCur=sel.value; sIdx=-1; renderSat(); }; if(sCur===null) sCur=String(T[0].id); }
-  const F=satFill();
-  if(!F.length){ body.innerHTML='<div class="mp-empty">Không có dự án nào khớp bộ lọc.</div>'; return; }
+  if(sCur===null) sCur=String(T[0].id);
   const t=F.find(x=>String(x.id)===String(sCur))||F[0], A=t.sat, ok=A.filter(x=>x.ok);
   const pj=t.pn?RE.projects.find(p=>p.n===t.pn):null;
   const zOn=t.pz&&window._zOff!==true;
@@ -3735,7 +3703,7 @@ function renderSat(){
     +(notYet.length?' '+notYet.length+' khu đô thị đối ứng chưa khởi công nên chưa hiện: '+notYet.map(x=>esc(x.n.replace(/\s*\(.*?\)/,''))).join(', ')+'.':'')
     +(miss.length?' Chưa có ảnh cho '+miss.length+' khu đô thị đối ứng đã khởi công vì chưa xác định được toạ độ đáng tin: '+miss.map(x=>esc(x.n.replace(/\s*\(.*?\)/,''))).join(', ')+'.':'')+'</p>';
   body.querySelectorAll('.re-sat-strip button').forEach(b=>b.onclick=function(){ sIdx=+b.dataset.i; renderSat(); });
-  const zc=document.getElementById('re-s-zon'); if(zc) zc.onchange=function(){ window._zOff=!zc.checked; renderSat(); };
+  const zc=document.getElementById('s-zon'); if(zc) zc.onchange=function(){ window._zOff=!zc.checked; renderSat(); };
 }
 
 /* ---------- TẬP ĐOÀN ---------- */
@@ -3744,8 +3712,7 @@ const ETICK={'Vingroup':'VHM','Sunshine':'KSF','Nam Long':'NLG','Novaland':'NVL'
 const ZCOL=['#ff5a5f','#ffd23f','#3ddc97','#4cc9f0','#f72585','#ff9f1c','#b388ff','#8ac926','#00f5d4','#ffffff'];
 const tk1 = t => { t=(+t||0)/1000; return t>=10?nf(Math.round(t)):f1(t); };
 function goSat(id){ if(/^\d+$/.test(String(id))){ _focusSat(+id); return; }
-  sCur=String(id); sIdx=-1; ['re-s-type','re-s-city','re-s-q'].forEach(function(i){ const e=document.getElementById(i); if(e) e.value=''; });
-  document.querySelector('.tab[data-view=sat]').click(); renderSat(); const b=document.getElementById('re-sat-wrap'); if(b) b.scrollIntoView({behavior:'smooth'}); }
+  _focusSat('re:'+id); }
 function ecoOf(g){ const T=satList();
   return {P:RE.projects.filter(p=>p.g===g), TW:(RE.towns||[]).filter(t=>t.g===g), SX:T.filter(t=>t.g===g&&t.re)}; }
 function renderEco(){
@@ -3915,7 +3882,7 @@ function renderMap(){
     +'bản tin thị trường tổng hợp từ báo chí; ảnh vệ tinh Sentinel-2 (ESA/Copernicus); vị trí từ map.cafeland.vn. Giá rao bán không phải giá giao dịch và thường cao hơn giá chốt thực tế.';
 })();
 
-return {renderSum:renderSum, renderProj:renderProj, renderNews:renderNews, renderSales:renderSales, renderEco:renderEco, renderSat:renderSat, renderMap:renderMap, goSat:goSat, setEco:function(g){ const s=document.getElementById('re-e-sel'); eCur=g; if(s&&[...s.options].some(o=>o.value===g)) s.value=g; }};
+return {showSat:function(id){ if(String(id)!==String(sCur)){ sCur=String(id); sIdx=-1; } renderSat(); }, renderSum:renderSum, renderProj:renderProj, renderNews:renderNews, renderSales:renderSales, renderEco:renderEco, renderSat:renderSat, renderMap:renderMap, goSat:goSat, setEco:function(g){ const s=document.getElementById('re-e-sel'); eCur=g; if(s&&[...s.options].some(o=>o.value===g)) s.value=g; }};
 })();
 setSector(_sector);      // dựng lần đầu theo lĩnh vực trong đường dẫn (#s=re từ trang bds/ cũ)
 </script>

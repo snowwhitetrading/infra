@@ -70,9 +70,16 @@ MIN_TMDT = 10000   # tỷ đồng — chỉ làm thước phim cho dự án tổ
 FRAMES_MAX = 6     # mỗi thước phim (1 dự án × 1 tháng) giữ 5-6 ảnh quan trọng nhất về tiến độ
 
 
-def load_chaebol_projects(mongo) -> list[dict]:
+# Dự án nhà nước quan trọng / sắp xong cũng làm thước phim (--state): sân bay, metro, vành đai, cao tốc cửa ngõ, cảng
+STATE_FOOTAGE = [19, 20, 21, 23, 61, 32, 26, 152, 98, 54, 140, 59, 22,
+                 25, 244, 42, 37, 62, 36, 89]       # + cao tốc, quốc lộ đang thi công có nhiều tin nhất
+
+
+def load_chaebol_projects(mongo, state=False) -> list[dict]:
+    """Dự án các tập đoàn (developer_groups); state=True → danh sách dự án nhà nước STATE_FOOTAGE."""
     db = mongo["dc_commodity"]
     rows = db["Infra_Project_Tracker"].find(
+        {"_key": "project", "id": {"$in": STATE_FOOTAGE}} if state else
         {"_key": "project", "developer_groups": {"$exists": True, "$ne": []}},
         {"_id": 0, "id": 1, "name": 1, "kind": 1, "developer_groups": 1, "loc": 1, "status": 1, "tmdt": 1},
     )
@@ -80,7 +87,7 @@ def load_chaebol_projects(mongo) -> list[dict]:
     reg_alias = {d["tid"]: d.get("aliases") or [] for d in db["Infra_Projects_Registry"].find(
         {"tid": {"$ne": None}}, {"tid": 1, "aliases": 1})}
     out = []
-    for r in sorted(rows, key=lambda r: (r["developer_groups"][0], r["id"])):
+    for r in sorted(rows, key=lambda r: ((r.get("developer_groups") or ["Nhà nước"])[0], r["id"])):
         if (r.get("status") or "") not in CHAEBOL_STATUSES:
             continue
         if float(r.get("tmdt") or 0) <= MIN_TMDT:      # thước phim chỉ cho dự án quy mô lớn
@@ -100,7 +107,7 @@ def load_chaebol_projects(mongo) -> list[dict]:
             yt_q.append("tiến độ " + cand)
             if len(yt_q) == 3:
                 break
-        group = r["developer_groups"][0]
+        group = (r.get("developer_groups") or ["Nhà nước"])[0]
         loc = re.split(r"[—,(;–]", r.get("loc") or "")[0].strip()
         if len(loc) > 25:                          # mô tả vị trí dài → bỏ, chỉ giữ tỉnh/thành ngắn gọn
             loc = ""
@@ -109,7 +116,7 @@ def load_chaebol_projects(mongo) -> list[dict]:
             q += " sân bay Gia Bình"
         if loc and loc.lower() not in name.lower():
             q += f" {loc}"
-        if group.lower() not in name.lower():
+        if group != "Nhà nước" and group.lower() not in name.lower():
             q += f" {group}"
         out.append({
             "project_name": name,
@@ -396,7 +403,7 @@ def analyze_project(
     return json.loads(response.text)
 
 
-def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0.2, period="gần đây") -> dict:
+def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0.2, period="gần đây", max_sec=None) -> dict:
     """Gemini xem thẳng các video YouTube qua link (máy chủ Google đọc, máy này không tải gì → không bị YouTube chặn).
     fps thấp + độ phân giải thấp để tiết kiệm token (~50-120 nghìn token cho 2 video 10-30 phút)."""
     lst = "\n".join(f"{i}. {v.get('date') or ''} · {v.get('title') or v['id']} ({v.get('channel') or ''})"
@@ -422,7 +429,7 @@ def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0
     parts = [types.Part.from_text(text=prompt)]
     for v in videos:
         parts.append(types.Part(file_data=types.FileData(file_uri="https://www.youtube.com/watch?v=" + v["id"]),
-                                video_metadata=types.VideoMetadata(fps=fps)))
+                                video_metadata=types.VideoMetadata(fps=fps, end_offset=f"{max_sec}s" if max_sec else None)))
     response = gemini_client.models.generate_content(
         model="gemini-3.8-flash",
         contents=types.Content(parts=parts),
@@ -613,10 +620,13 @@ def export_all(collection) -> None:
 
 
 def build_project_list(mongo, args) -> list[dict]:
-    projects = [] if args.chaebol_only else list(PROJECTS)
+    projects = [] if (args.chaebol_only or getattr(args, "state", False)) else list(PROJECTS)
     if args.chaebol or args.chaebol_only:
         have = {p.get("pid") for p in projects if p.get("pid")}
         projects += [p for p in load_chaebol_projects(mongo) if p["pid"] not in have]
+    if getattr(args, "state", False):
+        have = {p.get("pid") for p in projects if p.get("pid")}
+        projects += [p for p in load_chaebol_projects(mongo, state=True) if p["pid"] not in have]
     if args.group:
         g = args.group.lower()
         projects = [p for p in projects if (p.get("group") or "").lower() == g]
@@ -774,6 +784,30 @@ def period_videos(proj, start, end):
     return in_range(rows)
 
 
+_GENERIC = set("""tien do du an khu do thi kdt moi nhat cap nhat thi cong xay dung toan canh flycam tp hcm ho chi minh
+ha noi tinh thanh pho quoc te cang hang khong san bay duong cao toc cau metro tuyen so mo rong giai doan dau tu va cua
+the tai tren den tu nam bac dong tay trung tam nghi duong hon hop dai lo truc khong gian ve viec nhat
+quang ninh khanh hoa nang sai gon binh duong dong nai vung tau""".split())
+
+
+def _title_keys(proj):
+    """Từ đặc trưng của dự án (bỏ từ chung như 'khu đô thị', 'cao tốc', tên tỉnh lớn) lấy từ tên chuẩn + bí danh."""
+    import yt_api
+    keys = set()
+    for q in [proj["project_name"]] + (proj.get("yt_queries") or []):
+        keys |= {w for w in yt_api.norm(q).split() if len(w) >= 3 and w not in _GENERIC}
+    return keys
+
+
+def title_relevant(title, keys):
+    """Tiêu đề có nhắc dự án không: ≥2 từ đặc trưng (hoặc đủ hết nếu dự án chỉ có 1 từ đặc trưng).
+    Chỉ là bộ lọc rẻ trước khi tốn token Gemini — Gemini vẫn là bên phán video có đúng dự án không."""
+    import yt_api
+    t = set(yt_api.norm(title).split())
+    hit = len(keys & t)
+    return hit >= min(2, len(keys)) if keys else True
+
+
 def process_months(gemini, collection, proj, months, now, force=False, search_only=False, cheap=False):
     """Mỗi tháng một thước phim: video đăng trong tháng đó → Gemini xem → 5-6 ảnh tiến độ quan trọng nhất.
     cheap=True (chế độ tiết kiệm): 1 video/tháng, 0,1 khung hình/giây — khoảng một nửa token."""
@@ -789,7 +823,14 @@ def process_months(gemini, collection, proj, months, now, force=False, search_on
     prev, line = "Chưa có dữ liệu kỳ trước", []
     for mo in months:
         ex = collection.find_one({"pid": pid, "report_month": mo})
-        vids = yt_api.pick_progress_videos(by_m.get(mo, []), 1 if cheap else 2)
+        pool = by_m.get(mo, [])
+        if cheap:                                     # tiết kiệm: bỏ video tiêu đề không nhắc tới dự án (MV, ẩm thực, dự án khác…)
+            keys = _title_keys(proj)
+            pool = [r for r in pool if title_relevant(r.get("title", ""), keys)]
+        if cheap:                                     # tiết kiệm: ưu tiên video ngắn (≤15 phút) nếu tháng đó có
+            short = [r for r in pool if (r.get("dur") or 0) <= 900]
+            pool = short if yt_api.pick_progress_videos(short, 1) else pool
+        vids = yt_api.pick_progress_videos(pool, 1 if cheap else 2)
         if ex and not force:
             prev = (ex.get("assessment") or {}).get("overall_status") or prev
             line.append(f"{mo[5:]}:có")
@@ -802,6 +843,7 @@ def process_months(gemini, collection, proj, months, now, force=False, search_on
             continue
         try:
             a = analyze_with_videos(gemini, name, prev, vids, fps=0.1 if cheap else 0.2,
+                                    max_sec=600 if cheap else None,     # tiết kiệm: chỉ xem 10 phút đầu mỗi video
                                     period=f"đăng trong tháng {int(mo[5:])}/{mo[:4]}")
         except Exception as e:
             if _gemini_dead(e):
@@ -851,6 +893,7 @@ def main():
     ap = argparse.ArgumentParser(description="Theo dõi tiến độ qua video YouTube + Gemini")
     ap.add_argument("--chaebol", action="store_true", help="thêm dự án các tập đoàn từ Infra_Project_Tracker")
     ap.add_argument("--chaebol-only", action="store_true", help="chỉ chạy dự án các tập đoàn")
+    ap.add_argument("--state", action="store_true", help="thêm dự án nhà nước quan trọng (STATE_FOOTAGE)")
     ap.add_argument("--group", help="lọc một tập đoàn: Vingroup, Sun Group, Masterise, THACO, Sovico")
     ap.add_argument("--ids", help="lọc theo id dự án, ví dụ 1297,1298")
     ap.add_argument("--limit", type=int, default=0, help="chỉ xử lý N dự án đầu")
