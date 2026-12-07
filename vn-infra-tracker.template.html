@@ -2176,7 +2176,7 @@ function render(){
           <div class="track">${_rowChart(p)}</div></div>`;
 
       if(isOpen){
-        h += `<div class="row prog-row"><div class="prog-wrap">${_signalsHTML(p)}${_bigChart(p)}</div></div>`;   // biểu đồ đầy đủ: thực tế + kế hoạch
+        h += `<div class="row prog-row"><div class="prog-wrap">${_signalsHTML(p)}</div></div>`;   // chỉ nhận xét — bỏ biểu đồ % và bảng bên (user: rối, không ai xem)
         if(p.items.length){
           p.items.forEach(it=>{
             const isc = itemSched(it.prog);
