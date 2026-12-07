@@ -36,7 +36,7 @@ tin gần đây (news), hạng mục (items), mốc (marks), giải ngân (disbu
 satellite_line), thước phim công trường theo tháng (footage), và "current" = kết luận nhịp độ + % hoàn thành ĐÃ CHẤM.
 
 Việc DUY NHẤT: viết lại trường "why" cho từng dự án, GIỮ NGUYÊN kết luận trong "current" (không đổi nhãn, không đổi %).
-Không bắt đầu bằng nhãn nhịp độ (nhãn đã hiện riêng). Tiếng Việt, câu văn tự nhiên, không gạch đầu dòng.
+Không bắt đầu bằng nhãn nhịp độ (nhãn đã hiện riêng). Tiếng Việt. Đúng khuôn nhiều dòng trong hướng dẫn (dùng \n trong chuỗi JSON).
 
 {rules}
 

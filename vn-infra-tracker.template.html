@@ -410,6 +410,12 @@ table.fin td:last-child{text-align:right;font-family:"Manrope",monospace;font-we
 .vid-grid.strip1{display:flex;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
 .vid-grid.strip1 button{flex:0 0 100px}
 .vid-srcs{max-width:640px;margin:6px 0 0}
+.prog{font-size:13px;line-height:1.55;color:var(--ink);max-width:1000px}
+.prog-p{margin:4px 0}
+.prog-ul{margin:6px 0 6px 18px;padding:0}
+.prog-ul li{margin:3px 0}
+.prog-risk{margin:6px 0 0;color:var(--ink2)}
+.vp-more summary{cursor:pointer;font-size:12.5px;color:var(--build);margin-top:12px}
 .vid-srcs a{color:var(--ink2)}
 .vid-grid button{position:relative;padding:0;border:2px solid transparent;border-radius:3px;background:none;cursor:pointer;aspect-ratio:16/9;overflow:hidden}
 .vid-grid button img{width:100%;height:100%;object-fit:cover;display:block}
@@ -2018,7 +2024,7 @@ function _sigSat(p){
 }
 function _signalsHTML(p){         // chỉ giữ MỘT nhận xét tổng hợp (tin + vệ tinh + thước phim + giải ngân) — bỏ các thẻ tín hiệu rời
   const sc=schedOf(p);
-  return '<div class="sig-wrap"><p class="sig-why"><span class="sched s-'+SCHED_CLS2[sc]+'">'+esc(sc)+'</span> '+esc(schedWhyOf(p))+'</p></div>';
+  return '<div class="sig-wrap"><p class="sig-why" style="margin-bottom:4px"><span class="sched s-'+SCHED_CLS2[sc]+'">'+esc(sc)+'</span></p>'+_progHTML(p)+'</div>';
 }
 function _itemBar(it,p){        // % hoàn thành của 1 hạng mục (+ vạch kế hoạch nếu hạng mục có hạn có nguồn)
   const v=(typeof it.pct==='number') ? Math.max(0,Math.min(100,it.pct)) : null;
@@ -2287,14 +2293,36 @@ function _reSat(){ return (typeof RE!=='undefined' && RE.satx) || []; }
 function _isRe(t){ return String(t).slice(0,3)==='re:'; }
 function satName(tid){ if(_isRe(tid)){ const x=_reSat().find(r=>'re:'+r.id===String(tid)); return x?x.n:String(tid); }
   const p=P.find(x=>x.id==tid);return p?p.name:('Dự án '+tid);}
-function satPanel(tid){                         // bảng thông tin dự án bên phải (đồng bộ với Bản đồ/Tiến độ)
+/* NHẬN XÉT TIẾN ĐỘ — một nguồn duy nhất (paceWhy), dùng chung cho tab Tiến độ và tab Hình ảnh.
+   Dạng nhiều dòng: câu tổng thể · "• Hạng mục: …" · "Điểm nghẽn: …"; câu cũ một đoạn thì hiện nguyên đoạn. */
+function _progHTML(p){
+  const L=String(schedWhyOf(p)||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  let h='', ul=[];
+  const flush=()=>{ if(ul.length){ h+='<ul class="prog-ul">'+ul.join('')+'</ul>'; ul=[]; } };
+  L.forEach(function(x){
+    const b=/^[•\-–*]\s*(.*)$/.exec(x);
+    if(b){ const m=/^([^:]{2,60}):\s*(.*)$/.exec(b[1]); ul.push('<li>'+(m?'<b>'+esc(m[1])+':</b> '+esc(m[2]):esc(b[1]))+'</li>'); return; }
+    flush();
+    const r=/^(Điểm nghẽn|Rủi ro|Xu hướng)[^:]*:\s*(.*)$/i.exec(x);
+    h+= r ? '<p class="prog-risk"><b>'+esc(x.slice(0,x.indexOf(':')))+':</b> '+esc(r[2])+'</p>' : '<p class="prog-p">'+esc(x)+'</p>';
+  });
+  flush();
+  return '<div class="prog">'+h+'</div>';
+}
+function _projHead(p){            // khối đầu khung bên phải tab Hình ảnh: tên · TMĐT · chủ đầu tư · địa điểm · nhận xét tiến độ
+  const sc=schedOf(p);
+  const info=[['Tổng mức đầu tư',p.tmdt?nf(p.tmdt)+' tỷ đồng':''],['Chủ đầu tư',p.owner],['Địa điểm',p.loc||p.prov]]
+    .filter(r=>r[1]).map(r=>'<div class="mp-row"><span class="mp-k">'+esc(r[0])+'</span><span class="mp-v">'+esc(String(r[1]))+'</span></div>').join('');
+  return '<h3 class="mp-title">'+esc(p.name)+'</h3>'+info
+    +'<p class="mp-nh" style="margin-top:12px">Nhận xét tiến độ <span class="sched s-'+SCHED_CLS2[sc]+'">'+esc(sc)+'</span></p>'+_progHTML(p);
+}
+function satPanel(tid){                         // bảng thông tin dự án bên phải (cùng khuôn với Thước phim)
   const el=document.getElementById('sat-panel'); if(!el) return;
   const p=P.find(x=>x.id==tid);
-  if(!p){ el.innerHTML='<div class="mp-empty">Chọn dự án để xem thông tin & tin tức.</div>'; return; }
-  el.innerHTML='<h3 class="mp-title">'+esc(p.name)+'</h3>'+
-    ((p.owner||p.prov)?'<div class="mp-tags">'+(p.owner?'<span class="mp-tag">'+esc(p.owner)+'</span>':'')
-      +(p.prov?'<span class="mp-tag">'+esc(p.prov)+'</span>':'')+'</div>':'')+
-    _mapProj(p.id);
+  if(!p){ el.innerHTML='<div class="mp-empty">Chọn dự án để xem thông tin.</div>'; return; }
+  const obs=p.satObs?'<p>'+esc(p.satObs)+(p.satAt?' <span class="cap">(ảnh tới '+esc(String(p.satAt).slice(0,7))+')</span>':'')+'</p>':'';
+  el.innerHTML=_projHead(p)
+    +((obs||PLAN_ZONES[p.id])?'<details class="vp-more" id="sat-dd"><summary>Nhận xét từ ảnh vệ tinh</summary>'+obs+'</details>':'');
 }
 const _norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase().trim();
 let _satTids=[];
@@ -2406,13 +2434,12 @@ function drawVideo(t){
   const delta=(V.d&&V.d!==V.st&&!/^Chưa có dữ liệu/.test(V.d))?V.d:'';
   const lst=a=>'<ul class="vp-list">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   const p=P.find(x=>x.id==t)||{};
-  document.getElementById('vid-panel').innerHTML =
-    '<p class="mp-title">'+esc(satName(t))+'</p>'
-    +'<div class="mp-tags">'+(p.g?'<span class="mp-tag">'+esc(p.g)+'</span>':'')+'<span class="mp-tag">🎞 '+esc((V.m||'').split('-').reverse().join('/'))+'</span></div>'
-    +'<p class="mp-nh">Nhận định từ thước phim tháng '+esc((V.m||'').split('-').reverse().join('/'))+'</p><p class="vp-head">'+esc(head)+'</p>'
-    +((rest||delta)?'<details class="vp-more"><summary>Đọc thêm</summary>'+(rest?'<p>'+esc(rest)+'</p>':'')+(delta?'<p><b>So với kỳ trước:</b> '+esc(delta)+'</p>':'')+'</details>':'')
-    +((V.z||[]).length?'<details class="vp-more"><summary>Theo hạng mục ('+V.z.length+')</summary>'+V.z.map(z=>'<div class="vp-z"><b>'+esc(z[0])+'</b>'+(z[1]?'<span class="stg">'+esc(z[1])+'</span>':'')+(z[2]?'<p>'+esc(z[2])+'</p>':'')+'</div>').join('')+'</details>':'')
-    +'<p class="cap" style="margin-top:10px">Gemini đọc khung hình video YouTube công trường, kiểm tra '+esc(V.at||'')+'. Video do bên thứ ba đăng — dùng để tham khảo cùng tin tức và ảnh vệ tinh.</p>';
+  const mo=esc((V.m||'').split('-').reverse().join('/'));
+  document.getElementById('vid-panel').innerHTML = (p.id?_projHead(p):'<h3 class="mp-title">'+esc(satName(t))+'</h3>')
+    +'<details class="vp-more"><summary>Nhận xét từ thước phim tháng '+mo+'</summary>'
+    +'<p>'+esc(head)+'</p>'+(rest?'<p>'+esc(rest)+'</p>':'')+(delta?'<p><b>So với kỳ trước:</b> '+esc(delta)+'</p>':'')
+    +((V.z||[]).length?V.z.map(z=>'<div class="vp-z"><b>'+esc(z[0])+'</b>'+(z[1]?'<span class="stg">'+esc(z[1])+'</span>':'')+(z[2]?'<p>'+esc(z[2])+'</p>':'')+'</div>').join(''):'')
+    +'<p class="cap" style="margin-top:10px">Gemini đọc khung hình video YouTube công trường, kiểm tra '+esc(V.at||'')+'. Video do bên thứ ba đăng.</p></details>';
   const L=document.querySelector('#vid-wrap .sat-left'), P2=document.getElementById('vid-panel');
   requestAnimationFrame(()=>{ P2.style.maxHeight = window.matchMedia('(min-width:761px)').matches ? Math.max(420,L.getBoundingClientRect().height)+'px' : ''; });
 }
@@ -2512,7 +2539,7 @@ function drawZones(tid){
         +'<td style="padding:6px 0"><b>'+esc(z.n)+'</b>'+(z.ha?' · '+esc(String(z.ha).replace('.',','))+' ha':'')+(z.fl>1?' · tối đa '+z.fl+' tầng':'')
         +'<br><span style="color:var(--ink2)"><b>'+esc(z.st)+'.</b> '+esc(z.obs)+'</span></td></tr>'; }).join('')+'</table>'
     +'<p style="font-size:11px;color:var(--ink3);margin:8px 0 0;line-height:1.5">'+esc(pz.note)+'</p>';
-  el.insertBefore(box, el.children[2]||null);
+  const dd=document.getElementById('sat-dd'); if(dd) dd.appendChild(box); else el.appendChild(box);
 }
 /* ---------- bản đồ (tab Bản đồ) ---------- */
 let _map = null; const _L = {};
