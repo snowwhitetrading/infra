@@ -953,6 +953,13 @@ def main():
     out = out.replace("const CAF_PROJECTS = []", "const CAF_PROJECTS = " + json.dumps(caf_projects, ensure_ascii=False), 1)
     out = out.replace("const PROV_REGION = {}", "const PROV_REGION = " + json.dumps(PROV_REGION, ensure_ascii=False), 1)
     out = out.replace("const DISB = {}", "const DISB = " + json.dumps(disb, ensure_ascii=False), 1)
+    try:                                         # phần BẤT ĐỘNG SẢN (gộp từ trang bds/ cũ): giá, tin rao, doanh số, bản tin, vệ tinh Cafeland
+        import build_re_site
+        re_page = build_re_site.build(with_infra=False)
+        out = out.replace("const RE = {};", "const RE = " + json.dumps(re_page, ensure_ascii=False, default=str).replace("</", "<\\/") + ";", 1)
+    except Exception as e:                       # thiếu quyền dc_realestate / lỗi mạng → trang vẫn dựng, phần BĐS trống
+        print(f"! Bỏ qua phần bất động sản: {type(e).__name__}: {str(e)[:160]}")
+        out = out.replace("const RE = {};", 'const RE = {"projects":[],"towns":[],"satx":[],"bg":[],"daily":[],"weekly":{},"presales":{},"presalesProj":[],"asof":""};', 1)
     out = out.replace("const RE_DATA = {}", "const RE_DATA = " + json.dumps(re_data, ensure_ascii=False, default=str), 1)
     # NHẬN XÉT TỔNG QUAN + CHÍNH SÁCH do Claude viết (overview_commentary.py ghi vào Infra_Overview)
     ov = {d["_id"]: {k: v for k, v in d.items() if k != "_id"} for d in c[DB]["Infra_Overview"].find({})}

@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-build_re_site.py — Dựng trang THEO DÕI DỰ ÁN BẤT ĐỘNG SẢN (bds/index.html) từ cơ sở dữ liệu dc_realestate.
-
-Trang chị em của trang hạ tầng (cùng giao diện: lấy khối <style> của vn-infra-tracker.template.html), các tab:
-  Tổng quan · Dự án (giá + tin rao) · Dòng tin · Bán hàng · Vệ tinh · Bản đồ
+build_re_site.py — Dữ liệu phần BẤT ĐỘNG SẢN của trang chung (build() → const RE trong vn-infra-tracker.template.html,
+do step5_build_site.py gọi) từ cơ sở dữ liệu dc_realestate. Trang bds/ riêng đã gộp vào trang chung (nút "Lĩnh vực");
+chạy file này chỉ ghi bds/index.html chuyển hướng sang ../#s=re cho các đường dẫn cũ.
 
 CHỈ dùng dữ liệu có nguồn công khai / công bố của doanh nghiệp:
   RE_Project_Price_History_Clean  giá rao bán, giá thuê theo dự án (batdongsan.com.vn)
@@ -12,7 +11,7 @@ CHỈ dùng dữ liệu có nguồn công khai / công bố của doanh nghiệp
   RE_News_Collection_*            tóm tắt tin thị trường hằng ngày / hằng tuần
 KHÔNG đưa lên trang (trang công khai): mô hình định giá RNAV, giá mục tiêu, NPV, tên chuyên viên.
 
-  python build_re_site.py --out dist/bds/index.html
+  python build_re_site.py --out dist/bds/index.html     # trang chuyển hướng
 """
 import argparse
 import csv
@@ -28,8 +27,6 @@ from pymongo import MongoClient
 from lib_db import mongo_uri
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEMPLATE = os.path.join(HERE, "vn-re-tracker.template.html")
-BASE_TPL = os.path.join(HERE, "vn-infra-tracker.template.html")
 NQ, NLIST = 12, 26          # số quý giá giữ lại · số điểm tin rao (theo tuần)
 # Cùng một dự án nhưng bảng giá và bảng tin rao đặt tên khác nhau → gộp về một tên (chỉ các cặp chắc chắn).
 CANON = {"VHM Grand Park": "Vinhomes Grand Park", "VHM Smart City": "Vinhomes Smart City",
@@ -363,7 +360,7 @@ def infra_layers(client):
     return {"lines": L, "pts": P}
 
 
-def build():
+def build(with_infra=True):
     c = MongoClient(mongo_uri(), serverSelectionTimeoutMS=20000)
     R = c["dc_realestate"]
     P, L = price_series(R), listing_series(R)
@@ -385,34 +382,39 @@ def build():
     towns = townships(c)
     satx = re_sat_sites(c, projects)
     bg = cafeland_bg(c)
-    infra = infra_layers(c)
+    infra = infra_layers(c) if with_infra else None     # trang chung lấy lớp hạ tầng từ dữ liệu bản đồ sẵn có
     comp, proj = presales(R)
     daily, weekly = news(R)
     # dự án hạ tầng đang theo dõi có khối BĐS → liên kết ngược (chỉ tên, không số mô hình)
     data = {"asof": dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime("%d/%m/%Y %H:%M"),
-            "projects": projects, "towns": towns, "satx": satx, "bg": bg, "infra": infra, "presales": comp, "presalesProj": proj, "daily": daily, "weekly": weekly}
+            "projects": projects, "towns": towns, "satx": satx, "bg": bg, "presales": comp, "presalesProj": proj, "daily": daily, "weekly": weekly}
     print(f"Bất động sản: {len(projects)} dự án ({sum(1 for p in projects if p['sale'])} có giá bán, "
           f"{sum(1 for p in projects if p['list'])} có tin rao) · {len(comp)} doanh nghiệp có doanh số · "
           f"{len(daily)} bản tin ngày · {len(weekly)} bản tin tuần · {ngeo} dự án có toạ độ · "
           f"{len(towns)} khu đô thị đối ứng ({sum(1 for t in towns if t['sat'])} có ảnh vệ tinh) · "
-          f"{len(satx)} dự án Cafeland đang triển khai có ảnh vệ tinh · lớp nền {len(bg)} dự án Cafeland · hạ tầng dùng chung: {len(infra['lines'])} tuyến, {len(infra['pts'])} điểm")
+          f"{len(satx)} dự án Cafeland đang triển khai có ảnh vệ tinh · lớp nền {len(bg)} dự án Cafeland")
+    if infra:
+        data["infra"] = infra
     return data
 
 
+REDIRECT = """<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<title>Theo dõi dự án hạ tầng và bất động sản</title>
+<meta http-equiv="refresh" content="0; url=../#s=re">
+<link rel="canonical" href="../"></head>
+<body><p>Trang bất động sản đã gộp vào trang chung. <a href="../#s=re">Mở trang chung (lĩnh vực Bất động sản)</a>.</p>
+<script>location.replace('../#s=re');</script></body></html>
+"""
+
+
 def main():
+    """Trang bds/ cũ đã gộp vào trang chung (step5_build_site.py) → bds/index.html chỉ còn chuyển hướng sang ../#s=re."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="vn-re-tracker.html")
     a = ap.parse_args()
-    data = build()
-    tpl = open(TEMPLATE, encoding="utf-8").read()
-    base = open(BASE_TPL, encoding="utf-8").read()
-    css = re.search(r"<style>(.*?)</style>", base, re.S).group(1)       # dùng chung giao diện với trang hạ tầng
-    assert tpl.count("/*__BASE_CSS__*/") == 1 and tpl.count("const RE = {};") == 1
-    out = tpl.replace("/*__BASE_CSS__*/", css, 1)
-    out = out.replace("const RE = {};", "const RE = " + json.dumps(data, ensure_ascii=False, default=str).replace("</", "<\\/") + ";", 1)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    open(a.out, "w", encoding="utf-8", newline="").write(out)
-    print(f"Đã dựng: {a.out} ({len(out) // 1024} KB)")
+    open(a.out, "w", encoding="utf-8", newline="").write(REDIRECT)
+    print(f"Đã ghi trang chuyển hướng: {a.out}")
 
 
 if __name__ == "__main__":

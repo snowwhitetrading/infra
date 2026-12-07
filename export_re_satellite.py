@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 export_re_satellite.py — Ảnh Sentinel-2 THEO THÁNG cho các dự án bất động sản ĐANG TRIỂN KHAI trên map.cafeland.vn
-(mọi loại hình, kể cả khu/cụm công nghiệp) — phục vụ tab Vệ tinh của trang Bất động sản (/bds/).
+(mọi loại hình, kể cả khu/cụm công nghiệp) — phục vụ phần ảnh vệ tinh bất động sản ở tab Hình ảnh của trang chung.
 
 Danh sách khung ảnh = build_re_site.sat_sites() (một nguồn duy nhất cho cả trang lẫn bộ xuất ảnh): khoảng 2.300
 khung. Mỗi khung giữ --keep tháng gần nhất (mặc định 13: đủ so cùng kỳ năm trước); tháng cũ hơn bị dọn khi chạy
