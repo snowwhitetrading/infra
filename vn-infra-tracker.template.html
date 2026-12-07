@@ -861,8 +861,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
 <div class="tabs">
   <button class="tab" data-view="summary" aria-pressed="true">Tổng quan</button>
   <button class="tab" data-view="gantt" aria-pressed="false">Tiến độ</button>
-  <button class="tab" data-view="reprice" data-sector="re" aria-pressed="false">Giá &amp; tin rao</button>
-  <button class="tab" data-view="resales" data-sector="re" aria-pressed="false">Bán hàng</button>
+  <button class="tab" data-view="reprice" data-sector="re" aria-pressed="false">Giá thành</button>
   <button class="tab" data-view="news" aria-pressed="false">Dòng tin</button>
   <button class="tab" data-view="sat" aria-pressed="false">Hình ảnh</button>
   <button class="tab" data-view="disb" data-sector="infra" aria-pressed="false">Giải ngân</button>
@@ -2751,7 +2750,7 @@ function renderMap(){
   redrawMap();
   setTimeout(()=>_map.invalidateSize(), 60);
 }
-const _VIEWS=['summary','gantt','reprice','resales','news','sat','disb','eco','map'];
+const _VIEWS=['summary','gantt','reprice','news','sat','disb','eco','map'];
 let _curView='summary';
 function _showView(v){
   _curView=v;
