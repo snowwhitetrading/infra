@@ -750,11 +750,13 @@ def period_videos(proj, start, end):
     c = json.loads(f.read_text("utf-8")) if f.exists() else {}
     rows = c.get("rows") or []
     queries = (proj.get("yt_queries") or [re.sub(r"\s*mới nhất youtube$", "", proj["search_query"])])[:2]
-    if c.get("start") == start and c.get("end", "") >= end:
-        return rows
+    in_range = lambda rs: [r for r in rs if start.replace("-", "") <= r["date"] <= end.replace("-", "")]
+    if c.get("start", "9") <= start and c.get("end", "") >= end:      # bộ nhớ đệm đã phủ khoảng cần → không tìm lại
+        return in_range(rows)
     after = start
-    if c.get("start") == start and c.get("end"):      # đã có đến ngày c.end → chỉ tìm phần mới
+    if c.get("start", "9") <= start and c.get("end"):     # đã có đến ngày c.end → chỉ tìm phần mới
         after = (dt.date.fromisoformat(c["end"]) + dt.timedelta(days=1)).isoformat()
+        start = c["start"]                                # giữ nguyên đầu khoảng của bộ nhớ đệm
     else:
         rows = []
     seen = {r["id"] for r in rows}
@@ -769,11 +771,12 @@ def period_videos(proj, start, end):
     YT_CACHE.mkdir(exist_ok=True)
     f.write_text(json.dumps({"start": start, "end": end, "queries": queries, "rows": rows},
                             ensure_ascii=False, indent=1), "utf-8")
-    return rows
+    return in_range(rows)
 
 
-def process_months(gemini, collection, proj, months, now, force=False, search_only=False):
-    """Mỗi tháng một thước phim: video đăng trong tháng đó → Gemini xem → 5-6 ảnh tiến độ quan trọng nhất."""
+def process_months(gemini, collection, proj, months, now, force=False, search_only=False, cheap=False):
+    """Mỗi tháng một thước phim: video đăng trong tháng đó → Gemini xem → 5-6 ảnh tiến độ quan trọng nhất.
+    cheap=True (chế độ tiết kiệm): 1 video/tháng, 0,1 khung hình/giây — khoảng một nửa token."""
     import calendar
     import yt_api
     pid, name = proj["pid"], proj["project_name"]
@@ -786,7 +789,7 @@ def process_months(gemini, collection, proj, months, now, force=False, search_on
     prev, line = "Chưa có dữ liệu kỳ trước", []
     for mo in months:
         ex = collection.find_one({"pid": pid, "report_month": mo})
-        vids = yt_api.pick_progress_videos(by_m.get(mo, []), 2)
+        vids = yt_api.pick_progress_videos(by_m.get(mo, []), 1 if cheap else 2)
         if ex and not force:
             prev = (ex.get("assessment") or {}).get("overall_status") or prev
             line.append(f"{mo[5:]}:có")
@@ -798,7 +801,8 @@ def process_months(gemini, collection, proj, months, now, force=False, search_on
             line.append(f"{mo[5:]}:{len(vids)}v")
             continue
         try:
-            a = analyze_with_videos(gemini, name, prev, vids, period=f"đăng trong tháng {int(mo[5:])}/{mo[:4]}")
+            a = analyze_with_videos(gemini, name, prev, vids, fps=0.1 if cheap else 0.2,
+                                    period=f"đăng trong tháng {int(mo[5:])}/{mo[:4]}")
         except Exception as e:
             if _gemini_dead(e):
                 raise GeminiOutOfCredit(str(e)[:200])
@@ -857,6 +861,7 @@ def main():
                     help="cắt lại khung hình tại các cảnh Gemini đã chọn (key_moments) cho bản ghi tháng này, không xem lại video")
     ap.add_argument("--dry-run", action="store_true", help="chỉ in danh sách, không gọi Gemini")
     ap.add_argument("--months", help="thước phim theo tháng, ví dụ 2026-01:2026-12 (mỗi tháng một bản ghi)")
+    ap.add_argument("--cheap", action="store_true", help="với --months: chế độ tiết kiệm — 1 video/tháng, fps 0,1 (~½ token)")
     ap.add_argument("--search-only", action="store_true", help="với --months: chỉ tìm video (YouTube API), không gọi Gemini")
     ap.add_argument("--relabel", action="store_true", help="gắn lại tháng bản ghi cũ theo ngày đăng video")
     ap.add_argument("--retrim", action="store_true", help=f"duyệt lại ảnh các bản ghi có hơn {FRAMES_MAX} ảnh, giữ ảnh quan trọng nhất")
@@ -926,7 +931,7 @@ def main():
         for i, proj in enumerate(projects, 1):
             print(f"\n-> [{i}/{len(projects)}] {proj['pid']} {proj['project_name']}", flush=True)
             try:
-                process_months(gemini, collection, proj, months, now, force=args.force, search_only=args.search_only)
+                process_months(gemini, collection, proj, months, now, force=args.force, search_only=args.search_only, cheap=args.cheap)
             except GeminiOutOfCredit as e:
                 print(f"\n!!! Gemini hết tiền nạp trước — dừng. ({e})")
                 break

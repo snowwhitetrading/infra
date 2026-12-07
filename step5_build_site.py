@@ -829,6 +829,7 @@ def build_projects(c):
 
 
 VIDEO_MIN_TMDT = 10000   # thước phim chỉ cho dự án tổng mức đầu tư trên 10 nghìn tỷ
+VIDEO_FROM = "2026-07"   # thước phim hiện từ tháng 7/2026 trở đi (mỗi tháng một thước phim)
 
 
 def fetch_video(c, projects):
@@ -836,7 +837,7 @@ def fetch_video(c, projects):
     VIDEO[pid] = bản ghi tháng mới nhất + "ms": danh sách các tháng (cũ → mới) để so sánh qua từng tháng."""
     big = {p["id"] for p in projects if float(p.get("tmdt") or 0) > VIDEO_MIN_TMDT}
     out = {}
-    for d in c["dc_commodity"]["Infra_Tracker_Video"].find({"pid": {"$in": list(big)}}).sort("report_month", 1):
+    for d in c["dc_commodity"]["Infra_Tracker_Video"].find({"pid": {"$in": list(big)}, "report_month": {"$gte": VIDEO_FROM}}).sort("report_month", 1):
         a = d.get("assessment") or {}
         # ảnh đã được Gemini duyệt (cảnh công trường thật) kèm chú thích: [ảnh, video_id, giây, chú thích]
         frames = [list(f) for f in d.get("frames") or []]

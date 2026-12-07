@@ -2337,11 +2337,11 @@ let _vidM=-1;
 function _vMs(t){ const V=VIDEO[t]; return V ? (V.ms||[V]) : []; }
 function _vCur(t){ const n=_vMs(t).length; return (_vidM<0||_vidM>=n) ? n-1 : _vidM; }
 function _V(t){ const ms=_vMs(t); return ms.length ? ms[_vCur(t)] : {}; }
-function _drawMonths(t){                         // dải tháng từ 01/2026 → tháng mới nhất; tháng không có thước phim thì mờ
+function _drawMonths(t){                         // dải tháng từ 07/2026 → tháng mới nhất; tháng không có thước phim thì mờ
   const el=document.getElementById('vid-months'), ms=_vMs(t); if(!el) return;
   if(!ms.length){ el.innerHTML=''; return; }
   const idx={}; ms.forEach((r,i)=>idx[r.m]=i);
-  const first=ms[0].m<'2026-01'?ms[0].m:'2026-01', last=ms[ms.length-1].m, all=[];
+  const first=ms[0].m<'2026-07'?ms[0].m:'2026-07', last=ms[ms.length-1].m, all=[];
   let [y,m]=first.split('-').map(Number);
   while(true){ const k=y+'-'+String(m).padStart(2,'0'); if(k>last) break; all.push(k); m++; if(m>12){m=1;y++;} }
   const cur=_vCur(t);
