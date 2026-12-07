@@ -27,6 +27,17 @@ MERGE = {
     240: 1263,          # Trung tâm hành chính Thủ Thiêm nằm trong Quảng trường trung tâm & TTHC TP.HCM
     236: 1280,          # Sân vận động Trống Đồng = hạng mục của Khu đô thị thể thao Olympic
     1324: 20,           # Ga Thủ Thiêm = ga cuối đường sắt tốc độ cao Bắc – Nam
+    # đợt 2 (user duyệt cả 10 cặp, 2026-12-07)
+    1232: 1200, 1233: 1203, 1234: 1204, 1235: 1210, 1236: 1211, 1237: 1217,   # kho LNG → nhà máy điện LNG cùng tên
+    31: 1266,           # Thủ Thiêm – Long Thành nằm trong đường sắt đô thị nối hai sân bay
+    222: 1282,          # khu vực cảng Nhà Rồng – Khánh Hội → công viên văn hoá Bến Nhà Rồng – Khánh Hội
+    1264: 1272,         # đường ven sông Sài Gòn (+ metro Củ Chi) → đường ven sông Sài Gòn (Sovico BT)
+    1182: 161,          # Mộc Châu – Sơn La – Điện Biên (đoạn Sơn La) → Sơn La – Điện Biên – Tây Trang
+    114: 113,           # Lê Duẩn – Giải Phóng – Ngọc Hồi & QL1A → trục không gian QL1A
+    1270: 55, 1271: 92, # đoạn Sovico đề xuất BT → vành đai 3 / vành đai 2 TP.HCM
+    1281: 93,           # nút giao với QL50 → cao tốc Bến Lức – Long Thành
+    77: 82, 179: 82,    # cầu Đại Ngãi, đường dẫn & cầu vượt biển → cảng Trần Đề (đã có hạng mục kết nối)
+    16: 11, 17: 11, 18: 11,   # dự án đối ứng BT1–BT3 → sân bay Gia Bình
 }
 
 
