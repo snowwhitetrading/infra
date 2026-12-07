@@ -787,16 +787,18 @@ def period_videos(proj, start, end):
 _GENERIC = set("""tien do du an khu do thi kdt moi nhat cap nhat thi cong xay dung toan canh flycam tp hcm ho chi minh
 ha noi tinh thanh pho quoc te cang hang khong san bay duong cao toc cau metro tuyen so mo rong giai doan dau tu va cua
 the tai tren den tu nam bac dong tay trung tam nghi duong hon hop dai lo truc khong gian ve viec nhat
-quang ninh khanh hoa nang sai gon binh duong dong nai vung tau""".split())
+quang ninh khanh hoa nang sai gon""".split())
 
 
 def _title_keys(proj):
     """Từ đặc trưng của dự án (bỏ từ chung như 'khu đô thị', 'cao tốc', tên tỉnh lớn) lấy từ tên chuẩn + bí danh."""
     import yt_api
-    keys = set()
+    out = []                                      # mỗi tên/bí danh một bộ từ đặc trưng
     for q in [proj["project_name"]] + (proj.get("yt_queries") or []):
-        keys |= {w for w in yt_api.norm(q).split() if len(w) >= 3 and w not in _GENERIC}
-    return keys
+        k = {w for w in yt_api.norm(q).split() if len(w) >= 3 and w not in _GENERIC}
+        if k:
+            out.append(k)
+    return out
 
 
 def title_relevant(title, keys):
@@ -804,8 +806,7 @@ def title_relevant(title, keys):
     Chỉ là bộ lọc rẻ trước khi tốn token Gemini — Gemini vẫn là bên phán video có đúng dự án không."""
     import yt_api
     t = set(yt_api.norm(title).split())
-    hit = len(keys & t)
-    return hit >= min(2, len(keys)) if keys else True
+    return any(len(k & t) >= min(2, len(k)) for k in keys) if keys else True
 
 
 def process_months(gemini, collection, proj, months, now, force=False, search_only=False, cheap=False):
@@ -823,7 +824,15 @@ def process_months(gemini, collection, proj, months, now, force=False, search_on
     prev, line = "Chưa có dữ liệu kỳ trước", []
     for mo in months:
         ex = collection.find_one({"pid": pid, "report_month": mo})
-        pool = by_m.get(mo, [])
+        if ex and not ex.get("frames") and not force:   # tháng chưa có ảnh (video sai dự án…) → thử video khác, bỏ video đã thử
+            tried = {v.get("id") for v in ex.get("videos") or []}
+            if not [r for r in by_m.get(mo, []) if r["id"] not in tried]:
+                line.append(f"{mo[5:]}:0ảnh")
+                continue
+            ex = None
+        else:
+            tried = set()
+        pool = [r for r in by_m.get(mo, []) if r["id"] not in tried]
         if cheap:                                     # tiết kiệm: bỏ video tiêu đề không nhắc tới dự án (MV, ẩm thực, dự án khác…)
             keys = _title_keys(proj)
             pool = [r for r in pool if title_relevant(r.get("title", ""), keys)]

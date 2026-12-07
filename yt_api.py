@@ -48,7 +48,7 @@ def norm(s):
 
 
 GOOD = ["tien do", "thi cong", "cap nhat", "toan canh", "flycam", "xay dung", "cong truong", "hien trang", "moi nhat"]
-BAD = ["mua ngay", "ban ", "gia ", "cam ket thue", "chiet khau", "can ho mau", "nha mau", "quy can", "lai suat",
+BAD = ["mua ngay", "ban can", "ban nha", "ban dat", "ban biet thu", "ban shophouse", "gia ban", "bang gia", "gia chi tu", "gia tu ", "gia re", "gia goc", "gia chi", "cam ket thue", "chiet khau", "can ho mau", "nha mau", "quy can", "lai suat",
        "dau tu sinh loi", "chinh sach", "booking", "can goc", "thue 30", "mo ban", "ra hang"]
 
 
