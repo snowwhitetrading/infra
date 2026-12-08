@@ -2965,7 +2965,18 @@ function renderEco(){
         +'<div class="eco-trk" title="'+esc(x.g)+': tổng vốn '+_ek(x.cap)+' nghìn tỷ · ước đã thực hiện '+_ek(x.done)+' nghìn tỷ ('+(x.avg==null?'—':x.avg+'%')+')"><i class="done" style="width:'+(w*d/100).toFixed(2)+'%"></i><i class="rest" style="width:'+(w*(100-d)/100).toFixed(2)+'%"></i></div>'
         +'<div class="v"><b style="color:var(--ink)">'+_ek(x.cap)+'</b> nghìn tỷ</div>'; }).join('')
     +'</div><div class="eco-lg"><span><i style="background:var(--brand)"></i>ước đã thực hiện (tiến độ bình quân × vốn)</span><span><i style="background:var(--rule2)"></i>còn phải thực hiện</span></div></div>';
-  h+='<p class="narr"><b>'+esc(_ecoCur)+'</b> đang có '+L.length+' dự án trong danh mục theo dõi, tổng vốn khoảng <b>'+_ek(cap)+' nghìn tỷ đồng</b>'
+  const EC=(typeof OVERVIEW!=='undefined'&&OVERVIEW['eco:'+_ecoCur])||null;
+  if(EC){                                          // nhận xét tiến độ do Claude viết (eco_commentary.py)
+    const pn=id=>{ const p=L.find(x=>x.id===id); return p?p.name:''; };
+    const DA=(EC.du_an||[]).filter(x=>pn(x.id));
+    h+='<div class="sum-sec eco-nx"><h3 class="sum-h">Nhận xét tiến độ</h3>'
+      +'<p class="narr">'+esc(EC.tong_quan||'')+'</p>'
+      +(EC.ha_tang?'<p class="narr"><b>Hạ tầng.</b> '+esc(EC.ha_tang)+'</p>':'')
+      +(EC.bat_dong_san?'<p class="narr"><b>Bất động sản.</b> '+esc(EC.bat_dong_san)+'</p>':'')
+      +(DA.length?'<details class="eco-dd" open><summary class="sum-h" style="font-size:14px">Theo dự án ('+DA.length+')</summary><ul class="vp-list">'+DA.map(x=>'<li><a onclick="_ecoGo('+x.id+')"><b>'+esc(pn(x.id))+'</b></a>: '+esc(x.nx)+'</li>').join('')+'</ul></details>':'')
+      +((EC.theo_doi||[]).length?'<p class="narr" style="margin-bottom:2px"><b>Cần theo dõi</b></p><ul class="vp-list">'+EC.theo_doi.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')
+      +'<p class="sum-note">Claude viết từ số liệu của từng dự án (vốn, khối lượng, nhịp độ, hạn, vướng mắc, ảnh vệ tinh, thước phim, giải ngân, tin 30 ngày)'+(EC.asof?', cập nhật '+esc(EC.asof.split('-').reverse().join('/')):'')+'.</p></div>';
+  } else h+='<p class="narr"><b>'+esc(_ecoCur)+'</b> đang có '+L.length+' dự án trong danh mục theo dõi, tổng vốn khoảng <b>'+_ek(cap)+' nghìn tỷ đồng</b>'
     +(noCap?' (chưa gồm '+noCap+' dự án chưa công bố vốn)':'')+': '+build.length+' dự án đang thi công ('+_pc(_capOf(build),cap)+'% vốn), '
     +prep.length+' dự án chưa khởi công'+(done.length?', '+done.length+' dự án đã hoàn thành':'')+'. '
     +(a['chậm'].n+a['đúng'].n+a['vượt'].n?'Trong các dự án đã chấm nhịp độ: '+a['vượt'].n+' vượt, '+a['đúng'].n+' đúng, '+a['chậm'].n+' chậm tiến độ; đánh giá chung theo vốn: <b>'+esc(o.l)+'</b>. ':'Chưa có dự án nào được chấm nhịp độ. ')
@@ -3035,12 +3046,14 @@ function _ecoPjInit(L){
   q.onblur=()=>setTimeout(()=>{ box.classList.remove('on'); const p=P.find(x=>x.id===_ecoPj); q.value=p?p.name:''; },200);
   _ecoPick(_ecoPj, true);
 }
+function _ecoGo(id){ _ecoPick(id); const g=document.querySelector('.eco-pj'); if(g) g.scrollIntoView({behavior:'smooth',block:'start'}); }
 function _ecoPick(id, keep){
   if(!keep){ _ecoSatI=null; _ecoVidM=-1; _ecoVidI=0; }
   _ecoPj=id; const p=P.find(x=>x.id===id), q=document.getElementById('eco-pq');
   if(q) q.value=p?p.name:'';
   const info=document.getElementById('eco-pinfo'); if(!info) return;
-  info.innerHTML=p?_projHead(p)+'<button class="mp-open" onclick="_openProj('+p.id+')">Xem ở tab Tiến độ →</button>':'<div class="mp-empty">Chọn dự án.</div>';
+  const EC=(typeof OVERVIEW!=='undefined'&&OVERVIEW['eco:'+_ecoCur])||null, nx=EC&&(EC.du_an||[]).find(x=>x.id===id);
+  info.innerHTML=p?(nx?'<div class="schedbox s-unknown" style="margin:0 0 8px"><b>Trong hệ sinh thái '+esc(_ecoCur)+':</b> '+esc(nx.nx)+'</div>':'')+_projHead(p)+'<button class="mp-open" onclick="_openProj('+p.id+')">Xem ở tab Tiến độ →</button>':'<div class="mp-empty">Chọn dự án.</div>';
   _ecoPjMap(id); _ecoPjSat(id); _ecoPjVid(id);
 }
 function _ecoPjMap(id){
