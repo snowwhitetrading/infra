@@ -862,8 +862,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
   <button class="tab" data-view="summary" aria-pressed="true">Tổng quan</button>
   <button class="tab" data-view="gantt" aria-pressed="false">Tiến độ</button>
   <button class="tab" data-view="news" aria-pressed="false">Dòng tin</button>
-  <button class="tab" data-view="sat" aria-pressed="false">Hình ảnh</button>
-  <button class="tab" data-view="map" aria-pressed="false">Bản đồ</button>
+  <button class="tab" data-view="sat" aria-pressed="false">Dự án</button>
   <button class="tab" data-view="eco" aria-pressed="false">Tập đoàn</button>
   <button class="tab" data-view="disb" data-sector="infra" aria-pressed="false">Giải ngân</button>
 </div>
@@ -960,6 +959,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
 </div>
 
 <div id="view-sat" class="hidden">
+  <h3 class="sum-h" style="margin:22px 0 10px">Hình ảnh dự án: vệ tinh và thước phim</h3>
   <div class="sat-top">
     <div class="grp"><span>Sắp xếp</span><select id="sat-sort" style="min-width:0">
       <option value="news" selected>Số lượng tin tức (mặc định)</option>
@@ -2593,6 +2593,13 @@ function showDetail(title, detail, meta, at){
     (rows?rows
         :(meta&&meta.pid?'':'<div class="mp-empty">Chưa có thông tin chi tiết.</div>'))+
     _nearHTML(at, title);
+  if(meta&&meta.pid&&_curView==='sat') _satSync(meta.pid);   // bấm dự án trên bản đồ → hình ảnh bên dưới đổi theo
+}
+function _satSync(id){                           // chọn dự án ở phần hình ảnh (không cuộn trang)
+  const sel=document.getElementById('sat-proj'); if(!sel) return;
+  if(![...sel.options].some(o=>o.value==String(id))){ const ss=document.getElementById('sat-search'); if(ss) ss.value=''; _satFill(''); }
+  if(![...sel.options].some(o=>o.value==String(id))) return;
+  sel.value=id; _vidIdx=0; _satPick(id); const sl=document.getElementById('sat-slider'); if(sl) sl.value=_satLastOk(_satArr(id)); drawSat();
 }
 // Mục "dự án đang theo dõi" (khớp tên với tab Tiến độ): đánh giá tiến độ + thông tin + Dòng tin
 function _mapProj(pid){
@@ -2628,6 +2635,7 @@ function _focusSat(id){                          // mở dự án ở tab Hình 
   const ss=document.getElementById('sat-search'); if(ss) ss.value=''; _satFill('');
   const sel=document.getElementById('sat-proj'); if(sel){ sel.value=id; _vidIdx=0;
     _satPick(id); const sl=document.getElementById('sat-slider'); if(sl) sl.value=_satLastOk(_satArr(id)); drawSat(); }
+  const vs=document.getElementById('view-sat'); if(vs) setTimeout(()=>vs.scrollIntoView({block:'start'}), 50);   // bỏ qua bản đồ phía trên
 }
 function _focusNews(id){                         // mở tab Dòng tin, lọc sẵn theo dự án
   const p=P.find(x=>x.id==id); if(!p) return;
@@ -2637,8 +2645,9 @@ function _focusNews(id){                         // mở tab Dòng tin, lọc s�
   if(gs) gs.value=''; if(ss) ss.value=''; if(ds) ds.value='';
   ps.value=p.name; nfPage=0; renderNews();
 }
-function _focusMap(id){                          // mở dự án ở tab Bản đồ (bay tới + ghim)
-  const t=document.querySelector('.tab[data-view="map"]'); if(t) t.click();
+function _focusMap(id){                          // mở dự án trên bản đồ ở tab Dự án (bay tới + ghim)
+  const t=document.querySelector('.tab[data-view="sat"]'); if(t) t.click();
+  const vm=document.getElementById('view-map'); if(vm) vm.scrollIntoView({block:'start'});
   const e=_mapByPid()[id];
   if(e) setTimeout(()=>_mapGo(e), 90);           // chờ map init/invalidateSize
 }
@@ -2749,14 +2758,17 @@ function renderMap(){
   redrawMap();
   setTimeout(()=>_map.invalidateSize(), 60);
 }
-const _VIEWS=['summary','gantt','news','sat','disb','eco','map'];
+(function(){ const m=document.getElementById('view-map'), s=document.getElementById('view-sat'); if(m&&s) s.parentNode.insertBefore(m,s); })();
+const _VIEWS=['summary','gantt','news','sat','disb','eco'];   // tab Dự án (sat) = bản đồ + hình ảnh
 let _curView='summary';
 function _showView(v){
+  if(v==='map') v='sat';                          // tab Bản đồ đã gộp vào tab Dự án
   if(!_VIEWS.includes(v)) v='summary';            // tab đã bỏ (Giá thành, Bán hàng) → về Tổng quan
   _curView=v;
   document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed', x.dataset.view===v));
   // phần hạ tầng của tab: ẩn khi chọn Bất động sản ở tab không có phần hạ tầng tương ứng (bản đồ)
-  _VIEWS.forEach(k=>{ const el=document.getElementById('view-'+k); if(el) el.classList.toggle('hidden', k!==v || (k==='map' && _sector==='re')); });
+  _VIEWS.forEach(k=>{ const el=document.getElementById('view-'+k); if(el) el.classList.toggle('hidden', k!==v); });
+  const vm=document.getElementById('view-map'); if(vm) vm.classList.toggle('hidden', v!=='sat' || _sector==='re');   // bản đồ nằm đầu tab Dự án
   // khối bất động sản đi kèm tab chung (Tổng quan, Dòng tin, Hình ảnh, Tập đoàn, Bản đồ): ẩn khi chọn Hạ tầng
   document.querySelectorAll('[data-with]').forEach(el=>el.classList.toggle('hidden', el.dataset.with!==v || _sector==='infra'));
   const foot=document.getElementById('re-foot'); if(foot) foot.classList.toggle('hidden', _sector==='infra' || v==='summary');   // Tổng quan không còn khối BĐS
@@ -2766,10 +2778,9 @@ function _showView(v){
   if(v==='reprice') REX.renderProj();
   if(v==='resales') REX.renderSales();
   if(v==='news'){ renderNews(); if(reOn) REX.renderNews(); }
-  if(v==='sat') renderSat();                      // ảnh BĐS nằm chung danh sách dự án (mục 're:<id>')
+  if(v==='sat'){ if(_sector!=='re') renderMap(); renderSat(); }                      // ảnh BĐS nằm chung danh sách dự án (mục 're:<id>')
   if(v==='disb') renderDisb();
   if(v==='eco'){ renderEco(); if(reOn){ REX.setEco(_ecoCur); REX.renderEco(); } }
-  if(v==='map'){ if(_sector!=='re') renderMap(); if(reOn) REX.renderMap(); }
 }
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>_showView(t.dataset.view));
 function setSector(s){
