@@ -712,6 +712,7 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .tm-parts li{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:12px;line-height:1.45;padding-left:10px;border-left:2px solid var(--rule2)}
 .tm-parts .tp-v{font-family:"Manrope",monospace;color:var(--ink);white-space:nowrap}
 .tm-parts .tp-s{grid-column:1 / 3;font-size:10.5px;color:var(--ink3)}
+.eco-dd>summary{cursor:pointer;list-style:none}.eco-dd>summary::before{content:'▸ ';color:var(--ink3)}.eco-dd[open]>summary::before{content:'▾ '}
 .tp-chip{font-family:"Manrope",monospace;font-size:10.5px;color:var(--ink2);border:1px solid var(--rule2);border-radius:10px;padding:0 7px;margin-left:6px;white-space:nowrap}
 .sat-left #map{height:auto;aspect-ratio:1/1;max-width:620px;min-height:0;width:100%;flex:none}
 #map-panel{position:relative}
@@ -2908,6 +2909,7 @@ function setSector(s){
 }
 document.querySelectorAll('#sector button').forEach(b=>b.onclick=()=>setSector(b.dataset.s));
 // ---------- Tập đoàn (hệ sinh thái nhà đầu tư) ----------
+let _ecoFc='all';
 let _ecoCur='';
 function _ek(t){ t=(+t||0)/1000; return t>=10?nf(Math.round(t)):(t?String(Math.round(t*10)/10).replace('.',','):'0'); }   // nghìn tỷ, không kèm chữ K
 function renderEco(){
@@ -2946,45 +2948,55 @@ function renderEco(){
         +'<div class="eco-trk" title="'+esc(x.g)+': tổng vốn '+_ek(x.cap)+' nghìn tỷ · ước đã thực hiện '+_ek(x.done)+' nghìn tỷ ('+(x.avg==null?'—':x.avg+'%')+')"><i class="done" style="width:'+(w*d/100).toFixed(2)+'%"></i><i class="rest" style="width:'+(w*(100-d)/100).toFixed(2)+'%"></i></div>'
         +'<div class="v"><b style="color:var(--ink)">'+_ek(x.cap)+'</b> nghìn tỷ</div>'; }).join('')
     +'</div><div class="eco-lg"><span><i style="background:var(--brand)"></i>ước đã thực hiện (tiến độ bình quân × vốn)</span><span><i style="background:var(--rule2)"></i>còn phải thực hiện</span></div></div>';
-  h+='<div class="eco-kpis">'
-    +kpi('Số dự án', L.length, infra.length+' hạ tầng · '+town.length+' khu đô thị')
-    +kpi('Tổng vốn', _ek(cap), 'nghìn tỷ')
-    +kpi('Đang thi công', build.length, _ek(_capOf(build))+' nghìn tỷ')
-    +kpi('Tiến độ bình quân', avg==null?'—':avg+'%', 'theo vốn')
-    +kpi('Có ảnh vệ tinh', sat.length, 'dự án')
-    +'</div>';
   h+='<p class="narr"><b>'+esc(_ecoCur)+'</b> đang có '+L.length+' dự án trong danh mục theo dõi, tổng vốn khoảng <b>'+_ek(cap)+' nghìn tỷ đồng</b>'
     +(noCap?' (chưa gồm '+noCap+' dự án chưa công bố vốn)':'')+': '+build.length+' dự án đang thi công ('+_pc(_capOf(build),cap)+'% vốn), '
     +prep.length+' dự án chưa khởi công'+(done.length?', '+done.length+' dự án đã hoàn thành':'')+'. '
     +(a['chậm'].n+a['đúng'].n+a['vượt'].n?'Trong các dự án đã chấm nhịp độ: '+a['vượt'].n+' vượt, '+a['đúng'].n+' đúng, '+a['chậm'].n+' chậm tiến độ; đánh giá chung theo vốn: <b>'+esc(o.l)+'</b>. ':'Chưa có dự án nào được chấm nhịp độ. ')
     +'Lớn nhất: '+_nm(L,3)+'.</p>';
-  const SP=[['Đang thi công',_capOf(build),build.length,'var(--brand)'],['Chưa khởi công',_capOf(prep),prep.length,'var(--rule2)'],['Đã hoàn thành',_capOf(done),done.length,'var(--ink3)']].filter(x=>x[1]>0);
-  if(cap>0) h+='<div class="sum-sec"><h3 class="sum-h">Vốn theo tình trạng dự án</h3><div class="eco-split">'
-    +SP.map(x=>'<i style="flex:'+x[1]+' 1 0;background:'+x[3]+'" title="'+x[0]+': '+x[2]+' dự án · '+_ek(x[1])+' nghìn tỷ ('+_pc(x[1],cap)+'%)"></i>').join('')+'</div>'
-    +'<div class="eco-lg">'+SP.map(x=>'<span><i style="background:'+x[3]+'"></i>'+x[0]+': <b style="color:var(--ink)">'+_ek(x[1])+'</b> nghìn tỷ · '+_pc(x[1],cap)+'% · '+x[2]+' dự án</span>').join('')+'</div></div>';
-  h+='<div class="sum-sec"><h3 class="sum-h">Nhịp độ theo vốn</h3><div class="sg-list">'+_sumRows([['Toàn bộ',L],['Hạ tầng',infra],['Khu đô thị',town]].filter(x=>x[1].length))+'</div></div>';
-  const FB=FC_YEARS.map(Y=>[String(Y),fc[Y],'']).concat([['Sau 2030',fcOut,'out'],['Chưa xác định',fcUnk,'unk']]);
-  const fMax=Math.max.apply(null,FB.map(x=>x[1]))||1, fSum=FB.reduce((a,x)=>a+x[1],0)||1;
-  const peak=FB.slice(0,FC_YEARS.length).reduce((a,x)=>x[1]>a[1]?x:a,FB[0]);
-  h+='<div class="sum-sec"><h3 class="sum-h">Nhu cầu vốn theo năm</h3>'
-    +'<p class="sum-note" style="margin:0 0 10px">Giai đoạn 2026–2030 cần khoảng <b>'+_ek(FC_YEARS.reduce((a,Y)=>a+fc[Y],0))+' nghìn tỷ</b>, cao nhất vào năm <b>'+peak[0]+'</b> ('+_ek(peak[1])+' nghìn tỷ).</p>'
-    +'<div class="eco-bars" role="img" aria-label="Ước vốn thực hiện theo năm, nghìn tỷ đồng">'
-    +FB.map(x=>'<div class="col" title="'+x[0]+': '+_ek(x[1])+' nghìn tỷ ('+Math.round(x[1]/fSum*100)+'% tổng)"><b>'+_ek(x[1])+'</b><div class="bar '+x[2]+'" style="height:'+(x[1]/fMax*82).toFixed(1)+'%"></div></div>').join('')+'</div>'
-    +'<div class="eco-xl">'+FB.map(x=>'<span>'+x[0]+'</span>').join('')+'</div>'
-    +'<p class="sum-note">Đơn vị: nghìn tỷ đồng. Ước tính từ tổng vốn, tiến độ hiện tại và hạn hoàn thành, cùng cách tính với tab Giải ngân; không phải số công bố của doanh nghiệp. “Chưa xác định” là phần vốn của dự án chưa có hạn hoàn thành đáng tin.</p></div>';
+  // MỘT biểu đồ: nhu cầu vốn theo năm, cột chồng Hạ tầng + Bất động sản; ô chọn để xem chi tiết (một nhóm hoặc từng dự án)
+  const fcOfL=function(list){ const o={y:{},out:0,unk:0}; FC_YEARS.forEach(Y=>o.y[Y]=0);
+    list.forEach(function(p){ const r=_fcOf(p); if(!r) return; FC_YEARS.forEach(Y=>o.y[Y]+=r.y[Y]||0); o.out+=r.out||0; o.unk+=r.unk||0; }); return o; };
+  const colsOf=o=>FC_YEARS.map(Y=>[String(Y),o.y[Y]]).concat([['Sau 2030',o.out],['Chưa xác định',o.unk]]);
+  const withFc=L.filter(p=>_fcOf(p));
+  const opts=[['all','Toàn bộ (hạ tầng + bất động sản)'],['infra','Hạ tầng'],['town','Bất động sản']].filter(x=>x[0]==='all'||(x[0]==='infra'?infra:town).some(p=>_fcOf(p)))
+    .concat(withFc.map(p=>['p'+p.id,'— '+p.name]));
+  if(!opts.some(x=>x[0]===_ecoFc)) _ecoFc='all';
+  const CI=['var(--brand)','Hạ tầng'], CT=['var(--build)','Bất động sản'];
+  let series;                                     // [[nhãn, màu, cột[]]]
+  if(_ecoFc==='all') series=[[CI[1],CI[0],colsOf(fcOfL(infra))],[CT[1],CT[0],colsOf(fcOfL(town))]].filter(x=>x[2].some(c=>c[1]>0));
+  else if(_ecoFc==='infra') series=[[CI[1],CI[0],colsOf(fcOfL(infra))]];
+  else if(_ecoFc==='town') series=[[CT[1],CT[0],colsOf(fcOfL(town))]];
+  else { const p=L.find(x=>'p'+x.id===_ecoFc); series=[[p.name, p.kind==='township'?CT[0]:CI[0], colsOf(fcOfL([p]))]]; }
+  if(series.length){
+    const N=series[0][2].length, tot=i=>series.reduce((a,sr)=>a+sr[2][i][1],0);
+    const fMax=Math.max.apply(null,series[0][2].map((_,i)=>tot(i)))||1, y5=FC_YEARS.reduce((a,Y,i)=>a+tot(i),0);
+    let pk=0; FC_YEARS.forEach((Y,i)=>{ if(tot(i)>tot(pk)) pk=i; });
+    h+='<div class="sum-sec"><h3 class="sum-h">Nhu cầu vốn các năm tới</h3>'
+      +'<div class="map-bar" style="margin:0 0 8px"><div class="mf"><span>Xem chi tiết</span><select id="eco-fc">'+opts.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===_ecoFc?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select></div></div>'
+      +'<p class="sum-note" style="margin:0 0 10px">Giai đoạn '+FC_YEARS[0]+'–'+FC_YEARS[FC_YEARS.length-1]+' cần khoảng <b>'+_ek(y5)+' nghìn tỷ</b>, cao nhất vào năm <b>'+FC_YEARS[pk]+'</b> ('+_ek(tot(pk))+' nghìn tỷ).</p>'
+      +'<div class="eco-bars" role="img" aria-label="Nhu cầu vốn theo năm, nghìn tỷ đồng">'
+      +series[0][2].map(function(c,i){ const t=tot(i), dim=i>=FC_YEARS.length;
+        return '<div class="col" title="'+c[0]+': '+_ek(t)+' nghìn tỷ'+(series.length>1?' ('+series.map(sr=>sr[0]+' '+_ek(sr[2][i][1])).join(' · ')+')':'')+'"><b>'+_ek(t)+'</b>'
+          +'<div style="height:'+(t/fMax*82).toFixed(1)+'%;display:flex;flex-direction:column-reverse;width:100%;max-width:96px;margin:0 auto'+(dim?';opacity:.55':'')+'">'
+          +series.map(sr=>'<i style="display:block;flex:'+sr[2][i][1]+' 1 0;background:'+sr[1]+'"></i>').join('')+'</div></div>'; }).join('')+'</div>'
+      +'<div class="eco-xl">'+series[0][2].map(c=>'<span>'+c[0]+'</span>').join('')+'</div>'
+      +'<div class="eco-lg">'+series.map(sr=>'<span><i style="background:'+sr[1]+'"></i>'+esc(sr[0])+': <b style="color:var(--ink)">'+_ek(sr[2].slice(0,FC_YEARS.length).reduce((a,c)=>a+c[1],0))+'</b> nghìn tỷ ('+FC_YEARS[0]+'–'+FC_YEARS[FC_YEARS.length-1]+')</span>').join('')+'</div>'
+      +'<p class="sum-note">Đơn vị: nghìn tỷ đồng. Ước tính từ tổng vốn, tiến độ hiện tại và hạn hoàn thành, cùng cách tính với tab Giải ngân; không phải số công bố của doanh nghiệp. Cột nhạt: “Sau '+FC_YEARS[FC_YEARS.length-1]+'” và “Chưa xác định” (dự án chưa có hạn hoàn thành đáng tin).</p></div>';
+  }
   if(sat.length) h+='<div class="sum-sec"><h3 class="sum-h">Ảnh vệ tinh mới nhất</h3><div class="eco-gal">'
     +sat.map(function(p){ const m=last(p); return '<button onclick="_focusSat('+p.id+')" title="Mở ở tab Hình ảnh"><img loading="lazy" src="'+esc(m.file)+'" alt="Ảnh vệ tinh '+esc(p.name)+'"><span><b>'+esc(p.name)+'</b><br>'+esc(m.month)+(PLAN_ZONES[p.id]?' · có ranh phân khu':'')+'</span></button>'; }).join('')
     +'</div></div>';
-  h+='<div class="sum-sec"><h3 class="sum-h">Danh sách dự án</h3><div class="eco-scroll"><table class="tb eco-tb"><tr><th>Dự án</th><th>Loại</th><th>Tình trạng</th><th class="n">Vốn (tỷ)</th><th class="n">Tiến độ</th><th>Nhịp độ</th><th class="n">Tin</th></tr>'
+  h+='<details class="sum-sec eco-dd"><summary class="sum-h">Thông tin dự án ('+L.length+')</summary><div class="eco-scroll"><table class="tb eco-tb"><tr><th>Dự án</th><th>Loại</th><th>Tình trạng</th><th class="n">Vốn (tỷ)</th><th class="n">Tiến độ</th><th>Nhịp độ</th><th class="n">Tin</th></tr>'
     +L.map(function(p){ const pr=stg(p)==='done'?100:_progLatest(p), b=PB[_paceB(p)], cMax=(L[0]&&L[0].tmdt)||1;
       return '<tr><td><a onclick="_openProj('+p.id+')"><b>'+esc(p.name)+'</b></a>'+(p.loc?'<span class="cap">'+esc(p.loc)+'</span>':'')+'</td>'
         +'<td>'+(p.kind==='township'?'Khu đô thị':esc(p.g||'—'))+'</td><td>'+esc(p.status||'—')+'</td>'
         +'<td class="n">'+(p.tmdt?'<div class="eco-pb vcap"><div class="t"><i style="width:'+Math.max(2,p.tmdt/cMax*100).toFixed(1)+'%"></i></div><span>'+nf(Math.round(p.tmdt))+'</span></div>':'—')+'</td>'
         +'<td class="n">'+(pr==null?'—':'<div class="eco-pb"><div class="t"><i style="width:'+Math.max(0,Math.min(100,pr)).toFixed(0)+'%"></i></div><span>'+Math.round(pr)+'%</span></div>')+'</td>'
         +'<td><span class="sched s-'+b[0]+'">'+b[1]+'</span></td><td class="n">'+(newsN(p)||'—')+'</td></tr>'; }).join('')
-    +'</table></div><p class="sum-note">Gồm cả dự án BT và khu đô thị đối ứng thuộc hệ sinh thái của tập đoàn. Bấm tên dự án để mở ở tab Tiến độ; dự án ít tin có thể chưa hiện ở đó.</p></div>';
+    +'</table></div><p class="sum-note">Gồm cả dự án BT và khu đô thị đối ứng thuộc hệ sinh thái của tập đoàn. Bấm tên dự án để mở ở tab Tiến độ; dự án ít tin có thể chưa hiện ở đó.</p></details>';
   body.innerHTML=h;
   body.querySelectorAll('.eco-cmp button').forEach(function(b){ b.onclick=function(){ _ecoCur=b.dataset.g; sel.value=_ecoCur; renderEco(); }; });
+  const fcs=document.getElementById('eco-fc'); if(fcs) fcs.onchange=function(){ _ecoFc=fcs.value; renderEco(); };
 }
 // ---------- Tổng quan ----------
 function _paceB(p){const s=schedOf(p);return s.indexOf('vượt')>=0?'vượt':s.indexOf('chậm')>=0?'chậm':s.indexOf('đúng')>=0?'đúng':'na';}
@@ -3904,9 +3916,9 @@ function renderEco(){
   const kpi=(k,v,u)=>'<div class="kpi"><div class="kpi-k">'+k+'</div><div class="kpi-v">'+v+(u?'<span class="kpi-u">'+u+'</span>':'')+'</div></div>';
   const mx=Math.max.apply(null,GS.map(x=>x.n))||1;
   let h='';                                       // chỉ giữ bảng giá (user 08/12: bỏ ô số liệu + biểu đồ giá theo dự án)
-  if(P.length) h+='<div class="sum-sec"><h3 class="sum-h">Dự án có giá hoặc tin rao</h3><div class="eco-scroll"><table class="tb eco-tb"><tr><th>Dự án</th><th>Tỉnh thành</th><th class="n">Giá bán (tr/m²)</th><th class="n">1 năm</th><th class="n">Tin rao</th><th class="n">4 tuần</th></tr>'
+  if(P.length) h+='<details class="sum-sec eco-dd"><summary class="sum-h">Giá bán dự án ('+P.length+')</summary><div class="eco-scroll"><table class="tb eco-tb"><tr><th>Dự án</th><th>Tỉnh thành</th><th class="n">Giá bán (tr/m²)</th><th class="n">1 năm</th><th class="n">Tin rao</th><th class="n">4 tuần</th></tr>'
     +P.slice().sort((a,b)=>(b.nlist||0)-(a.nlist||0)||(b.price||0)-(a.price||0)).map(p=>'<tr><td><b>'+esc(p.n)+'</b></td><td>'+esc(p.city||'—')+'</td><td class="n">'+(p.price!==null?f1(p.price):'—')+'</td><td class="n">'+pct(p.yoy)+'</td><td class="n">'+(p.nlist!==null?nf(p.nlist):'—')+'</td><td class="n">'+pct(p.dlist)+'</td></tr>').join('')
-    +'</table></div></div>';
+    +'</table></div></details>';
   h+='<p class="sum-note">Tên tập đoàn đã quy về một cách gọi chung với trang hạ tầng: công ty con và thương hiệu dự án (Vinhomes, Masterise Homes, NovaWorld…) tính vào tập đoàn mẹ. Dự án không ghi chủ đầu tư trên nguồn thì không được xếp vào tập đoàn nào.</p>';
   body.innerHTML=h;
   body.querySelectorAll('.eco-cmp button').forEach(function(b){ b.onclick=function(){ eCur=b.dataset.g; sel.value=eCur; renderEco(); }; });
