@@ -31,7 +31,9 @@ from pymongo import MongoClient
 from lib_db import mongo_uri
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CATS = ["Đường bộ", "Đường sắt/Metro", "Sân bay", "Kênh/Rạch", "Cầu/Hầm", "Nút giao", "Cảng", "Toà nhà", "Năng lượng", "Khu đô thị"]
+import re_names as RN
+
+CATS = RN.CATS
 STATUS = ["chuẩn bị đầu tư", "giải phóng mặt bằng", "thi công", "hoàn thành", "đối ứng", "đã hủy"]
 ECOS = ["Vingroup", "Sun Group", "Masterise", "THACO", "Sovico"]
 
@@ -47,7 +49,7 @@ Với MỖI tid trong "moi", quyết định:
   200 tỷ đồng và không có ý nghĩa vùng), hoặc tin không nói về công trình đó.
 
 Với "keep", viết "ho_so" CHỈ từ thông tin trong tin (không bịa; thiếu thì null):
-{"name": "tên hiển thị ngắn, dễ hiểu, kèm địa phương trong ngoặc nếu tên chưa rõ nơi (vd 'Sân bay Đồng Hới (mở rộng, Quảng Trị)')",
+{"name": "tên hiển thị theo QUY TẮC ĐẶT TÊN bên dưới",
  "g": một trong """ + json.dumps(CATS, ensure_ascii=False) + """,
  "status": một trong """ + json.dumps(STATUS, ensure_ascii=False) + """ (tình trạng MỚI NHẤT theo tin),
  "loc": "địa điểm (xã/huyện, tỉnh sau sáp nhập nếu tin ghi)", "prov": "tỉnh/thành", "region": "Miền Bắc|Miền Trung|Miền Nam",
@@ -56,6 +58,8 @@ Với "keep", viết "ho_so" CHỈ từ thông tin trong tin (không bịa; thi�
  "tmdt": tổng mức đầu tư MỚI NHẤT quy ra TỶ ĐỒNG (số; USD × 25.000 đồng) hoặc null, "tmdtSrc": "báo + tháng/năm",
  "items": [{"name": "hạng mục/dự án thành phần nếu tin nêu"}],
  "note": "2–4 câu: dự án là gì, quy mô, mốc đã có (khởi công/hạn hoàn thành nếu tin nêu, kèm nguồn), điểm lệch giữa các nguồn"}
+
+""" + RN.NAMING_RULES + """
 
 Trả về DUY NHẤT một object JSON: {"<tid>": {"quyet_dinh": "keep|merge|drop", "vao": <tid hoặc null>, "ly_do": "1 câu", "ho_so": {...} hoặc null}, ...}
 cho MỌI tid trong "moi". Không thêm chữ nào khác."""
@@ -141,6 +145,9 @@ def main():
                 print(f"  + giữ  {t:5} {doc['name'][:60]} · {doc['g']} · {doc['status']}" + (f" · {doc['tmdt']:.0f} tỷ" if doc["tmdt"] else ""))
                 if not a.dry:
                     trk.update_one({"_key": "project", "id": t}, {"$set": doc}, upsert=True)
+                    if not RN.lint_name(doc["name"]):          # tên đạt quy tắc → thành tên hiển thị chuẩn luôn
+                        reg.update_one({"tid": t}, {"$set": {"display_name": doc["name"], "category": doc["g"],
+                                                             "name_at": dt.date.today().isoformat()}})
                     tracked[str(t)] = doc["name"]
                 added.append(t)
                 stat["keep"] += 1

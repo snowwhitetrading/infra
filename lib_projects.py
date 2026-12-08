@@ -340,7 +340,8 @@ def load_registry(force=False):
         docs = list(c[REGISTRY_DB][REGISTRY_COLL].find({"active": True}))
         if docs:
             _REG_CACHE = [{"id": d["id"], "tid": d.get("tid"), "name": d.get("name", ""),
-                           "group": d.get("group", ""), "aliases": d.get("aliases", [])}
+                           "group": d.get("group", ""), "aliases": d.get("aliases", []),
+                           "display_name": d.get("display_name"), "category": d.get("category")}
                           for d in docs if d.get("aliases")]
             return _REG_CACHE
     except Exception:

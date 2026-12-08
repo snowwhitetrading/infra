@@ -266,6 +266,44 @@ _COMMON = ("Cao Tốc", "Sân Bay", "Cầu Vượt", "Quốc Lộ", "Đường T
            "Nối Dài", "Đường Ven Biển", "Ven Biển", "Kết Nối", "Cải Tạo", "Đoạn", "Và", "Liên Cảng", "Đường Bộ")
 
 
+# ---------------------------------------------------------------- QUY TẮC ĐẶT TÊN (một nguồn duy nhất)
+# Dùng cho: normalize_names.py (Claude chuẩn hoá tên mọi dự án → registry.display_name), onboard_projects.py (dự án mới),
+# lint_name() (kiểm tra tự động). step5 ưu tiên registry.display_name; không có thì display_name() bên dưới.
+CATS = ["Đường bộ", "Đường sắt/Metro", "Sân bay", "Cảng", "Cầu/Hầm", "Nút giao", "Kênh/Rạch", "Năng lượng", "Toà nhà", "Khu đô thị"]
+NAMING_RULES = """QUY TẮC ĐẶT TÊN HIỂN THỊ DỰ ÁN:
+1. Khuôn: <Loại công trình> <Tên riêng hoặc Điểm đầu – Điểm cuối> (<phạm vi>, <địa phương>). Ngoặc chỉ khi cần.
+2. Loại công trình theo cách gọi phổ biến, viết hoa chữ đầu, phần còn lại viết thường trừ tên riêng: "Cao tốc", "Đường sắt",
+   "Đường sắt tốc độ cao", "Metro số N <Hà Nội|TP.HCM>", "Sân bay" (không dùng "Cảng hàng không quốc tế"), "Cảng", "Cầu",
+   "Hầm", "Nút giao", "Quốc lộ N", "Đường tỉnh N", "Vành đai N <thành phố>", "Đường ven biển", "Nhiệt điện LNG", "Thủy điện",
+   "Điện gió ngoài khơi", "Đường dây 500kV", "Khu đô thị", "Quảng trường", "Trung tâm hội nghị"…
+   Khu đô thị/bất động sản mang thương hiệu thì giữ thương hiệu làm tên (vd "Vinhomes Green Paradise").
+3. Tên riêng viết hoa đúng chính tả từng âm tiết (Cam Lộ, Thị Vải, Tân Sơn Nhất); không viết hoa từ thường (mở rộng, phía Tây → phía tây).
+4. Giữa hai địa danh dùng gạch dài có cách: " – ". Không dùng "-" hay "—".
+5. Phạm vi/giai đoạn để trong ngoặc ở cuối, đứng trước địa phương: "(mở rộng)", "(giai đoạn 2)", "(đoạn A – B)", "(nhà ga T3)".
+6. Thêm địa phương (tỉnh/thành theo tên HIỆN HÀNH sau sáp nhập, hoặc quận/huyện + tỉnh với dự án đô thị) trong ngoặc
+   khi tên chưa cho biết nơi chốn; không thêm khi tên đã có địa danh đủ rõ (Cao tốc Ninh Bình – Hải Phòng, Vành đai 3 TP.HCM).
+   Viết "TP.HCM", "Hà Nội", "Đà Nẵng"… thống nhất; không viết "Tp", "TPHCM".
+7. KHÔNG có trong tên: tiền tố "Dự án", "Đầu tư", "Xây dựng"; số tiền; tên nhà đầu tư/tập đoàn (trừ thương hiệu BĐS);
+   hình thức đầu tư (BT, BOT, PPP, đề xuất); viết tắt khó hiểu (NMNĐ, TBA, ĐD → viết đầy đủ; giữ "LNG", "kV", "QL" → "Quốc lộ").
+8. Ngắn gọn: tối đa khoảng 70 ký tự. Dự án gồm nhiều công trình thì gọi tên chung + nêu số lượng ("Lưới truyền tải 500kV
+   cấp điện miền Bắc (9 công trình)") thay vì liệt kê.
+9. Tên phải là tên người đọc báo nhận ra ngay; ưu tiên tên báo chí dùng nhiều nhất."""
+_BAD = [(r"\s-\s|—", "gạch nối phải là ' – '"), (r"^(Dự án|Đầu tư|Xây dựng)\b", "bỏ tiền tố Dự án/Đầu tư"),
+        (r"\d[\d.,]*\s*(tỷ|nghìn tỷ|triệu USD|tỷ USD)", "không ghi số tiền"), (r"\b(BOT|BT|PPP)\b|đề xuất", "không ghi hình thức đầu tư"),
+        (r"\bTp\b|TPHCM|\bTp\.", "viết TP.HCM / tên thành phố chuẩn"), (r"Cảng [Hh]àng [Kk]hông", "dùng 'Sân bay'"),
+        (r"\b(NMNĐ|NMTĐ|TBA|ĐD)\b", "viết đầy đủ, không viết tắt"),
+        (r"\b(Mở Rộng|Nâng Cấp|Giai Đoạn|Phía Tây|Phía Đông|Chuyên Dùng|Liên Tỉnh)\b", "từ thường không viết hoa")]
+
+
+def lint_name(name):
+    """Danh sách lỗi so với NAMING_RULES (rỗng = đạt)."""
+    s = name or ""
+    out = [msg for pat, msg in _BAD if re.search(pat, s)]
+    if len(s) > 80:
+        out.append("quá dài (>80 ký tự)")
+    return out
+
+
 def display_name(tid, name):
     """Tên hiển thị chuẩn: khu đô thị (TOWN_NAME) → dự án hạ tầng (DISPLAY_NAME) → tự sửa lỗi phổ biến."""
     if tid in TOWN_NAME:

@@ -7,7 +7,10 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 merged = {}
 for f in sorted(glob.glob(os.path.join(HERE, "pace_batches", "verdicts_*.json"))):
-    merged.update(json.load(open(f, encoding="utf-8")))
+    try:
+        merged.update(json.load(open(f, encoding="utf-8")))
+    except ValueError as e:                      # Claude trả JSON hỏng ở một lô → bỏ lô đó, các lô khác vẫn ghi
+        print(f"  ! bỏ {os.path.basename(f)}: JSON hỏng ({e})")
 json.dump(merged, open(os.path.join(HERE, "pace_verdicts.json"), "w", encoding="utf-8"),
           ensure_ascii=False, indent=1)
 from collections import Counter

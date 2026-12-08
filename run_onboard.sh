@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # run_onboard.sh — KHÉP VÒNG DỰ ÁN MỚI (chạy hằng ngày trên GitHub Actions, Claude Pro/Max qua CLAUDE_CODE_OAUTH_TOKEN):
 #   1) onboard_projects.py : dự án radar đã thêm vào registry nhưng chưa có hồ sơ → Claude giữ / gộp / bỏ, viết hồ sơ
+#      normalize_names.py --missing : dự án chưa có tên chuẩn → đặt tên + loại hình theo re_names.NAMING_RULES
 #   2) geocode_tracker.py  : ghim bản đồ cho dự án vừa thêm (OpenStreetMap Nominatim)
 #   3) chấm nhịp độ + % ngay cho dự án vừa thêm (cùng pipeline với run_pace_monthly.sh, chỉ nhóm này)
 # Env: IRIS_MONGO_URI, CLAUDE_CODE_OAUTH_TOKEN.
@@ -10,6 +11,7 @@ cd "$(dirname "$0")"
 echo "==== $(date '+%F %T') · đưa dự án mới vào danh mục ===="
 
 python3 onboard_projects.py
+python3 normalize_names.py --missing || echo "chuẩn hoá tên bỏ qua (lỗi Claude) — lần sau chạy lại"
 N=$(python3 -c 'import json;print(len(json.load(open("onboard_new.json"))))' 2>/dev/null || echo 0)
 if [ "$N" = "0" ]; then echo "Không có dự án mới cần chấm — xong."; exit 0; fi
 TIDS=$(python3 -c 'import json;print(",".join(map(str,json.load(open("onboard_new.json")))))')

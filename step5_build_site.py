@@ -163,9 +163,12 @@ def categorize(name, loc=""):
 def category_map(client):
     """tid -> nhóm droplist (categorize theo name+location trong registry)."""
     out = {}
+    from re_names import CATS
     for d in client["dc_commodity"]["Infra_Projects_Registry"].find(
-            {}, {"tid": 1, "name": 1, "location": 1, "group": 1}):
-        if d.get("tid"):
+            {}, {"tid": 1, "name": 1, "location": 1, "group": 1, "category": 1}):
+        if d.get("tid") and d.get("category") in CATS:      # loại hình đã chuẩn hoá (normalize_names.py)
+            out[d["tid"]] = d["category"]
+        elif d.get("tid"):
             # dự án năng lượng: lấy theo nhóm ghi trong registry — _infra_cat chỉ biết loại hạ tầng giao thông nên xếp nhầm vào Đường bộ
             out[d["tid"]] = "Năng lượng" if d.get("group") == "Năng lượng" else categorize(d.get("name", ""), d.get("location", ""))
     return out
@@ -673,6 +676,10 @@ def build_auto_rows(client, projects):
             continue
         for tid in d.get("projects", []):
             nf[tid].append({"date": m, "title": d.get("title", ""), "src": d.get("source", "?")})
+    import re_names as _RN
+
+    def _cat(p, loc):              # loại hình chuẩn (normalize_names) ưu tiên, rồi suy từ tên
+        return p.get("category") if p.get("category") in _RN.CATS else categorize(p["name"], loc)
     auto = []
     for p in load_registry(force=True):
         tid = p.get("tid")
@@ -680,7 +687,7 @@ def build_auto_rows(client, projects):
             continue
         if tid not in nf:                     # dự án chưa có tin → vẫn hiện (đang theo dõi)
             loc = reg_loc.get(p["id"], "")
-            auto.append({"id": tid, "g": categorize(p["name"], loc), "name": p["name"],
+            auto.append({"id": tid, "g": _cat(p, loc), "name": p.get("display_name") or p["name"],
                          "status": "theo dõi", "owner": "", "loc": loc,
                          "phases": [], "marks": [], "items": [], "huyDong": 0, "capex": [],
                          "note": "Chưa có tin cập nhật — đang theo dõi"})
@@ -700,7 +707,7 @@ def build_auto_rows(client, projects):
         # Đặc tới mốc tin gần nhất (doneTo=last), dashed tới nay + chevron › = đang thi công, chưa rõ hạn.
         end = max(last, today)
         auto.append({
-            "id": tid, "g": categorize(p["name"], loc), "name": p["name"], "status": "thi công",
+            "id": tid, "g": _cat(p, loc), "name": p.get("display_name") or p["name"], "status": "thi công",
             "owner": "", "loc": loc,
             "autoRow": True,          # thanh suy từ khoảng tin, KHÔNG phải ngày khởi động thật → không vẽ đường kế hoạch
             "phases": [{"kind": "build", "from": first, "to": end,
@@ -728,8 +735,10 @@ def build_projects(c):
         if al:
             p["aka"] = al[:15]
     import re_names as _NM
-    for p in projects:                    # tên hiển thị chuẩn "<tên> (<địa danh>)" cho khu đô thị
-        p["name"] = _NM.town_name(p.get("id"), p.get("name", ""))
+    _dn = {d["tid"]: d["display_name"] for d in c[DB]["Infra_Projects_Registry"].find(
+           {"display_name": {"$nin": [None, ""]}}, {"tid": 1, "display_name": 1}) if d.get("tid")}
+    for p in projects:                    # tên hiển thị: tên chuẩn hoá (normalize_names.py → registry.display_name) > quy tắc re_names
+        p["name"] = _dn.get(p.get("id")) or _NM.town_name(p.get("id"), p.get("name", ""))
     for p in projects:                    # default an toàn (entry AI có thể thiếu vài field) → tránh lỗi JS khi bung
         p.setdefault("capex", {}); p.setdefault("huyDong", 0)
         p.setdefault("items", []); p.setdefault("marks", []); p.setdefault("phases", [])
