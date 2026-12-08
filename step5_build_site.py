@@ -42,6 +42,8 @@ def _geo_of(name, loc=""):
     return "", ""
 
 from lib_db import mongo_uri
+from tmdt_breakdown import check_parts
+TMDT_ISSUES = []   # dự án có phần vốn không khớp TMĐT hiển thị → in cuối build (tmdt_breakdown --recheck sửa)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(HERE, "vn-infra-tracker.template.html")
@@ -74,9 +76,11 @@ COORD_OVERRIDE = {11: (21.0487, 106.1994)}   # Sân bay Gia Bình — node OSM c
 SAT_SITE_BLOCK = {"giabinh_airport"}         # AOI 106.28 lệch ~8km (đúng phải 106.20, dùng site 'gia_binh')
 # Dự án PPP (đối tác công-tư) — tách riêng khỏi công/tư trong tab Tổng quan. (theo báo cáo BTC/S&I: các cao tốc PPP)
 PPP_TIDS = {62, 63, 64, 65, 37, 59, 60, 230}   # Đồng Đăng-Trà Linh · Hữu Nghị-Chi Lăng · Tân Phú-Bảo Lộc · Dầu Giây-Tân Phú · Bảo Lộc-Liên Khương · TP.HCM-Mộc Bài · Gia Nghĩa-Chơn Thành · Pháp Vân-Cầu Giẽ
-# TMĐT (tỷ đồng) + HẠN từ báo cáo S&I Ratings Q2/2026 — nguồn có thẩm quyền, ƯU TIÊN CAO NHẤT. {tid: (tmdt, "YYYY"|"YYYY-MM")}
+# TMĐT (tỷ đồng) + HẠN từ báo cáo S&I Ratings Q2/2026 — nguồn có thẩm quyền, ƯU TIÊN CAO NHẤT.
+# {tid: (tmdt, "YYYY"|"YYYY-MM"[, nguồn TMĐT nếu không phải S&I])}
 REPORT_OVERRIDE = {
-    20: (1713548, "2035"), 11: (196378, "2027"), 21: (183856, "2030"), 19: (109111, "2026-12"),
+    20: (1713548, "2035"), 11: (196378, "2027"), 21: (183856, "2030"),
+    19: (109717, "2026-12", "QĐ 692/QĐ-TTg 29/3/2025"),   # Long Thành GĐ1 sau điều chỉnh (S&I còn ghi 109.111 bản 2020)
     10: (147370, "2029"), 56: (85813, "2027"), 32: (72000, "2029"), 26: (51750, "2030"),
     112: (34826, "2027"), 57: (128872, "2030"), 61: (46300, "2030"), 102: (13200, "2029"),
     83: (9200, "2028"), 214: (45268, "2028"), 2: (22588, "2027"),
@@ -799,7 +803,7 @@ def build_projects(c):
         froms = [ph["from"] for ph in p.get("phases", []) if ph.get("kind") in ("build", "gpmb") and ph.get("from")]
         rep = REPORT_OVERRIDE.get(p.get("id"))                                     # báo cáo S&I: TMĐT+hạn ưu tiên cao nhất
         if rep:
-            p["tmdt"] = rep[0]; p["tmdtSrc"] = "S&I Ratings Q2/2026"
+            p["tmdt"] = rep[0]; p["tmdtSrc"] = rep[2] if len(rep) > 2 else "S&I Ratings Q2/2026"
             rd = rep[1] if len(rep[1]) == 7 else rep[1] + "-12"                    # chỉ có năm → cuối năm
             if not froms or rd >= min(froms):
                 p["marks"] = [m for m in p.get("marks", []) if m.get("tier") != "deadline"]
@@ -814,6 +818,12 @@ def build_projects(c):
                     p["tmdt"] = cand; p["tmdtSrc"] = src or "theo tin"; break
             if not p.get("tmdt") and floor > 0:                                   # TMĐT ≥ vốn tự có + huy động đã biết (Phụ lục I)
                 p["tmdt"] = floor; p["tmdtSrc"] = "vốn tự có + huy động (Phụ lục I)"
+        # TMĐT ↔ PHẦN VỐN phải cùng gốc: phần nào ≥ tổng (thường là CHÍNH tổng, quy đổi USD khác tỷ giá) → bỏ;
+        # cộng các phần vẫn vượt tổng → hai con số khác phạm vi → không hiện phần, in cảnh báo; tmdt_breakdown --recheck (hằng ngày) chia lại
+        if p.get("tmdtParts"):
+            p["tmdtParts"], why = check_parts(p.get("tmdt"), p["tmdtParts"])
+            if why:
+                TMDT_ISSUES.append({"id": p.get("id"), "name": p.get("name"), "tmdt": p.get("tmdt"), "why": why})
         # HẠN: report đã lo ở trên; nếu chưa có → LLM (có nguồn) thay mark regex (guard: ≥ lúc khởi công)
         dl = p.get("deadlineLLM")
         # Báo cáo và tin LỆCH nhau: tin (mới hơn) nêu hạn hoàn thành TOÀN BỘ muộn hơn hạn trong báo cáo
@@ -1044,6 +1054,9 @@ def main():
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(out)
     print(f"Đã dựng: {args.out}")
+    if TMDT_ISSUES:
+        print(f"! {len(TMDT_ISSUES)} dự án có phần vốn không khớp TMĐT (đã ẩn/bỏ phần sai): "
+              + "; ".join(f"{x['id']} {x['name']}" for x in TMDT_ISSUES[:15]))
 
 
 if __name__ == "__main__":
