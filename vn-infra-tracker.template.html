@@ -712,6 +712,23 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .tm-parts li{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:12px;line-height:1.45;padding-left:10px;border-left:2px solid var(--rule2)}
 .tm-parts .tp-v{font-family:"Manrope",monospace;color:var(--ink);white-space:nowrap}
 .tm-parts .tp-s{grid-column:1 / 3;font-size:10.5px;color:var(--ink3)}
+.eco-pj{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.eco-pj>div{border:1px solid var(--rule2);border-radius:8px;padding:12px;min-height:380px;min-width:0;background:var(--card,#fff);display:flex;flex-direction:column}
+.eco-pj .pj-h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px}
+.eco-pj #eco-pmap{flex:1;min-height:340px;border-radius:6px}
+.eco-pj .pj-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#eee}
+.eco-pj .pj-cap{font-size:12px;color:var(--ink2);margin:6px 0 0}
+.eco-pj .pj-mo{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.eco-pj .pj-mo button{font:inherit;font-size:11px;padding:2px 7px;border:1px solid var(--rule2);border-radius:10px;background:none;cursor:pointer;color:var(--ink2)}
+.eco-pj .pj-mo button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.eco-pj .pj-mo button:disabled{opacity:.35;cursor:default}
+.eco-pj .pj-strip{display:flex;gap:6px;overflow-x:auto;margin-top:6px}
+.eco-pj .pj-strip button{all:unset;cursor:pointer;flex:none;width:84px;opacity:.7}
+.eco-pj .pj-strip button[aria-pressed=true]{opacity:1;outline:2px solid var(--brand)}
+.eco-pj .pj-strip img{width:84px;height:56px;object-fit:cover;border-radius:4px;display:block}
+.eco-pj .pj-info{overflow:auto;max-height:520px}
+#eco-pq{min-width:420px;max-width:70vw}
+@media (max-width:900px){.eco-pj{grid-template-columns:1fr}#eco-pq{min-width:0;width:100%}}
 .eco-dd>summary{cursor:pointer;list-style:none}.eco-dd>summary::before{content:'▸ ';color:var(--ink3)}.eco-dd[open]>summary::before{content:'▾ '}
 .tp-chip{font-family:"Manrope",monospace;font-size:10.5px;color:var(--ink2);border:1px solid var(--rule2);border-radius:10px;padding:0 7px;margin-left:6px;white-space:nowrap}
 .sat-left #map{height:auto;aspect-ratio:1/1;max-width:620px;min-height:0;width:100%;flex:none}
@@ -2909,7 +2926,7 @@ function setSector(s){
 }
 document.querySelectorAll('#sector button').forEach(b=>b.onclick=()=>setSector(b.dataset.s));
 // ---------- Tập đoàn (hệ sinh thái nhà đầu tư) ----------
-let _ecoFc='all';
+let _ecoFc='all', _ecoPj=null, _ecoMap=null, _ecoSatI=null, _ecoVidM=-1, _ecoVidI=0;
 let _ecoCur='';
 function _ek(t){ t=(+t||0)/1000; return t>=10?nf(Math.round(t)):(t?String(Math.round(t*10)/10).replace('.',','):'0'); }   // nghìn tỷ, không kèm chữ K
 function renderEco(){
@@ -2994,9 +3011,81 @@ function renderEco(){
         +'<td class="n">'+(pr==null?'—':'<div class="eco-pb"><div class="t"><i style="width:'+Math.max(0,Math.min(100,pr)).toFixed(0)+'%"></i></div><span>'+Math.round(pr)+'%</span></div>')+'</td>'
         +'<td><span class="sched s-'+b[0]+'">'+b[1]+'</span></td><td class="n">'+(newsN(p)||'—')+'</td></tr>'; }).join('')
     +'</table></div><p class="sum-note">Gồm cả dự án BT và khu đô thị đối ứng thuộc hệ sinh thái của tập đoàn. Bấm tên dự án để mở ở tab Tiến độ; dự án ít tin có thể chưa hiện ở đó.</p></details>';
+  // THÔNG TIN TỪNG DỰ ÁN CỦA TẬP ĐOÀN: ô tìm + 4 ô (thông tin · bản đồ · vệ tinh · thước phim)
+  if(!_ecoPj || !L.some(p=>p.id===_ecoPj)){ const sc=p=>(_hasSat(p.id)?2:0)+(VIDEO[p.id]?2:0)+(_mapByPid()[p.id]?1:0); _ecoPj=(L.slice().sort((a,b)=>sc(b)-sc(a))[0]||{}).id; _ecoSatI=null; _ecoVidM=-1; _ecoVidI=0; }
+  h+='<div class="sum-sec"><h3 class="sum-h">Thông tin các dự án của tập đoàn</h3>'
+    +'<div class="map-bar" style="margin:0 0 4px"><div class="mf"><span>Dự án</span><div class="srch-box"><input id="eco-pq" type="search" placeholder="Gõ tên dự án của tập đoàn…" autocomplete="off"><div class="srch-sug" id="eco-psug"></div></div></div></div>'
+    +'<div class="eco-pj"><div><p class="pj-h">Thông tin dự án</p><div class="pj-info" id="eco-pinfo"></div></div>'
+    +'<div><p class="pj-h">Vị trí trên bản đồ</p><div id="eco-pmap"></div></div>'
+    +'<div><p class="pj-h">Ảnh vệ tinh</p><div id="eco-psat"></div></div>'
+    +'<div><p class="pj-h">Thước phim công trường</p><div id="eco-pvid"></div></div></div></div>';
   body.innerHTML=h;
   body.querySelectorAll('.eco-cmp button').forEach(function(b){ b.onclick=function(){ _ecoCur=b.dataset.g; sel.value=_ecoCur; renderEco(); }; });
   const fcs=document.getElementById('eco-fc'); if(fcs) fcs.onchange=function(){ _ecoFc=fcs.value; renderEco(); };
+  _ecoPjInit(L);
+}
+function _ecoPjInit(L){
+  const q=document.getElementById('eco-pq'), box=document.getElementById('eco-psug'); if(!q) return;
+  const show=function(v){ const nq=_norm(v||''), hit=L.filter(p=>!nq||_norm(p.name).includes(nq)).slice(0,20);
+    box.innerHTML=hit.length?hit.map((p,i)=>'<button data-i="'+i+'">'+esc(p.name)+'<div class="sg-c">'+[p.kind==='township'?'bất động sản':'hạ tầng',_hasSat(p.id)?'có ảnh vệ tinh':'',VIDEO[p.id]?'có thước phim':'',_mapByPid()[p.id]?'có bản đồ':''].filter(Boolean).join(' · ')+'</div></button>').join(''):'<div class="sg-empty">Không tìm thấy</div>';
+    box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{ box.classList.remove('on'); _ecoPick(hit[i].id); });
+    box.classList.add('on'); };
+  q.onfocus=()=>{ q.select(); show(''); }; q.oninput=()=>show(q.value);
+  q.onkeydown=e=>{ if(e.key==='Enter'){ const b=box.querySelector('button'); if(b) b.click(); } if(e.key==='Escape'){ box.classList.remove('on'); q.blur(); } };
+  q.onblur=()=>setTimeout(()=>{ box.classList.remove('on'); const p=P.find(x=>x.id===_ecoPj); q.value=p?p.name:''; },200);
+  _ecoPick(_ecoPj, true);
+}
+function _ecoPick(id, keep){
+  if(!keep){ _ecoSatI=null; _ecoVidM=-1; _ecoVidI=0; }
+  _ecoPj=id; const p=P.find(x=>x.id===id), q=document.getElementById('eco-pq');
+  if(q) q.value=p?p.name:'';
+  const info=document.getElementById('eco-pinfo'); if(!info) return;
+  info.innerHTML=p?_projHead(p)+'<button class="mp-open" onclick="_openProj('+p.id+')">Xem ở tab Tiến độ →</button>':'<div class="mp-empty">Chọn dự án.</div>';
+  _ecoPjMap(id); _ecoPjSat(id); _ecoPjVid(id);
+}
+function _ecoPjMap(id){
+  const el=document.getElementById('eco-pmap'); if(!el) return;
+  if(_ecoMap){ _ecoMap.remove(); _ecoMap=null; }
+  if(typeof L==='undefined'){ el.innerHTML='<p class="cap" style="padding:16px">Bản đồ chỉ hiển thị trên site trực tuyến.</p>'; return; }
+  const ls=CAF_LINES.filter(l=>l.pid===id&&l.coords&&l.coords.length>1), pts=CAF_POINTS.filter(x=>x.pid===id&&x.lat!=null), pjs=CAF_PROJECTS.filter(d=>d.pid===id&&d.a!=null);
+  if(!ls.length&&!pts.length&&!pjs.length){ el.innerHTML='<div class="mp-empty" style="padding:16px">Dự án chưa có toạ độ trên bản đồ.</div>'; return; }
+  _ecoMap=L.map(el,{scrollWheelZoom:false}); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(_ecoMap);
+  const b=[];
+  ls.forEach(l=>{ L.polyline(l.coords,{color:(ICON_INFRA[l.cat]&&ICON_INFRA[l.cat][1])||'#2563eb',weight:5,opacity:.9}).bindTooltip(l.title).addTo(_ecoMap); l.coords.forEach(c=>b.push(c)); });
+  pts.forEach(x=>{ L.marker([x.lat,x.lng],{icon:_icon(ICON_INFRA[x.cat]||['📌','#e11d48'])}).bindTooltip(x.title).addTo(_ecoMap); b.push([x.lat,x.lng]); });
+  pjs.forEach(d=>{ L.marker([d.a,d.o],{icon:_icon(ICON_PROJ[d.cat]||['📍','#64748b'])}).bindTooltip(d.t).addTo(_ecoMap); b.push([d.a,d.o]); });
+  if(b.length===1) _ecoMap.setView(b[0],14); else _ecoMap.fitBounds(b,{padding:[24,24],maxZoom:15});
+  setTimeout(()=>_ecoMap&&_ecoMap.invalidateSize(),60);
+}
+function _ecoPjSat(id){
+  const el=document.getElementById('eco-psat'); if(!el) return;
+  const LS=LINE_SAT[id], A=(LS&&LS.length)?(LS[Math.floor(LS.length/2)].sat||[]):(SATELLITE[id]||[]);
+  if(!A.length){ el.innerHTML='<div class="mp-empty">Chưa có ảnh vệ tinh cho dự án này.</div>'; return; }
+  if(_ecoSatI==null||_ecoSatI>=A.length) _ecoSatI=_satLastOk(A);
+  const m=A[_ecoSatI], mo=x=>String(x.month||'').split('-').reverse().join('/');
+  el.innerHTML='<img class="pj-img" src="'+esc(m.file)+'" alt="Ảnh vệ tinh '+esc(mo(m))+'">'
+    +'<input type="range" min="0" max="'+(A.length-1)+'" value="'+_ecoSatI+'" style="width:100%;margin-top:8px" id="eco-psl">'
+    +'<p class="pj-cap">Tháng <b>'+esc(mo(m))+'</b> · '+(_ecoSatI+1)+'/'+A.length+(m.ok===false?' · ảnh nhiều mây':'')+(LS&&LS.length?' · điểm giữa tuyến':'')
+    +' · <a onclick="_focusSat('+id+')">xem đầy đủ ở tab Dự án</a></p>';
+  document.getElementById('eco-psl').oninput=e=>{ _ecoSatI=+e.target.value; _ecoPjSat(id); };
+}
+function _ecoPjVid(id){
+  const el=document.getElementById('eco-pvid'); if(!el) return;
+  const ms=_vMs(id);
+  if(!ms.length){ el.innerHTML='<div class="mp-empty">Chưa có thước phim cho dự án này.</div>'; return; }
+  const ci=(_ecoVidM<0||_ecoVidM>=ms.length)?ms.length-1:_ecoVidM, V=ms[ci], F=V.f||[];
+  if(_ecoVidI>=F.length) _ecoVidI=0;
+  const cur=F[_ecoVidI], ids=_vidIds(V);
+  let h='<div class="pj-mo">'+ms.map((r,i)=>'<button type="button" data-m="'+i+'" aria-pressed="'+(i===ci)+'" title="'+(r.f||[]).length+' ảnh">'+(+r.m.slice(5))+'/'+r.m.slice(2,4)+'</button>').join('')+'</div>';
+  if(cur) h+='<img class="pj-img" src="'+esc(cur[0])+'" alt="">'
+    +'<p class="pj-cap">'+esc(cur[3]||'')+' <a href="https://www.youtube.com/watch?v='+esc(cur[1])+'&t='+cur[2]+'s" target="_blank" rel="noopener">▶ '+_ytFmt(cur[2])+'</a></p>'
+    +'<div class="pj-strip">'+F.map((f,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===_ecoVidI)+'"><img loading="lazy" src="'+esc(f[0])+'" alt=""></button>').join('')+'</div>';
+  else if(ids.length) h+='<img class="pj-img" src="https://i.ytimg.com/vi/'+esc(ids[0])+'/hqdefault.jpg" alt=""><p class="pj-cap">Không cắt được khung hình tháng này — <a href="https://www.youtube.com/watch?v='+esc(ids[0])+'" target="_blank" rel="noopener">xem video gốc ↗</a></p>';
+  else h+='<div class="mp-empty">Tháng này chưa có ảnh.</div>';
+  if(V.st) h+='<p class="pj-cap" style="color:var(--ink3)">'+esc(String(V.st).slice(0,260))+(String(V.st).length>260?'…':'')+'</p>';
+  el.innerHTML=h;
+  el.querySelectorAll('.pj-mo button').forEach(b=>b.onclick=()=>{ _ecoVidM=+b.dataset.m; _ecoVidI=0; _ecoPjVid(id); });
+  el.querySelectorAll('.pj-strip button').forEach(b=>b.onclick=()=>{ _ecoVidI=+b.dataset.i; _ecoPjVid(id); });
 }
 // ---------- Tổng quan ----------
 function _paceB(p){const s=schedOf(p);return s.indexOf('vượt')>=0?'vượt':s.indexOf('chậm')>=0?'chậm':s.indexOf('đúng')>=0?'đúng':'na';}
