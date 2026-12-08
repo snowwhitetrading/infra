@@ -33,7 +33,9 @@ PROMPT = """Bạn là chuyên viên phân tích đầu tư hạ tầng và bất
 Đầu vào (stdin, sau phần HƯỚNG DẪN) là JSON về MỘT tập đoàn: danh sách dự án thuộc hệ sinh thái, mỗi dự án có
 loai (ha_tang | bat_dong_san), nhom, trang_thai, tmdt_ty (tổng mức đầu tư, tỷ đồng), hoan_thanh_pct (% khối lượng ước),
 nhip_do (vượt/đúng/chậm tiến độ…), ly_do (đánh giá nhịp độ đã có), han (hạn hoàn thành), vuong_mac, ve_tinh (quan sát
-ảnh vệ tinh), thuoc_phim (quan sát video công trường), giai_ngan, tin_30_ngay (số tin) và tin_moi (tiêu đề tin gần nhất).
+ảnh vệ tinh), thuoc_phim (quan sát video công trường), giai_ngan, tin_30_ngay (số tin), tin_moi (tiêu đề tin gần nhất),
+nguon_von (cơ chế vốn, căn cứ, vốn vay cần huy động, vốn tự có — tỷ đồng) và von_con_lai_theo_nam (ƯỚC vốn còn phải chi
+theo năm, tỷ đồng: theo lịch vốn đã curate nếu có, nếu không thì rải đều phần chưa làm tới hạn; "chua_xac_dinh" = chưa có hạn).
 
 VIỆC: viết nhận xét TIẾN ĐỘ các dự án của tập đoàn — sâu, có nhận định, đa chiều (khối lượng, nhịp độ, vốn, mặt bằng,
 hạn, tín hiệu vệ tinh/công trường, tin gần đây) chứ không đọc lại số liệu. Nêu điều nhà đầu tư cần biết: phần vốn lớn
@@ -46,11 +48,43 @@ Trả về DUY NHẤT một object JSON:
  "ha_tang": "1 đoạn 3–5 câu về khối hạ tầng (bỏ trống \\"\\" nếu tập đoàn không có dự án hạ tầng)",
  "bat_dong_san": "1 đoạn 3–5 câu về khối bất động sản (bỏ trống \\"\\" nếu không có)",
  "du_an": [{"id": <id>, "nx": "1–2 câu nhận định riêng cho dự án đó"}  ... cho các dự án quan trọng nhất, tối đa 8, xếp theo mức quan trọng],
- "theo_doi": ["3–5 điều cần theo dõi trong 3–6 tháng tới, mỗi điều một câu"]}"""
+ "theo_doi": ["3–5 điều cần theo dõi trong 3–6 tháng tới, mỗi điều một câu"],
+ "von": {"tom_tat": "2–3 câu kể câu chuyện NHU CẦU VỐN các năm tới của tập đoàn: vốn dồn vào giai đoạn nào, vì sao (dự án nào đẩy đỉnh), hạ tầng hay bất động sản chiếm phần lớn",
+         "y": [{"tieu_de": "nhãn ngắn 2–5 chữ", "nd": "1–2 câu"}  ... 3–5 ý: dự án dẫn dắt nhu cầu vốn; cơ cấu nguồn vốn (vay/tự có/ngân sách/hợp tác công tư) và áp lực huy động; rủi ro dịch chuyển hoặc đội vốn; điều làm thay đổi bức tranh]}}
+Với "von": nói theo tỉ trọng, giai đoạn, dự án dẫn dắt — KHÔNG nêu tổng vốn từng năm (biểu đồ bên cạnh đã có, số ước có thể lệch nhẹ)."""
 
 
 def _ym(s):
     return (s or "")[:7]
+
+
+def von_theo_nam(p):
+    """Ước vốn còn phải chi theo năm (tỷ đồng) — gần đúng, chỉ làm đầu vào cho nhận xét."""
+    T = float(p.get("tmdt") or 0)
+    if T <= 0:
+        return None
+    cx = {int(y): float(v or 0) for y, v in (p.get("capex") or {}).items() if str(y).isdigit()}
+    if cx and 0.8 * T <= sum(cx.values()) <= 1.2 * T:
+        y0 = dt.date.today().year
+        return {str(y): round(v) for y, v in sorted(cx.items()) if y >= y0}
+    if p.get("status") == "hoàn thành":
+        return {}
+    R = T * (1 - float(p.get("paceProgress") or 0) / 100)
+    dl = str(p.get("deadlineLLM") or p.get("deadline") or "")
+    m = re.match(r"(\d{4})(?:-(\d{2}))?", dl)
+    if not m:
+        return {"chua_xac_dinh": round(R)}
+    t = dt.date.today()
+    end = (int(m.group(1)), int(m.group(2) or 12))
+    months = max(1, (end[0] - t.year) * 12 + end[1] - t.month + 1)
+    out = {}
+    y, mo = t.year, t.month
+    for _ in range(months):
+        out[str(y)] = out.get(str(y), 0) + R / months
+        mo += 1
+        if mo > 12:
+            y, mo = y + 1, 1
+    return {k: round(v) for k, v in out.items()}
 
 
 def bundle(client, g, projects, newsflow, disb):
@@ -78,11 +112,22 @@ def bundle(client, g, projects, newsflow, disb):
             "giai_ngan": ({"pct": d.get("pct"), "gn_ty": d.get("gn"), "kh_ty": d.get("kh"), "ky": d.get("as_of")} if d else None),
             "tin_30_ngay": sum(1 for n in ns if (n.get("date") or "") >= cut),
             "tin_moi": [f"{(n.get('date') or '')[:10]} {n.get('summary') or n.get('title') or ''}"[:220] for n in ns[:6]],
+            "nguon_von": {"co_che": p.get("funding_model"), "can_cu": str(p.get("funding_basis") or "")[:300],
+                          "hop_tac_cong_tu": p.get("ppp"), "vay_can_huy_dong_ty": p.get("huyDong") or None, "tu_co_ty": p.get("tuCo")},
+            "von_con_lai_theo_nam": von_theo_nam(p),
         })
     return sorted(out, key=lambda x: -(x["tmdt_ty"] or 0))
 
 
-def ask(g, items):
+def ask(g, items, tries=2):
+    for _ in range(tries):
+        r = _ask1(g, items)
+        if r:
+            return r
+    return None
+
+
+def _ask1(g, items):
     data = {"tap_doan": g, "ngay": dt.date.today().isoformat(), "du_an": items}
     r = subprocess.run(["claude", "-p", "Làm đúng theo HƯỚNG DẪN ở đầu dữ liệu stdin, trả về JSON.", "--output-format", "text"],
                        input="HƯỚNG DẪN:\n" + PROMPT + "\n\nDỮ LIỆU:\n" + json.dumps(data, ensure_ascii=False, default=str),

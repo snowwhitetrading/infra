@@ -712,6 +712,11 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .tm-parts li{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:12px;line-height:1.45;padding-left:10px;border-left:2px solid var(--rule2)}
 .tm-parts .tp-v{font-family:"Manrope",monospace;color:var(--ink);white-space:nowrap}
 .tm-parts .tp-s{grid-column:1 / 3;font-size:10.5px;color:var(--ink3)}
+.eco-fcw{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:18px;align-items:start}
+.eco-fcn{border:1px solid var(--rule2);border-radius:8px;padding:14px 16px;background:var(--card,#fff)}
+.eco-fcn .pj-h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px}
+.eco-fcn .fcn-i{border-top:1px solid var(--rule2);padding:8px 0 2px}.eco-fcn .fcn-i b{font-size:13px;color:var(--ink)}.eco-fcn .fcn-i p{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--ink2)}
+@media (max-width:900px){.eco-fcw{grid-template-columns:1fr}}
 .eco-pj{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
 .eco-pj>div{border:1px solid var(--rule2);border-radius:8px;padding:12px;min-height:380px;min-width:0;background:var(--card,#fff);display:flex;flex-direction:column}
 .eco-pj .pj-h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px}
@@ -2978,7 +2983,8 @@ function renderEco(){
     const N=series[0][2].length, tot=i=>series.reduce((a,sr)=>a+sr[2][i][1],0);
     const fMax=Math.max.apply(null,series[0][2].map((_,i)=>tot(i)))||1, y5=FC_YEARS.reduce((a,Y,i)=>a+tot(i),0);
     let pk=0; FC_YEARS.forEach((Y,i)=>{ if(tot(i)>tot(pk)) pk=i; });
-    h+='<div class="sum-sec"><h3 class="sum-h">Nhu cầu vốn các năm tới</h3>'
+    const ECV=(typeof OVERVIEW!=='undefined'&&OVERVIEW['eco:'+_ecoCur]&&OVERVIEW['eco:'+_ecoCur].von)||null;
+    h+='<div class="sum-sec"><h3 class="sum-h">Nhu cầu vốn các năm tới</h3><div class="eco-fcw"><div>'
       +'<div class="map-bar" style="margin:0 0 8px"><div class="mf"><span>Xem chi tiết</span><select id="eco-fc">'+opts.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===_ecoFc?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select></div></div>'
       +'<p class="sum-note" style="margin:0 0 10px">Giai đoạn '+FC_YEARS[0]+'–'+FC_YEARS[FC_YEARS.length-1]+' cần khoảng <b>'+_ek(y5)+' nghìn tỷ</b>, cao nhất vào năm <b>'+FC_YEARS[pk]+'</b> ('+_ek(tot(pk))+' nghìn tỷ).</p>'
       +'<div class="eco-bars" role="img" aria-label="Nhu cầu vốn theo năm, nghìn tỷ đồng">'
@@ -2988,7 +2994,11 @@ function renderEco(){
           +series.map(sr=>'<i style="display:block;flex:'+sr[2][i][1]+' 1 0;background:'+sr[1]+'"></i>').join('')+'</div></div>'; }).join('')+'</div>'
       +'<div class="eco-xl">'+series[0][2].map(c=>'<span>'+c[0]+'</span>').join('')+'</div>'
       +'<div class="eco-lg">'+series.map(sr=>'<span><i style="background:'+sr[1]+'"></i>'+esc(sr[0])+': <b style="color:var(--ink)">'+_ek(sr[2].slice(0,FC_YEARS.length).reduce((a,c)=>a+c[1],0))+'</b> nghìn tỷ ('+FC_YEARS[0]+'–'+FC_YEARS[FC_YEARS.length-1]+')</span>').join('')+'</div>'
-      +'<p class="sum-note">Đơn vị: nghìn tỷ đồng. Ước tính từ tổng vốn, tiến độ hiện tại và hạn hoàn thành, cùng cách tính với tab Giải ngân; không phải số công bố của doanh nghiệp. Cột nhạt: “Sau '+FC_YEARS[FC_YEARS.length-1]+'” và “Chưa xác định” (dự án chưa có hạn hoàn thành đáng tin).</p></div>';
+      +'<p class="sum-note">Đơn vị: nghìn tỷ đồng. Ước tính từ tổng vốn, tiến độ hiện tại và hạn hoàn thành, cùng cách tính với tab Giải ngân; không phải số công bố của doanh nghiệp. Cột nhạt: “Sau '+FC_YEARS[FC_YEARS.length-1]+'” và “Chưa xác định” (dự án chưa có hạn hoàn thành đáng tin).</p></div>'
+      +(ECV?'<aside class="eco-fcn"><p class="pj-h">Nhận xét nhu cầu vốn · '+esc(_ecoCur)+'</p><p class="narr" style="margin-top:0">'+esc(ECV.tom_tat||'')+'</p>'
+        +(ECV.y||[]).map(x=>'<div class="fcn-i"><b>'+esc(x.tieu_de||'')+'</b><p>'+esc(x.nd||'')+'</p></div>').join('')
+        +'<p class="sum-note">Claude viết từ lịch vốn, khối lượng, hạn và cơ cấu nguồn vốn của từng dự án'+(OVERVIEW['eco:'+_ecoCur].asof?', cập nhật '+esc(OVERVIEW['eco:'+_ecoCur].asof.split('-').reverse().join('/')):'')+'.</p></aside>':'')
+      +'</div></div>';
   }
   // user 08/12: bỏ khối Ảnh vệ tinh mới nhất (xem ở khu 4 ô bên dưới)
   h+='<details class="sum-sec eco-dd"><summary class="sum-h">Thông tin dự án ('+L.length+')</summary><div class="eco-scroll"><table class="tb eco-tb"><tr><th>Dự án</th><th>Loại</th><th>Tình trạng</th><th class="n">Vốn (tỷ)</th><th class="n">Tiến độ</th><th>Nhịp độ</th><th class="n">Tin</th></tr>'
