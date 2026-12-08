@@ -147,7 +147,8 @@ def main():
         for f in os.listdir(OUT):
             if f.startswith("raw_"):
                 os.remove(os.path.join(OUT, f))
-    tids = sorted(d["id"] for d in tr.find({"_key": "project", "paceLLM": {"$ne": None}}, {"id": 1})
+    tids = sorted(d["id"] for d in tr.find({"_key": "project", "paceLLM": {"$ne": None},
+                                            "tmdtPartsManual": {"$ne": True}}, {"id": 1})   # đã đối chiếu tay theo QĐ → không ghi đè
                   if d["id"] in act and (not only or d["id"] in only))
     B = bundles(db, tids)
     tids = [t for t in tids if B.get(str(t), {}).get("news")]
