@@ -168,6 +168,10 @@ def run(months, maxn, out, only=None, asof=None, history=0):
                 news_by_tid[tid].append({"date": date, "source": d.get("source", "?"),
                                          "title": ti, "desc": (d.get("description") or "")[:300]})
 
+    if only_set:                                     # chấm theo danh sách: dự án chưa có tin vẫn vào (đánh giá từ thước phim/vệ tinh)
+        for t in only_set:
+            if t in tr_meta and t not in news_by_tid:
+                news_by_tid[t] = []
     for tid, arts in news_by_tid.items():
         if only_set is not None and tid not in only_set:      # chỉ chấm nhóm lỗi thời
             continue

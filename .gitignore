@@ -48,3 +48,4 @@ _tmp_videos/
 video_series/*_search.json
 yt_cache/
 why_batches/
+tmdt_batches/

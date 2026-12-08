@@ -708,6 +708,13 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .map-panel{width:400px;flex-shrink:0;border:1px solid var(--rule2);border-radius:3px;background:var(--card);
   padding:16px 18px 20px;overflow-y:auto;height:82vh;min-height:560px;position:relative}
 .mp-empty{color:var(--ink3);font-size:13px;line-height:1.6;padding-top:8px}
+.tm-parts{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.tm-parts li{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:12px;line-height:1.45;padding-left:10px;border-left:2px solid var(--rule2)}
+.tm-parts .tp-v{font-family:"Manrope",monospace;color:var(--ink);white-space:nowrap}
+.tm-parts .tp-s{grid-column:1 / 3;font-size:10.5px;color:var(--ink3)}
+.tp-chip{font-family:"Manrope",monospace;font-size:10.5px;color:var(--ink2);border:1px solid var(--rule2);border-radius:10px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.sat-left #map{height:auto;aspect-ratio:1/1;max-width:620px;min-height:0;width:100%;flex:none}
+#map-panel{position:relative}
 .mp-close{position:absolute;top:10px;right:12px;border:none;background:none;color:var(--ink3);font-size:15px;cursor:pointer}
 .mp-close:hover{color:var(--ink)}
 .mp-title{font-size:15px;font-weight:600;color:var(--ink);margin:0 24px 8px 0;line-height:1.35}
@@ -1036,6 +1043,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
 </div>
 
 <div id="view-map" class="hidden">
+ <div class="sat-wrap"><div class="sat-left">
   <div class="map-bar">
     <div class="mf"><span>Vùng</span><select id="mf-region"></select></div>
     <div class="mf"><span>Tỉnh thành</span><select id="mf-prov"></select></div>
@@ -1044,10 +1052,11 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
   </div>
   <div class="mf-row"><span class="mf-lbl">Hạ tầng</span><div class="mf-chips" id="mf-infra"></div></div>
   <div class="mf-row"><span class="mf-lbl">Dự án</span><div class="mf-chips" id="mf-proj"></div></div>
-  <div class="map-wrap">
-    <div id="map"></div>
-    <div class="map-panel" id="map-panel"><div class="mp-empty">Bấm một tuyến, điểm hạ tầng hoặc dự án trên bản đồ để xem thông tin chi tiết ở đây.</div></div>
-  </div>
+  <div id="map"></div>
+ </div>
+ <div class="map-panel" id="map-side"><div id="map-ph"></div>
+   <details class="vp-more" id="map-dd"><summary>Thông tin điểm bấm trên bản đồ</summary><div id="map-panel"><div class="mp-empty">Bấm một tuyến, điểm hạ tầng hoặc dự án trên bản đồ để xem thông tin chi tiết ở đây.</div></div></details>
+ </div></div>
   <div class="map-ben" id="map-ben">
     <h3 class="sum-h">Bất động sản hưởng lợi từ hạ tầng</h3>
     <div id="map-ben-b"></div>
@@ -2181,11 +2190,16 @@ function render(){
 
       if(isOpen){
         h += `<div class="row prog-row"><div class="prog-wrap">${_signalsHTML(p)}</div></div>`;   // chỉ nhận xét — bỏ biểu đồ % và bảng bên (user: rối, không ai xem)
+        if(p.tmdt || (p.tmdtParts||[]).length){          // tổng mức đầu tư + các phần vốn không khớp hạng mục nào
+          const un=(p.tmdtParts||[]).filter(x=>!p.items.some(it=>_partOf({tmdtParts:[x]},it)));
+          h += `<div class="sub-row sub"><div class="lbl"><div class="sname-row"><span class="sname">Tổng mức đầu tư${p.tmdt?': '+nf(p.tmdt)+' tỷ đồng':''}</span></div>
+              ${un.length?_tmdtHTML({tmdt:p.tmdt,tmdtParts:un},true):''}</div><div class="track"></div></div>`;
+        }
         if(p.items.length){
           p.items.forEach(it=>{
-            const isc = itemSched(it.prog);
+            const isc = itemSched(it.prog), pt=_partOf(p,it);
             h += `<div class="sub-row sub"><div class="lbl">
-                <div class="sname-row"><span class="sname">${esc(it.name)}</span>${isc?`<span class="sched s-${SCHED_CLS[isc]}">${isc.replace(' tiến độ','')}</span>`:''}</div>
+                <div class="sname-row"><span class="sname">${esc(it.name)}</span>${isc?`<span class="sched s-${SCHED_CLS[isc]}">${isc.replace(' tiến độ','')}</span>`:''}${pt?`<span class="tp-chip" title="${esc(pt.src||'')}">${_tyVN(pt.ty)}${p.tmdt?' · '+Math.round(pt.ty/p.tmdt*100)+'%':''}</span>`:''}</div>
                 ${it.prog?`<details class="sprog-d"><summary>chi tiết</summary><div class="sprog">${esc(it.prog)}</div></details>`:''}</div>
               <div class="track">${_itemBar(it,p)}</div></div>`;
           });
@@ -2307,9 +2321,30 @@ function _progHTML(p){
   flush();
   return '<div class="prog">'+h+'</div>';
 }
+/* TỔNG MỨC ĐẦU TƯ THEO HẠNG MỤC (p.tmdtParts — trích từ tin, có nguồn; tmdt_breakdown.py) */
+function _tyVN(v){ return v>=1000 ? nf(Math.round(v))+' tỷ' : String(Math.round(v*10)/10).replace('.',',')+' tỷ'; }
+function _partOf(p,it){                               // hạng mục ↔ phần vốn cùng nghĩa (khớp tên gần đúng)
+  const P2=p.tmdtParts||[]; if(!P2.length) return null;
+  const a=_norm(it.name), ta=new Set(a.split(/\s+/).filter(w=>w.length>1));
+  let best=null, bs=0;
+  P2.forEach(x=>{ const b=_norm(x.name); if(a.includes(b)||b.includes(a)){ if(1>bs){bs=1;best=x;} return; }
+    const tb=b.split(/\s+/).filter(w=>w.length>1); const ov=tb.filter(w=>ta.has(w)).length/Math.max(1,Math.min(ta.size,tb.length));
+    if(ov>bs){bs=ov;best=x;} });
+  return bs>=0.6?best:null;
+}
+function _tmdtHTML(p, compact){                       // tổng + các phần (nguồn từng phần)
+  const parts=(p.tmdtParts||[]).slice().sort((a,b)=>b.ty-a.ty);
+  if(!p.tmdt && !parts.length) return '';
+  const tot=p.tmdt?nf(p.tmdt)+' tỷ đồng':'';
+  const li=parts.map(x=>'<li><span class="tp-n">'+esc(x.name)+'</span><span class="tp-v">'+_tyVN(x.ty)+(p.tmdt?' · '+Math.round(x.ty/p.tmdt*100)+'%':'')+'</span>'
+    +(x.src?'<span class="tp-s">'+esc(x.src)+'</span>':'')+'</li>').join('');
+  return compact ? (parts.length?'<ul class="tm-parts">'+li+'</ul>':'')
+    : '<div class="mp-row"><span class="mp-k">Tổng mức đầu tư</span><span class="mp-v">'+(tot||'—')
+      +(parts.length?'<ul class="tm-parts">'+li+'</ul>':'')+'</span></div>';
+}
 function _projHead(p){            // khối đầu khung bên phải tab Hình ảnh: tên · TMĐT · chủ đầu tư · địa điểm · nhận xét tiến độ
   const sc=schedOf(p);
-  const info=[['Tổng mức đầu tư',p.tmdt?nf(p.tmdt)+' tỷ đồng':''],['Chủ đầu tư',p.owner],['Địa điểm',p.loc||p.prov]]
+  const info=_tmdtHTML(p)+[['Chủ đầu tư',p.owner],['Địa điểm',p.loc||p.prov]]
     .filter(r=>r[1]).map(r=>'<div class="mp-row"><span class="mp-k">'+esc(r[0])+'</span><span class="mp-v">'+esc(String(r[1]))+'</span></div>').join('');
   return '<h3 class="mp-title">'+esc(p.name)+'</h3>'+info
     +'<p class="mp-nh" style="margin-top:12px">Nhận xét tiến độ <span class="sched s-'+SCHED_CLS2[sc]+'">'+esc(sc)+'</span></p>'+_progHTML(p);
@@ -2357,6 +2392,11 @@ function _satLastOk(a){ for(let i=a.length-1;i>=0;i--) if(a[i].ok) return i; ret
 let _imgMode='sat', _vidIdx=0;
 function _hasSat(t){ return !!((SATELLITE[t]||[]).length || (LINE_SAT[t]||[]).length); }
 let _projMap=false;                               // tab Dự án: sub-tab Bản đồ đang mở?
+function _mapHead(){                              // khung phải của sub-tab Bản đồ = khung dự án như Vệ tinh/Thước phim
+  const el=document.getElementById('map-ph'), sel=document.getElementById('sat-proj'); if(!el||!sel) return;
+  const p=P.find(x=>String(x.id)===String(sel.value));
+  el.innerHTML=p?_projHead(p):(sel.value?'<h3 class="mp-title">'+esc(satName(sel.value))+'</h3>':'<div class="mp-empty">Chọn dự án ở ô Dự án.</div>');
+}
 function _projSubApply(){
   const vm=document.getElementById('view-map'), bm=document.getElementById('im-map');
   if(vm) vm.classList.toggle('hidden', !_projMap);
@@ -2366,7 +2406,7 @@ function _projSubApply(){
     ['im-sat','im-vid'].forEach(i=>{ const b=document.getElementById(i); if(b){ b.setAttribute('aria-pressed',false); b.disabled=false; b.style.opacity=''; } });
     const ig=document.getElementById('im-grp'); if(ig) ig.style.display='';
     document.getElementById('sat-cap').textContent='';
-    renderMap();
+    renderMap(); _mapHead();
   } else drawSat();
 }
 function _imgView(t){                            // chế độ hiển thị: theo nút bấm; dự án thiếu dữ liệu chế độ đó thì dùng chế độ còn lại
@@ -2476,7 +2516,7 @@ function renderSat(){
     document.getElementById('im-vid').onclick=()=>{ _imgMode='vid'; _vidIdx=0; _projMap=false; _projSubApply(); };
     document.getElementById('im-map').onclick=()=>{ _projMap=true; _projSubApply(); const e=_mapByPid()[sel.value]; if(e) setTimeout(()=>_mapGo(e),90); };
     sel.onchange=()=>{ _vidIdx=0; _vidM=-1; _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value));
-      if(_projMap){ const e=_mapByPid()[sel.value]; if(e) _mapGo(e); } else drawSat(); };
+      if(_projMap){ const e=_mapByPid()[sel.value]; if(e) _mapGo(e); _mapHead(); } else drawSat(); };
     slider.oninput=drawSat;
     _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value));
     const km=document.getElementById('sat-km'), mid=document.getElementById('sat-mid');
@@ -2630,6 +2670,7 @@ function showDetail(title, detail, meta, at){
   const rows = Object.entries(detail||{}).filter(([k,v])=>v!=null&&String(v).trim()!=='')
     .map(([k,v])=>`<div class="mp-row"><span class="mp-k">${esc(k)}</span><span class="mp-v">${esc(String(v))}</span></div>`).join('');
   const tags = [meta.cat, meta.prov].filter(Boolean).map(t=>`<span class="mp-tag">${esc(t)}</span>`).join('');
+
   document.getElementById('map-panel').innerHTML =
     '<button class="mp-close" onclick="closeDetail()" title="Đóng">✕</button>'+
     '<h3 class="mp-title">'+esc(title)+'</h3>'+
@@ -2644,7 +2685,7 @@ function _satSync(id){                           // chọn dự án ở phần h
   const sel=document.getElementById('sat-proj'); if(!sel) return;
   if(![...sel.options].some(o=>o.value==String(id))) _satFill('');
   if(![...sel.options].some(o=>o.value==String(id))) return;
-  sel.value=id; _vidIdx=0; _satPick(id); const sl=document.getElementById('sat-slider'); if(sl) sl.value=_satLastOk(_satArr(id)); drawSat(); _projQSync();
+  sel.value=id; _vidIdx=0; _satPick(id); const sl=document.getElementById('sat-slider'); if(sl) sl.value=_satLastOk(_satArr(id)); drawSat(); _projQSync(); _mapHead();
 }
 // Mục "dự án đang theo dõi" (khớp tên với tab Tiến độ): đánh giá tiến độ + thông tin + Dòng tin
 function _mapProj(pid){
