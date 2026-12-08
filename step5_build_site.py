@@ -721,6 +721,12 @@ def build_projects(c):
     active = {d["tid"] for d in c[DB]["Infra_Projects_Registry"].find(
              {"active": True}, {"tid": 1}) if d.get("tid")}
     projects = [p for p in projects if p.get("id") in active]   # bỏ dự án đã tắt trong registry
+    _aka = {d["tid"]: d.get("aliases") or [] for d in c[DB]["Infra_Projects_Registry"].find(
+            {"active": True}, {"tid": 1, "aliases": 1}) if d.get("tid")}
+    for p in projects:                    # bí danh (gồm của dự án con đã gộp) → ô tìm khớp cả tên gọi khác
+        al = [x for x in _aka.get(p["id"], []) if isinstance(x, str) and 3 <= len(x) <= 80]
+        if al:
+            p["aka"] = al[:15]
     import re_names as _NM
     for p in projects:                    # tên hiển thị chuẩn "<tên> (<địa danh>)" cho khu đô thị
         p["name"] = _NM.town_name(p.get("id"), p.get("name", ""))

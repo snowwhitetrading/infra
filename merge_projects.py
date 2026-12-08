@@ -41,6 +41,24 @@ MERGE = {
 }
 
 
+def merge_one(c, child, parent, apply=True):
+    """Gộp 1 cặp con → mẹ (registry + gắn lại tin). Dùng chung cho onboard_projects.py."""
+    reg = c["dc_commodity"]["Infra_Projects_Registry"]
+    cols = [c["dc_commodity"]["Infra_Newsflow"], c["dc_news"]["project_news_raw"]]
+    ch, pa = reg.find_one({"tid": child}), reg.find_one({"tid": parent})
+    if not ch or not pa:
+        return False
+    new_alias = [x for x in ch.get("aliases") or [] if x not in (pa.get("aliases") or [])]
+    if apply:
+        reg.update_one({"_id": ch["_id"]}, {"$set": {"active": False, "merged_into": parent}})
+        if new_alias:
+            reg.update_one({"_id": pa["_id"]}, {"$addToSet": {"aliases": {"$each": new_alias}}})
+        for col in cols:
+            col.update_many({"projects": child}, {"$addToSet": {"projects": parent}})
+            col.update_many({"projects": child}, {"$pull": {"projects": child}})
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")

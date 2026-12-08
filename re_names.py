@@ -180,7 +180,7 @@ DISPLAY_NAME = {
     1199: "Metro số 14 Hà Nội (cầu Thăng Long – Hồng Hà – Ocean Park)",
     1286: "Metro số 3 Hà Nội (ga Hà Nội – Hoàng Mai)",
     1262: "Metro số 3 TP.HCM (An Hạ – Hiệp Bình Phước)",
-    1266: "Đường sắt đô thị nối hai sân bay quốc tế (TP.HCM)",
+    1266: "Đường sắt nối hai sân bay Tân Sơn Nhất – Thủ Thiêm – Long Thành (TP.HCM)",
     1267: "Đường sắt đô thị Đà Nẵng",
     # đường bộ, cầu, nút giao — sửa viết hoa từng chữ, tiền tố, phạm vi
     85: "Cầu đường Nguyễn Khoái (TP.HCM)",

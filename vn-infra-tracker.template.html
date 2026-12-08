@@ -1708,7 +1708,10 @@ function _slipM(p){           // số tháng đã lùi hạn so với hạn côn
   return (/^\d{4}-\d{2}$/.test(f) && e && f<e) ? _mi(e)-_mi(f) : 0;
 }
 function _dlSrc(p){ const m=(p.marks||[]).filter(x=>x.tier==='deadline'&&x.date).pop(); return m?(m.src||''):''; }
-function _searchOk(p){ return !_q || (p.name+' '+(p.owner||'')).toLowerCase().includes(_q); }
+function _pMatch(p,nq){ if(!nq) return true;      // tên + chủ đầu tư + BÍ DANH (vd 'Thủ Thiêm – Long Thành'); gạch nối kiểu nào cũng khớp
+  const k=x=>_norm(x).replace(/[-–—]+/g,' ').replace(/\s+/g,' '), q=k(nq);
+  return k(p.name+' '+(p.owner||'')).includes(q) || (p.aka||[]).some(a=>k(a).includes(q)); }
+function _searchOk(p){ return !_q || _pMatch(p,_norm(_q)); }
 let minTier = 0;
 let open = new Set();
 
@@ -2589,9 +2592,11 @@ function _projChoose(t){
 }
 function _projSugShow(q){
   const box=document.getElementById('proj-sug'), nq=_norm(q||'');
-  const pool=_projMap ? _satTids.concat(P.filter(p=>_shown(p) && !_satTids.some(t=>String(t)===String(p.id)) && _mapByPid()[p.id]).map(p=>String(p.id))) : _satTids;   // Bản đồ: mọi dự án theo dõi có ghim, kể cả chưa có ảnh
-  const ps=pool.filter(t=>!nq||_norm(satName(t)).includes(nq)).slice(0,15)
-    .map(t=>({n:satName(t), c:[VIDEO[t]?'có thước phim':'', _hasSat(t)?'có ảnh vệ tinh':'', _isRe(t)?'bất động sản':''].filter(Boolean).join(' · '), go:()=>_projChoose(t)}));
+  const pool=_satTids.concat(P.filter(p=>_shown(p) && !_satTids.some(t=>String(t)===String(p.id)) && _mapByPid()[p.id]).map(p=>String(p.id)));   // mọi dự án theo dõi có ghim, kể cả chưa có ảnh (chọn ở Vệ tinh/Thước phim → mở Bản đồ)
+  const hasImg=new Set(_satTids.map(String));
+  const ps=pool.filter(t=>{ if(!nq||_norm(satName(t)).includes(nq)) return true; const p=P.find(x=>String(x.id)===String(t)); return !!(p&&_pMatch(p,nq)); }).slice(0,15)
+    .map(t=>({n:satName(t), c:[VIDEO[t]?'có thước phim':'', _hasSat(t)?'có ảnh vệ tinh':'', hasImg.has(String(t))?'':'chỉ có bản đồ', _isRe(t)?'bất động sản':''].filter(Boolean).join(' · '),
+      go:()=>{ if(!hasImg.has(String(t)) && !_projMap){ _projMap=true; _projSubApply(); setTimeout(()=>_mapPick(+t),90); } else _projChoose(t); }}));
   let ms=[];
   if(_projMap && nq){ const seen=new Set(ps.map(x=>_norm(x.n)));
     const inPool=new Set(pool.map(String));
@@ -3024,7 +3029,7 @@ function renderEco(){
 }
 function _ecoPjInit(L){
   const q=document.getElementById('eco-pq'), box=document.getElementById('eco-psug'); if(!q) return;
-  const show=function(v){ const nq=_norm(v||''), hit=L.filter(p=>!nq||_norm(p.name).includes(nq)).slice(0,20);
+  const show=function(v){ const nq=_norm(v||''), hit=L.filter(p=>_pMatch(p,nq)).slice(0,20);
     box.innerHTML=hit.length?hit.map((p,i)=>'<button data-i="'+i+'">'+esc(p.name)+'<div class="sg-c">'+[p.kind==='township'?'bất động sản':'hạ tầng',_hasSat(p.id)?'có ảnh vệ tinh':'',VIDEO[p.id]?'có thước phim':'',_mapByPid()[p.id]?'có bản đồ':''].filter(Boolean).join(' · ')+'</div></button>').join(''):'<div class="sg-empty">Không tìm thấy</div>';
     box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{ box.classList.remove('on'); _ecoPick(hit[i].id); });
     box.classList.add('on'); };

@@ -1,0 +1,28 @@
+name: Dự án mới · Đưa vào danh mục + chấm nhịp độ (hằng ngày · Claude)
+
+# Radar (deploy.yml, mỗi giờ) tự thêm dự án mới vào registry để gắn tin. Mỗi ngày job này đưa các dự án đó vào
+# danh mục theo dõi: Claude đọc tin → giữ (viết hồ sơ) / gộp vào dự án có sẵn / bỏ; ghim bản đồ; chấm nhịp độ ngay.
+on:
+  schedule:
+    - cron: '30 23 * * *'     # 23:30 UTC = 06:30 VN
+  workflow_dispatch:
+
+jobs:
+  onboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install -g @anthropic-ai/claude-code
+
+      - name: Đưa dự án mới vào danh mục + chấm nhịp độ (Claude Pro/Max)
+        env:
+          IRIS_MONGO_URI: ${{ secrets.DATABASE }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: bash run_onboard.sh
