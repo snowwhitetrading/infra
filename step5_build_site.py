@@ -917,21 +917,46 @@ def main():
             nmatch += 1
     print(f"Khớp Bản đồ↔Tiến độ: {nmatch}/{len(caf_lines)+len(caf_points)} tuyến/điểm gắn dự án")
 
-    # Dự án theo dõi KHÔNG có tuyến/điểm Cafeland → chấm điểm từ toạ độ geocode (Infra_Tracker_Geo)
+    # Toạ độ dự án theo dõi: geocode tay (Infra_Tracker_Geo) ưu tiên, rồi toạ độ hồ sơ (registry)
     geo = {d["tid"]: d for d in c["dc_commodity"]["Infra_Tracker_Geo"].find(
         {"lat": {"$ne": None}}, {"_id": 0, "tid": 1, "lat": 1, "lng": 1})}
+    for r in c["dc_commodity"]["Infra_Projects_Registry"].find(
+            {"lat": {"$ne": None}, "lon": {"$ne": None}}, {"_id": 0, "tid": 1, "lat": 1, "lon": 1}):
+        if r.get("tid") and r["tid"] not in geo:
+            geo[r["tid"]] = {"tid": r["tid"], "lat": r["lat"], "lng": r["lon"]}
+
+    def _km(a, b, c2, d2):
+        import math
+        la1, la2 = math.radians(a), math.radians(c2)
+        h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(math.radians(d2 - b) / 2) ** 2
+        return 12742 * math.asin(math.sqrt(h))
+
+    # Dự án BĐS Cafeland trùng dự án đang theo dõi (khớp bí danh + gần toạ độ ≤5 km) → gắn pid, không thành ghim lạc thứ hai
+    npj = 0
+    for d in caf_projects:
+        if d.get("pid") or d.get("a") is None:
+            continue
+        tid = _pid_of(d.get("t"))
+        g = geo.get(tid) if tid else None
+        if tid and (not g or _km(g["lat"], g["lng"], d["a"], d["o"]) <= 5):
+            d["pid"] = tid
+            npj += 1
+    print(f"Khớp dự án BĐS Cafeland↔Tiến độ: {npj}")
+
+    # Dự án theo dõi KHÔNG có tuyến/điểm/dự án nào trên bản đồ → chấm điểm từ toạ độ
     pmeta = {p["id"]: p for p in projects}
-    covered = {it["pid"] for it in caf_lines + caf_points if it.get("pid")}
+    covered = {it["pid"] for it in caf_lines + caf_points + caf_projects if it.get("pid")}
     nadd = 0
     for tid in _tracked - covered:
         g, p = geo.get(tid), pmeta.get(tid)
         if not g or not p:
             continue
         caf_points.append({"title": p.get("name", f"Dự án {tid}"), "lat": g["lat"], "lng": g["lng"],
-                           "detail": {}, "prov": p.get("prov", ""), "cat": p.get("g", "Khác"),
+                           "detail": {}, "prov": p.get("prov", ""), "cat": "Dự án theo dõi",
                            "pid": tid, "src": "tracker"})
         nadd += 1
-    print(f"Chấm điểm dự án thiếu bản đồ (geocode): {nadd}")
+    print(f"Chấm điểm dự án thiếu bản đồ (geocode/hồ sơ): {nadd} · còn thiếu toạ độ: "
+          f"{len(_tracked - covered) - nadd}")
 
     # Ghi đè toạ độ dự án bị cắm sai (COORD_OVERRIDE) — điểm + marker dự án
     for it in caf_points:
@@ -957,6 +982,13 @@ def main():
     try:                                         # phần BẤT ĐỘNG SẢN (gộp từ trang bds/ cũ): giá, tin rao, doanh số, bản tin, vệ tinh Cafeland
         import build_re_site
         re_page = build_re_site.build(with_infra=False)
+        ndup = 0                                 # ảnh vệ tinh Cafeland trùng dự án đang theo dõi → gắn tid (trang ẩn bản trùng)
+        for s in re_page.get("satx") or []:
+            tid = _pid_of(s.get("n"))
+            if tid:
+                s["tid"] = tid
+                ndup += 1
+        print(f"Vệ tinh Cafeland trùng dự án theo dõi: {ndup}")
         out = out.replace("const RE = {};", "const RE = " + json.dumps(re_page, ensure_ascii=False, default=str).replace("</", "<\\/") + ";", 1)
     except Exception as e:                       # thiếu quyền dc_realestate / lỗi mạng → trang vẫn dựng, phần BĐS trống
         print(f"! Bỏ qua phần bất động sản: {type(e).__name__}: {str(e)[:160]}")

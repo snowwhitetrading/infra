@@ -1045,7 +1045,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
 
 <div id="view-map" class="hidden">
  <div class="sat-wrap"><div class="sat-left">
-  <div class="map-bar">
+  <div class="map-bar" style="display:none">  <!-- bỏ ô Vùng/Tỉnh thành (user 08/12); giữ phần tử để bộ lọc = toàn quốc -->
     <div class="mf"><span>Vùng</span><select id="mf-region"></select></div>
     <div class="mf"><span>Tỉnh thành</span><select id="mf-prov"></select></div>
     <div class="mf" style="display:none"><span>Tìm</span><div class="srch-box"><input id="map-search" type="search" placeholder="Tên dự án / hạ tầng" autocomplete="off"><div class="srch-sug" id="map-sug"></div></div></div>
@@ -2406,11 +2406,19 @@ function _drawLineAssess(tid, LS){
 function _satLastOk(a){ for(let i=a.length-1;i>=0;i--) if(a[i].ok) return i; return Math.max(0,a.length-1); }   // mặc định: ảnh rõ mới nhất, không phải ảnh mây/hỏng cuối cùng
 let _imgMode='sat', _vidIdx=0;
 function _hasSat(t){ return !!((SATELLITE[t]||[]).length || (LINE_SAT[t]||[]).length); }
-let _projMap=false;                               // tab Dự án: sub-tab Bản đồ đang mở?
+let _projMap=false, _mapCur=null;                 // tab Dự án: sub-tab Bản đồ đang mở? · dự án đang chọn trên bản đồ
 function _mapHead(){                              // khung phải của sub-tab Bản đồ = khung dự án như Vệ tinh/Thước phim
   const el=document.getElementById('map-ph'), sel=document.getElementById('sat-proj'); if(!el||!sel) return;
-  const p=P.find(x=>String(x.id)===String(sel.value));
-  el.innerHTML=p?_projHead(p):(sel.value?'<h3 class="mp-title">'+esc(satName(sel.value))+'</h3>':'<div class="mp-empty">Chọn dự án ở ô Dự án.</div>');
+  const cur=_mapCur!=null?_mapCur:sel.value;
+  const p=P.find(x=>String(x.id)===String(cur));
+  el.innerHTML=p?_projHead(p):(cur?'<h3 class="mp-title">'+esc(satName(cur))+'</h3>':'<div class="mp-empty">Chọn dự án ở ô Dự án.</div>');
+}
+function _mapPick(id){                            // chọn dự án ở sub-tab Bản đồ: bay tới + khung phải; có ảnh thì đồng bộ luôn Vệ tinh/Thước phim
+  _mapCur=id; const sel=document.getElementById('sat-proj');
+  if(sel && [...sel.options].some(o=>o.value==String(id))){ sel.value=id; _vidIdx=0; _satPick(id); }
+  const e=_mapByPid()[id];
+  if(e) _mapGo(e); else { const mp=document.getElementById('map-panel'); if(mp) mp.innerHTML='<div class="mp-empty">Dự án này chưa có toạ độ trên bản đồ.</div>'; }
+  _mapHead(); const q=document.getElementById('proj-q'); if(q) q.value=satName(id);
 }
 function _projSubApply(){
   const vm=document.getElementById('view-map'), bm=document.getElementById('im-map');
@@ -2519,7 +2527,7 @@ function renderSat(){
         .sort((so&&so.value==='name') ? byName : ((a,b)=>newsN(_pj(b))-newsN(_pj(a)) || byName(a,b)));
       if(_sector!=='infra'){                       // + dự án bất động sản đang triển khai có ảnh vệ tinh (Cafeland), xếp sau
         const have=new Set(_satTids.map(String));
-        _satTids=_satTids.concat(_reSat().filter(t=>!have.has(String(t.id))).map(t=>'re:'+t.id)
+        _satTids=_satTids.concat(_reSat().filter(t=>!have.has(String(t.id)) && !(t.tid && P.some(p=>p.id===t.tid && _shown(p)))).map(t=>'re:'+t.id)   // bản Cafeland trùng dự án đang theo dõi → bỏ
           .sort((a,b)=>satName(a).localeCompare(satName(b),'vi')));
       }
     };
@@ -2527,11 +2535,11 @@ function renderSat(){
     if(so) so.onchange=()=>{ _order(); _satFill(''); };
     _satFill('');
     sel.dataset.init='1';
-    document.getElementById('im-sat').onclick=()=>{ _imgMode='sat'; _projMap=false; _projSubApply(); };
-    document.getElementById('im-vid').onclick=()=>{ _imgMode='vid'; _vidIdx=0; _projMap=false; _projSubApply(); };
-    document.getElementById('im-map').onclick=()=>{ _projMap=true; _projSubApply(); const e=_mapByPid()[sel.value]; if(e) setTimeout(()=>_mapGo(e),90); };
-    sel.onchange=()=>{ _vidIdx=0; _vidM=-1; _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value));
-      if(_projMap){ const e=_mapByPid()[sel.value]; if(e) _mapGo(e); _mapHead(); } else drawSat(); };
+    document.getElementById('im-sat').onclick=()=>{ _imgMode='sat'; _projMap=false; _projQSync(); _projSubApply(); };
+    document.getElementById('im-vid').onclick=()=>{ _imgMode='vid'; _vidIdx=0; _projMap=false; _projQSync(); _projSubApply(); };
+    document.getElementById('im-map').onclick=()=>{ _projMap=true; _projSubApply(); const id=_mapCur!=null?_mapCur:sel.value; if(id) setTimeout(()=>_mapPick(id),90); };
+    sel.onchange=()=>{ _vidIdx=0; _vidM=-1; _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value)); _mapCur=null;
+      if(_projMap) _mapPick(sel.value); else drawSat(); };
     slider.oninput=drawSat;
     _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value));
     const km=document.getElementById('sat-km'), mid=document.getElementById('sat-mid');
@@ -2547,19 +2555,24 @@ function renderSat(){
 }
 /* Ô DỰ ÁN CHUNG (tìm + chọn trong một ô): gõ → gợi ý; ở sub-tab Bản đồ gợi ý thêm tuyến/điểm hạ tầng trên bản đồ */
 function _projQSync(){ const q=document.getElementById('proj-q'), sel=document.getElementById('sat-proj');
-  if(q && sel && document.activeElement!==q) q.value = sel.value ? satName(sel.value) : ''; }
+  const cur=(_projMap&&_mapCur!=null)?_mapCur:(sel&&sel.value);
+  if(q && sel && document.activeElement!==q) q.value = cur ? satName(cur) : ''; }
 function _projChoose(t){
+  if(_projMap){ _mapPick(t); return; }
+  _mapCur=null;
   const sel=document.getElementById('sat-proj');
   if(![...sel.options].some(o=>o.value==String(t))) _satFill('');
   sel.value=t; sel.onchange(); document.getElementById('proj-q').value=satName(t);
 }
 function _projSugShow(q){
   const box=document.getElementById('proj-sug'), nq=_norm(q||'');
-  const ps=_satTids.filter(t=>!nq||_norm(satName(t)).includes(nq)).slice(0,15)
+  const pool=_projMap ? _satTids.concat(P.filter(p=>_shown(p) && !_satTids.some(t=>String(t)===String(p.id)) && _mapByPid()[p.id]).map(p=>String(p.id))) : _satTids;   // Bản đồ: mọi dự án theo dõi có ghim, kể cả chưa có ảnh
+  const ps=pool.filter(t=>!nq||_norm(satName(t)).includes(nq)).slice(0,15)
     .map(t=>({n:satName(t), c:[VIDEO[t]?'có thước phim':'', _hasSat(t)?'có ảnh vệ tinh':'', _isRe(t)?'bất động sản':''].filter(Boolean).join(' · '), go:()=>_projChoose(t)}));
   let ms=[];
   if(_projMap && nq){ const seen=new Set(ps.map(x=>_norm(x.n)));
-    ms=_buildMapIdx().filter(r=>_norm(r.n).includes(nq) && !seen.has(_norm(r.n))).slice(0, Math.max(5, 15-ps.length))
+    const inPool=new Set(pool.map(String));
+    ms=_buildMapIdx().filter(r=>_norm(r.n).includes(nq) && !seen.has(_norm(r.n)) && !(r.m&&r.m.pid!=null&&inPool.has(String(r.m.pid))))   // ghim đã gắn dự án theo dõi → không hiện lần hai.slice(0, Math.max(5, 15-ps.length))
       .map(r=>({n:r.n, c:'trên bản đồ · '+(r.cat||'')+(r.m&&r.m.prov?' · '+r.m.prov:''), go:()=>{ _mapGo(r); document.getElementById('proj-q').value=r.n; }})); }
   const all=ps.concat(ms);
   box.innerHTML=all.length ? all.map((x,i)=>`<button data-i="${i}">${esc(x.n)}${x.c?`<div class="sg-c">${esc(x.c)}</div>`:''}</button>`).join('')
@@ -2649,7 +2662,7 @@ function cafPopup(title, detail){
 const isAirport = t => /sân bay|hàng không/i.test(t||'');
 const S = x => esc(String(x==null?'':x));
 const _cluster = () => (L.markerClusterGroup ? L.markerClusterGroup({chunkedLoading:true, maxClusterRadius:50}) : L.layerGroup());
-const ICON_INFRA = {'Sân bay':['✈️','#e11d48'],'Cầu/Hầm':['🌉','#d97706'],'Cảng':['⚓','#0891b2'],'Đường sắt/Metro':['🚈','#7c3aed'],'Nút giao':['🔀','#475569'],'Kênh/Rạch':['💧','#0ea5e9'],'Đường bộ':['🛣️','#2563eb'],'Toà nhà':['🏛️','#9333ea'],'Năng lượng':['⚡','#ca8a04']};
+const ICON_INFRA = {'Sân bay':['✈️','#e11d48'],'Cầu/Hầm':['🌉','#d97706'],'Cảng':['⚓','#0891b2'],'Đường sắt/Metro':['🚈','#7c3aed'],'Nút giao':['🔀','#475569'],'Kênh/Rạch':['💧','#0ea5e9'],'Đường bộ':['🛣️','#2563eb'],'Toà nhà':['🏛️','#9333ea'],'Năng lượng':['⚡','#ca8a04'],'Dự án theo dõi':['📌','#e11d48']};
 const ICON_PROJ = {'Căn hộ':['🏢','#16a34a'],'Khu đô thị':['🏙️','#059669'],'Khu công nghiệp':['🏭','#7c3aed'],'Đất nền':['🗺️','#ca8a04'],'Nhà phố/Biệt thự':['🏘️','#db2777'],'Nghỉ dưỡng':['🏖️','#0891b2'],'Nhà ở xã hội':['🏠','#2563eb'],'Khác':['📍','#64748b']};
 const _icon = ic => L.divIcon({html:'<div class="mk-ic" style="border-color:'+(ic[1]||'#64748b')+'">'+ic[0]+'</div>', className:'mk-wrap', iconSize:[26,26], iconAnchor:[13,13], popupAnchor:[0,-13]});
 const mval = id => document.getElementById(id).value;
@@ -2694,7 +2707,7 @@ function showDetail(title, detail, meta, at){
     (rows?rows
         :(meta&&meta.pid?'':'<div class="mp-empty">Chưa có thông tin chi tiết.</div>'))+
     _nearHTML(at, title);
-  if(meta&&meta.pid&&_curView==='sat') _satSync(meta.pid);   // bấm dự án trên bản đồ → ô Dự án đổi theo (bấm Vệ tinh/Thước phim là xem ảnh)
+  if(meta&&meta.pid&&_curView==='sat'){ _mapCur=meta.pid; _satSync(meta.pid); _mapHead(); _projQSync(); }   // bấm dự án trên bản đồ → ô Dự án đổi theo (bấm Vệ tinh/Thước phim là xem ảnh)
 }
 function _satSync(id){                           // chọn dự án ở phần hình ảnh (không cuộn trang)
   const sel=document.getElementById('sat-proj'); if(!sel) return;
@@ -2732,7 +2745,7 @@ function _mapByPid(){                            // pid dự án → mục có t
   return _mapPid;
 }
 function _focusSat(id){                          // mở dự án ở tab Hình ảnh
-  _projMap=false;
+  _projMap=false; _mapCur=null;
   const t=document.querySelector('.tab[data-view="sat"]'); if(t) t.click();
   _satFill('');
   const sel=document.getElementById('sat-proj'); if(sel){ sel.value=id; _vidIdx=0;
@@ -2747,10 +2760,9 @@ function _focusNews(id){                         // mở tab Dòng tin, lọc s�
   ps.value=p.name; nfPage=0; renderNews();
 }
 function _focusMap(id){                          // mở dự án trên bản đồ ở tab Dự án (bay tới + ghim)
-  _projMap=true;
+  _projMap=true; _mapCur=id;
   const t=document.querySelector('.tab[data-view="sat"]'); if(t) t.click();
-  const e=_mapByPid()[id];
-  if(e) setTimeout(()=>_mapGo(e), 90);           // chờ map init/invalidateSize
+  setTimeout(()=>_mapPick(id), 90);              // chờ map init/invalidateSize
 }
 function redrawMap(){
   const fr=mval('mf-region'), fp=mval('mf-prov');
@@ -3891,18 +3903,7 @@ function renderEco(){
   const wl4=wl.filter(p=>p.dlist!==null), b4=wl4.reduce((s,p)=>s+p.nlist/(1+p.dlist/100),0), n4=wl4.reduce((s,p)=>s+p.nlist,0), dL=b4?(n4-b4)/b4*100:null;
   const kpi=(k,v,u)=>'<div class="kpi"><div class="kpi-k">'+k+'</div><div class="kpi-v">'+v+(u?'<span class="kpi-u">'+u+'</span>':'')+'</div></div>';
   const mx=Math.max.apply(null,GS.map(x=>x.n))||1;
-  let h='<div class="eco-kpis">'
-    +kpi('Có giá rao bán', wp.length, 'dự án')
-    +kpi('Giá bán trung vị', X.med?f1(X.med):'—', X.med?'tr/m²':'')
-    +kpi('Giá đổi 1 năm', medY===null?'—':(medY>0?'+':'')+f1(medY)+'%', 'trung vị')
-    +kpi('Tin rao bán', totL?nf(totL):'—', dL===null?'':'4 tuần '+(dL>0?'+':'')+Math.round(dL)+'%')
-    +'</div>';
-  if(wp.length){ const pm=wp[0].price||1;
-    h+='<div class="sum-sec"><h3 class="sum-h">Giá rao bán theo dự án</h3><div class="eco-cmp" style="grid-template-columns:minmax(120px,240px) 1fr minmax(120px,auto)">'
-      +wp.slice(0,15).map(p=>'<span style="font-size:12px;color:var(--ink)">'+esc(p.n)+'</span>'
-        +'<div class="eco-trk" title="'+esc(p.n)+': '+f1(p.price)+' triệu đồng/m² ('+esc(qLab(p.pq))+')"><i class="done" style="width:'+(p.price/pm*100).toFixed(1)+'%"></i></div>'
-        +'<div class="v"><b style="color:var(--ink)">'+f1(p.price)+'</b> tr/m² · '+pct(p.yoy)+'</div>').join('')
-      +'</div><p class="sum-note">'+(wp.length>15?'15 dự án giá cao nhất trong '+wp.length+' dự án có giá. ':'')+'Giá rao bán trung bình quý gần nhất; phần trăm là thay đổi so với cùng quý năm trước.</p></div>'; }
+  let h='';                                       // chỉ giữ bảng giá (user 08/12: bỏ ô số liệu + biểu đồ giá theo dự án)
   if(P.length) h+='<div class="sum-sec"><h3 class="sum-h">Dự án có giá hoặc tin rao</h3><div class="eco-scroll"><table class="tb eco-tb"><tr><th>Dự án</th><th>Tỉnh thành</th><th class="n">Giá bán (tr/m²)</th><th class="n">1 năm</th><th class="n">Tin rao</th><th class="n">4 tuần</th></tr>'
     +P.slice().sort((a,b)=>(b.nlist||0)-(a.nlist||0)||(b.price||0)-(a.price||0)).map(p=>'<tr><td><b>'+esc(p.n)+'</b></td><td>'+esc(p.city||'—')+'</td><td class="n">'+(p.price!==null?f1(p.price):'—')+'</td><td class="n">'+pct(p.yoy)+'</td><td class="n">'+(p.nlist!==null?nf(p.nlist):'—')+'</td><td class="n">'+pct(p.dlist)+'</td></tr>').join('')
     +'</table></div></div>';
