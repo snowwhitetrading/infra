@@ -959,7 +959,6 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
 </div>
 
 <div id="view-sat" class="hidden">
-  <h3 class="sum-h" style="margin:22px 0 10px">Hình ảnh dự án: vệ tinh và thước phim</h3>
   <div class="sat-top">
     <div class="grp"><span>Sắp xếp</span><select id="sat-sort" style="min-width:0">
       <option value="news" selected>Số lượng tin tức (mặc định)</option>
@@ -967,7 +966,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
     </select></div>
     <div class="grp"><span>Dự án</span><select id="sat-proj"></select></div>
     <div class="grp"><span>Tìm</span><input id="sat-search" type="search" placeholder="Tên dự án" autocomplete="off"></div>
-    <div class="grp" id="im-grp"><span>Xem</span><button type="button" class="chip" id="im-sat" aria-pressed="true">🛰 Vệ tinh</button><button type="button" class="chip" id="im-vid" aria-pressed="false">🎞 Thước phim</button></div>
+    <div class="grp" id="im-grp"><span>Xem</span><button type="button" class="chip" id="im-sat" aria-pressed="true">🛰 Vệ tinh</button><button type="button" class="chip" id="im-vid" aria-pressed="false">🎞 Thước phim</button><button type="button" class="chip" id="im-map" aria-pressed="false">🗺 Bản đồ</button></div>
     <span class="sat-cap" id="sat-cap"></span>
   </div>
   <div id="re-sat-wrap" class="re-x" style="display:none"><div id="re-sat-body"></div></div>
@@ -1096,7 +1095,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
   </div>
   <div id="re-eco-body"></div>
 </div>
-<div id="re-mapw" class="re-x hidden" data-with="map">
+<div id="re-mapw" class="re-x hidden" data-with="off">  <!-- bản đồ giá BĐS: đã bỏ (user 08/12) -->
 <h2 class="re-h">Bản đồ giá bất động sản</h2>
 
   <div class="map-bar">
@@ -2356,6 +2355,19 @@ function _drawLineAssess(tid, LS){
 function _satLastOk(a){ for(let i=a.length-1;i>=0;i--) if(a[i].ok) return i; return Math.max(0,a.length-1); }   // mặc định: ảnh rõ mới nhất, không phải ảnh mây/hỏng cuối cùng
 let _imgMode='sat', _vidIdx=0;
 function _hasSat(t){ return !!((SATELLITE[t]||[]).length || (LINE_SAT[t]||[]).length); }
+let _projMap=false;                               // tab Dự án: sub-tab Bản đồ đang mở?
+function _projSubApply(){
+  const vm=document.getElementById('view-map'), bm=document.getElementById('im-map');
+  if(vm) vm.classList.toggle('hidden', !_projMap);
+  if(bm) bm.setAttribute('aria-pressed', _projMap);
+  if(_projMap){
+    ['sat-wrap','vid-wrap','re-sat-wrap'].forEach(i=>{ const e=document.getElementById(i); if(e) e.style.display='none'; });
+    ['im-sat','im-vid'].forEach(i=>{ const b=document.getElementById(i); if(b){ b.setAttribute('aria-pressed',false); b.disabled=false; b.style.opacity=''; } });
+    const ig=document.getElementById('im-grp'); if(ig) ig.style.display='';
+    document.getElementById('sat-cap').textContent='';
+    renderMap();
+  } else drawSat();
+}
 function _imgView(t){                            // chế độ hiển thị: theo nút bấm; dự án thiếu dữ liệu chế độ đó thì dùng chế độ còn lại
   const rw=document.getElementById('re-sat-wrap'), ig=document.getElementById('im-grp');
   if(rw) rw.style.display = _isRe(t) ? '' : 'none';
@@ -2459,9 +2471,11 @@ function renderSat(){
     if(so) so.onchange=()=>{ _order(); const ss=document.getElementById('sat-search'); _satFill(ss?ss.value:''); };
     _satFill('');
     sel.dataset.init='1';
-    document.getElementById('im-sat').onclick=()=>{ _imgMode='sat'; drawSat(); };
-    document.getElementById('im-vid').onclick=()=>{ _imgMode='vid'; _vidIdx=0; drawSat(); };
-    sel.onchange=()=>{ _vidIdx=0; _vidM=-1; _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value)); drawSat();};
+    document.getElementById('im-sat').onclick=()=>{ _imgMode='sat'; _projMap=false; _projSubApply(); };
+    document.getElementById('im-vid').onclick=()=>{ _imgMode='vid'; _vidIdx=0; _projMap=false; _projSubApply(); };
+    document.getElementById('im-map').onclick=()=>{ _projMap=true; _projSubApply(); const e=_mapByPid()[sel.value]; if(e) setTimeout(()=>_mapGo(e),90); };
+    sel.onchange=()=>{ _vidIdx=0; _vidM=-1; _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value));
+      if(_projMap){ const e=_mapByPid()[sel.value]; if(e) _mapGo(e); } else drawSat(); };
     slider.oninput=drawSat;
     _satPick(sel.value); slider.value=_satLastOk(_satArr(sel.value));
     const km=document.getElementById('sat-km'), mid=document.getElementById('sat-mid');
@@ -2476,6 +2490,7 @@ function renderSat(){
   drawSat();
 }
 function drawSat(keepMonth){
+  if(_projMap) return;                            // đang ở sub-tab Bản đồ
   const sel=document.getElementById('sat-proj'), slider=document.getElementById('sat-slider');
   const _iv=_imgView(sel.value);
   if(_iv==='re'){ REX.showSat(sel.value.slice(3)); document.getElementById('sat-cap').textContent=''; return; }
@@ -2593,7 +2608,7 @@ function showDetail(title, detail, meta, at){
     (rows?rows
         :(meta&&meta.pid?'':'<div class="mp-empty">Chưa có thông tin chi tiết.</div>'))+
     _nearHTML(at, title);
-  if(meta&&meta.pid&&_curView==='sat') _satSync(meta.pid);   // bấm dự án trên bản đồ → hình ảnh bên dưới đổi theo
+  if(meta&&meta.pid&&_curView==='sat') _satSync(meta.pid);   // bấm dự án trên bản đồ → ô Dự án đổi theo (bấm Vệ tinh/Thước phim là xem ảnh)
 }
 function _satSync(id){                           // chọn dự án ở phần hình ảnh (không cuộn trang)
   const sel=document.getElementById('sat-proj'); if(!sel) return;
@@ -2631,11 +2646,11 @@ function _mapByPid(){                            // pid dự án → mục có t
   return _mapPid;
 }
 function _focusSat(id){                          // mở dự án ở tab Hình ảnh
+  _projMap=false;
   const t=document.querySelector('.tab[data-view="sat"]'); if(t) t.click();
   const ss=document.getElementById('sat-search'); if(ss) ss.value=''; _satFill('');
   const sel=document.getElementById('sat-proj'); if(sel){ sel.value=id; _vidIdx=0;
     _satPick(id); const sl=document.getElementById('sat-slider'); if(sl) sl.value=_satLastOk(_satArr(id)); drawSat(); }
-  const vs=document.getElementById('view-sat'); if(vs) setTimeout(()=>vs.scrollIntoView({block:'start'}), 50);   // bỏ qua bản đồ phía trên
 }
 function _focusNews(id){                         // mở tab Dòng tin, lọc sẵn theo dự án
   const p=P.find(x=>x.id==id); if(!p) return;
@@ -2646,8 +2661,8 @@ function _focusNews(id){                         // mở tab Dòng tin, lọc s�
   ps.value=p.name; nfPage=0; renderNews();
 }
 function _focusMap(id){                          // mở dự án trên bản đồ ở tab Dự án (bay tới + ghim)
+  _projMap=true;
   const t=document.querySelector('.tab[data-view="sat"]'); if(t) t.click();
-  const vm=document.getElementById('view-map'); if(vm) vm.scrollIntoView({block:'start'});
   const e=_mapByPid()[id];
   if(e) setTimeout(()=>_mapGo(e), 90);           // chờ map init/invalidateSize
 }
@@ -2758,7 +2773,7 @@ function renderMap(){
   redrawMap();
   setTimeout(()=>_map.invalidateSize(), 60);
 }
-(function(){ const m=document.getElementById('view-map'), s=document.getElementById('view-sat'); if(m&&s) s.parentNode.insertBefore(m,s); })();
+(function(){ const m=document.getElementById('view-map'), t=document.querySelector('#view-sat .sat-top'); if(m&&t) t.after(m); })();   // Bản đồ = sub-tab của tab Dự án
 const _VIEWS=['summary','gantt','news','sat','disb','eco'];   // tab Dự án (sat) = bản đồ + hình ảnh
 let _curView='summary';
 function _showView(v){
@@ -2768,17 +2783,16 @@ function _showView(v){
   document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed', x.dataset.view===v));
   // phần hạ tầng của tab: ẩn khi chọn Bất động sản ở tab không có phần hạ tầng tương ứng (bản đồ)
   _VIEWS.forEach(k=>{ const el=document.getElementById('view-'+k); if(el) el.classList.toggle('hidden', k!==v); });
-  const vm=document.getElementById('view-map'); if(vm) vm.classList.toggle('hidden', v!=='sat' || _sector==='re');   // bản đồ nằm đầu tab Dự án
   // khối bất động sản đi kèm tab chung (Tổng quan, Dòng tin, Hình ảnh, Tập đoàn, Bản đồ): ẩn khi chọn Hạ tầng
   document.querySelectorAll('[data-with]').forEach(el=>el.classList.toggle('hidden', el.dataset.with!==v || _sector==='infra'));
-  const foot=document.getElementById('re-foot'); if(foot) foot.classList.toggle('hidden', _sector==='infra' || v==='summary');   // Tổng quan không còn khối BĐS
+  const foot=document.getElementById('re-foot'); if(foot) foot.classList.add('hidden');   // dòng nguồn BĐS: đã bỏ (user 08/12)
   const reOn=_sector!=='infra';
   if(v==='summary'){ renderSummary(); if(reOn) REX.renderSum(); }
   if(v==='gantt') render();
   if(v==='reprice') REX.renderProj();
   if(v==='resales') REX.renderSales();
   if(v==='news'){ renderNews(); if(reOn) REX.renderNews(); }
-  if(v==='sat'){ if(_sector!=='re') renderMap(); renderSat(); }                      // ảnh BĐS nằm chung danh sách dự án (mục 're:<id>')
+  if(v==='sat'){ renderSat(); _projSubApply(); }                      // ảnh BĐS nằm chung danh sách dự án (mục 're:<id>')
   if(v==='disb') renderDisb();
   if(v==='eco'){ renderEco(); if(reOn){ REX.setEco(_ecoCur); REX.renderEco(); } }
 }
