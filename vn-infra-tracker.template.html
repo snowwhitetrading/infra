@@ -873,6 +873,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
   <button class="tab" data-view="news" aria-pressed="false">Dòng tin</button>
   <button class="tab" data-view="sat" aria-pressed="false">Dự án</button>
   <button class="tab" data-view="eco" aria-pressed="false">Tập đoàn</button>
+  <button class="tab" data-view="reprice" data-sector="re" aria-pressed="false">Giá thành</button>
   <button class="tab" data-view="disb" data-sector="infra" aria-pressed="false">Giải ngân</button>
 </div>
 
@@ -2191,7 +2192,8 @@ function render(){
       if(isOpen){
         h += `<div class="row prog-row"><div class="prog-wrap">${_signalsHTML(p)}</div></div>`;   // chỉ nhận xét — bỏ biểu đồ % và bảng bên (user: rối, không ai xem)
         if(p.tmdt || (p.tmdtParts||[]).length){          // tổng mức đầu tư + các phần vốn không khớp hạng mục nào
-          const un=(p.tmdtParts||[]).filter(x=>!p.items.some(it=>_partOf({tmdtParts:[x]},it)));
+          const used=new Set(p.items.map(it=>_partOf(p,it)).filter(Boolean));
+          const un=(p.tmdtParts||[]).filter(x=>!used.has(x));
           h += `<div class="sub-row sub"><div class="lbl"><div class="sname-row"><span class="sname">Tổng mức đầu tư${p.tmdt?': '+nf(p.tmdt)+' tỷ đồng':''}</span></div>
               ${un.length?_tmdtHTML({tmdt:p.tmdt,tmdtParts:un},true):''}</div><div class="track"></div></div>`;
         }
@@ -2323,14 +2325,21 @@ function _progHTML(p){
 }
 /* TỔNG MỨC ĐẦU TƯ THEO HẠNG MỤC (p.tmdtParts — trích từ tin, có nguồn; tmdt_breakdown.py) */
 function _tyVN(v){ return v>=1000 ? nf(Math.round(v))+' tỷ' : String(Math.round(v*10)/10).replace('.',',')+' tỷ'; }
-function _partOf(p,it){                               // hạng mục ↔ phần vốn cùng nghĩa (khớp tên gần đúng)
+function _partScore(itName,x){
+  const a=_norm(itName), b=_norm(x.name); if(a.includes(b)||b.includes(a)) return 1;
+  const ta=new Set(a.split(/\s+/).filter(w=>w.length>1)), tb=b.split(/\s+/).filter(w=>w.length>1);
+  return tb.filter(w=>ta.has(w)).length/Math.max(1,Math.min(ta.size,tb.length));
+}
+function _partOf(p,it){                               // hạng mục ↔ phần vốn cùng nghĩa — mỗi phần chỉ gắn MỘT hạng mục khớp nhất
   const P2=p.tmdtParts||[]; if(!P2.length) return null;
-  const a=_norm(it.name), ta=new Set(a.split(/\s+/).filter(w=>w.length>1));
+  const items=(p.items&&p.items.length)?p.items:[it];
   let best=null, bs=0;
-  P2.forEach(x=>{ const b=_norm(x.name); if(a.includes(b)||b.includes(a)){ if(1>bs){bs=1;best=x;} return; }
-    const tb=b.split(/\s+/).filter(w=>w.length>1); const ov=tb.filter(w=>ta.has(w)).length/Math.max(1,Math.min(ta.size,tb.length));
-    if(ov>bs){bs=ov;best=x;} });
-  return bs>=0.6?best:null;
+  P2.forEach(x=>{ const s=_partScore(it.name,x); if(s<0.6||s<=bs) return;
+    const top=Math.max(...items.map(o=>_partScore(o.name,x)));      // hạng mục khác khớp phần này tốt hơn → nhường
+    const first=items.find(o=>_partScore(o.name,x)===top);
+    if(s<top || (first && first!==it && first.name!==it.name)) return;
+    bs=s; best=x; });
+  return best;
 }
 function _tmdtHTML(p, compact){                       // tổng + các phần (nguồn từng phần)
   const parts=(p.tmdtParts||[]).slice().sort((a,b)=>b.ty-a.ty);
@@ -2845,7 +2854,7 @@ function renderMap(){
   setTimeout(()=>_map.invalidateSize(), 60);
 }
 (function(){ const m=document.getElementById('view-map'), t=document.querySelector('#view-sat .sat-top'); if(m&&t) t.after(m); })();   // Bản đồ = sub-tab của tab Dự án
-const _VIEWS=['summary','gantt','news','sat','disb','eco'];   // tab Dự án (sat) = bản đồ + hình ảnh
+const _VIEWS=['summary','gantt','news','sat','reprice','disb','eco'];   // tab Dự án (sat) = bản đồ + hình ảnh
 let _curView='summary';
 function _showView(v){
   if(v==='map') v='sat';                          // tab Bản đồ đã gộp vào tab Dự án
