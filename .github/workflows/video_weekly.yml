@@ -1,0 +1,58 @@
+name: Hình ảnh · Video YouTube + thước phim (hằng tuần · Gemini)
+
+# tracker.py: mỗi dự án đang thi công của các tập đoàn + dự án nhà nước quan trọng có MỘT bản ghi thước phim mỗi tháng
+# (YouTube Data API tìm video → Gemini xem thẳng link → nhận xét + cảnh đáng xem → cắt khung hình → ảnh nén video_export/).
+# Chạy hằng tuần: dự án đã có bản ghi tháng này thì bỏ qua → tuần đầu tháng làm bản ghi mới, các tuần sau làm nốt
+# dự án lỗi / hết hạn mức YouTube. Ảnh mới được commit vào repo; job deploy hằng giờ đưa lên trang.
+# Secrets cần: DATABASE (Mongo), GEMINI_API_KEY, YOUTUBE_API_KEY.
+on:
+  schedule:
+    - cron: '0 20 * * 2'      # 20:00 UTC thứ Ba = 03:00 VN thứ Tư
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-weekly
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -r requirements.txt google-genai python-dotenv pydantic pillow yt-dlp
+
+      - name: Kiểm tra khoá API
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          [ -n "$GEMINI_API_KEY" ] || { echo "::error::Thiếu secret GEMINI_API_KEY (Settings → Secrets and variables → Actions)"; exit 1; }
+          [ -n "$YOUTUBE_API_KEY" ] || echo "::warning::Thiếu YOUTUBE_API_KEY — tracker.py sẽ tìm video qua Gemini + Google (kém chính xác hơn)"
+
+      - name: Tìm video + Gemini nhận xét + cắt khung hình
+        env:
+          PYTHONIOENCODING: utf-8
+          MONGODB_URI: ${{ secrets.DATABASE }}
+          IRIS_MONGO_URI: ${{ secrets.DATABASE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python tracker.py --chaebol --state
+
+      - name: Commit ảnh mới (video_export/)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add video_export
+          if git diff --cached --quiet; then echo "Không có ảnh mới."; exit 0; fi
+          echo "Ảnh mới: $(git diff --cached --name-only | wc -l) tệp"
+          git commit -m "Thước phim: ảnh tháng $(date +%Y-%m) (job hằng tuần)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 10; done
