@@ -768,16 +768,28 @@ def build_projects(c):
     print(f"Đọc từ DB: {len(projects)} dự án curated")
 
     projects = projects + build_auto_rows(c, projects)
+    _dnset = set(_dn)
     for p in projects:                    # vùng+tỉnh cho filter tab Tiến độ (giống Bản đồ)
         p["region"], p["prov"] = _geo_of(p.get("name", ""), p.get("loc") or p.get("location") or "")
         # CHỦ ĐẦU TƯ: override thủ công > LLM (có nguồn) > curated > regex
         p["owner"] = OWNER_OVERRIDE.get(p.get("id"), "Nhà nước")                  # whitelist Claude thẩm định, KHÔNG regex
         if p.get("kind") == "township" and p.get("developer_groups"):           # khu đô thị đối ứng: chủ đầu tư = hệ sinh thái đã nhập tay
             p["owner"] = p["developer_groups"][0]
-        if p.get("id") in PROPOSAL_OWNER:                                          # đề xuất bởi 1 đơn vị tư nhân
+        # DỰ ÁN ĐỀ XUẤT (classify_proposals.py → tracker.proposal): doanh nghiệp tự đề xuất, chưa có chủ trương đầu tư
+        pr = p.pop("proposal", None); chk = p.pop("proposal_checked", None)
+        if isinstance(pr, dict) and pr.get("by"):
+            p["prop"] = {k: pr.get(k) for k in ("by", "stage", "date", "approved", "src", "why") if pr.get(k)}
+            if pr.get("stage") in ("đề xuất", "nghiên cứu tiền khả thi"):
+                p["proposal"] = True; p["owner"] = pr["by"]
+            for g, rx in (("Vingroup", r"vingroup|vinspeed|vinhomes"), ("Sun Group", r"sun ?group"), ("THACO", r"thaco|trường hải"),
+                          ("Sovico", r"sovico|vietjet|hdbank"), ("Masterise", r"masterise")):
+                if re.search(rx, pr["by"], re.I) and g not in (p.get("developer_groups") or []):
+                    p["developer_groups"] = (p.get("developer_groups") or []) + [g]   # đề xuất của tập đoàn → hiện ở tab Tập đoàn
+        elif not chk and p.get("id") in PROPOSAL_OWNER:                          # chưa phân loại → danh sách cũ
             p["owner"] = PROPOSAL_OWNER[p["id"]]; p["proposal"] = True
         p["ppp"] = p.get("id") in PPP_TIDS                                         # đối tác công-tư (tab Tổng quan)
-        p["name"] = proper_case(p.get("name", ""))                                # Title-Case → proper text
+        if p.get("id") not in _dnset:                                             # tên chuẩn (display_name) giữ nguyên
+            p["name"] = proper_case(p.get("name", ""))                            # Title-Case → proper text
         froms = [ph["from"] for ph in p.get("phases", []) if ph.get("kind") in ("build", "gpmb") and ph.get("from")]
         rep = REPORT_OVERRIDE.get(p.get("id"))                                     # báo cáo S&I: TMĐT+hạn ưu tiên cao nhất
         if rep:

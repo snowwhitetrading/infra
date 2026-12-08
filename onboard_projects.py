@@ -43,9 +43,11 @@ PROMPT = """Bạn là chuyên viên theo dõi dự án hạ tầng và bất đ�
 
 Với MỖI tid trong "moi", quyết định:
 - "keep": là dự án/công trình xây dựng CỤ THỂ, đáng theo dõi (hạ tầng giao thông, năng lượng, công trình công cộng lớn,
-  khu đô thị lớn), CHƯA có trong danh mục.
+  khu đô thị lớn), CHƯA có trong danh mục. GỒM CẢ DỰ ÁN ĐỀ XUẤT: một doanh nghiệp/nhà đầu tư cụ thể đề xuất đầu tư một công trình
+  cụ thể mà chưa có quyết định chủ trương — GIỮ nếu đơn vị đề xuất là tập đoàn lớn (""" + ", ".join(["Vingroup", "Sun Group", "Masterise", "THACO", "Sovico"]) + """, Becamex…)
+  hoặc vốn đề xuất từ khoảng 10.000 tỷ đồng; với các đề xuất này status = "chuẩn bị đầu tư", owner = đơn vị đề xuất.
 - "merge": thực chất là hạng mục / đoạn / giai đoạn / tên gọi khác của MỘT dự án đang theo dõi → ghi "vao": <tid đó>.
-- "drop": không phải dự án cụ thể (chủ trương chung, sự kiện, địa danh, tin nhiễu do trùng tên), hoặc quá nhỏ (dưới khoảng
+- "drop": không phải dự án cụ thể (chính sách/định hướng chung chưa gắn công trình nào, sự kiện, địa danh, tin nhiễu do trùng tên), hoặc quá nhỏ (dưới khoảng
   200 tỷ đồng và không có ý nghĩa vùng), hoặc tin không nói về công trình đó.
 
 Với "keep", viết "ho_so" CHỈ từ thông tin trong tin (không bịa; thiếu thì null):
@@ -68,12 +70,13 @@ cho MỌI tid trong "moi". Không thêm chữ nào khác."""
 def pending(db, min_news, only):
     trk = {d["id"] for d in db["Infra_Project_Tracker"].find({"_key": "project"}, {"id": 1})}
     out = []
-    for r in db["Infra_Projects_Registry"].find({"active": True}, {"_id": 0, "tid": 1, "name": 1, "aliases": 1}):
+    for r in db["Infra_Projects_Registry"].find({"active": True}, {"_id": 0, "tid": 1, "name": 1, "aliases": 1, "radar_proposal": 1,
+                                                                    "proposal_hint": 1}):
         t = r.get("tid")
         if not t or t in trk or (only and t not in only):
             continue
         n = db["Infra_Newsflow"].count_documents({"projects": t})
-        if n >= min_news:
+        if n >= (1 if r.get("radar_proposal") else min_news):      # đề xuất: tin ít (1–3 báo) → ngưỡng 1
             out.append((n, r))
     return [r for _, r in sorted(out, key=lambda x: -x[0])]
 
@@ -121,7 +124,8 @@ def main():
     added, stat = [], {"keep": 0, "merge": 0, "drop": 0, "?": 0}
     for i in range(0, len(todo), a.batch):
         part = todo[i:i + a.batch]
-        moi = {str(r["tid"]): {"ten_ho_so": r.get("name"), "bi_danh": (r.get("aliases") or [])[:8], "tin": news_of(db, r["tid"])}
+        moi = {str(r["tid"]): {"ten_ho_so": r.get("name"), "bi_danh": (r.get("aliases") or [])[:8], "tin": news_of(db, r["tid"]),
+                               **({"goi_y_de_xuat": r["proposal_hint"]} if r.get("proposal_hint") else {})}
                for r in part}
         res = ask({"moi": moi, "dang_theo_doi": tracked})
         for r in part:

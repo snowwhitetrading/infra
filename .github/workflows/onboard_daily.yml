@@ -1,4 +1,4 @@
-name: Dự án mới · Đưa vào danh mục + chấm nhịp độ (hằng ngày · Claude)
+name: Dự án mới · Dò đề xuất + đưa vào danh mục + chấm nhịp độ (hằng ngày · Claude)
 
 # Radar (deploy.yml, mỗi giờ) tự thêm dự án mới vào registry để gắn tin. Mỗi ngày job này đưa các dự án đó vào
 # danh mục theo dõi: Claude đọc tin → giữ (viết hồ sơ) / gộp vào dự án có sẵn / bỏ; ghim bản đồ; chấm nhịp độ ngay.

@@ -541,6 +541,7 @@ table.fin td:last-child{text-align:right;font-family:"Manrope",monospace;font-we
 .pill{font-family:"Manrope",monospace;font-size:10px;padding:1px 6px;border-radius:2px;border:1px solid var(--rule2);white-space:nowrap;color:var(--ink2)}
 .pill.neg{color:var(--alert);border-color:var(--alert)} .pill.mid{color:var(--gold);border-color:var(--gold)} .pill.pos{color:var(--done);border-color:var(--done)}
 .matcap{font-size:10px;color:var(--ink3);line-height:1.2}
+.propb{display:inline-block;margin-left:6px;padding:0 6px;border:1px dashed var(--ink3);border-radius:9px;font-size:10px;font-weight:500;color:var(--ink2);white-space:normal;max-width:calc(100% - 8px);vertical-align:1px}
 .ctx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:960px){.ctx{grid-template-columns:1fr 1fr}} @media(max-width:620px){.ctx{grid-template-columns:1fr}}
 .ctx-c{border:1px solid var(--rule2);border-radius:var(--radius-sm);padding:9px 12px;background:var(--card)}
@@ -916,6 +917,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
   <div class="mf"><span>Hệ sinh thái</span><select id="g-eco"></select></div>
   <div class="mf"><span>Tìm</span><input id="g-search" type="search" placeholder="Tên dự án / chủ đầu tư"></div>
   <label class="mf mf-chk" title="Dự án hoàn thành từ năm trước trở về được ẩn mặc định"><input type="checkbox" id="g-olddone"><span id="g-olddone-l">Hiện dự án hoàn thành từ trước</span></label>
+  <label class="mf mf-chk" title="Dự án do doanh nghiệp tự đề xuất, chưa có quyết định chủ trương đầu tư"><input type="checkbox" id="g-prop"><span id="g-prop-l">Chỉ dự án đề xuất</span></label>
   <span class="mf-count" id="g-count"></span>
   <button class="chip" id="expandAll" style="align-self:flex-end">Mở tất cả hạng mục</button>
 </div>
@@ -1604,7 +1606,7 @@ let _sector = '';                                  // một trang chung cho hạ
 const _RE_IDS = new Set([1280, 3, 1320, 1321, 1325]);
 function _secOf(p){ return (p.g==='Khu đô thị' || _RE_IDS.has(p.id)) ? 're' : 'infra'; }
 function _secOk(p){ return !_sector || _secOf(p)===_sector; }
-function _shown(p){ if(!_secOk(p)) return false; const n=newsN(p); return !!p.pinned || n>=5 || (n>=2 && (+p.tmdt||0)>=10000); }
+function _shown(p){ if(!_secOk(p)) return false; const n=newsN(p); return !!p.pinned || n>=5 || (n>=2 && ((+p.tmdt||0)>=10000 || p.proposal)); }
 // Nhãn tiến độ CHỈ 4 giá trị: vượt/đúng/chậm tiến độ · "chưa có thông tin" (hạn chế dùng).
 // Ưu tiên đánh giá từ tin/agent (paceAuto/paceLLM). Không có → SUY từ LỊCH THI CÔNG DỰ KIẾN
 // (đã curate, grounded): quá hạn kế hoạch / lẽ ra đã khởi công mà chưa → chậm; đang trong
@@ -1642,7 +1644,12 @@ function _isOldDone(p){        // hoàn thành từ NĂM TRƯỚC trở về (ho
   if(stageOf(p)!=='done') return false;
   const m=_doneMonth(p); return !m || (+m.slice(0,4)) < _NOW.getFullYear();
 }
-let _showOldDone = false;
+let _showOldDone = false, _onlyProp = false;
+/* DỰ ÁN ĐỀ XUẤT (classify_proposals.py): p.proposal = doanh nghiệp tự đề xuất, chưa có chủ trương; p.prop = {by, stage, date, approved, src, why} */
+function _propTag(p){ if(!p.proposal) return '';
+  const pr=p.prop||{}, y=(pr.date||'').slice(0,4);
+  return '<span class="propb" title="'+esc((pr.stage?'Giai đoạn: '+pr.stage+'. ':'')+(pr.why||'Dự án do doanh nghiệp đề xuất, chưa có quyết định chủ trương đầu tư')+(pr.src?' — '+pr.src:''))+'">Đề xuất · '+esc(_short(pr.by||p.owner||''))+(y?', '+y:'')+'</span>'; }
+function _short(t){ t=String(t).split(/[;(]/)[0].trim(); return t.length>24 ? t.slice(0,23).trim()+'…' : t; }
 function _startPlan(p){        // tháng khởi động theo lịch đã curate ('' nếu không có)
   const fr=(p.phases||[]).filter(ph=>ph.from && ph.kind!=='swap').map(ph=>ph.from).sort(); return fr.length?fr[0]:''; }
 function schedOf(p){
@@ -1666,7 +1673,7 @@ function schedOf(p){
 function schedWhyOf(p){
   const st=stageOf(p);
   if(st==='done'){ const m=_doneMonth(p); return 'Dự án đã hoàn thành'+(m?', đưa vào khai thác '+_ymVN(m):'')+'.'+(p.paceWhy?' '+p.paceWhy:''); }
-  if(p.proposal) return `Đang ở giai đoạn đề xuất/nghiên cứu (đơn vị đề xuất: ${p.owner}), chưa được giao chủ đầu tư chính thức.`;
+  if(p.proposal){ const pr=p.prop||{}; return `Dự án đề xuất: ${pr.by||p.owner} đề xuất${pr.date?' từ '+_ymVN(pr.date):''}, hiện ở bước ${pr.stage||'đề xuất'}, chưa có quyết định chủ trương đầu tư.`+(pr.why?' '+pr.why:'')+(pr.src?' ('+pr.src+')':''); }
   if(st==='notyet'){ const f=_startPlan(p); return 'Dự án đang ở giai đoạn chuẩn bị đầu tư, chưa khởi công'+(f?' (kế hoạch khởi công '+_ymVN(f)+')':'')+'.'; }
   if(p.paceWhy) return p.paceWhy;
   const phz = (p.phases||[]).filter(ph=>ph.kind!=='gpmb'&&ph.kind!=='swap');
@@ -2142,7 +2149,10 @@ function sections(){                          // nhóm theo chế độ SẮP X�
   const base = P.filter(p=>_grow(p) && _searchOk(p) && _shown(p));   // ẩn dự án ít tin (ít tín hiệu/nhiễu) — xem _shown
   const nOld = base.filter(_isOldDone).length;                          // hoàn thành từ năm trước trở về → ẩn mặc định
   const lab = document.getElementById('g-olddone-l'); if(lab) lab.textContent = 'Hiện dự án hoàn thành từ trước ('+nOld+')';
-  const rows = _showOldDone ? base : base.filter(p=>!_isOldDone(p));
+  const nProp = base.filter(p=>p.proposal).length;
+  const lp = document.getElementById('g-prop-l'); if(lp) lp.textContent = 'Chỉ dự án đề xuất ('+nProp+')';
+  let rows = _showOldDone ? base : base.filter(p=>!_isOldDone(p));
+  if(_onlyProp) rows = rows.filter(p=>p.proposal);
   if(_sortMode==='cat')                       // theo LOẠI HÌNH
     return GROUPS.map(g=>({name:g.name, meta:g.meta, rows:rows.filter(p=>p.g===g.id).sort(_rowSort)}))
                  .filter(s=>s.rows.length);
@@ -2172,7 +2182,7 @@ function sections(){                          // nhóm theo chế độ SẮP X�
 let _reRowsN=0;
 function _reRowsHTML(){
   _reRowsN=0;
-  if(typeof RE==='undefined' || !(RE.projects||[]).length) return '';
+  if(_onlyProp || typeof RE==='undefined' || !(RE.projects||[]).length) return '';   // dự án giá rao không phải đề xuất
   const reg={}; P.forEach(p=>{ if(p.prov && p.region) reg[p.prov]=p.region; });
   const have=new Set(P.map(p=>_norm(p.name)));
   const f1=x=>(Math.round(x*10)/10).toString().replace('.',',');
@@ -2210,7 +2220,7 @@ function render(){
       const jumps = `${newsN(p)?`<button class="tabjump txt" onclick="event.stopPropagation();_focusNews(${p.id})" title="Xem ${newsN(p)} tin của dự án ở tab Dòng tin">Dòng tin</button>`:''}${(SATELLITE[p.id]||LINE_SAT[p.id]||VIDEO[p.id])?`<button class="tabjump txt" onclick="event.stopPropagation();_focusSat(${p.id})" title="Xem ảnh vệ tinh và thước phim">Hình ảnh</button>`:''}${_mapByPid()[p.id]?`<button class="tabjump txt" onclick="event.stopPropagation();_focusMap(${p.id})" title="Xem trên bản đồ">Bản đồ</button>`:''}`;
       h += `<div class="row">
           <div class="lbl"><button class="pname ${isOpen?'open':''}" data-id="${p.id}" aria-expanded="${isOpen}">
-            <span class="caret">▶</span><span class="ptxt">${esc(p.name)}</span></button>${jumps?`<div class="pjumps">${jumps}</div>`:''}</div>
+            <span class="caret">▶</span><span class="ptxt">${esc(p.name)}${_propTag(p)}</span></button>${jumps?`<div class="pjumps">${jumps}</div>`:''}</div>
           <div class="gcell gc-stat"><span class="sched s-${SCHED_CLS2[sc]}" title="${esc(schedWhyOf(p))}">${esc(sc)}</span>${stageOf(p)==='done'?'':`<span class="matcap" title="Mức độ trưởng thành của dự án">${MAT_VN[_maturity(p)].toLowerCase()}</span>`}</div>
           <div class="gcell">${_secOf(p)==='re'?'Bất động sản':'Hạ tầng'}</div>
           <div class="gcell">${_form(p)}</div>
@@ -2269,6 +2279,7 @@ function render(){
   document.getElementById('g-sort').onchange=e=>{ _sortMode=e.target.value; render(); };
   document.getElementById('g-search').oninput=e=>{ _q=e.target.value.trim().toLowerCase(); render(); };
   document.getElementById('g-olddone').onchange=e=>{ _showOldDone=e.target.checked; render(); };
+  document.getElementById('g-prop').onchange=e=>{ _onlyProp=e.target.checked; render(); };
   reg.onchange=e=>{ gRegion=e.target.value; gProv=''; fillProv(); render(); };
   document.getElementById('g-prov').onchange=e=>{ gProv=e.target.value; render(); };
   const ecoEl=document.getElementById('g-eco');
@@ -2978,20 +2989,26 @@ function renderEco(){
   const opts=[['all','Toàn bộ (hạ tầng + bất động sản)'],['infra','Hạ tầng'],['town','Bất động sản']].filter(x=>x[0]==='all'||(x[0]==='infra'?infra:town).some(p=>_fcOf(p)))
     .concat(withFc.map(p=>['p'+p.id,'— '+p.name]));
   if(!opts.some(x=>x[0]===_ecoFc)) _ecoFc='all';
-  const CI=['var(--brand)','Hạ tầng'], CT=['var(--build)','Bất động sản'];
+  const CI=['var(--brand)','Hạ tầng'], CT=['var(--build)','Bất động sản'],
+        CP=['repeating-linear-gradient(45deg,var(--ink3) 0 3px,transparent 3px 6px)','Dự án đề xuất (chưa có chủ trương)'];
+  const firm=l=>l.filter(p=>!p.proposal), prp=l=>l.filter(p=>p.proposal);   // vốn của dự án đề xuất tách riêng — có thể không thực hiện
   let series;                                     // [[nhãn, màu, cột[]]]
-  if(_ecoFc==='all') series=[[CI[1],CI[0],colsOf(fcOfL(infra))],[CT[1],CT[0],colsOf(fcOfL(town))]].filter(x=>x[2].some(c=>c[1]>0));
-  else if(_ecoFc==='infra') series=[[CI[1],CI[0],colsOf(fcOfL(infra))]];
-  else if(_ecoFc==='town') series=[[CT[1],CT[0],colsOf(fcOfL(town))]];
-  else { const p=L.find(x=>'p'+x.id===_ecoFc); series=[[p.name, p.kind==='township'?CT[0]:CI[0], colsOf(fcOfL([p]))]]; }
+  if(_ecoFc==='all') series=[[CI[1],CI[0],colsOf(fcOfL(firm(infra)))],[CT[1],CT[0],colsOf(fcOfL(firm(town)))],[CP[1],CP[0],colsOf(fcOfL(prp(L)))]];
+  else if(_ecoFc==='infra') series=[[CI[1],CI[0],colsOf(fcOfL(firm(infra)))],[CP[1],CP[0],colsOf(fcOfL(prp(infra)))]];
+  else if(_ecoFc==='town') series=[[CT[1],CT[0],colsOf(fcOfL(firm(town)))],[CP[1],CP[0],colsOf(fcOfL(prp(town)))]];
+  else { const p=L.find(x=>'p'+x.id===_ecoFc); series=[[p.name+(p.proposal?' (dự án đề xuất)':''), p.proposal?CP[0]:p.kind==='township'?CT[0]:CI[0], colsOf(fcOfL([p]))]]; }
+  series=series.filter((x,i)=>i===0||x[2].some(c=>c[1]>0));
+  const isP=sr=>sr[1]===CP[0], firmY=i=>series.reduce((a,sr)=>a+(isP(sr)?0:sr[2][i][1]),0);
   if(series.length){
     const N=series[0][2].length, tot=i=>series.reduce((a,sr)=>a+sr[2][i][1],0);
-    const fMax=Math.max.apply(null,series[0][2].map((_,i)=>tot(i)))||1, y5=FC_YEARS.reduce((a,Y,i)=>a+tot(i),0);
+    const fMax=Math.max.apply(null,series[0][2].map((_,i)=>tot(i)))||1, y5=FC_YEARS.reduce((a,Y,i)=>a+tot(i),0),
+          y5f=FC_YEARS.reduce((a,Y,i)=>a+firmY(i),0), y5p=y5-y5f;
     let pk=0; FC_YEARS.forEach((Y,i)=>{ if(tot(i)>tot(pk)) pk=i; });
     const ECV=(typeof OVERVIEW!=='undefined'&&OVERVIEW['eco:'+_ecoCur]&&OVERVIEW['eco:'+_ecoCur].von)||null;
     h+='<div class="sum-sec"><h3 class="sum-h">Nhu cầu vốn các năm tới</h3><div class="eco-fcw"><div>'
       +'<div class="map-bar" style="margin:0 0 8px"><div class="mf"><span>Xem chi tiết</span><select id="eco-fc">'+opts.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===_ecoFc?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select></div></div>'
-      +'<p class="sum-note" style="margin:0 0 10px">Giai đoạn '+FC_YEARS[0]+'–'+FC_YEARS[FC_YEARS.length-1]+' cần khoảng <b>'+_ek(y5)+' nghìn tỷ</b>, cao nhất vào năm <b>'+FC_YEARS[pk]+'</b> ('+_ek(tot(pk))+' nghìn tỷ).</p>'
+      +'<p class="sum-note" style="margin:0 0 10px">Giai đoạn '+FC_YEARS[0]+'–'+FC_YEARS[FC_YEARS.length-1]+' cần khoảng <b>'+_ek(y5)+' nghìn tỷ</b>, cao nhất vào năm <b>'+FC_YEARS[pk]+'</b> ('+_ek(tot(pk))+' nghìn tỷ).'
+        +(y5p>0&&y5f>0?' Trong đó <b>'+_ek(y5p)+' nghìn tỷ</b> thuộc dự án mới ở dạng đề xuất (phần sọc); nếu chỉ tính dự án đã có chủ trương là <b>'+_ek(y5f)+' nghìn tỷ</b>.':'')+'</p>'
       +'<div class="eco-bars" role="img" aria-label="Nhu cầu vốn theo năm, nghìn tỷ đồng">'
       +series[0][2].map(function(c,i){ const t=tot(i), dim=i>=FC_YEARS.length;
         return '<div class="col" title="'+c[0]+': '+_ek(t)+' nghìn tỷ'+(series.length>1?' ('+series.map(sr=>sr[0]+' '+_ek(sr[2][i][1])).join(' · ')+')':'')+'"><b>'+_ek(t)+'</b>'
@@ -2999,13 +3016,20 @@ function renderEco(){
           +series.map(sr=>'<i style="display:block;flex:'+sr[2][i][1]+' 1 0;background:'+sr[1]+'"></i>').join('')+'</div></div>'; }).join('')+'</div>'
       +'<div class="eco-xl">'+series[0][2].map(c=>'<span>'+c[0]+'</span>').join('')+'</div>'
       +'<div class="eco-lg">'+series.map(sr=>'<span><i style="background:'+sr[1]+'"></i>'+esc(sr[0])+': <b style="color:var(--ink)">'+_ek(sr[2].slice(0,FC_YEARS.length).reduce((a,c)=>a+c[1],0))+'</b> nghìn tỷ ('+FC_YEARS[0]+'–'+FC_YEARS[FC_YEARS.length-1]+')</span>').join('')+'</div>'
-      +'<p class="sum-note">Đơn vị: nghìn tỷ đồng. Ước tính từ tổng vốn, tiến độ hiện tại và hạn hoàn thành, cùng cách tính với tab Giải ngân; không phải số công bố của doanh nghiệp. Cột nhạt: “Sau '+FC_YEARS[FC_YEARS.length-1]+'” và “Chưa xác định” (dự án chưa có hạn hoàn thành đáng tin).</p></div>'
+      +'<p class="sum-note">Đơn vị: nghìn tỷ đồng. Ước tính từ tổng vốn, tiến độ hiện tại và hạn hoàn thành, cùng cách tính với tab Giải ngân; không phải số công bố của doanh nghiệp. Cột nhạt: “Sau '+FC_YEARS[FC_YEARS.length-1]+'” và “Chưa xác định” (dự án chưa có hạn hoàn thành đáng tin). Phần sọc: dự án doanh nghiệp đề xuất, chưa có quyết định chủ trương đầu tư — có thể thay đổi hoặc không thực hiện.</p></div>'
       +(ECV?'<aside class="eco-fcn"><p class="pj-h">Nhận xét nhu cầu vốn · '+esc(_ecoCur)+'</p><p class="narr" style="margin-top:0">'+esc(ECV.tom_tat||'')+'</p>'
         +(ECV.y||[]).map(x=>'<div class="fcn-i"><b>'+esc(x.tieu_de||'')+'</b><p>'+esc(x.nd||'')+'</p></div>').join('')
         +'<p class="sum-note">Claude viết từ lịch vốn, khối lượng, hạn và cơ cấu nguồn vốn của từng dự án'+(OVERVIEW['eco:'+_ecoCur].asof?', cập nhật '+esc(OVERVIEW['eco:'+_ecoCur].asof.split('-').reverse().join('/')):'')+'.</p></aside>':'')
       +'</div></div>';
   }
   // user 08/12: bỏ khối Ảnh vệ tinh mới nhất (xem ở khu 4 ô bên dưới)
+  const PL=L.filter(p=>p.proposal||(p.prop&&p.prop.stage==='bị bác')).sort((a,b)=>(+b.tmdt||0)-(+a.tmdt||0));
+  if(PL.length) h+='<details class="sum-sec eco-dd" open><summary class="sum-h">Dự án đề xuất ('+PL.length+')</summary>'
+    +'<p class="sum-note" style="margin:0 0 8px">Dự án '+esc(_ecoCur)+' tự đề xuất, chưa có quyết định chủ trương đầu tư. Khi có chủ trương, dự án tự chuyển sang nhóm chuẩn bị đầu tư; nếu bị bác thì chuyển sang đã huỷ.</p>'
+    +'<div class="eco-scroll"><table class="tb eco-tb"><tr><th>Dự án</th><th>Đơn vị đề xuất</th><th>Bước hiện tại</th><th>Từ</th><th class="n">Vốn (tỷ)</th><th>Nguồn</th></tr>'
+    +PL.map(function(p){ const pr=p.prop||{};
+      return '<tr><td><a href="#" onclick="event.preventDefault();_ecoGo('+p.id+')">'+esc(p.name)+'</a></td><td>'+esc(pr.by||p.owner||'')+'</td><td title="'+esc(pr.why||'')+'">'+esc(pr.stage||'đề xuất')+'</td><td>'+(pr.date?_ymVN(pr.date):'—')+'</td><td class="n">'+(p.tmdt?Math.round(p.tmdt).toLocaleString('vi-VN'):'—')+'</td><td class="cap">'+esc(pr.src||'')+'</td></tr>'; }).join('')
+    +'</table></div></details>';
   h+='<details class="sum-sec eco-dd"><summary class="sum-h">Thông tin dự án ('+L.length+')</summary><div class="eco-scroll"><table class="tb eco-tb"><tr><th>Dự án</th><th>Loại</th><th>Tình trạng</th><th class="n">Vốn (tỷ)</th><th class="n">Tiến độ</th><th>Nhịp độ</th><th class="n">Tin</th></tr>'
     +L.map(function(p){ const pr=stg(p)==='done'?100:_progLatest(p), b=PB[_paceB(p)], cMax=(L[0]&&L[0].tmdt)||1;
       return '<tr><td><a onclick="_openProj('+p.id+')"><b>'+esc(p.name)+'</b></a>'+(p.loc?'<span class="cap">'+esc(p.loc)+'</span>':'')+'</td>'

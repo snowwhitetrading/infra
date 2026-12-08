@@ -57,6 +57,13 @@ EVENT = re.compile(r"khởi công|động thổ|phê duyệt|chủ trương đ�
                    r"khánh thành|thi công|đầu tư xây dựng|dự án", re.IGNORECASE)
 # bộ lọc auto-add (cân bằng): đủ nóng + có ngữ cảnh dự án thật
 AUTO_MIN_SOURCES, AUTO_MIN_COUNT = 2, 3
+# DỰ ÁN ĐỀ XUẤT: doanh nghiệp tự đề xuất đầu tư (vd "THACO đề xuất đường sắt Thủ Thiêm – Long Thành") — tin ít, thường
+# chỉ vài báo đưa → ngưỡng auto-add thấp hơn khi người đề xuất là tập đoàn lớn. classify_proposals.py gắn nhãn sau.
+PROPOSAL = re.compile(r"đề xuất (?:đầu tư|làm|xây|nghiên cứu|thực hiện|tài trợ)|xin (?:chủ trương|đầu tư|nghiên cứu)|"
+                      r"kiến nghị (?:đầu tư|cho phép)|nghiên cứu đầu tư|muốn đầu tư|ngỏ ý", re.IGNORECASE)
+BIG_GROUP = re.compile(r"vingroup|vinspeed|sun ?group|thaco|trường hải|sovico|vietjet|masterise|becamex|"
+                       r"đại quang minh|hòa phát|novaland|t&t|geleximco|đèo cả|tập đoàn", re.IGNORECASE)
+PROP_MIN_SOURCES, PROP_MIN_COUNT = 1, 2
 
 
 def norm(s):
@@ -66,7 +73,7 @@ def norm(s):
 def run(dry, top, auto_add=False):
     known = build_alias_regex()
     cand = defaultdict(lambda: {"label": "", "name": "", "count": 0, "sources": set(),
-                                "important": False, "event": False, "samples": []})
+                                "important": False, "event": False, "proposal": False, "samples": []})
     client = MongoClient(mongo_uri(), serverSelectionTimeoutMS=20000)
     pool = client[POOL_DB][POOL_COLL]
     n = 0
@@ -92,6 +99,8 @@ def run(dry, top, auto_add=False):
                 c["important"] = True
             if EVENT.search(text):
                 c["event"] = True
+            if PROPOSAL.search(text) and BIG_GROUP.search(text):
+                c["proposal"] = True
             if len(c["samples"]) < 2:
                 c["samples"].append(title[:80])
     print(f"Đọc {n} tin chưa khớp từ {POOL_DB}.{POOL_COLL}")
@@ -100,15 +109,15 @@ def run(dry, top, auto_add=False):
     for key, c in cand.items():
         if c["count"] < 2 and len(c["sources"]) < 2:      # bỏ tin nhắc 1 lần (nhiễu one-off)
             continue
-        score = c["count"] + 3 * len(c["sources"]) + (4 if c["important"] else 0)
+        score = c["count"] + 3 * len(c["sources"]) + (4 if c["important"] else 0) + (4 if c["proposal"] else 0)
         rows.append({"key": key, "label": c["label"], "name": c["name"], "count": c["count"],
                      "sources": sorted(c["sources"]), "important": c["important"],
-                     "event": c["event"], "score": score, "samples": c["samples"]})
+                     "event": c["event"], "proposal": c["proposal"], "score": score, "samples": c["samples"]})
     rows.sort(key=lambda r: r["score"], reverse=True)
 
     print(f"Ứng viên dự án mới (nhắc ≥2 lần, ngoài registry): {len(rows)}")
     for r in rows[:top]:
-        print(f"  {'★' if r['important'] else ' '} score {r['score']:3} ×{r['count']:2}  {r['label'][:58]}")
+        print(f"  {'★' if r['important'] else ' '}{'Đ' if r['proposal'] else ' '} score {r['score']:3} ×{r['count']:2}  {r['label'][:58]}")
 
     if dry:
         if auto_add:
@@ -190,9 +199,13 @@ def auto_add_projects(client, rows, dry=False):
     for r in rows:
         name_part = r.get("name", "")
         nt = _name_toks(name_part)
-        if not (len(r["sources"]) >= AUTO_MIN_SOURCES and r["count"] >= AUTO_MIN_COUNT):
+        prop = r.get("proposal")                            # tập đoàn lớn đề xuất → ngưỡng thấp hơn
+        if prop:
+            if not (len(r["sources"]) >= PROP_MIN_SOURCES and r["count"] >= PROP_MIN_COUNT):
+                continue
+        elif not (len(r["sources"]) >= AUTO_MIN_SOURCES and r["count"] >= AUTO_MIN_COUNT):
             continue
-        if not (r["event"] or r["important"]):
+        if not (r["event"] or r["important"] or prop):
             continue
         if not _place_ok(name_part) or len(nt) < 2:       # loại tên vụn (số/định lượng)
             continue
@@ -205,11 +218,12 @@ def auto_add_projects(client, rows, dry=False):
             reg.update_one({"id": pid},
                            {"$set": {"id": pid, "tid": tid, "name": name,
                                      "aliases": [name, r["label"]], "active": True,
-                                     "origin": "radar", "group": _infra_cat(r["label"])}},
+                                     "origin": "radar", "group": _infra_cat(r["label"]),
+                                     **({"radar_proposal": True} if prop else {})}},
                            upsert=True)
         known_sets.append((_infra_cat(name_part), nt))
         added += 1
-        print(f"  {'[dry] ' if dry else ''}+ TỰ ADD tid{tid} [{_infra_cat(r['label'])}] {name[:48]}")
+        print(f"  {'[dry] ' if dry else ''}+ TỰ ADD{' (đề xuất)' if prop else ''} tid{tid} [{_infra_cat(r['label'])}] {name[:48]}")
     print(f"Auto-add: thêm {added} dự án (lọc ≥{AUTO_MIN_SOURCES} báo & ≥{AUTO_MIN_COUNT} lần + ngữ cảnh + tên riêng + không trùng).")
 
 
