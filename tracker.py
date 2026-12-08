@@ -485,20 +485,25 @@ def cut_frames_at(videos, assessment, report_month, slug, pause=4):
         url, dur = stream_url(v["id"]) if need else (None, 0)   # ảnh đã cắt sẵn trên máy → không gọi YouTube
         if need and not url:
             continue
+        fails = 0
         for t, k in secs:
             f = out_dir / f"{v['id']}_t{t:05d}.jpg"
             if f.exists() and f.stat().st_size > 1000:
                 frames.append({"path": f, "vid": v["id"], "t": t, "what": k.get("what", "")})
                 continue
-            if dur and t > dur - 1:
+            if (dur and t > dur - 1) or fails >= 3:     # 3 lần liền hỏng → link chết/bị chặn, bỏ video này
                 continue
             try:
-                subprocess.run([str(FFMPEG_EXE), "-y", "-ss", str(t), "-i", url, "-frames:v", "1", "-q:v", "2", str(f)],
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90, check=False)
+                subprocess.run([str(FFMPEG_EXE), "-y", "-rw_timeout", "20000000", "-ss", str(t), "-i", url,
+                                "-frames:v", "1", "-q:v", "2", str(f)],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=False)
             except subprocess.TimeoutExpired:
-                continue
+                pass
             if f.exists() and f.stat().st_size > 1000:
                 frames.append({"path": f, "vid": v["id"], "t": t, "what": k.get("what", "")})
+                fails = 0
+            else:
+                fails += 1
         if need:
             time.sleep(pause)
     return frames
