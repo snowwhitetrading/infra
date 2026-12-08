@@ -46,6 +46,9 @@ Với MỖI tid trong "moi", quyết định:
   khu đô thị lớn), CHƯA có trong danh mục. GỒM CẢ DỰ ÁN ĐỀ XUẤT: một doanh nghiệp/nhà đầu tư cụ thể đề xuất đầu tư một công trình
   cụ thể mà chưa có quyết định chủ trương — GIỮ nếu đơn vị đề xuất là tập đoàn lớn (""" + ", ".join(["Vingroup", "Sun Group", "Masterise", "THACO", "Sovico"]) + """, Becamex…)
   hoặc vốn đề xuất từ khoảng 10.000 tỷ đồng; với các đề xuất này status = "chuẩn bị đầu tư", owner = đơn vị đề xuất.
+  GỒM CẢ DỰ ÁN VỪA CHỌN NHÀ ĐẦU TƯ / VỪA CÓ CHỦ TRƯƠNG (goi_y_de_xuat.giai_doan = "đã chọn nhà đầu tư / có chủ trương"): đây KHÔNG
+  phải đề xuất — ghi rõ nhà đầu tư được chọn, số quyết định, thời gian thực hiện dự kiến; công ty con của tập đoàn (vd "Mặt Trời …"
+  của Sun Group, "Vinhomes …" của Vingroup) → owner = tên tập đoàn, developer_groups gồm tập đoàn đó.
 - "merge": thực chất là hạng mục / đoạn / giai đoạn / tên gọi khác của MỘT dự án đang theo dõi → ghi "vao": <tid đó>.
 - "drop": không phải dự án cụ thể (chính sách/định hướng chung chưa gắn công trình nào, sự kiện, địa danh, tin nhiễu do trùng tên), hoặc quá nhỏ (dưới khoảng
   200 tỷ đồng và không có ý nghĩa vùng), hoặc tin không nói về công trình đó.

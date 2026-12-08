@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-scout_proposals.py — DÒ DỰ ÁN ĐỀ XUẤT MỚI (doanh nghiệp tự đề xuất đầu tư, chưa có chủ trương).
+scout_proposals.py — DÒ DỰ ÁN LỚN MỚI CHƯA CÓ TRONG DANH MỤC:
+  (a) ĐỀ XUẤT: doanh nghiệp tự đề xuất đầu tư, chưa có chủ trương (vd THACO đề xuất metro Thủ Thiêm – Long Thành);
+  (b) MỚI CHỌN NHÀ ĐẦU TƯ / MỚI CÓ CHỦ TRƯƠNG: tỉnh duyệt kết quả lựa chọn nhà đầu tư, chấp thuận chủ trương, giao làm chủ đầu tư
+      (vd Sun Group trúng thầu khu đô thị Vĩnh Lương gần 49.000 tỷ ở Nha Trang).
 
 Vì sao: radar (step2_radar.py) trích tên bằng regex "LOẠI + Tên Riêng" — tin đề xuất thường viết kiểu
 "Tập đoàn X đề xuất làm tuyến metro đầu tiên ở khu Nam TP.HCM" nên regex không tách được tên, và tin ít (1–3 báo).
@@ -34,33 +37,45 @@ import re_names as RN
 from step1b_gnews import GNEWS, UA, _date, _dt
 
 SIG = re.compile(r"đề xuất|muốn đầu tư|xin (?:chủ trương|đầu tư|nghiên cứu)|kiến nghị (?:đầu tư|cho phép)|ngỏ ý|"
-                 r"nghiên cứu đầu tư|xin làm", re.IGNORECASE)
+                 r"nghiên cứu đầu tư|xin làm|"
+                 r"lựa chọn nhà đầu tư|trúng thầu|nhà đầu tư duy nhất|được chọn làm (?:nhà|chủ) đầu tư|làm chủ đầu tư|"
+                 r"chấp thuận (?:chủ trương|nhà đầu tư)|(?:phê )?duyệt chủ trương|quyết định chủ trương", re.IGNORECASE)
 WORK = re.compile(r"đường sắt|metro|cao tốc|sân bay|cảng|cầu|hầm|đường|vành đai|khu đô thị|đô thị|lấn biển|điện|"
                   r"trung tâm|sân vận động|tổ hợp|quảng trường|nhà ga|TOD|logistics", re.IGNORECASE)
 QUERIES = ["Vingroup đề xuất đầu tư", "VinSpeed đề xuất", "Sun Group đề xuất", "THACO đề xuất", "Đại Quang Minh đề xuất",
            "Sovico đề xuất", "Masterise đề xuất", "Becamex đề xuất", "tập đoàn đề xuất đầu tư đường sắt",
            "đề xuất đầu tư tuyến metro", "đề xuất đầu tư cao tốc", "đề xuất đầu tư sân bay", "đề xuất đầu tư cảng biển",
-           "đề xuất lấn biển", "doanh nghiệp xin chủ trương đầu tư", "nhà đầu tư đề xuất dự án nghìn tỷ"]
+           "đề xuất lấn biển", "doanh nghiệp xin chủ trương đầu tư", "nhà đầu tư đề xuất dự án nghìn tỷ",
+           # (b) mới chọn nhà đầu tư / mới có chủ trương
+           "Sun Group trúng thầu", "Vinhomes trúng thầu", "Vingroup làm nhà đầu tư", "Masterise trúng thầu", "THACO trúng thầu",
+           "phê duyệt kết quả lựa chọn nhà đầu tư khu đô thị", "nhà đầu tư duy nhất khu đô thị nghìn tỷ",
+           "chấp thuận chủ trương đầu tư khu đô thị", "chấp thuận chủ trương đầu tư nghìn tỷ"]
 
 PROMPT = """Bạn theo dõi dự án hạ tầng / bất động sản lớn ở Việt Nam. Đầu vào (stdin, sau HƯỚNG DẪN) là JSON:
-"tin": [{i, date, source, title, desc}] — tin gần đây có nói tới việc ĐỀ XUẤT đầu tư;
+"tin": [{i, date, source, title, desc}] — tin gần đây nói tới việc ĐỀ XUẤT đầu tư hoặc CHỌN NHÀ ĐẦU TƯ / DUYỆT CHỦ TRƯƠNG;
 "dang_theo_doi": {tid: "tên · bí danh"} — danh mục hiện có.
 
-Trích MỌI ĐỀ XUẤT CỤ THỂ: một doanh nghiệp / nhà đầu tư / liên danh cụ thể đề xuất đầu tư hoặc xin nghiên cứu MỘT công trình cụ thể
-(tuyến đường sắt/metro, cao tốc, sân bay, cảng, cầu, khu đô thị lớn, tổ hợp lấn biển, nhà máy điện…). Bỏ qua:
+Trích MỌI DỰ ÁN CỤ THỂ thuộc một trong hai loại (công trình: tuyến đường sắt/metro, cao tốc, sân bay, cảng, cầu, khu đô thị lớn,
+tổ hợp lấn biển, nhà máy điện…):
+- giai_doan "de_xuat": một doanh nghiệp / nhà đầu tư / liên danh cụ thể TỰ đề xuất đầu tư hoặc xin nghiên cứu, chưa có chủ trương;
+- giai_doan "da_chon": cơ quan có thẩm quyền vừa phê duyệt kết quả lựa chọn nhà đầu tư (trúng thầu / đấu giá), chấp thuận
+  chủ trương kèm nhà đầu tư, hoặc giao doanh nghiệp làm chủ đầu tư — "đề xuất của nhà đầu tư tại hồ sơ dự thầu" vẫn là "da_chon".
+Quy mô: hạ tầng từ khoảng 1.000 tỷ đồng hoặc có ý nghĩa vùng; khu đô thị / bất động sản / du lịch từ khoảng 5.000 tỷ đồng
+HOẶC do tập đoàn lớn làm (Vingroup/Vinhomes, Sun Group, Masterise, THACO, Sovico, Becamex, Novaland, Ecopark…). Bỏ qua:
 - đề xuất chính sách / cơ chế chung, kiến nghị tháo gỡ, đề xuất của cơ quan nhà nước tự làm (không có doanh nghiệp đề xuất);
-- công trình nhỏ (dưới khoảng 1.000 tỷ đồng và không có ý nghĩa vùng), khu dân cư / nhà ở thông thường;
+- công trình dưới ngưỡng quy mô trên, khu dân cư / nhà ở thông thường;
 - tin không nói rõ công trình nào ("đầu tư hạ tầng, logistics" chung chung).
 
 Với mỗi đề xuất:
 {"name": "tên hiển thị theo QUY TẮC ĐẶT TÊN", "cat": một trong """ + json.dumps(RN.CATS, ensure_ascii=False) + """,
- "by": "đơn vị đề xuất, tên ngắn", "tmdt": vốn đề xuất quy ra TỶ ĐỒNG (USD × 25.000) hoặc null, "loc": "tỉnh/thành (sau sáp nhập)",
+ "giai_doan": "de_xuat" | "da_chon",
+ "by": "đơn vị đề xuất / nhà đầu tư, tên ngắn; công ty con của tập đoàn thì ghi 'Tập đoàn (công ty con)' nếu tin nêu rõ, vd 'Sun Group (Mặt Trời Khánh Hòa)'", "tmdt": vốn đề xuất quy ra TỶ ĐỒNG (USD × 25.000) hoặc null, "loc": "tỉnh/thành (sau sáp nhập)",
  "aliases": ["2–5 cụm tên ĐÚNG NHƯ báo viết, đủ riêng để dò tin sau này (vd 'metro Thủ Thiêm – Long Thành'); không dùng cụm chung kiểu 'tuyến metro', 'dự án lớn nhất'"],
  "tin": [các i chứng minh], "khop_tid": tid trong dang_theo_doi nếu là CÙNG công trình (kể cả tên gọi khác / một đoạn của nó), ngược lại null}
 
 """ + RN.NAMING_RULES + """
 
-Trả về DUY NHẤT JSON {"de_xuat": [ ... ]}. Không có đề xuất nào thì {"de_xuat": []}."""
+Trả về DUY NHẤT JSON {"de_xuat": [ ... ]} (mảng chứa cả hai loại). Không có dự án nào thì {"de_xuat": []}."""
 
 
 def _ask(payload):
@@ -163,14 +178,16 @@ def main():
                     continue
                 al = [x for x in (p.get("aliases") or []) if isinstance(x, str) and 6 <= len(x) <= 80][:5]
                 tid += 1; t = tid; nnew += 1
-                print(f"  + {t:>5} {name} · {p['by']} · {p.get('cat')}" + (f" · {p['tmdt']:,.0f} tỷ" if isinstance(p.get("tmdt"), (int, float)) else "")
+                print(f"  + {t:>5} {name} · {p['by']} · {p.get('cat')} · {p.get('giai_doan')}" + (f" · {p['tmdt']:,.0f} tỷ" if isinstance(p.get("tmdt"), (int, float)) else "")
                       + f" · {len(ids)} tin · bí danh {al}")
                 if not a.dry:
                     reg.update_one({"id": _slug(name, used)}, {"$set": {
                         "tid": t, "name": name, "display_name": name, "name_at": today,
                         "category": p.get("cat") if p.get("cat") in RN.CATS else "Đường bộ",
                         "aliases": [name] + al, "active": True, "origin": "proposal_scout", "radar_proposal": True,
-                        "proposal_hint": {"by": str(p["by"])[:60], "tmdt": p.get("tmdt"), "loc": p.get("loc")}, "added_at": today}},
+                        "proposal_hint": {"by": str(p["by"])[:60], "tmdt": p.get("tmdt"), "loc": p.get("loc"),
+                                          "giai_doan": "đã chọn nhà đầu tư / có chủ trương" if p.get("giai_doan") == "da_chon" else "đề xuất"},
+                        "added_at": today}},
                         upsert=True)
                 tracked[str(t)] = name + " · " + "; ".join(al[:4])
                 newkeys[key(name)] = t

@@ -735,6 +735,7 @@ def build_projects(c):
         if al:
             p["aka"] = al[:15]
     import re_names as _NM
+    _ECOS = ("Vingroup", "Sun Group", "Masterise", "THACO", "Sovico")          # tập đoàn có ở tab Tập đoàn
     _dn = {d["tid"]: d["display_name"] for d in c[DB]["Infra_Projects_Registry"].find(
            {"display_name": {"$nin": [None, ""]}}, {"tid": 1, "display_name": 1}) if d.get("tid")}
     for p in projects:                    # tên hiển thị: tên chuẩn hoá (normalize_names.py → registry.display_name) > quy tắc re_names
@@ -772,21 +773,26 @@ def build_projects(c):
     for p in projects:                    # vùng+tỉnh cho filter tab Tiến độ (giống Bản đồ)
         p["region"], p["prov"] = _geo_of(p.get("name", ""), p.get("loc") or p.get("location") or "")
         # CHỦ ĐẦU TƯ: override thủ công > LLM (có nguồn) > curated > regex
+        p["_owner_ai"] = p.get("owner") or ""
         p["owner"] = OWNER_OVERRIDE.get(p.get("id"), "Nhà nước")                  # whitelist Claude thẩm định, KHÔNG regex
-        if p.get("kind") == "township" and p.get("developer_groups"):           # khu đô thị đối ứng: chủ đầu tư = hệ sinh thái đã nhập tay
-            p["owner"] = p["developer_groups"][0]
+        if p.get("origin") == "onboard" and p.get("_owner_ai") and not p.get("developer_groups"):   # dự án onboard: nhà đầu tư là công ty con
+            g = _NM.group_of(p["_owner_ai"])                                     # của tập đoàn (Mặt Trời Khánh Hòa → Sun Group)
+            if g in _ECOS:
+                p["developer_groups"] = [g]
+        if p.get("developer_groups") and (p.get("kind") == "township" or p.get("origin") == "onboard"):
+            p["owner"] = p["developer_groups"][0]                                 # khu đô thị đối ứng / dự án onboard của tập đoàn
         # DỰ ÁN ĐỀ XUẤT (classify_proposals.py → tracker.proposal): doanh nghiệp tự đề xuất, chưa có chủ trương đầu tư
         pr = p.pop("proposal", None); chk = p.pop("proposal_checked", None)
         if isinstance(pr, dict) and pr.get("by"):
             p["prop"] = {k: pr.get(k) for k in ("by", "stage", "date", "approved", "src", "why") if pr.get(k)}
             if pr.get("stage") in ("đề xuất", "nghiên cứu tiền khả thi"):
                 p["proposal"] = True; p["owner"] = pr["by"]
-            for g, rx in (("Vingroup", r"vingroup|vinspeed|vinhomes"), ("Sun Group", r"sun ?group"), ("THACO", r"thaco|trường hải"),
-                          ("Sovico", r"sovico|vietjet|hdbank"), ("Masterise", r"masterise")):
-                if re.search(rx, pr["by"], re.I) and g not in (p.get("developer_groups") or []):
-                    p["developer_groups"] = (p.get("developer_groups") or []) + [g]   # đề xuất của tập đoàn → hiện ở tab Tập đoàn
+            g = _NM.group_of(re.sub(r"(?i)vinspeed", "Vingroup", re.sub(r"(?i)vietjet|hdbank", "Sovico", pr["by"])))
+            if g in _ECOS and g not in (p.get("developer_groups") or []):
+                p["developer_groups"] = (p.get("developer_groups") or []) + [g]   # đề xuất của tập đoàn → hiện ở tab Tập đoàn
         elif not chk and p.get("id") in PROPOSAL_OWNER:                          # chưa phân loại → danh sách cũ
             p["owner"] = PROPOSAL_OWNER[p["id"]]; p["proposal"] = True
+        p.pop("_owner_ai", None)
         p["ppp"] = p.get("id") in PPP_TIDS                                         # đối tác công-tư (tab Tổng quan)
         if p.get("id") not in _dnset:                                             # tên chuẩn (display_name) giữ nguyên
             p["name"] = proper_case(p.get("name", ""))                            # Title-Case → proper text

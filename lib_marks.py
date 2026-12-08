@@ -88,9 +88,23 @@ def is_progress(stage, summary):
     return bool(RX_PROGRESS.search(blob))
 
 
-def is_relevant(summary):
-    """Tin VỀ dự án cho Dòng tin (không đòi cột mốc): chỉ bỏ rác (tai nạn/án/PR bán hàng...)."""
-    return not RX_NOISE.search(summary or "")
+# Khu đô thị / toà nhà / BĐS du lịch: "căn hộ, mở bán, nghỉ dưỡng, du lịch…" LÀ nội dung của dự án → không coi là rác
+# (vd "Sun Group làm khu đô thị … dịch vụ và du lịch nghỉ dưỡng" bị RX_NOISE chặn). Chỉ bỏ tai nạn/án/giao thông/chứng khoán.
+RX_NOISE_RE = re.compile("|".join(x for x in RX_NOISE.pattern.split("|") if x not in (
+    "săn dự án", "săn ", "bán hàng", "mở bán", "ra mắt", "căn hộ", "biệt thự", "đô thị toàn cầu", "thương hiệu",
+    "nghỉ dưỡng", "du lịch", "đẹp nhất", "sức hút")), re.I)
+RE_CATS = ("Khu đô thị", "Toà nhà")
+
+
+def re_tids(db):
+    """tid dự án bất động sản (registry category Khu đô thị / Toà nhà) — dùng bộ lọc rác nhẹ RX_NOISE_RE."""
+    return {d["tid"] for d in db["Infra_Projects_Registry"].find({"category": {"$in": list(RE_CATS)}}, {"tid": 1}) if d.get("tid")}
+
+
+def is_relevant(summary, realestate=False):
+    """Tin VỀ dự án cho Dòng tin (không đòi cột mốc): chỉ bỏ rác (tai nạn/án/PR bán hàng...).
+    realestate=True (mọi dự án của tin là khu đô thị / toà nhà): bỏ qua các từ BĐS/du lịch trong bộ lọc rác."""
+    return not (RX_NOISE_RE if realestate else RX_NOISE).search(summary or "")
 
 
 RX_GPMB = re.compile(r"giải phóng mặt bằng|gpmb|thu hồi đất|bàn giao (mặt bằng|\d)|tái định cư|"

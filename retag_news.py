@@ -27,7 +27,7 @@ import re
 from pymongo import MongoClient, UpdateOne
 
 from lib_db import mongo_uri
-from lib_marks import is_relevant, news_tag
+from lib_marks import is_relevant, news_tag, re_tids
 from lib_projects import _guard_alias
 
 SINCE = "2025-01-01"
@@ -96,10 +96,12 @@ def run(a):
         unm.delete_many({"url": {"$in": moved}})
     # đẩy các bài vừa gắn vào Infra_Newsflow (logic step3: bỏ rác, giữ mọi tin về dự án)
     nf, nops = c["dc_commodity"]["Infra_Newsflow"], []
+    RE = re_tids(c["dc_commodity"])
     q = {"$or": [{"_id": {"$in": touched}}, {"url": {"$in": moved}}]} if (touched or moved) else None
     for doc in (raw.find(q) if q else []):
         title = (doc.get("title") or "").strip()
-        if doc.get("source") != "facebook" and not is_relevant(title + " " + (doc.get("description") or "")):
+        if doc.get("source") != "facebook" and not is_relevant(title + " " + (doc.get("description") or ""),
+                                                                    all(t in RE for t in doc.get("projects") or [0])):
             continue
         url = doc.get("url") or str(doc["_id"])
         nops.append(UpdateOne({"url": url}, {"$set": {

@@ -43,7 +43,9 @@ Xác định dự án có phải "DỰ ÁN ĐỀ XUẤT" không:
 - "de_xuat": một DOANH NGHIỆP / NHÀ ĐẦU TƯ / LIÊN DANH cụ thể (tư nhân hoặc doanh nghiệp nhà nước) đã TỰ ĐỀ XUẤT đầu tư
   hoặc xin nghiên cứu dự án (vd "THACO đề xuất đầu tư đường sắt Thủ Thiêm – Long Thành", "Vingroup đề xuất làm tuyến đường sắt…").
 - "khong": dự án do Nhà nước (bộ, UBND, ban quản lý) chủ động lập và làm chủ đầu tư, không có doanh nghiệp đề xuất; hoặc doanh nghiệp
-  chỉ là nhà thầu; hoặc dự án đã được giao/chọn nhà đầu tư theo thủ tục thông thường từ đầu.
+  chỉ là nhà thầu; hoặc dự án đã được giao/chọn nhà đầu tư theo thủ tục thông thường từ đầu (đấu thầu / đấu giá lựa chọn nhà
+  đầu tư do Nhà nước tổ chức — "phương án / tiến độ theo đề xuất của nhà đầu tư tại hồ sơ dự thầu", "nhà đầu tư duy nhất
+  quan tâm / nộp hồ sơ", "muốn đầu tư" trên tin mời thầu, "phê duyệt kết quả lựa chọn nhà đầu tư" KHÔNG phải tự đề xuất).
 
 Với "de_xuat", xác định GIAI ĐOẠN MỚI NHẤT theo tin (chỉ dựa vào tin, không suy đoán):
 - "đề xuất": mới có văn bản đề xuất / xin chủ trương / được địa phương, bộ "nghiên cứu, xem xét".
@@ -79,7 +81,7 @@ def main():
     ap.add_argument("--par", type=int, default=4)
     a = ap.parse_args()
     db = MongoClient(mongo_uri())["dc_commodity"]
-    trk, nf = db["Infra_Project_Tracker"], db["Infra_Newsflow"]
+    trk, raw = db["Infra_Project_Tracker"], MongoClient(mongo_uri())["dc_news"]["project_news_raw"]
     active = {d["tid"] for d in db["Infra_Projects_Registry"].find({"active": True}, {"tid": 1}) if d.get("tid")}
     only = {int(x) for x in a.only.split(",") if x.strip()}
     todo = []
@@ -98,8 +100,8 @@ def main():
         return {"ten": p.get("name"), "tinh_trang": p.get("status"), "chu_dau_tu": p.get("owner") or "",
                 "tmdt_ty": p.get("tmdt"), "ghi_chu": (p.get("note") or "")[:600], "de_xuat_hien_tai": p.get("proposal"),
                 "tin": [{"date": (n.get("date") or "")[:10], "source": n.get("source", ""), "title": n.get("title", ""),
-                         "summary": (n.get("summary") or "")[:260]}
-                        for n in nf.find({"projects": p["id"]}, {"date": 1, "source": 1, "title": 1, "summary": 1}).sort("date", -1).limit(30)]}
+                         "summary": re.sub(r"<[^>]+>|\s+", " ", n.get("description") or "")[:300]}       # kho tin có mô tả (sapo)
+                        for n in raw.find({"projects": p["id"]}, {"date": 1, "source": 1, "title": 1, "description": 1}).sort("date", -1).limit(30)]}
 
     batches = [{str(p["id"]): item(p) for p in todo[i:i + a.batch]} for i in range(0, len(todo), a.batch)]
     for b in batches:                       # proposal cũ có thể chứa kiểu ngày → chuỗi

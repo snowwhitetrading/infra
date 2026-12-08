@@ -15,7 +15,7 @@ import datetime as dt
 from pymongo import MongoClient, UpdateOne
 
 from lib_db import mongo_uri
-from lib_marks import is_relevant, news_tag
+from lib_marks import is_relevant, news_tag, re_tids
 
 SRC_DB, SRC_COLL = "dc_news", "project_news_raw"
 OUT_DB, OUT_COLL = "dc_commodity", "Infra_Newsflow"
@@ -27,6 +27,7 @@ def run(days=None, dry=False):
     coll = c[OUT_DB][OUT_COLL]
     coll.create_index("url", unique=True)
     coll.create_index("date")
+    RE = re_tids(c[OUT_DB])
     cutoff = (dt.date.today() - dt.timedelta(days=days)).isoformat() if days else None
 
     matched = added = 0
@@ -46,10 +47,10 @@ def run(days=None, dry=False):
         desc = doc.get("description") or ""
         # Dòng tin lấy MỌI tin về dự án (không đòi cột mốc), chỉ bỏ rác (tai nạn/án/PR bán hàng).
         # Post Facebook đã lọc tay lúc thu thập → miễn lọc.
-        if doc.get("source") != "facebook" and not is_relevant(title + " " + desc):
-            continue
         tids = doc.get("projects") or []
         if not tids:
+            continue
+        if doc.get("source") != "facebook" and not is_relevant(title + " " + desc, all(t in RE for t in tids)):
             continue
         matched += 1
         url = doc.get("url") or str(doc.get("_id"))
