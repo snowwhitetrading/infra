@@ -865,7 +865,6 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
   <button class="tab" data-view="sat" aria-pressed="false">Hình ảnh</button>
   <button class="tab" data-view="map" aria-pressed="false">Bản đồ</button>
   <button class="tab" data-view="eco" aria-pressed="false">Tập đoàn</button>
-  <button class="tab" data-view="reprice" data-sector="re" aria-pressed="false">Giá thành</button>
   <button class="tab" data-view="disb" data-sector="infra" aria-pressed="false">Giải ngân</button>
 </div>
 
@@ -2750,9 +2749,10 @@ function renderMap(){
   redrawMap();
   setTimeout(()=>_map.invalidateSize(), 60);
 }
-const _VIEWS=['summary','gantt','reprice','news','sat','disb','eco','map'];
+const _VIEWS=['summary','gantt','news','sat','disb','eco','map'];
 let _curView='summary';
 function _showView(v){
+  if(!_VIEWS.includes(v)) v='summary';            // tab đã bỏ (Giá thành, Bán hàng) → về Tổng quan
   _curView=v;
   document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed', x.dataset.view===v));
   // phần hạ tầng của tab: ẩn khi chọn Bất động sản ở tab không có phần hạ tầng tương ứng (bản đồ)
