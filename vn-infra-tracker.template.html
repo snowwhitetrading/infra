@@ -882,7 +882,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
 <div id="view-gantt" class="hidden">
 <div class="map-bar">
   <div class="mf"><span>Sắp xếp</span><select id="g-sort">
-    <option value="news" selected>Số lượng tin tức (mặc định)</option>
+    <option value="news30" selected>Tin 30 ngày gần nhất (mặc định)</option>
+    <option value="news">Tổng số tin</option>
     <option value="sched">Tiến độ</option>
     <option value="gap">Lệch kế hoạch (sau nhiều nhất trước)</option>
     <option value="cat">Loại hình</option>
@@ -1565,8 +1566,11 @@ function laneOf(mark, proj){
   return 'build';
 }
 
-let gRegion = '', gProv = '', gEco = '', _sortMode = 'news', _q = '';    // vùng · tỉnh · sắp xếp (mặc định số tin) · tìm
+let gRegion = '', gProv = '', gEco = '', _sortMode = 'news30', _q = '';    // vùng · tỉnh · sắp xếp (mặc định tin 30 ngày) · tìm
 const _NEWSN = {}; NEWSFLOW.forEach(n=>{ _NEWSN[n.pname] = (_NEWSN[n.pname]||0) + 1; });   // đếm tin/dự án
+const _N30CUT = new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+const _NEWS30 = {}; NEWSFLOW.forEach(n=>{ if((n.date||'')>=_N30CUT) _NEWS30[n.pname] = (_NEWS30[n.pname]||0) + 1; });   // tin 30 ngày gần nhất
+function news30(p){ return _NEWS30[p.name] || 0; }
 const SCHED_CLS2 = {'vượt tiến độ':'ahead','đúng tiến độ':'ontime','chậm tiến độ':'late',
                     'đã hoàn thành':'done','chưa thực hiện':'notyet','chưa có thông tin':'unknown'};
 const _SCHED_ORDER = ['chậm tiến độ','đúng tiến độ','vượt tiến độ','chưa thực hiện','đã hoàn thành','chưa có thông tin'];
@@ -2123,6 +2127,9 @@ function sections(){                          // nhóm theo chế độ SẮP X�
       .sort((a,b)=> rank(a)-rank(b) || a.localeCompare(b,'vi'));
     return os.map(o=>({name:o||'Chưa rõ chủ đầu tư', meta:'', rows:rows.filter(p=>p.owner===o).sort(_rowSort)})).filter(s=>s.rows.length);
   }
+  if(_sortMode==='news30')                     // mặc định: tin 30 ngày gần nhất (dự án đang nóng lên đầu), hoà → tổng số tin
+    return [{name:'Xếp theo số tin 30 ngày gần nhất', meta:'nhiều → ít',
+             rows:rows.slice().sort((a,b)=>news30(b)-news30(a) || newsN(b)-newsN(a) || a.name.localeCompare(b.name,'vi'))}];
   if(_sortMode==='news')                       // theo SỐ LƯỢNG TIN (nhiều → ít)
     return [{name:'Xếp theo số lượng tin', meta:'nhiều → ít',
              rows:rows.slice().sort((a,b)=>newsN(b)-newsN(a) || a.name.localeCompare(b.name,'vi'))}];
