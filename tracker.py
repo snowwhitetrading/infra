@@ -485,25 +485,27 @@ def cut_frames_at(videos, assessment, report_month, slug, pause=4):
         url, dur = stream_url(v["id"]) if need else (None, 0)   # ảnh đã cắt sẵn trên máy → không gọi YouTube
         if need and not url:
             continue
-        fails = 0
-        for t, k in secs:
+        def _cut(t):                                   # 1 khung: ffmpeg đọc thẳng luồng đã có (không gọi lại YouTube)
             f = out_dir / f"{v['id']}_t{t:05d}.jpg"
-            if f.exists() and f.stat().st_size > 1000:
-                frames.append({"path": f, "vid": v["id"], "t": t, "what": k.get("what", "")})
+            if not (f.exists() and f.stat().st_size > 1000) and not (dur and t > dur - 1):
+                try:
+                    subprocess.run([str(FFMPEG_EXE), "-y", "-rw_timeout", "20000000", "-ss", str(t), "-i", url,
+                                    "-frames:v", "1", "-q:v", "2", str(f)],
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=False)
+                except subprocess.TimeoutExpired:
+                    pass
+            return f if f.exists() and f.stat().st_size > 1000 else None
+        if need:                                       # thử 1 khung trước: link chết thì bỏ cả video
+            ok = _cut(secs[0][0]) or _cut(secs[min(1, len(secs) - 1)][0])
+            if not ok:
+                time.sleep(pause)
                 continue
-            if (dur and t > dur - 1) or fails >= 3:     # 3 lần liền hỏng → link chết/bị chặn, bỏ video này
-                continue
-            try:
-                subprocess.run([str(FFMPEG_EXE), "-y", "-rw_timeout", "20000000", "-ss", str(t), "-i", url,
-                                "-frames:v", "1", "-q:v", "2", str(f)],
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60, check=False)
-            except subprocess.TimeoutExpired:
-                pass
-            if f.exists() and f.stat().st_size > 1000:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(4) as ex:              # 4 khung song song trên cùng một link
+            res = list(ex.map(_cut, [t for t, _ in secs]))
+        for (t, k), f in zip(secs, res):
+            if f:
                 frames.append({"path": f, "vid": v["id"], "t": t, "what": k.get("what", "")})
-                fails = 0
-            else:
-                fails += 1
         if need:
             time.sleep(pause)
     return frames
