@@ -1054,7 +1054,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:14p
   </div>
 </div>
 
-<div id="re-sum" class="re-x hidden" data-with="summary">
+<div id="re-sum" class="re-x hidden" data-with="off">  <!-- đã bỏ khỏi Tổng quan (user 08/12) -->
 <h2 class="re-h">Thị trường bất động sản</h2>
 <div id="re-sum-body"></div>
 </div>
@@ -2759,7 +2759,7 @@ function _showView(v){
   _VIEWS.forEach(k=>{ const el=document.getElementById('view-'+k); if(el) el.classList.toggle('hidden', k!==v || (k==='map' && _sector==='re')); });
   // khối bất động sản đi kèm tab chung (Tổng quan, Dòng tin, Hình ảnh, Tập đoàn, Bản đồ): ẩn khi chọn Hạ tầng
   document.querySelectorAll('[data-with]').forEach(el=>el.classList.toggle('hidden', el.dataset.with!==v || _sector==='infra'));
-  const foot=document.getElementById('re-foot'); if(foot) foot.classList.toggle('hidden', _sector==='infra');
+  const foot=document.getElementById('re-foot'); if(foot) foot.classList.toggle('hidden', _sector==='infra' || v==='summary');   // Tổng quan không còn khối BĐS
   const reOn=_sector!=='infra';
   if(v==='summary'){ renderSummary(); if(reOn) REX.renderSum(); }
   if(v==='gantt') render();
@@ -3043,6 +3043,7 @@ function _narrPortfolio(list){
   return ORDER.map(function(k){return (sec[k]||'')+(k==='tg'?_policyHTML():'');}).join('');
 }
 function _policyHTML(){             // bảng chính sách (tự cập nhật từ tin) — đặt ngay dưới mục Tháo gỡ
+  return "";                        // đã bỏ khỏi Tổng quan (user 08/12)
   const it=(OVERVIEW.policy&&OVERVIEW.policy.items)||[];
   if(!it.length) return '';
   const at=String((OVERVIEW.policy||{}).at||'').slice(0,10).split('-').reverse().join('/');
