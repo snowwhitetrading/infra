@@ -67,6 +67,7 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--batch", type=int, default=5)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--part", default="", help="i/k: chỉ chạy các lô n %% k == i (chạy song song), không ghi DB")
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     db = MongoClient(mongo_uri())["dc_commodity"]
@@ -82,6 +83,10 @@ def main():
     for n, i in enumerate(range(0, len(tids), a.batch)):
         part = {str(t): B[str(t)] for t in tids[i:i + a.batch]}
         raw = os.path.join(OUT, f"raw_{n}.txt")
+        if a.part:
+            pi, pk = map(int, a.part.split("/"))
+            if n % pk != pi or (os.path.exists(raw) and os.path.getsize(raw) > 10):
+                continue
         if os.path.exists(raw) and os.path.getsize(raw) > 10:
             txt = open(raw, encoding="utf-8").read()
         else:
@@ -108,6 +113,8 @@ def main():
             done[t] = ok
             k += bool(ok)
         print(f"  lô {n}: {k}/{len(part)} dự án có chia hạng mục", flush=True)
+    if a.part:
+        return
     json.dump(done, open(os.path.join(OUT, "parts.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if a.dry:
         return
