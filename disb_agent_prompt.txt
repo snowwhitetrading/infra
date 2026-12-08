@@ -28,4 +28,10 @@ GÁN MÃ DỰ ÁN (tid): cuối prompt có "DANH SÁCH DỰ ÁN ĐANG THEO DÕI"
    {"ma":"I.16","tid":62,"ten":"Dong Dang - Tra Linh, giai doan 1 (PPP)","kh_tong":2302.1,"kh_nstw":1410.0,"kh_nsdp":892.1,"gn_tong":668.3,"gn_ty_le":29.0,"gn_nstw":0.0,"gn_nstw_ty_le":0.0,"gn_nsdp":668.3,"gn_nsdp_ty_le":74.9},
    ...
  ]}
+PHỤ LỤC APEC 2027 (nếu có trang "Tình hình thực hiện các dự án phục vụ Hội nghị APEC 2027"): bảng KHÁC cột — map:
+  kh_tong = "Kế hoạch năm 2026 · Tổng số" ; gn_tong = "Giải ngân KH2026 đến <ngày> · Tổng số" ; gn_ty_le = "Tỷ lệ giải ngân so KH2026 (%) · Tổng số"
+  (kh_nstw/kh_nsdp, gn_nstw/gn_nsdp theo các cột "Trong đó" tương ứng; BỎ cột Tổng mức đầu tư, Kế hoạch trung hạn, Lũy kế).
+  Đơn vị tỷ đồng, số có 3 chữ số thập phân (vd "879,900" → 879.9). Ghi "ma" dạng "APEC-(3)". KHÔNG dùng dòng TỔNG SỐ của phụ lục này cho "tong".
+  Gán tid theo nghĩa: hạng mục kè/san lấp mặt bằng Trung tâm tổ chức hội nghị APEC → dự án Trung tâm hội nghị APEC; tuyến tàu điện đô thị đoạn 1 → dự án tàu điện LRT Phú Quốc; đường tỉnh ĐT975 → dự án ĐT.975; dự án khác không có trong danh sách → null.
+
 Field nào không đọc được rõ → để null (KHÔNG đoán bừa). Trả về MỌI dòng đọc được trên các trang.

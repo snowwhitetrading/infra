@@ -44,6 +44,10 @@ def _f(x):
         return None
 
 
+_GENERIC = set("du an dau tu xay dung cang hang khong quoc te san bay cao toc duong bo sat tuyen doan giai do thi "
+               "tp thanh pho tinh khu vuc mo rong nang cap va cac ket noi".split())
+
+
 def run(verdicts, ky, dry, expect_ky="", src=None):
     V = json.load(open(verdicts if os.path.isabs(verdicts) else os.path.join(HERE, verdicts), encoding="utf-8"))
     rows = V.get("rows", [])
@@ -70,9 +74,12 @@ def run(verdicts, ky, dry, expect_ky="", src=None):
         for k, tid in DISB_MAP.items():               # tên ngắn (metro) là phần đuôi của khoa dài
             if slug and (slug in k or k.endswith("_" + slug) or k.endswith(slug)):
                 return tid
-        toks = set(_n(ten).split())
+        # bỏ từ chung chung khi khớp mờ: "Trụ sở Hải quan Cảng hàng không quốc tế Long Thành" từng bị gán nhầm vào
+        # "Cảng hàng không quốc tế Gia Bình" chỉ vì trùng "cảng hàng không quốc tế"
+        toks = set(_n(ten).split()) - _GENERIC
         best, bs = None, 0.0
         for tid, ttok in tr_norm:
+            ttok = ttok - _GENERIC
             if not ttok:
                 continue
             ov = len(toks & ttok) / max(1, len(ttok))
@@ -81,6 +88,7 @@ def run(verdicts, ky, dry, expect_ky="", src=None):
         return best if bs >= 0.6 else None
 
     valid = {tid for tid, _ in tr_norm}
+    merged = {d["tid"]: d["merged_into"] for d in db["Infra_Projects_Registry"].find({"merged_into": {"$exists": True}}, {"tid": 1, "merged_into": 1})}
     # GỘP theo tid: 1 dự án theo dõi có thể nằm trên NHIỀU dòng của bảng (các đoạn qua từng tỉnh, các
     # dự án thành phần) → cộng KH + giải ngân, tính lại tỷ lệ. Trước đây dòng sau đè dòng trước.
     agg, unmatched, n_skip = {}, [], 0
@@ -99,6 +107,7 @@ def run(verdicts, ky, dry, expect_ky="", src=None):
             tid = match_tid(ten)
             if not tid:
                 unmatched.append(ten); continue
+        tid = merged.get(tid, tid)                    # dự án con đã gộp (merge_projects.py) → cộng vào dự án mẹ
         a = agg.setdefault(tid, {"ten": ten, "kh": 0.0, "gn": 0.0, "pct": pct, "n": 0, "kh_ok": True})
         a["n"] += 1
         a["gn"] += gn or 0.0
