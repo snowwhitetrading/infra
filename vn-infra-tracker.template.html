@@ -2218,7 +2218,7 @@ function detailHTML(p){
   return `<div class="detail"><div class="pad">
     <p class="dh">Đánh giá tiến độ</p>
     <div class="schedbox s-${SCHED_CLS2[schedOf(p)]}"><b>${esc(schedOf(p))}.</b> ${esc(schedWhyOf(p))}</div>
-    ${p.satObs?`<div class="satobs">🛰 <b>Vệ tinh — ${esc(p.satTrend||'')}.</b> ${esc(p.satObs)}${p.satAt?` <span class="cap">(ảnh tới ${esc((p.satAt||'').slice(0,7))})</span>`:''}</div>`:''}
+    ${p.satObs?`<div class="satobs">🛰 <b>Ảnh vệ tinh cho thấy:</b> ${esc(p.satObs)}${p.satAt?` <span class="cap">(ảnh tới ${esc((p.satAt||'').slice(0,7))})</span>`:''}</div>`:''}
     ${videoHTML(p)}
     ${DISB[p.id]?`<div class="satobs" style="border-left-color:var(--build)">💰 <b>Giải ngân ${(DISB[p.id].pct||0).toFixed(1)}%.</b> Đã giải ngân ${nf(Math.round(mv(DISB[p.id].gn||0)))}/${nf(Math.round(mv(DISB[p.id].kh||0)))} ${UT()} kế hoạch năm <span class="cap">(Bộ Tài chính${DISB[p.id].as_of?', tới '+esc(DISB[p.id].as_of):''})</span></div>`:''}
     <div class="dgrid" style="margin-top:20px">
@@ -2519,7 +2519,7 @@ function satPanel(tid){                         // bảng thông tin dự án b�
   const el=document.getElementById('sat-panel'); if(!el) return;
   const p=P.find(x=>x.id==tid);
   if(!p){ el.innerHTML='<div class="mp-empty">Chọn dự án để xem thông tin.</div>'; return; }
-  const obs=p.satObs?'<p>'+esc(p.satObs)+(p.satAt?' <span class="cap">(ảnh tới '+esc(String(p.satAt).slice(0,7))+')</span>':'')+'</p>':'';
+  const obs=p.satObs?'<p><b>Ảnh vệ tinh cho thấy:</b> '+esc(p.satObs)+(p.satAt?' <span class="cap">(ảnh tới '+esc(String(p.satAt).slice(0,7))+')</span>':'')+'</p>':'';
   el.innerHTML=_projHead(p)
     +((obs||PLAN_ZONES[p.id])?'<details class="vp-more" id="sat-dd"><summary>Nhận xét từ ảnh vệ tinh</summary>'+obs+'</details>':'');
 }
