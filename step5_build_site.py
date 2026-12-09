@@ -209,6 +209,11 @@ def fetch_plan_zones():
     return out
 
 
+# CHỈ HIỆN THÁNG TRỌN (user 09/12: dự án có tháng 12, dự án không) — ảnh vệ tinh/thước phim của tháng đang chạy bị ẩn;
+# tháng đó lên cùng lúc cho mọi dự án sau job đầu tháng sau.
+CUR_MONTH = dt.date.today().strftime("%Y-%m")
+
+
 def fetch_line_sat():
     """Ảnh vệ tinh cách đều dọc tuyến (export_line_satellite.py → satellite_export/line_manifest.csv)
     → {tid: [{km, lat, lng, sat:[{month,date,cloud,ok,file}]}]} xếp theo km từ đầu tuyến."""
@@ -218,6 +223,8 @@ def fetch_line_sat():
     pts = {}
     with open(path, encoding="utf-8") as f:
         for r in csv.DictReader(f):
+            if r["month"] >= CUR_MONTH:
+                continue
             p = pts.setdefault((r["tid"], r["key"]), {"k": r["key"], "km": float(r["km"]), "lat": float(r["lat"]), "lng": float(r["lon"]), "sat": []})
             p["sat"].append({"month": r["month"], "date": r["capture_date"], "cloud": round(float(r["aoi_cloud_pct"])),
                              "ok": r["status"] == "OK", "file": "satellite_export/" + r["file"]})
@@ -257,6 +264,8 @@ def fetch_satellite(client):
     with open(path, encoding="utf-8") as f:
         for row in csv.DictReader(f):
             sk = row.get("site_key")
+            if row["month"] >= CUR_MONTH:                # tháng chưa trọn
+                continue
             if sk in SAT_SITE_BLOCK:                     # site AOI lệch → bỏ
                 continue
             tid = reg_id2tid.get(sk) or SITEKEY2TID.get(sk)
@@ -893,7 +902,7 @@ def fetch_video(c, projects):
     VIDEO[pid] = bản ghi tháng mới nhất + "ms": danh sách các tháng (cũ → mới) để so sánh qua từng tháng."""
     big = {p["id"] for p in projects if float(p.get("tmdt") or 0) > VIDEO_MIN_TMDT}
     out = {}
-    for d in c["dc_commodity"]["Infra_Tracker_Video"].find({"pid": {"$in": list(big)}, "report_month": {"$gte": VIDEO_FROM}}).sort("report_month", 1):
+    for d in c["dc_commodity"]["Infra_Tracker_Video"].find({"pid": {"$in": list(big)}, "report_month": {"$gte": VIDEO_FROM, "$lt": CUR_MONTH}}).sort("report_month", 1):
         a = d.get("assessment") or {}
         # ảnh đã được Gemini duyệt (cảnh công trường thật) kèm chú thích: [ảnh, video_id, giây, chú thích]
         frames = [list(f) for f in d.get("frames") or []]

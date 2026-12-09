@@ -44,7 +44,10 @@ jobs:
           IRIS_MONGO_URI: ${{ secrets.DATABASE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: python tracker.py --chaebol --state
+        run: |
+          # chạy ngày 2: làm thước phim cho THÁNG VỪA TRỌN (trang chỉ hiện tháng trọn, mọi dự án cùng lúc)
+          PREV=$(date -d "$(date +%Y-%m-01) -1 day" +%Y-%m)
+          python tracker.py --chaebol --state --months "$PREV:$PREV"
 
       - name: Commit ảnh mới (video_export/)
         if: always()

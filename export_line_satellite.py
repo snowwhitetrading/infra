@@ -87,7 +87,7 @@ def main():
     ap.add_argument("--radius-km", type=float, default=1.25)
     ap.add_argument("--px", type=int, default=250)
     ap.add_argument("--quality", type=int, default=80)
-    ap.add_argument("--now", default=f"{dt.date.today():%Y-%m}")
+    ap.add_argument("--now", default=f"{dt.date.today().replace(day=1) - dt.timedelta(days=1):%Y-%m}")
     ap.add_argument("--keep", type=int, default=13)
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--candidates", type=int, default=2)

@@ -84,7 +84,7 @@ def work(s, missing, a):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--now", default=f"{dt.date.today():%Y-%m}", help="tháng mốc của ảnh mới nhất")
+    ap.add_argument("--now", default=f"{dt.date.today().replace(day=1) - dt.timedelta(days=1):%Y-%m}", help="tháng mốc của ảnh mới nhất")
     ap.add_argument("--keep", type=int, default=13, help="số tháng gần nhất giữ cho mỗi khung")
     ap.add_argument("--px", type=int, default=0, help="0 = theo độ phân giải gốc của khung")
     ap.add_argument("--quality", type=int, default=78)

@@ -304,7 +304,10 @@ def re_sat_sites(client, projects):
     if not os.path.exists(mf):
         return []
     by = {}
+    cur = __import__("datetime").date.today().strftime("%Y-%m")
     for r in csv.DictReader(open(mf, encoding="utf-8")):
+        if r["month"] >= cur:                         # chỉ tháng trọn (đồng bộ với ảnh hạ tầng)
+            continue
         by.setdefault(r["site_key"], []).append({"m": r["month"], "d": r["capture_date"], "f": r["file"],
                                                  "c": float(r["aoi_cloud_pct"] or 0), "ok": r["status"] == "OK"})
     priced = [p for p in projects if p.get("lat")]
