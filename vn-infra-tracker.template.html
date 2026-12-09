@@ -2599,6 +2599,14 @@ function _drawMonths(t){                         // dải tháng từ 07/2026 �
   el.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{ _vidM=+b.dataset.i; _vidIdx=0; drawVideo(t); });
 }
 function _ytFmt(s){ s=+s||0; return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+// dải ảnh cuộn ngang: vẽ lại mà GIỮ vị trí cuộn, chỉ cuộn vừa đủ để ảnh đang chọn hiện trọn (user 09/12: bấm ảnh sát phải bị cuộn về đầu)
+function _stripKeep(host, sel, draw){
+  const o=host&&host.querySelector(sel), x=o?o.scrollLeft:0; draw();
+  const n=host&&host.querySelector(sel); if(!n) return; n.scrollLeft=x;
+  const b=n.querySelector('button[aria-pressed="true"]'); if(!b) return;
+  const l=b.offsetLeft-n.offsetLeft, r=l+b.offsetWidth;
+  if(l<n.scrollLeft) n.scrollLeft=l-6; else if(r>n.scrollLeft+n.clientWidth) n.scrollLeft=r-n.clientWidth+6;
+}
 function _vidIds(V){                            // id video theo thứ tự: danh sách videos, nếu không có thì lấy từ link
   if((V.vv||[]).length) return V.vv.map(v=>v[0]);
   return (V.v||[]).map(u=>(String(u).match(/[?&]v=([\w-]{11})/)||[])[1]).filter(Boolean);
@@ -2637,7 +2645,7 @@ function drawVideo(t){
       '<div class="vid-grid strip1">'+F.map((f,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===_vidIdx)+'" title="'+esc((f[3]?f[3]+' · ':'')+_ytFmt(f[2]))+'"><img loading="lazy" src="'+esc(f[0])+'" alt=""><span>'+_ytFmt(f[2])+'</span></button>').join('')+'</div>'
       +'<p class="cap vid-srcs">Nguồn: '+vids.map((vid,k)=>{ const j=allIds.indexOf(vid), v=(V.vv||[])[j]; return '<a href="https://www.youtube.com/watch?v='+esc(vid)+'" target="_blank" rel="noopener" title="'+esc(v&&v[1]?v[1]:'')+'">'+esc(v&&v[2]?v[2]:'video '+(k+1))+' ↗</a>'; }).join(' · ')+'</p>'
     : '<p class="cap">Không cắt được khung hình từ video tháng này'+((V.v||[]).length?' — xem video gốc: '+V.v.map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">video '+(i+1)+'</a>').join(' · '):'')+'.</p>';
-  document.querySelectorAll('#vid-thumbs .vid-grid button').forEach(b=>b.onclick=()=>{ _vidIdx=+b.dataset.i; drawVideo(t); });
+  document.querySelectorAll('#vid-thumbs .vid-grid button').forEach(b=>b.onclick=()=>{ _vidIdx=+b.dataset.i; _stripKeep(document.getElementById('vid-thumbs'),'.vid-grid',()=>drawVideo(t)); });
   }
   const st=String(V.st||''), cut=st.search(/[.!?]\s/), head=cut>40?st.slice(0,cut+1):st, rest=cut>40?st.slice(cut+1).trim():'';
   const delta=(V.d&&V.d!==V.st&&!/^Chưa có dữ liệu/.test(V.d))?V.d:'';
@@ -3226,7 +3234,7 @@ function _ecoPjVid(id){
   if(V.st) h+='<p class="pj-cap" style="color:var(--ink3)">'+esc(String(V.st).slice(0,260))+(String(V.st).length>260?'…':'')+'</p>';
   el.innerHTML=h;
   el.querySelectorAll('.pj-mo button').forEach(b=>b.onclick=()=>{ _ecoVidM=+b.dataset.m; _ecoVidI=0; _ecoPjVid(id); });
-  el.querySelectorAll('.pj-strip button').forEach(b=>b.onclick=()=>{ _ecoVidI=+b.dataset.i; _ecoPjVid(id); });
+  el.querySelectorAll('.pj-strip button').forEach(b=>b.onclick=()=>{ _ecoVidI=+b.dataset.i; _stripKeep(el,'.pj-strip',()=>_ecoPjVid(id)); });
 }
 // ---------- Tổng quan ----------
 function _paceB(p){const s=schedOf(p);return s.indexOf('vượt')>=0?'vượt':s.indexOf('chậm')>=0?'chậm':s.indexOf('đúng')>=0?'đúng':'na';}
