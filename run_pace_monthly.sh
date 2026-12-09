@@ -52,6 +52,6 @@ python3 apply_pace_llm.py --month "$M"
 python3 enforce_progress_monotonic.py     # % hoàn thành chỉ tăng (ép đơn điệu sau khi ghi)
 
 # 6) Viết lại nhận xét Tổng quan + cập nhật bảng chính sách theo số liệu vừa chấm (2 lần gọi Claude)
-python3 overview_commentary.py || echo "overview_commentary bỏ qua (lỗi/giới hạn Claude) — bản tuần sẽ chạy lại"
+# python3 overview_commentary.py || echo "overview_commentary bỏ qua (lỗi/giới hạn Claude) — bản tuần sẽ chạy lại"   # tắt: trang đã bỏ khối nhận định Tổng quan (09/12/2026)
 
 echo "==== $(date '+%F %T') XONG (tháng $M) ===="

@@ -23,6 +23,7 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code
 
       - name: Cập nhật chính sách + viết nhận xét Tổng quan (Claude Pro/Max)
+        if: false                  # tắt: trang đã bỏ khối nhận định Tổng quan (user 09/12/2026) — bật lại nếu đưa khối về
         env:
           IRIS_MONGO_URI: ${{ secrets.DATABASE }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

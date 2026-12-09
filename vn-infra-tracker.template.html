@@ -3490,8 +3490,7 @@ function renderSummary(){
   const gComp=[...CH.map(n=>[n,tu.filter(p=>p.owner===n)]),['Khác (non-chaebol)',tu.filter(p=>CH.indexOf(p.owner)<0)]];
   const gReg=[['TP. Hà Nội',byProv('Hà Nội')],['TP.HCM',byProv('TP.HCM')],['Liên tỉnh',byProv('Liên tỉnh')],['Nội tỉnh',byProv('Nội tỉnh')]];
   const gType=[['Đường bộ',byType('Đường bộ')],['Đường sắt/Metro',byType('Đường sắt/Metro')],['Sân bay',byType('Sân bay')],['Năng lượng',byType('Năng lượng')],['Loại hình khác',byType('Loại hình khác')]];
-  h+=_keyPoints(all);
-  h+=_narrPortfolio(all);
+  // đã bỏ khối "Điểm chính" + nhận định 6 mục (Tổng quan tiến độ … Tháo gỡ) khỏi Tổng quan (user 09/12/2026)
   h+=`<p class="narr">Theo hình thức, ${_narrGroups('',gForm)}</p>`;
   h+=_sumTable('Toàn bộ dự án hạ tầng',[['Tất cả',all],...gForm]);
   h+=`<p class="narr">Trong khối tư nhân, ${_narrGroups('',gComp)}</p>`;
