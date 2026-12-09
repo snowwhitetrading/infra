@@ -902,7 +902,7 @@ def fetch_video(c, projects):
     VIDEO[pid] = bản ghi tháng mới nhất + "ms": danh sách các tháng (cũ → mới) để so sánh qua từng tháng."""
     big = {p["id"] for p in projects if float(p.get("tmdt") or 0) > VIDEO_MIN_TMDT}
     out = {}
-    for d in c["dc_commodity"]["Infra_Tracker_Video"].find({"pid": {"$in": list(big)}, "report_month": {"$gte": VIDEO_FROM, "$lt": CUR_MONTH}}).sort("report_month", 1):
+    for d in c["dc_commodity"]["Infra_Tracker_Video"].find({"pid": {"$in": list(big)}, "report_month": {"$gte": VIDEO_FROM}}).sort("report_month", 1):
         a = d.get("assessment") or {}
         # ảnh đã được Gemini duyệt (cảnh công trường thật) kèm chú thích: [ảnh, video_id, giây, chú thích]
         frames = [list(f) for f in d.get("frames") or []]

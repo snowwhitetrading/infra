@@ -47,7 +47,7 @@ jobs:
         run: |
           # chạy ngày 2: làm thước phim cho THÁNG VỪA TRỌN (trang chỉ hiện tháng trọn, mọi dự án cùng lúc)
           PREV=$(date -d "$(date +%Y-%m-01) -1 day" +%Y-%m)
-          python tracker.py --chaebol --state --months "$PREV:$PREV"
+          python tracker.py --chaebol --state --months "$PREV:$PREV" --force   # làm lại ĐỦ tháng (bản chạy bù giữa tháng chỉ có video đầu tháng)
 
       - name: Commit ảnh mới (video_export/)
         if: always()
