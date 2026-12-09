@@ -908,7 +908,7 @@ h1{font-size:44px;font-weight:400;letter-spacing:-.025em;line-height:1.08;margin
 .cur-tg button{padding:5px 12px}
 .cur-tg button[aria-pressed="true"]{background:var(--accent)}
 /* nhãn ô lọc, nhãn KPI → eyebrow */
-.mf>span,.nf-filters .grp>span,.grp>span,.kpi-k,.cell .k{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--ink3)}
+.mf:not(.mf-chk)>span,.nf-filters .grp>span,.grp>span,.kpi-k,.cell .k{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--ink3)}
 .bar select,.map-bar select,.map-bar input[type="search"],.map-bar input[type="text"],.nf-filters select,.nf-filters input{border-radius:var(--radius-sm)}
 button.chip{border-radius:999px;padding:5px 12px;font-weight:600}
 button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -3027,7 +3027,7 @@ function setCur(c){                                   // VND ⇄ USD: lưu lựa
   _showView(_curView);
 }
 document.querySelectorAll('#cur-tg button').forEach(b=>{ b.setAttribute('aria-pressed', b.dataset.c===_CUR); b.onclick=()=>setCur(b.dataset.c); });
-(function(){ const el=document.getElementById('top-asof'); const a=(typeof RE!=='undefined'&&RE.asof)||''; if(el&&a) el.textContent='Cập nhật '+a; })();
+(function(){ const el=document.getElementById('top-asof'); let m=''; NEWSFLOW.forEach(n=>{ if(n.date&&n.date>m) m=n.date; }); if(el&&m) el.textContent='Cập nhật '+m.split('-').reverse().join('/'); })();
 function setSector(s){
   _sector=s||'';
   document.querySelectorAll('#sector button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.s===_sector));
