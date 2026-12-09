@@ -172,6 +172,10 @@ def run(months, maxn, out, only=None, asof=None, history=0):
         for t in only_set:
             if t in tr_meta and t not in news_by_tid:
                 news_by_tid[t] = []
+    _si = tr.find_one({"_key": "site_index"}) or {}
+    if _si.get("ids"):                               # chỉ chấm dự án đang hiển thị trên trang (step5 ghi mỗi lần build)
+        _show = set(_si["ids"])
+        news_by_tid = defaultdict(list, {t: a for t, a in news_by_tid.items() if t in _show})
     for tid, arts in news_by_tid.items():
         if only_set is not None and tid not in only_set:      # chỉ chấm nhóm lỗi thời
             continue

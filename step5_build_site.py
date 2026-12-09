@@ -1031,6 +1031,15 @@ def main():
         if d.get("pid") in COORD_OVERRIDE:
             d["a"], d["o"] = COORD_OVERRIDE[d["pid"]]
 
+    # danh sách dự án ĐANG HIỂN THỊ trên trang → job chấm %/thước phim chỉ làm các dự án này (user 09/12: "cái nào không hiển thị thì không cần làm")
+    try:
+        _ids = sorted({int(p["id"]) for p in projects if str(p.get("id", "")).isdigit()})
+        _vids = sorted({int(p["id"]) for p in projects if str(p.get("id", "")).isdigit() and float(p.get("tmdt") or 0) > VIDEO_MIN_TMDT})
+        c["dc_commodity"]["Infra_Project_Tracker"].update_one({"_key": "site_index"}, {"$set": {
+            "ids": _ids, "video_ids": _vids, "at": dt.datetime.utcnow().isoformat()}}, upsert=True)
+        print(f"  site_index: {len(_ids)} dự án hiển thị · {len(_vids)} có thước phim")
+    except Exception as e:
+        print(f"  (site_index bỏ qua: {e})")
     out = tpl.replace(old_g, new_g, 1).replace(old_p, new_p, 1)
     out = out.replace("const NEWSFLOW = []", "const NEWSFLOW = " + json.dumps(newsflow, ensure_ascii=False), 1)
     out = out.replace("const SATELLITE = {}", "const SATELLITE = " + json.dumps(satellite, ensure_ascii=False), 1)

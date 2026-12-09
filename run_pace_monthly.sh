@@ -15,7 +15,7 @@ echo "==== $(date '+%F %T') · cập nhật tiến độ tháng $M ===="
 # 1) Gom tin as-of tháng M → pace_bundles.json (pymongo)
 # --history 6: mỗi tháng ƯỚC LƯỢNG LẠI quỹ đạo % của 6 tháng liền trước (tin đến muộn sẽ sửa được đường cũ)
 python3 prepare_pace_bundles.py --asof "$M" --months 11 --maxn 30 --history 6
-N=$(python3 -c 'import json;print(len(json.load(open("pace_bundles.json"))))' 2>/dev/null || echo 0)
+N=$(python3 -c 'import json;print(len(json.load(open("pace_bundles.json", encoding="utf-8"))))' 2>/dev/null || echo 0)
 if [ "$N" = "0" ]; then echo "Không có dự án có tin tới $M — xong."; exit 0; fi
 
 # 2) Chia lô

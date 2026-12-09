@@ -88,6 +88,9 @@ def load_chaebol_projects(mongo, state=False) -> list[dict]:
     reg_alias = {d["tid"]: d.get("aliases") or [] for d in db["Infra_Projects_Registry"].find(
         {"tid": {"$ne": None}, "active": True}, {"tid": 1, "aliases": 1})}   # bỏ dự án đã tắt/gộp vào dự án mẹ
     rows = [r for r in rows if r["id"] in reg_alias]
+    si = db["Infra_Project_Tracker"].find_one({"_key": "site_index"}) or {}
+    if si.get("video_ids"):                            # chỉ dự án trang có hiện thước phim (step5 ghi mỗi lần build)
+        rows = [r for r in rows if r["id"] in set(si["video_ids"])]
     out = []
     for r in sorted(rows, key=lambda r: ((r.get("developer_groups") or ["Nhà nước"])[0], r["id"])):
         if (r.get("status") or "") not in CHAEBOL_STATUSES:
