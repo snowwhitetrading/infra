@@ -2,13 +2,13 @@ name: Hình ảnh · Video YouTube + thước phim (hằng tháng · Gemini)
 
 # tracker.py: mỗi dự án đang thi công của các tập đoàn + dự án nhà nước quan trọng có MỘT bản ghi thước phim mỗi tháng
 # (YouTube Data API tìm video → Gemini xem thẳng link → nhận xét + cảnh đáng xem → cắt khung hình → ảnh nén video_export/).
-# Chạy hằng tuần: dự án đã có bản ghi tháng này thì bỏ qua → tuần đầu tháng làm bản ghi mới, các tuần sau làm nốt
-# dự án lỗi / hết hạn mức YouTube. Ảnh mới được commit vào repo; job deploy hằng giờ đưa lên trang.
+# Chạy 1 lần/tháng ngay sau job xuất ảnh vệ tinh (ngày 1), làm thước phim cho THÁNG VỪA TRỌN. Ảnh mới được commit vào repo; job deploy hằng giờ đưa lên trang.
 # Secrets cần: DATABASE (Mongo), GEMINI_API_KEY, YOUTUBE_API_KEY.
 on:
-  schedule:
-    - cron: '0 20 1 * *'      # 20:00 UTC ngày 1 = 03:00 VN ngày 2 hằng tháng (user 09/12: thước phim 1 tháng/lần)
-  workflow_dispatch:
+  workflow_run:                # CHUỖI HẰNG THÁNG (user 09/12: đồng bộ job) — chạy khi bước trước xong (thành công hay lỗi đều chạy)
+    workflows: ["Vệ tinh · Xuất ảnh Sentinel-2 (hằng tháng)"]
+    types: [completed]
+  workflow_dispatch:           # chạy tay
 
 permissions:
   contents: write

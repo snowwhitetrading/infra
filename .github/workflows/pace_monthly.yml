@@ -1,9 +1,10 @@
 name: Tiến độ · Chấm nhịp độ + % (hằng tháng · Claude)
 
 on:
-  schedule:
-    - cron: '0 1 1 * *'      # 01:00 UTC ngày 1 hàng tháng = 08:00 VN — chấm tháng vừa kết thúc
-  workflow_dispatch:          # cho phép bấm chạy tay (test / chạy bù)
+  workflow_run:                # CHUỖI HẰNG THÁNG (user 09/12: đồng bộ job) — chạy khi bước trước xong (thành công hay lỗi đều chạy)
+    workflows: ["Vệ tinh · Nhận xét ảnh (hằng tháng · Claude)"]
+    types: [completed]
+  workflow_dispatch:           # chạy tay (test / chạy bù)
 
 jobs:
   pace:

@@ -1,8 +1,9 @@
 name: Vệ tinh · Nhận xét ảnh (hằng tháng · Claude)
 
 on:
-  schedule:
-    - cron: '0 3 1 * *'       # 03:00 UTC ngày 1 hàng tháng = 10:00 VN (sau khi ảnh đã cập nhật)
+  workflow_run:                # CHUỖI HẰNG THÁNG (user 09/12: đồng bộ job) — chạy khi bước trước xong (thành công hay lỗi đều chạy)
+    workflows: ["Hình ảnh · Video YouTube + thước phim (hằng tháng · Gemini)"]
+    types: [completed]
   workflow_dispatch:           # cho phép bấm chạy tay
 
 jobs:
