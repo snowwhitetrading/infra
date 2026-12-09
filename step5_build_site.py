@@ -771,6 +771,12 @@ def build_projects(c):
         p["g"] = GROUP_OVERRIDE.get(p["id"]) or tid2cat.get(p["id"]) or categorize(p.get("name", ""), p.get("loc", ""))
         if p.get("kind") == "township":   # khu đô thị / BĐS đối ứng (không phải công trình hạ tầng) → nhóm riêng
             p["g"] = "Khu đô thị"
+    # BĐS đang xây đưa vào theo dõi từ danh sách giá rao (onboard_re.py): lĩnh vực Bất động sản (kể cả toà nhà), tính phần BĐS
+    # ở tab Tập đoàn — giữ loại hình Khu đô thị / Toà nhà của registry
+    _re_onb = {d["tid"] for d in c["dc_commodity"]["Infra_Projects_Registry"].find({"origin": "re_onboard"}, {"tid": 1})}
+    for p in projects:
+        if p.get("id") in _re_onb:
+            p["kind"] = "township"; p["re"] = True
     print(f"Đọc từ DB: {len(projects)} dự án curated")
 
     projects = projects + build_auto_rows(c, projects)

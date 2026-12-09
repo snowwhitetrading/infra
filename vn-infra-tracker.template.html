@@ -1681,7 +1681,7 @@ function newsN(p){ return _NEWSN[p.name] || 0; }
 // LĨNH VỰC (nút đầu trang): '' = tất cả · 'infra' = hạ tầng · 're' = bất động sản (khu đô thị, tổ hợp nhà ở/nghỉ dưỡng)
 let _sector = '';                                  // một trang chung cho hạ tầng + bất động sản (không còn nút chuyển lĩnh vực)
 const _RE_IDS = new Set([1280, 3, 1320, 1321, 1325]);
-function _secOf(p){ return (p.g==='Khu đô thị' || _RE_IDS.has(p.id)) ? 're' : 'infra'; }
+function _secOf(p){ return (p.g==='Khu đô thị' || p.re || _RE_IDS.has(p.id)) ? 're' : 'infra'; }
 function _secOk(p){ return !_sector || _secOf(p)===_sector; }
 function _shown(p){ if(!_secOk(p)) return false; const n=newsN(p); return !!p.pinned || n>=5 || (n>=2 && ((+p.tmdt||0)>=10000 || p.proposal)); }
 // Nhãn tiến độ CHỈ 4 giá trị: vượt/đúng/chậm tiến độ · "chưa có thông tin" (hạn chế dùng).

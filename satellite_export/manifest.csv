@@ -1453,6 +1453,29 @@ project_no,project_name,site_key,lat,lon,month,capture_date,aoi_cloud_pct,status
 210,Điểm Đầu Tuyến Đường Ven Sông Kinh Môn,iem_au_tuyen_uong_ven_song_kinh_mon,20.976108314818294,106.53027307513408,2026-07,2026-07-26,24.2,OK,iem_au_tuyen_uong_ven_song_kinh_mon/2026-07_2026-07-26_cloud24pct_OK.jpg
 210,Điểm Đầu Tuyến Đường Ven Sông Kinh Môn,iem_au_tuyen_uong_ven_song_kinh_mon,20.976108314818294,106.53027307513408,2026-08,2026-08-10,0.0,OK,iem_au_tuyen_uong_ven_song_kinh_mon/2026-08_2026-08-10_cloud0pct_OK.jpg
 210,Điểm Đầu Tuyến Đường Ven Sông Kinh Môn,iem_au_tuyen_uong_ven_song_kinh_mon,20.976108314818294,106.53027307513408,2026-09,2026-09-01,23.4,OK,iem_au_tuyen_uong_ven_song_kinh_mon/2026-09_2026-09-01_cloud23pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2025-01,2025-01-24,17.9,OK,ind_vinmetal_ha_tinh/2025-01_2025-01-24_cloud18pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2025-03,2025-03-25,0.0,OK,ind_vinmetal_ha_tinh/2025-03_2025-03-25_cloud0pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2025-04,2025-04-11,0.0,OK,ind_vinmetal_ha_tinh/2025-04_2025-04-11_cloud0pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2025-05,2025-05-04,1.5,OK,ind_vinmetal_ha_tinh/2025-05_2025-05-04_cloud1pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2025-06,2025-06-08,13.8,OK,ind_vinmetal_ha_tinh/2025-06_2025-06-08_cloud14pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2025-07,2025-07-28,99.3,CLOUDY,ind_vinmetal_ha_tinh/2025-07_2025-07-28_cloud99pct_CLOUDY.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2025-08,2025-08-09,8.6,OK,ind_vinmetal_ha_tinh/2025-08_2025-08-09_cloud9pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2025-09,2025-09-11,0.5,OK,ind_vinmetal_ha_tinh/2025-09_2025-09-11_cloud0pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2025-10,2025-10-08,77.7,CLOUDY,ind_vinmetal_ha_tinh/2025-10_2025-10-08_cloud78pct_CLOUDY.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2025-11,2025-11-30,99.4,CLOUDY,ind_vinmetal_ha_tinh/2025-11_2025-11-30_cloud99pct_CLOUDY.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2025-12,2025-12-20,99.6,CLOUDY,ind_vinmetal_ha_tinh/2025-12_2025-12-20_cloud100pct_CLOUDY.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-01,2026-01-19,0.0,OK,ind_vinmetal_ha_tinh/2026-01_2026-01-19_cloud0pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-02,2026-02-28,9.4,OK,ind_vinmetal_ha_tinh/2026-02_2026-02-28_cloud9pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-03,2026-03-30,3.4,OK,ind_vinmetal_ha_tinh/2026-03_2026-03-30_cloud3pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-04,2026-04-09,0.0,OK,ind_vinmetal_ha_tinh/2026-04_2026-04-09_cloud0pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-05,2026-05-26,0.0,OK,ind_vinmetal_ha_tinh/2026-05_2026-05-26_cloud0pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-06,2026-06-03,0.0,OK,ind_vinmetal_ha_tinh/2026-06_2026-06-03_cloud0pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-07,2026-07-08,12.0,OK,ind_vinmetal_ha_tinh/2026-07_2026-07-08_cloud12pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-08,2026-08-12,0.0,OK,ind_vinmetal_ha_tinh/2026-08_2026-08-12_cloud0pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-09,2026-10-01,0.0,OK,ind_vinmetal_ha_tinh/2026-09_2026-10-01_cloud0pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-10,2026-10-01,0.0,OK,ind_vinmetal_ha_tinh/2026-10_2026-10-01_cloud0pct_OK.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-11,2026-11-02,79.2,CLOUDY,ind_vinmetal_ha_tinh/2026-11_2026-11-02_cloud79pct_CLOUDY.jpg
+1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-12,2026-12-05,15.6,OK,ind_vinmetal_ha_tinh/2026-12_2026-12-05_cloud16pct_OK.jpg
 1280,"Khu đô thị thể thao Olympic (Thượng Phúc, Hà Nội)",kdt_the_thao_olympic,20.858,105.854,2025-12,2025-12-18,0.4,OK,kdt_the_thao_olympic/2025-12_2025-12-18_cloud0pct_OK.jpg
 1280,"Khu đô thị thể thao Olympic (Thượng Phúc, Hà Nội)",kdt_the_thao_olympic,20.858,105.854,2026-01,2026-01-07,0.0,OK,kdt_the_thao_olympic/2026-01_2026-01-07_cloud0pct_OK.jpg
 1280,"Khu đô thị thể thao Olympic (Thượng Phúc, Hà Nội)",kdt_the_thao_olympic,20.858,105.854,2026-03,2026-03-13,19.2,OK,kdt_the_thao_olympic/2026-03_2026-03-13_cloud19pct_OK.jpg
