@@ -318,7 +318,8 @@ if __name__ == "__main__":
     six = (today.replace(day=1) - dt.timedelta(days=155))
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="date_from", default=f"{six:%Y-%m}")
-    ap.add_argument("--to", dest="date_to", default=f"{today:%Y-%m}")
+    last = today.replace(day=1) - dt.timedelta(days=1)          # tháng TRỌN gần nhất: chạy ngày 1 không lấy cảnh của tháng mới
+    ap.add_argument("--to", dest="date_to", default=f"{last:%Y-%m}")
     ap.add_argument("--projects", nargs="*", help="chỉ các id này (mặc định: tất cả)")
     ap.add_argument("--radius-km", type=float, default=1.0)
     ap.add_argument("--px", type=int, default=320, help="kích thước ảnh ra (px)")

@@ -1,4 +1,4 @@
-name: Hình ảnh · Video YouTube + thước phim (hằng tuần · Gemini)
+name: Hình ảnh · Video YouTube + thước phim (hằng tháng · Gemini)
 
 # tracker.py: mỗi dự án đang thi công của các tập đoàn + dự án nhà nước quan trọng có MỘT bản ghi thước phim mỗi tháng
 # (YouTube Data API tìm video → Gemini xem thẳng link → nhận xét + cảnh đáng xem → cắt khung hình → ảnh nén video_export/).
@@ -7,7 +7,7 @@ name: Hình ảnh · Video YouTube + thước phim (hằng tuần · Gemini)
 # Secrets cần: DATABASE (Mongo), GEMINI_API_KEY, YOUTUBE_API_KEY.
 on:
   schedule:
-    - cron: '0 20 * * 2'      # 20:00 UTC thứ Ba = 03:00 VN thứ Tư
+    - cron: '0 20 1 * *'      # 20:00 UTC ngày 1 = 03:00 VN ngày 2 hằng tháng (user 09/12: thước phim 1 tháng/lần)
   workflow_dispatch:
 
 permissions:
