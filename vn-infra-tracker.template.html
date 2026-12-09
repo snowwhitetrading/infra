@@ -14,9 +14,9 @@
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <style>
 :root{
-  --paper:#F6F7F7; --card:#FFFFFF; --sunk:#ECEEED;
-  --ink:#171819; --ink2:#5E6062; --ink3:#8B8E90;
-  --rule:#E3E4E5; --rule2:#CDD0D0;
+  --paper:#F3F5F9; --card:#FFFFFF; --sunk:#F1F2F2;      /* DC Brand: nền màn hình · tờ giấy trắng · nền chìm */
+  --ink:#171819; --ink2:#5E6062; --ink3:#75787B;
+  --rule:#E3E4E5; --rule2:#C8C9CA;
   --brand:#066962;     /* teal đậm chủ đạo (Peers Holdings) */
   --accent:#008478;    /* teal sáng nhấn */
   --gpmb:#B4551F;      /* đất / GPMB - nâu rust */
@@ -27,8 +27,8 @@
   --gold:#B4551F; --teal:#008478; --orange:#B4551F;
   --callout:#E6F3F2;   /* nền hộp nhấn mint */
   --gpmb-bg:#F5E5D8; --build-bg:#DCEEEB; --swap-bg:#EDE6DF;
-  --radius:10px; --radius-sm:6px;
-  --shadow:0 1px 2px rgba(16,24,22,.04), 0 2px 8px rgba(16,24,22,.05);
+  --radius:12px; --radius-sm:8px;
+  --shadow:0 1px 2px rgba(23,24,25,.04), 0 4px 16px rgba(23,24,25,.05);
   --shadow-sm:0 1px 2px rgba(16,24,22,.05);
   --hover:rgba(0,132,120,.05);   /* nền hover nhạt theo accent */
 }
@@ -886,13 +886,61 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .sector button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .sector-l{font-size:12px;color:var(--ink3);margin-right:6px}
+
+/* ================= DC BRAND REFRESH (09/12/2026) — theo bộ mẫu DC Research (vn_public_finance, HT1/CTI 3Q2026, Megaproject Funding):
+   nền #F3F5F9, cả trang là một tờ giấy trắng bo 12px · eyebrow teal viết hoa · tiêu đề lớn nét mảnh · đầu bảng sáng chữ hoa giãn ·
+   số KPI lớn nét mảnh · nút/chip bo tròn · tab gạch chân teal. Chỉ ghi đè trình bày, không đổi bố cục/chức năng. */
+.wrap{max-width:1600px;margin:24px auto 48px;padding:30px 40px 60px;background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow)}
+@media(max-width:900px){.wrap{margin:0;border-radius:0;padding:20px 14px 60px;box-shadow:none}}
+header.top{display:block;border-bottom:1px solid var(--rule);padding-bottom:22px;margin-bottom:0}
+.top-eb{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
+.top-eb .eb-brand{color:var(--accent)}
+.top-asof{margin-left:auto;font-weight:500;letter-spacing:0;text-transform:none;font-size:13px;color:var(--ink3)}
+h1{font-size:44px;font-weight:400;letter-spacing:-.025em;line-height:1.08;margin:0}
+.h1-acc{color:var(--accent)}
+@media(max-width:720px){h1{font-size:30px}}
+.tabs{gap:6px;margin:0 0 22px;border-bottom:1px solid var(--rule)}
+.tab{font-size:15px;font-weight:600;padding:14px 4px 12px;margin-right:22px;color:var(--ink2)}
+.tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.cur-tg{border-radius:999px;border-color:var(--rule)}
+.cur-tg button{padding:5px 12px}
+.cur-tg button[aria-pressed="true"]{background:var(--accent)}
+/* nhãn ô lọc, nhãn KPI → eyebrow */
+.mf>span,.nf-filters .grp>span,.grp>span,.kpi-k,.cell .k{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--ink3)}
+.bar select,.map-bar select,.map-bar input[type="search"],.map-bar input[type="text"],.nf-filters select,.nf-filters input{border-radius:var(--radius-sm)}
+button.chip{border-radius:999px;padding:5px 12px;font-weight:600}
+button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+/* KPI: số lớn nét mảnh, mực đen (mẫu: 2026 · 204) */
+.kpiband{border-radius:var(--radius);overflow:hidden;margin:22px 0 18px}
+.kpi{padding:16px 20px}
+.kpi-v{font-size:34px;font-weight:400;color:var(--ink);letter-spacing:-.025em;margin-top:6px}
+.kpi-u{font-size:13px}
+/* tiêu đề mục */
+.sum-h{font-size:22px;font-weight:500;letter-spacing:-.015em;margin:8px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+/* bảng: đầu bảng sáng, chữ hoa giãn, kẻ mảnh */
+.tb th,.sumt th{font-size:11px;font-weight:700;letter-spacing:.09em;color:var(--ink3);border-bottom:1px solid var(--rule2)}
+.sumt td,.tb td{border-bottom-color:var(--rule)}
+/* Gantt / tab Tiến độ: đầu cột trắng thay dải teal đậm */
+.scroller{border-radius:0 0 var(--radius) var(--radius)}
+.legend{border-radius:var(--radius) var(--radius) 0 0}
+.ghead{background:var(--card);border-bottom:1px solid var(--ink);border-top:1px solid var(--rule)}
+.ghead>div{color:var(--ink3);font-size:10.5px;font-weight:700;letter-spacing:.09em;border-right:1px solid var(--rule)}
+.ghead .track{color:var(--ink3)}
+.grp-row{background:var(--accent-tint,#E6F3F2);border-top:1px solid var(--rule)}
+.grp-name{font-size:12.5px;font-weight:700;color:var(--brand)}
+.pname{font-size:13.5px;font-weight:600}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .grp-row{background:var(--callout)} }
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header class="top">
-  <h1>Theo dõi dự án hạ tầng và bất động sản</h1>
+  <div class="top-eb"><span class="eb-brand">DC Research</span> · <span>Hạ tầng &amp; bất động sản</span>
+    <span class="top-asof" id="top-asof"></span></div>
+  <h1>Theo dõi dự án hạ tầng và <span class="h1-acc">bất động sản</span></h1>
 </header>
 
 
@@ -2979,6 +3027,7 @@ function setCur(c){                                   // VND ⇄ USD: lưu lựa
   _showView(_curView);
 }
 document.querySelectorAll('#cur-tg button').forEach(b=>{ b.setAttribute('aria-pressed', b.dataset.c===_CUR); b.onclick=()=>setCur(b.dataset.c); });
+(function(){ const el=document.getElementById('top-asof'); const a=(typeof RE!=='undefined'&&RE.asof)||''; if(el&&a) el.textContent='Cập nhật '+a; })();
 function setSector(s){
   _sector=s||'';
   document.querySelectorAll('#sector button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.s===_sector));

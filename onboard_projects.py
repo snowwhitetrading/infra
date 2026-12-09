@@ -74,12 +74,13 @@ def pending(db, min_news, only):
     trk = {d["id"] for d in db["Infra_Project_Tracker"].find({"_key": "project"}, {"id": 1})}
     out = []
     for r in db["Infra_Projects_Registry"].find({"active": True}, {"_id": 0, "tid": 1, "name": 1, "aliases": 1, "radar_proposal": 1,
-                                                                    "proposal_hint": 1}):
+                                                                    "proposal_hint": 1, "origin": 1}):
         t = r.get("tid")
         if not t or t in trk or (only and t not in only):
             continue
         n = db["Infra_Newsflow"].count_documents({"projects": t})
-        if n >= (1 if r.get("radar_proposal") else min_news):      # đề xuất: tin ít (1–3 báo) → ngưỡng 1
+        if n >= (1 if r.get("radar_proposal") or r.get("origin") == "re_onboard" else min_news):   # đề xuất / BĐS đang xây từ
+                                                                    # danh sách rao bán (dự án thật, chủ đầu tư rõ): tin ít → ngưỡng 1
             out.append((n, r))
     return [r for _, r in sorted(out, key=lambda x: -x[0])]
 

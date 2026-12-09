@@ -16,13 +16,15 @@ cd "$(dirname "$0")"
 echo "==== $(date '+%F %T') · đưa dự án mới vào danh mục ===="
 
 python3 scout_proposals.py --days 30 || echo "dò đề xuất bỏ qua (lỗi mạng/Claude) — lần sau chạy lại"
+python3 re_status.py || echo "tình trạng BĐS giá rao bỏ qua (lỗi Claude) — lần sau chạy lại"   # đã xong / đang xây, làm lại sau 30 ngày
+python3 onboard_re.py || echo "đưa BĐS đang xây vào theo dõi bỏ qua (lỗi Claude) — lần sau chạy lại"
+[ -s re_onboard_new.json ] && [ "$(cat re_onboard_new.json)" != "[]" ] &&   python3 retag_news.py --tids $(python3 -c 'import json;print(" ".join(map(str,json.load(open("re_onboard_new.json")))))') || true
 python3 step3_newsflow.py --days 60 || echo "dòng tin bỏ qua"
 python3 onboard_projects.py
 python3 normalize_names.py --missing || echo "chuẩn hoá tên bỏ qua (lỗi Claude) — lần sau chạy lại"
 python3 classify_proposals.py || echo "phân loại đề xuất bỏ qua (lỗi Claude) — lần sau chạy lại"
 python3 tmdt_breakdown.py --recheck || echo "chia lại TMĐT bỏ qua (lỗi Claude) — lần sau chạy lại"   # phần vốn phải nằm trong TMĐT hiển thị
 python3 status_labels.py || echo "nhãn tình trạng bỏ qua (lỗi Claude) — lần sau chạy lại"   # cột Tình trạng tab Tiến độ, làm lại nhãn cũ >14 ngày
-python3 re_status.py || echo "tình trạng BĐS giá rao bỏ qua (lỗi Claude) — lần sau chạy lại"   # đã xong / đang xây, làm lại sau 30 ngày
 # Dự án ĐANG làm nhưng CHƯA TỪNG có % hoàn thành (không paceProgress, không lịch sử %; có tin) → chấm cùng lượt với dự án mới.
 # Dự án chưa khởi công / đề xuất / chuẩn bị đầu tư thì không có % là đúng — bỏ qua.
 python3 - <<'PY'

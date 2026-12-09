@@ -146,6 +146,9 @@ def run(a):
     reg = MongoClient(mongo_uri(), serverSelectionTimeoutMS=20000)["dc_commodity"]["Infra_Projects_Registry"]
     projects = [p for p in reg.find({"active": True}, {"tid": 1, "name": 1, "aliases": 1, "gnews_at": 1, "gnews_hist": 1})
                 .sort("tid", 1) if p.get("tid")]
+    if a.tids:                                     # chỉ vài dự án (vd vừa thêm vào registry)
+        want = {int(x) for x in a.tids.split(",") if x.strip()}
+        projects = [p for p in projects if p["tid"] in want]
     if a.limit:
         projects = projects[:a.limit]
     windows = _windows(a.history) if a.history else [(None, None)]
@@ -264,5 +267,6 @@ if __name__ == "__main__":
     ap.add_argument("--flush", type=int, default=20, help="ghi vào kho sau mỗi N dự án")
     ap.add_argument("--budget-min", type=float, default=0, help="dừng gọn sau N phút (0 = không giới hạn); lượt sau chạy tiếp")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--tids", default="", help="CSV tid: chỉ quét các dự án này")
     ap.add_argument("--dry-run", action="store_true")
     run(ap.parse_args())
