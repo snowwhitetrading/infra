@@ -786,6 +786,12 @@ def build_projects(c):
                 p["developer_groups"] = [g]
         if p.get("developer_groups") and (p.get("kind") == "township" or p.get("origin") == "onboard"):
             p["owner"] = p["developer_groups"][0]                                 # khu đô thị đối ứng / dự án onboard của tập đoàn
+        elif p["owner"] == "Nhà nước" and p.get("developer_groups") and canon_owner(p["_owner_ai"]) != "Nhà nước":
+            # user 09/12: dự án có nhà đầu tư là tập đoàn (BT/PPP/BOT, đã chọn hoặc đang đề xuất) không phải dự án Nhà nước
+            # — trước đây chỉ whitelist OWNER_OVERRIDE nên Đại lộ sông Hồng (Đại Quang Minh – THACO – Hòa Phát) bị xếp Nhà nước
+            low = p["_owner_ai"].lower()
+            p["owner"] = ("Đại Quang Minh – THACO – Hòa Phát" if "đại quang minh" in low and "hòa phát" in low
+                          else p["developer_groups"][0])
         # DỰ ÁN ĐỀ XUẤT (classify_proposals.py → tracker.proposal): doanh nghiệp tự đề xuất, chưa có chủ trương đầu tư
         pr = p.pop("proposal", None); chk = p.pop("proposal_checked", None)
         if isinstance(pr, dict) and pr.get("by"):
