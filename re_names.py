@@ -269,7 +269,7 @@ _COMMON = ("Cao Tốc", "Sân Bay", "Cầu Vượt", "Quốc Lộ", "Đường T
 # ---------------------------------------------------------------- QUY TẮC ĐẶT TÊN (một nguồn duy nhất)
 # Dùng cho: normalize_names.py (Claude chuẩn hoá tên mọi dự án → registry.display_name), onboard_projects.py (dự án mới),
 # lint_name() (kiểm tra tự động). step5 ưu tiên registry.display_name; không có thì display_name() bên dưới.
-CATS = ["Đường bộ", "Đường sắt/Metro", "Sân bay", "Cảng", "Cầu/Hầm", "Nút giao", "Kênh/Rạch", "Năng lượng", "Toà nhà", "Khu đô thị"]
+CATS = ["Đường bộ", "Đường sắt/Metro", "Sân bay", "Cảng", "Cầu/Hầm", "Nút giao", "Kênh/Rạch", "Năng lượng", "Công nghiệp", "Toà nhà", "Khu đô thị"]
 NAMING_RULES = """QUY TẮC ĐẶT TÊN HIỂN THỊ DỰ ÁN:
 1. Khuôn: <Loại công trình> <Tên riêng hoặc Điểm đầu – Điểm cuối> (<phạm vi>, <địa phương>). Ngoặc chỉ khi cần.
 2. Loại công trình theo cách gọi phổ biến, viết hoa chữ đầu, phần còn lại viết thường trừ tên riêng: "Cao tốc", "Đường sắt",

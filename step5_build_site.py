@@ -155,6 +155,7 @@ CAT_META = [   # (id, tên hiển thị, meta) — thứ tự hiển thị loạ
     ("Cảng", "Cảng biển", "cảng biển, cảng sông"),
     ("Toà nhà", "Toà nhà", "trung tâm hội nghị, sân vận động, nhà thi đấu, công trình công cộng"),
     ("Năng lượng", "Năng lượng", "nhà máy điện, lưới truyền tải 500 kV, kho LNG, lọc hoá dầu"),
+    ("Công nghiệp", "Nhà máy / Công nghiệp", "nhà máy thép, ô tô – xe điện, khu công nghiệp chuyên ngành của các tập đoàn"),
     ("Khu đô thị", "Khu đô thị đối ứng", "khu đô thị, nghỉ dưỡng gắn với hệ sinh thái nhà đầu tư hạ tầng"),
 ]
 
