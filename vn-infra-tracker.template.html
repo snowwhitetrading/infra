@@ -1944,14 +1944,20 @@ function _axisHTML(){           // nhãn tháng — cùng lưới cột với bi
   }
   return '<div class="pc pc-axis"><div class="pb">'+h+'</div><div class="pc-sum">thực tế</div></div>';
 }
+function _zeroChart(tip){       // dự án chưa khởi công: cột theo tháng ở mức 0% (cùng khung tháng với các dòng khác)
+  const w=_win(), last=Math.floor(NOW_I); let cols='';
+  for(let k=w.m0;k<=last;k++){ const lab=((k%12)+1)+'/'+Math.floor(k/12);
+    cols+='<span class="pb-col'+(k===last?' now':'')+'" title="'+esc(lab+': 0% — chưa khởi công')+'"><b class="pb-n">'+(k===last?'0':'')+'</b>'
+      +'<span class="pb-t"><i class="pb-f" style="height:2%"></i></span></span>'; }
+  return '<div class="pc" title="'+esc(tip)+'"><div class="pb">'+cols+'</div><div class="pc-sum"><div class="pc-v">0%</div></div></div>';
+}
 function _rowChart(p){          // biểu đồ nhỏ trên dòng: vùng tô = thực tế, nét đứt = kế hoạch
   const s=_pstat(p), w=_win();
   const X=x=>(x-w.x0)/(w.x1-w.x0)*100, Y=v=>41-v*0.4, f=n=>n.toFixed(2);
-  if(s.stage==='notyet'){         // chưa khởi công: không vẽ biểu đồ %, không so kế hoạch
+  if(s.stage==='notyet'){         // chưa khởi công (user 09/12): vẫn vẽ cột theo tháng ở mức 0%, ghi kế hoạch khởi công/hạn ở tooltip
     const f=_startPlan(p), d=_dl(p);
     const info=[f?'kế hoạch khởi công '+_ymVN(f):'', d?'hạn '+_ymVN(d):''].filter(Boolean).join(' · ');
-    return '<div class="pc" title="Dự án chưa khởi công nên chưa có % hoàn thành để theo dõi"><div class="pc-empty">'+(info||'chưa khởi công')+'</div>'
-      +'<div class="pc-sum"><div class="pc-d">chưa thực hiện</div></div></div>';
+    return _zeroChart('Dự án chưa khởi công: 0% hoàn thành'+(info?' · '+info:''));
   }
   const gt=_gapText(s), mt=_momText(s);
   let sum;
@@ -2290,7 +2296,7 @@ function _reRowsHTML(){
     h+=`<div class="row"><div class="lbl"><span class="pname" style="cursor:default"><span class="caret" style="visibility:hidden">▶</span><span class="ptxt">${esc(r.n)}</span></span></div>
       <div class="gcell gc-stat"><span class="cap">chưa chấm</span></div>${_reTt(r)}<div class="gcell">Bất động sản</div><div class="gcell">Tư nhân</div><div class="gcell">Nhà ở</div>
       <div class="gcell" title="${esc(r.dev||'')}">${esc(r.dev||'—')}</div><div class="gcell num">—</div><div class="gcell num">—</div>
-      <div class="gcell loc-c" title="${esc(r.city||'')}">${esc(r.city||'—')}</div><div class="track"><span class="cap" style="padding:0 8px">${esc(info)}</span></div></div>`;
+      <div class="gcell loc-c" title="${esc(r.city||'')}">${esc(r.city||'—')}</div><div class="track">${(r.st||{}).stage==='notyet'?_zeroChart('Dự án chưa khởi công: 0% hoàn thành'+(info?' · '+info:'')):'<span class="cap" style="padding:0 8px">'+esc(info)+'</span>'}</div></div>`;
   });
   return h;
 }
