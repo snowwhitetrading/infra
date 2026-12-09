@@ -1475,7 +1475,6 @@ project_no,project_name,site_key,lat,lon,month,capture_date,aoi_cloud_pct,status
 1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-09,2026-10-01,0.0,OK,ind_vinmetal_ha_tinh/2026-09_2026-10-01_cloud0pct_OK.jpg
 1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-10,2026-10-01,0.0,OK,ind_vinmetal_ha_tinh/2026-10_2026-10-01_cloud0pct_OK.jpg
 1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-11,2026-11-02,79.2,CLOUDY,ind_vinmetal_ha_tinh/2026-11_2026-11-02_cloud79pct_CLOUDY.jpg
-1399,Nhà máy thép VinMetal (Hà Tĩnh),ind_vinmetal_ha_tinh,18.079,106.397,2026-12,2026-12-05,15.6,OK,ind_vinmetal_ha_tinh/2026-12_2026-12-05_cloud16pct_OK.jpg
 1280,"Khu đô thị thể thao Olympic (Thượng Phúc, Hà Nội)",kdt_the_thao_olympic,20.858,105.854,2025-12,2025-12-18,0.4,OK,kdt_the_thao_olympic/2025-12_2025-12-18_cloud0pct_OK.jpg
 1280,"Khu đô thị thể thao Olympic (Thượng Phúc, Hà Nội)",kdt_the_thao_olympic,20.858,105.854,2026-01,2026-01-07,0.0,OK,kdt_the_thao_olympic/2026-01_2026-01-07_cloud0pct_OK.jpg
 1280,"Khu đô thị thể thao Olympic (Thượng Phúc, Hà Nội)",kdt_the_thao_olympic,20.858,105.854,2026-03,2026-03-13,19.2,OK,kdt_the_thao_olympic/2026-03_2026-03-13_cloud19pct_OK.jpg
