@@ -37,13 +37,18 @@ $(cat pace_agent_prompt.txt)"
 for f in pace_batches/batch_*.json; do
   i=$(basename "$f" | tr -dc '0-9')
   echo "  → chấm lô $i ..."
+  for try in 1 2; do                         # JSON hỏng (Claude đôi khi viết sai cú pháp) → chấm lại lô đó 1 lần
   cat "$f" | claude -p "$PROMPT" --output-format text > "pace_batches/raw_${i}.txt" || { echo "  ! lô $i lỗi claude"; continue; }
-  python3 - "$i" <<'PY'
-import re, sys
+  python3 - "$i" <<'PY' && break
+import re, sys, json
 i = sys.argv[1]; t = open(f'pace_batches/raw_{i}.txt', encoding='utf-8').read()
 m = re.search(r'\{.*\}', t, re.S)
-open(f'pace_batches/verdicts_{i}.json', 'w', encoding='utf-8').write(m.group(0) if m else '{}')
+s = m.group(0) if m else '{}'
+open(f'pace_batches/verdicts_{i}.json', 'w', encoding='utf-8').write(s)
+try: json.loads(s)
+except Exception as e: print(f"  ! lô {i} JSON hỏng ({e}) — chấm lại"); sys.exit(1)
 PY
+  done
 done
 
 # 5) Gộp → ghi verdict + điểm/% tháng M vào Mongo (tracker + Infra_Pace_History)
