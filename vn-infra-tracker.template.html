@@ -935,6 +935,9 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
 .eco-kpi{grid-template-columns:repeat(4,minmax(140px,1fr))!important}
 @media(max-width:720px){.eco-kpi{grid-template-columns:1fr 1fr!important}}
 #db-kpi .kpiband{grid-template-columns:repeat(4,minmax(140px,1fr))}
+/* ô tích nằm cạnh chữ (.mf là cột nên ghi đè .mf-chk) */
+.mf.mf-chk{flex-direction:row;align-items:center;gap:7px}
+.mf.mf-chk input{width:15px;height:15px}
 /* điện thoại (rà UI 09/12): không để trang cuộn ngang — hàng tab cuộn riêng, ô tìm/ô chọn co theo màn hình */
 @media(max-width:720px){
   .tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
