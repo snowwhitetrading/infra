@@ -378,6 +378,11 @@ def build(with_infra=True):
                          "city": p.get("city") or l.get("prov") or "", "sale": p.get("sale") or [], "rent": p.get("rent") or [],
                          "list": l.get("list") or []})
         projects[-1]["g"] = NM.group_of(projects[-1]["dev"], nm)
+    st = {d["n"]: {k: d.get(k) for k in ("stage", "label", "year", "why") if d.get(k)}           # re_status.py (Claude):
+          for d in c["dc_commodity"]["Infra_RE_Status"].find({}, {"_id": 0})}                     # đã xong / đang xây
+    for p in projects:
+        if p["n"] in st:
+            p["st"] = st[p["n"]]
     ngeo = geo_match(c, projects)
     towns = townships(c)
     satx = re_sat_sites(c, projects)

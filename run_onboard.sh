@@ -4,6 +4,8 @@
 #   1) onboard_projects.py : dự án radar đã thêm vào registry nhưng chưa có hồ sơ → Claude giữ / gộp / bỏ, viết hồ sơ
 #      normalize_names.py --missing : dự án chưa có tên chuẩn → đặt tên + loại hình theo re_names.NAMING_RULES
 #      tmdt_breakdown.py --recheck : dự án có phần vốn vượt/lệch TMĐT hiển thị → Claude chia lại
+#      status_labels.py : nhãn tình trạng (đề xuất / có chủ trương / đang GPMB / đang thi công / chạy thử…) cho cột Tình trạng
+#      + dự án đang làm mà chưa từng có % gộp vào lượt chấm bên dưới
 #      classify_proposals.py : gắn nhãn đề xuất cho dự án mới + kiểm lại đề xuất cũ (có chủ trương → bỏ nhãn; bị bác → đã hủy)
 #   2) geocode_tracker.py  : ghim bản đồ cho dự án vừa thêm (OpenStreetMap Nominatim)
 #   3) chấm nhịp độ + % ngay cho dự án vừa thêm (cùng pipeline với run_pace_monthly.sh, chỉ nhóm này)
@@ -19,6 +21,26 @@ python3 onboard_projects.py
 python3 normalize_names.py --missing || echo "chuẩn hoá tên bỏ qua (lỗi Claude) — lần sau chạy lại"
 python3 classify_proposals.py || echo "phân loại đề xuất bỏ qua (lỗi Claude) — lần sau chạy lại"
 python3 tmdt_breakdown.py --recheck || echo "chia lại TMĐT bỏ qua (lỗi Claude) — lần sau chạy lại"   # phần vốn phải nằm trong TMĐT hiển thị
+python3 status_labels.py || echo "nhãn tình trạng bỏ qua (lỗi Claude) — lần sau chạy lại"   # cột Tình trạng tab Tiến độ, làm lại nhãn cũ >14 ngày
+python3 re_status.py || echo "tình trạng BĐS giá rao bỏ qua (lỗi Claude) — lần sau chạy lại"   # đã xong / đang xây, làm lại sau 30 ngày
+# Dự án ĐANG làm nhưng CHƯA TỪNG có % hoàn thành (không paceProgress, không lịch sử %; có tin) → chấm cùng lượt với dự án mới.
+# Dự án chưa khởi công / đề xuất / chuẩn bị đầu tư thì không có % là đúng — bỏ qua.
+python3 - <<'PY'
+import json, os
+from pymongo import MongoClient
+from lib_db import mongo_uri
+db = MongoClient(mongo_uri())["dc_commodity"]
+act = {r["tid"] for r in db["Infra_Projects_Registry"].find({"active": True}, {"tid": 1}) if r.get("tid")}
+hist = set(db["Infra_Pace_History"].distinct("tid", {"progress": {"$ne": None}}))
+un = [d["id"] for d in db["Infra_Project_Tracker"].find({"_key": "project", "paceProgress": None},
+                                                        {"id": 1, "paceStage": 1, "status": 1, "proposal": 1})
+      if d["id"] in act and d["id"] not in hist and d.get("paceStage") != "chưa thực hiện" and not d.get("proposal")
+      and d.get("status") not in ("chuẩn bị đầu tư", "đã hủy")
+      and db["Infra_Newsflow"].count_documents({"projects": d["id"]}, limit=1)]
+new = json.load(open("onboard_new.json")) if os.path.exists("onboard_new.json") else []
+json.dump(sorted(set(new) | set(un)), open("onboard_new.json", "w"))
+print("chưa từng chấm:", len(un))
+PY
 N=$(python3 -c 'import json;print(len(json.load(open("onboard_new.json"))))' 2>/dev/null || echo 0)
 if [ "$N" = "0" ]; then echo "Không có dự án mới cần chấm — xong."; exit 0; fi
 TIDS=$(python3 -c 'import json;print(",".join(map(str,json.load(open("onboard_new.json")))))')
