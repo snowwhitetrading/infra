@@ -72,15 +72,17 @@ BURST = (0, -4, 4)  # mỗi cảnh Gemini chọn: cắt thêm 2 khung lân cận
 
 
 # Dự án nhà nước quan trọng / sắp xong cũng làm thước phim (--state): sân bay, metro, vành đai, cao tốc cửa ngõ, cảng
-STATE_FOOTAGE = [19, 20, 21, 23, 61, 32, 26, 152, 98, 54, 140, 59, 22,
-                 25, 244, 42, 37, 62, 36, 89]       # + cao tốc, quốc lộ đang thi công có nhiều tin nhất
+# → nay nằm trong important_projects.json (danh sách dự án quan trọng DUY NHẤT, user 10/12)
+_IMP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "important_projects.json"), encoding="utf-8"))
+STATE_FOOTAGE = _IMP["state"]
+MIN_TMDT = _IMP.get("min_tmdt", MIN_TMDT)
 
 
 def load_chaebol_projects(mongo, state=False) -> list[dict]:
     """Dự án các tập đoàn (developer_groups); state=True → danh sách dự án nhà nước STATE_FOOTAGE."""
     db = mongo["dc_commodity"]
     rows = db["Infra_Project_Tracker"].find(
-        {"_key": "project", "id": {"$in": STATE_FOOTAGE}} if state else
+        {"_key": "project", "id": {"$in": STATE_FOOTAGE + _IMP.get("include", [])}} if state else
         {"_key": "project", "developer_groups": {"$exists": True, "$ne": []}},
         {"_id": 0, "id": 1, "name": 1, "kind": 1, "developer_groups": 1, "loc": 1, "status": 1, "tmdt": 1},
     )
@@ -93,10 +95,13 @@ def load_chaebol_projects(mongo, state=False) -> list[dict]:
         rows = [r for r in rows if r["id"] in set(si["video_ids"])]
     out = []
     for r in sorted(rows, key=lambda r: ((r.get("developer_groups") or ["Nhà nước"])[0], r["id"])):
-        if (r.get("status") or "") not in CHAEBOL_STATUSES:
+        if r["id"] in _IMP.get("exclude", []):
             continue
-        if float(r.get("tmdt") or 0) <= MIN_TMDT:      # thước phim chỉ cho dự án quy mô lớn
-            continue
+        if r["id"] not in _IMP.get("include", []):     # 'include' luôn vào, bỏ qua quy tắc
+            if (r.get("status") or "") not in CHAEBOL_STATUSES:
+                continue
+            if float(r.get("tmdt") or 0) <= MIN_TMDT:      # thước phim chỉ cho dự án quy mô lớn
+                continue
         name = re.sub(r"\s+", " ", r["name"]).strip()
         # Truy vấn tìm video YouTube: tên chuẩn (bỏ phần trong ngoặc) trước, rồi các bí danh trong registry
         # (tên chính thức, tên thường gọi) — thử lần lượt, chỉ tìm thêm khi lần trước không ra video.

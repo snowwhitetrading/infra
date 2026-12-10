@@ -60,6 +60,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=60, help="tối đa số dự án mỗi lượt")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--tids", help="chỉ các tid này (CSV); không lọc dạng tuyến")
     a = ap.parse_args()
     db = MongoClient(mongo_uri())["dc_commodity"]
     reg, trk, geo = db["Infra_Projects_Registry"], db["Infra_Project_Tracker"], db["Infra_Tracker_Geo"]
@@ -67,6 +68,9 @@ def main():
     LINEAR = {"Đường bộ", "Đường sắt/Metro", "Kênh/Rạch"}    # dạng tuyến: ảnh dọc tuyến (export_line_satellite), 1 điểm vô nghĩa
     todo = [r for r in reg.find({"active": True, "tid": {"$in": list(prof)}, "lat": None}).sort("tid", -1)
             if (prof[r["tid"]].get("status") or "") != "đã hủy" and (r.get("category") or "") not in LINEAR][:a.max]
+    if a.tids:
+        want = {int(x) for x in a.tids.split(",")}
+        todo = [r for r in reg.find({"tid": {"$in": list(want)}, "lat": None}) if r["tid"] in prof]
     print(f"Dự án chưa có khung vệ tinh: {len(todo)}", flush=True)
     ready = []
     for r in todo:
