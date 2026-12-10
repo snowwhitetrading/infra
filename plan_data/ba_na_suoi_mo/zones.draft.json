@@ -1,0 +1,30 @@
+{
+ "_note": "Đã thay bằng zones.json vẽ theo ảnh vệ tinh (10/12/2026, theo yêu cầu user): vẫn chưa có bản vẽ quy hoạch công khai nên ranh trong zones.json là hiện trạng ảnh town_9205, không phải ranh quy hoạch. Ghi chú gốc 1/12: chưa tìm được bản vẽ quy hoạch (1/500 hay tổng mặt bằng) của khu chân núi Bà Nà – Suối Mơ.",
+ "site_key": "town_9205",
+ "tid": 1309,
+ "plan_image": "",
+ "plan": "",
+ "known": {
+  "tong_dien_tich_ha": 806.19,
+  "khu_dinh_nui_ha": 169,
+  "khu_chan_nui_ha": 636,
+  "hang_muc_chan_nui_theo_bao_chi": [
+   "456 biệt thự đơn lập, song lập 3 tầng",
+   "gần 2.200 căn liền kề 3 tầng",
+   "hơn 2 ha nhà ở xã hội 5 tầng",
+   "công viên chuyên đề 49 ha",
+   "công viên và thể thao dưới nước 17 ha",
+   "khu thể thao máng trượt 24 ha",
+   "SunFarm Bà Nà 24 ha",
+   "sân golf (Ba Na Hills Golf Club hiện hữu)"
+  ],
+  "phap_ly": "QĐ 946/QĐ-TTg (5/2025) chấp thuận điều chỉnh chủ trương đầu tư, tổng vốn khoảng 52.000 tỷ đồng; khởi công giai đoạn 2 ngày 27/8/2025; thuộc Quy hoạch phân khu Khu du lịch khu vực đỉnh và chân núi Bà Nà (phân khu Sinh thái phía Tây). Chưa tìm thấy số quyết định duyệt tổng mặt bằng 1/500 của khu chân núi.",
+  "nguon": [
+   "https://cafeland.vn/tin-tuc/thong-tin-moi-ve-du-an-quan-the-khu-du-lich-sinh-thai-va-do-thi-ba-na-suoi-mo-tai-da-nang-140016.html",
+   "https://vnexpress.net/khu-du-lich-ba-na-da-nang-se-co-hang-nghin-can-biet-thu-lien-ke-4905038.html",
+   "https://cafeland.vn/tin-tuc/khoi-cong-to-hop-du-lich-52000-ty-dong-tai-da-nang-142641.html"
+  ]
+ },
+ "todo": "Cần bản vẽ tổng mặt bằng/sử dụng đất khu chân núi (hồ sơ điều chỉnh quy hoạch của UBND TP Đà Nẵng, hoặc sơ đồ trong báo cáo ĐTM đang tham vấn năm 2025–2026 của Công ty CP Dịch vụ Cáp treo Bà Nà). Lưu ý: Khu chức năng vị trí số 5 Khu thương mại tự do (khoảng 90 ha, giáp ranh) là dự án khác, không dùng bản vẽ của khu đó.",
+ "zones": []
+}

@@ -1,0 +1,250 @@
+{
+ "_note": "Ranh hạng mục vẽ theo hiện trạng ảnh vệ tinh (chủ yếu ảnh 16/9/2026 — rõ nhất, ảnh 8/11/2026 mây che đầu tây), không phải bản vẽ quy hoạch. Toạ độ = px ảnh vệ tinh gốc 264x266 (10 m/px) chuỗi 01_apec_center, fit đồng nhất. Tên hạng mục ghép từ tin (VnExpress 10/2026, SOM, HĐND An Giang). Sinh bởi work/build.py.",
+ "site_key": "apec_center",
+ "tid": 1,
+ "plan_image": "",
+ "plan": "Ranh vẽ theo hiện trạng ảnh vệ tinh 9–11/2026 — chưa có bản vẽ quy hoạch công khai (đã tìm QHCT 1/500 khu APEC, QHPK QĐ 1623/QĐ-UBND 6/6/2025 và QĐ 4557/QĐ-UBND 5/10/2026 khu vực An Thới (khu APEC 57 ha), ĐTM dự án: không có bản vẽ tải được). Khu APEC trên nền lấn biển phía tây Bãi Đất Đỏ; chủ trương đầu tư Trung tâm Hội nghị APEC khoảng 21.860 tỷ đồng",
+ "fit": {
+  "plan_px": [
+   0,
+   0
+  ],
+  "sat_px": [
+   0,
+   0
+  ],
+  "scale": 1,
+  "rot_deg": 0,
+  "sat_size": [
+   264,
+   266
+  ],
+  "_": "Không có bản vẽ nên poly vẽ thẳng trên px ảnh vệ tinh gốc 264x266 (10 m/px), phép biến đổi đồng nhất. Kiểm tra: mái trắng Trung tâm Hội nghị đo được khoảng 33 x 16 px (≈330 x 160 m) — khớp mái 13 nhịp thép (tin), nhà biểu diễn hình tròn đường kính khoảng 15 px (≈150 m, mái công bố hơn 17.200 m² ⇒ đường kính ≈148 m), khoảng cách mép nhà biểu diễn – mép Trung tâm Hội nghị khoảng 10–15 px, tin nói khoảng 200 m (ước lượng tâm–mép). Ranh Bãi Đất Đỏ (plan_data/bai_dat_do) quy về khung này bằng độ lệch tâm hai khung (+31,8; +78,5 px) nằm ở x ≥ khoảng 145 — các hạng mục ở đây dừng ở bờ biển cũ (x ≈ 145) để không trùng."
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Trung tâm Hội nghị và Triển lãm APEC",
+   "lots": "khối nhà chính: hơn 153.000 m² sàn, 3 tầng nổi + 1 hầm, cao gần 40 m, mái thép 13 nhịp (nhịp 81 m không cột)",
+   "area_m2": 0,
+   "max_floors": 4,
+   "poly": [
+    [
+     81,
+     145
+    ],
+    [
+     115,
+     145
+    ],
+    [
+     115,
+     163
+    ],
+    [
+     81,
+     163
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Ép cọc trên nền lấn biển 7–10/2025; kết cấu thấy rõ từ 1/2026; mái trắng phủ nửa tây từ 6/2026, phủ thêm khối giữa 7/2026 và trắng kín cả khối từ ảnh 9/2026, giữ nguyên tới 11/2026 (tin 10/2026: đủ 13/13 nhịp thép mái, 98% khối lượng xây dựng, mặt ngoài xong quý IV/2026, nội thất trước 31/3/2027)."
+  },
+  {
+   "id": "B",
+   "name": "Nhà biểu diễn đa năng APEC (hình tròn)",
+   "lots": "khoảng 54.600 m² sàn, 4.030 chỗ, 6 tầng nổi + 1 hầm, mái hơn 17.200 m²",
+   "area_m2": 0,
+   "max_floors": 6,
+   "poly": [
+    [
+     71.0,
+     155.0
+    ],
+    [
+     69.9,
+     159.0
+    ],
+    [
+     67.0,
+     161.9
+    ],
+    [
+     63.0,
+     163.0
+    ],
+    [
+     59.0,
+     161.9
+    ],
+    [
+     56.1,
+     159.0
+    ],
+    [
+     55.0,
+     155.0
+    ],
+    [
+     56.1,
+     151.0
+    ],
+    [
+     59.0,
+     148.1
+    ],
+    [
+     63.0,
+     147.0
+    ],
+    [
+     67.0,
+     148.1
+    ],
+    [
+     69.9,
+     151.0
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Vòng móng tròn hiện ra 11/2025; kết cấu vòng lên trong 1–6/2026; từ 9/2026 thấy mái sáng ở lõi, ảnh 10/2026 (nhiều mây) mái tròn sáng gần kín; ảnh 11/2026 bị mây che. Tin: dựng xong giàn mái tròn (khoảng 3.000 tấn) và 50 cột, dự kiến xong cuối 6/2027."
+  },
+  {
+   "id": "C",
+   "name": "Khối công trình phía đông (chưa xác định chức năng — tin nhắc khách sạn giai đoạn 1 và tháp biểu tượng)",
+   "lots": "chưa có số liệu công bố gắn được với khối này",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     117,
+     144
+    ],
+    [
+     139,
+     144
+    ],
+    [
+     140,
+     164
+    ],
+    [
+     117,
+     164
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Mặt bằng thi công từ 11/2025; kết cấu thấy rõ từ 1/2026; từ 6/2026 có khối tối kèm bóng đổ (công trình cao hơn các khối bên cạnh); 9–11/2026 vẫn là khung kết cấu tối màu, chưa có mái sáng như Trung tâm Hội nghị."
+  },
+  {
+   "id": "D",
+   "name": "Trục đường APEC trên nền lấn biển và dải phía bắc (đường nội khu, nhà tạm)",
+   "lots": "đoạn cuối Đại lộ APEC (lộ giới 68 m) nối vào khu; dải giáp chân núi",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     52,
+     129
+    ],
+    [
+     86,
+     128
+    ],
+    [
+     120,
+     131
+    ],
+    [
+     145,
+     134
+    ],
+    [
+     146,
+     144
+    ],
+    [
+     52,
+     144
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Dải đất lấn biển san xong 6/2025; một nhà mái trắng dài (khoảng 200 m, có thể là nhà tạm/xưởng phục vụ thi công) có từ 11/2025; tuyến đường sáng chạy dọc phía bắc các khối nhà nối thẳng với Đại lộ APEC phía đông thấy rõ từ 1/2026, đến 11/2026 vẫn là mặt đường công trường, chưa thấy dải phân cách, cây xanh."
+  },
+  {
+   "id": "E",
+   "name": "Đầu tây nền lấn biển mở rộng (quảng trường, công viên ven biển theo tin; chức năng chưa xác định trên ảnh)",
+   "lots": "lấn biển bổ sung phía tây và mũi tây bắc",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     30,
+     108
+    ],
+    [
+     43,
+     105
+    ],
+    [
+     55,
+     127
+    ],
+    [
+     52,
+     144
+    ],
+    [
+     50,
+     169
+    ],
+    [
+     31,
+     169
+    ],
+    [
+     27,
+     140
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Đến 3/2026 vẫn là mặt nước sát mép tây nền lấn biển cũ; bơm cát mở rộng từ 4/2026, bãi cát lan dần 5–8/2026; ảnh 9/2026 đã thành nền có mép kè rõ và mũi nhô tây bắc, chưa thấy công trình; ảnh 11/2026 mây che phần lớn."
+  },
+  {
+   "id": "F",
+   "name": "Đê chắn sóng hình chữ L phía tây nam",
+   "lots": "đê bao vũng nước phía nam khu (khoảng 0,85 km xuống nam rồi bẻ đông)",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     48,
+     166
+    ],
+    [
+     53,
+     166
+    ],
+    [
+     53,
+     248
+    ],
+    [
+     109,
+     248
+    ],
+    [
+     109,
+     254
+    ],
+    [
+     48,
+     254
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Bắt đầu nhô ra từ mép nam nền lấn biển 4/2026; 6/2026 thân đê chạy dài về nam; 9/2026 đã bẻ góc sang đông khoảng 200 m; 11/2026 nhánh đông dài khoảng 0,6 km (đến x ≈ 108), đầu nhánh vẫn đang nối dài."
+  }
+ ],
+ "assess_asof": "2026-11-08",
+ "assess_note": "Ranh hạng mục là ước định theo ảnh 10 m (không có bản vẽ quy hoạch công khai): sai số khoảng 1–2 px (10–20 m) ở mép rõ (mép mái trắng, mép kè, thân đê), lớn hơn (30–50 m) ở mép mờ (khối phía đông, đầu tây, dải phía bắc). Chỉ vẽ phần đã thấy rõ trên ảnh; các khoảng sân, mép kè phía nam giữa các khối chưa lập hạng mục riêng. Tháp biểu tượng, công viên APEC, khách sạn được tin nhắc nhưng chưa định vị chắc trên ảnh nên không vẽ riêng (khối C có thể là một trong số đó). Phần phía đông bờ biển cũ (dải khách sạn, quảng trường ven biển, Đại lộ APEC trên đất liền) thuộc plan_data/bai_dat_do, không lập ở đây. Ảnh 11/2026 mây che đầu tây và nhà biểu diễn nên nhận xét các phần đó dựa trên ảnh 9–10/2026. Mốc đã công bố: Trung tâm Hội nghị mặt ngoài xong quý IV/2026, nội thất trước 31/3/2027; nhà biểu diễn xong cuối 6/2027; toàn khu xong trước 30/6/2027 để phục vụ Tuần lễ cấp cao APEC 11/2027."
+}

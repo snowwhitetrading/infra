@@ -1,0 +1,36 @@
+{
+ "_note": "ĐÃ THAY BẰNG zones.json (1/12/2026, khung ảnh mới tâm 21,1431; 107,5290): có ranh ngoài dự án từ hình vị trí trong báo cáo ĐTM 2025, chia 6 khu theo địa hình. Vẫn THIẾU bản vẽ sử dụng đất/phân khu Khu 1-2-3 của QHCT 1/500 (QĐ 138/QĐ-BQLKKTVĐ ngày 12/12/2022) và hồ sơ điều chỉnh cục bộ niêm yết 23/6–13/7/2026 — không thấy trên qeza.gov.vn, cổng tỉnh, báo chí hay trang môi giới. Tệp này giữ lại số liệu chữ.",
+ "site_key": "town_9206",
+ "tid": 1310,
+ "plan": "Quy hoạch chi tiết 1/500 Khu dịch vụ du lịch phức hợp cao cấp tại KKT Vân Đồn (Ban quản lý KKT Vân Đồn duyệt 12/2022, theo báo chí); hồ sơ điều chỉnh cục bộ niêm yết lấy ý kiến 23/6–13/7/2026 tại trụ sở đặc khu và nhà văn hoá thôn Đài Làng, Đài Mỏ — bản vẽ chưa thấy đăng trên mạng.",
+ "known": {
+  "tong_dien_tich_ha": 244.45,
+  "dien_tich_xay_dung_ha": 182.37,
+  "rung_tu_nhien_giu_nguyen_ha": 62.08,
+  "khu": [
+   {
+    "ten": "Khu 1",
+    "ha": "gần 37",
+    "chuc_nang": "khách sạn cao tầng có casino, thương mại dịch vụ, nghỉ dưỡng, hội nghị"
+   },
+   {
+    "ten": "Khu 2",
+    "ha": "gần 74",
+    "chuc_nang": "khách sạn đa năng, trung tâm thương mại, tài chính, văn phòng, chăm sóc sức khoẻ, biểu diễn"
+   },
+   {
+    "ten": "Khu 3",
+    "ha": "hơn 71",
+    "chuc_nang": "thương mại dịch vụ thấp tầng, resort, nhà hát trên nước, bảo tàng, phố lễ hội"
+   }
+  ],
+  "nguon": [
+   "https://vnexpress.net/to-hop-casino-2-ty-usd-o-van-don-du-kien-van-hanh-tu-2032-4934229.html",
+   "https://thegioitiepthi.danviet.vn/dac-khu-van-don-lay-y-kien-hoan-thien-quy-hoach-1-500-du-an-ty-usd-do-sun-group-dau-tu-d1438517.html",
+   "https://dantri.com.vn/bat-dong-san/sieu-du-an-2-ty-usd-cua-sun-group-o-van-don-co-dien-bien-moi-20260928192809964.htm"
+  ],
+  "qd_qhct": "138/QĐ-BQLKKTVĐ ngày 12/12/2022",
+  "do_an_cu_2021": "QHCT 1/500 Khu phức hợp đô thị nghỉ dưỡng giải trí cao cấp Vân Đồn, 390,6 ha, Khu A 81,5 / B 57,9 / C 136,1 / D 115,0 ha (bản đồ QH-04, ảnh chụp bảng niêm yết trên gland.com.vn) — ranh 244,45 ha không trùng bố cục này"
+ },
+ "zones": []
+}

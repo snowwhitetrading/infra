@@ -1,0 +1,17 @@
+{
+ "_note": "ĐÃ THAY bằng zones.json vẽ theo ảnh vệ tinh (quyết định của user 10/12/2026). Đã tìm bản vẽ quy hoạch (12/2026): báo chí về đồ án QHCT 1/500 Trung tâm chính trị – hành chính – văn hoá và Công viên hồ trung tâm 33,04 ha (VnEconomy 6/4/2026) và quyết định duyệt dự án PPP (Tiền Phong 18/11/2026) chỉ đăng ảnh phối cảnh/minh hoạ, không có mặt bằng sử dụng đất, không nêu số quyết định; chưa tìm thấy bản vẽ trên cổng UBND/Sở QH-KT TP.HCM. Cần: bản vẽ tổng mặt bằng 1/500 khu lõi hồ trung tâm và 1/500 Quảng trường trung tâm – Công viên bờ sông — có thì tải vào src/ và dựng lại như plan_data/phu_quoc_airport.",
+ "site_key": "thu_thiem_hanh_chinh",
+ "tid": 1263,
+ "known": {
+  "dien_tich": "Dự án gần 47 ha (PPP-BT, nhà đầu tư Cty TNHH ĐT&PT Mặt Trời Sài Gòn – Sun Group, khoảng 30.000 tỷ đồng); đồ án 1/500 lõi hồ trung tâm 33,04 ha; quảng trường trung tâm gần 6,6 ha; TTHC đất hơn 78.300 m².",
+  "ranh": "Khu 1/500: đông giáp Nguyễn Cơ Thạch, tây bắc giáp Tố Hữu, nam giáp Mai Chí Thọ (phường An Khánh).",
+  "hang_muc": "DATP1: hạ tầng kỹ thuật, công trình phụ trợ, hầm xe 50.000 m², cảnh quan công viên, mở rộng Tố Hữu, cầu đi bộ Sunset Bridge vượt hồ; DATP2: TTHC 2 hầm + 30 tầng, cao 178,9 m; DATP3: TT hội nghị – biểu diễn; DATP4: quảng trường trung tâm (4 tầng hầm, gần 2.700 chỗ ô tô).",
+  "moc": "Khởi công 29/4/2026; hạ tầng kỹ thuật và công trình phụ trợ xong 5/2027; quảng trường xong 30/11/2027; TT hội nghị – biểu diễn 2/2028.",
+  "nguon": [
+   "https://vneconomy.vn/tp-ho-chi-minh-phe-duyet-quy-hoach-1500-trung-tam-hanh-chinh-tai-thu-thiem.htm",
+   "https://tienphong.vn/duyet-quy-hoach-quang-truong-va-trung-tam-hanh-chinh-tphcm-o-thu-thiem-post1895572.tpo",
+   "https://nhadautu.vn/sun-group-lam-du-an-trung-tam-hanh-chinh-quang-truong-30000-ty-dong-o-thu-thiem-d104389.html",
+   "https://moc.gov.vn/vn/tin-tuc/1184/92324/tp--ho-chi-minh-cai-tao-bo-dong-song-sai-gon--hinh-thanh-khong-gian-cong-cong-moi.aspx"
+  ]
+ }
+}

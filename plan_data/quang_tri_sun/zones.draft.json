@@ -1,0 +1,41 @@
+{
+ "_note": "ĐÃ THAY bằng zones.json vẽ theo ảnh vệ tinh (10/12/2026, quyết định của user: không có bản vẽ quy hoạch thì vẽ theo hiện trạng ảnh). Nội dung dưới giữ làm ghi chép tra cứu: chưa tìm được bản vẽ quy hoạch (1/500 hay mặt bằng tổng thể) của cả ba khu.",
+ "_recheck_2026_12_10": "Tra lại 10/12/2026 (web search: 'quy hoạch chi tiết 1/500' + Nhật Lệ / Bàu Tró / Tây sông Lệ Kỳ / Sun Group Quảng Trị; cafeland 13/10/2026; baodauthau; sungroupquangtri.vn): VẪN chưa thấy quyết định phê duyệt QHCT 1/500 hay tổng mặt bằng công khai cho cả ba khu. Cafeland 13/10/2026 chỉ có phối cảnh khu Tây sông Lệ Kỳ (không phải mặt bằng có ranh), GPMB/đo đạc kiểm đếm còn vướng; hồ sơ 1/500 được nhắc là đang hoàn thiện là của quần thể U Bò – hồ Thác Chuối (khởi công 30/10/2026), không phải ba khu đô thị. Giữ nguyên trạng thái nháp, không lập zones.json.",
+ "site_key": "town_9209",
+ "tid": 1311,
+ "status": "đã thay bằng zones.json vẽ theo ảnh",
+ "du_an": [
+  {
+   "ten": "Khu đô thị hỗn hợp ven biển Nhật Lệ",
+   "dien_tich_ha": 276.7,
+   "von_ty_dong": 12500,
+   "dia_ban": "xã Nam Trạch và phường Đồng Thuận (trước là Lý Nam, Nhân Trạch, Lộc Ninh, Quang Phú)",
+   "vi_tri": "ven biển phía bắc sân bay Đồng Hới, ôm đồi cát Quang Phú",
+   "trong_khung_anh": "có vẻ nằm trong nửa bắc khung ảnh (vùng đồi cát phía bắc đường băng) — suy từ mô tả báo chí, chưa có ranh"
+  },
+  {
+   "ten": "Khu đô thị hỗn hợp trung tâm Đồng Hới (phía tây hồ Bàu Tró)",
+   "dien_tich_ha": 212.2,
+   "von_ty_dong": 11900,
+   "dia_ban": "phường Đồng Thuận và phường Đồng Hới (trước là Đồng Phú, Bắc Lý, Lộc Ninh)",
+   "vi_tri": "phía tây hồ Bàu Tró",
+   "trong_khung_anh": "có vẻ nằm ở góc đông nam khung ảnh (hồ Bàu Tró ở khoảng px 415,375) — suy từ mô tả báo chí, chưa có ranh"
+  },
+  {
+   "ten": "Khu đô thị hỗn hợp phía Tây sông Lệ Kỳ",
+   "dien_tich_ha": 291.5,
+   "von_ty_dong": 13889,
+   "dia_ban": "phường Đồng Hới và xã Quảng Ninh (trước là Đức Ninh, Quán Hàu, Vĩnh Ninh)",
+   "vi_tri": "bờ tây sông Lệ Kỳ, phía nam trung tâm Đồng Hới, gần cầu Nhật Lệ 3",
+   "trong_khung_anh": "NGOÀI khung ảnh hiện tại (cách tâm khung khoảng 8–9 km về phía nam đông nam); cần một khung ảnh riêng"
+  }
+ ],
+ "nguon": [
+  "https://vietnammoi.vn/quang-tri-moi-dau-tu-loat-khu-do-thi-gan-18-ty-usd-20257217173628.htm",
+  "https://znews.vn/quang-tri-khoi-dong-3-du-an-hon-38000-ty-dong-do-sun-group-dau-tu-post1590216.html",
+  "https://doanhnhanvn.vn/photostory-khu-vuc-sun-group-lam-du-an-gan-14000-ty-tai-quang-tri.html",
+  "https://www.sungroupquangtri.vn/2026/01/vi-tri-du-an.html",
+  "https://cafeland.vn/tin-tuc/quang-tri-go-vuong-loat-du-an-200000-ty-cua-sun-group-155842.html",
+  "https://baodauthau.vn/quang-tri-sun-group-dau-tu-hon-13-nghin-ty-vao-khu-do-thi-phia-tay-song-le-ky-post186089.html"
+ ]
+}

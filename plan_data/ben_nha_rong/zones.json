@@ -1,0 +1,342 @@
+{
+ "_note": "Ranh hạng mục vẽ theo hiện trạng ảnh vệ tinh (ảnh 22/11/2026, không mây), không phải bản vẽ quy hoạch. Toạ độ = px ảnh vệ tinh gốc 320x320 (10 m/px) chuỗi sun_ben_nha_rong_nguyen_tat_thanh, fit đồng nhất. Mép bờ sông, tim đường Nguyễn Tất Thành, ranh khu di tích Bến Nhà Rồng và hai mảng Công viên Bến Bạch Đằng lấy theo hình học OpenStreetMap đã quy về px ảnh rồi soi lại trên ảnh (work/osm_2611.png). Sinh bởi work/build.py.",
+ "site_key": "sun_ben_nha_rong_nguyen_tat_thanh",
+ "tid": 1282,
+ "plan_image": "",
+ "plan": "Ranh vẽ theo hiện trạng ảnh vệ tinh 11/2026 — chưa có bản vẽ quy hoạch công khai (đã tìm: phương án tổng mặt bằng khu cảng Nhà Rồng – Khánh Hội khoảng 39,51 ha được thông qua 3/2026, công viên chiếm 50–60% diện tích; QHCT 1/500 giao Trung tâm Quy hoạch và Kiến trúc lập, thi tuyển ý tưởng dự kiến 3–4/2026; báo chí chỉ đăng phối cảnh, không có mặt bằng có kích thước tải được). Dự án PPP-BT của Sun Group, khởi công 1/7/2026, tổng mức đầu tư 29.317 tỷ đồng, 73,3 ha gồm công viên văn hoá Bến Nhà Rồng – Khánh Hội, cây xanh Bến Bạch Đằng (bãi xe ngầm, trung tâm thương mại ngầm), mở rộng đường Nguyễn Tất Thành lên 10 làn, hầm chui Hoàng Diệu, xây mới cầu Tân Thuận 1 và mở rộng cầu Tân Thuận 2",
+ "fit": {
+  "plan_px": [
+   0,
+   0
+  ],
+  "sat_px": [
+   0,
+   0
+  ],
+  "scale": 1,
+  "rot_deg": 0,
+  "sat_size": [
+   320,
+   320
+  ],
+  "_": "Không có bản vẽ nên poly vẽ thẳng trên px ảnh vệ tinh gốc 320x320 (10 m/px), phép biến đổi đồng nhất. Kiểm tra khung ảnh: quy toạ độ OSM về px theo AOI (tâm 10.7685;106.707, ±1,6 km) rồi chồng lên ảnh 11/2026 — mép bờ phía tây sông Sài Gòn (đường Tôn Đức Thắng, Công viên Bến Bạch Đằng), cầu Khánh Hội vắt qua rạch Bến Nghé (x≈149–152, y≈139–170) và mép kè cảng Khánh Hội khớp trong khoảng 1 px; dãy kho mái đỏ nằm gọn giữa tim đường Nguyễn Tất Thành và mép sông như thực tế. Diện tích đo được: khu cảng + khu di tích (A+B+C, cắt dải đường) khoảng 34 ha so với 39,51 ha công bố — phần chênh có thể là đất phía trong Nguyễn Tất Thành hoặc mặt nước, chưa xác định nên không vẽ."
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Khu di tích Bến Nhà Rồng (Bảo tàng Hồ Chí Minh) — phần mở rộng không gian bảo tàng",
+   "lots": "mũi đất giữa rạch Bến Nghé và sông Sài Gòn",
+   "area_m2": 14200,
+   "max_floors": 0,
+   "poly": [
+    [
+     164.4,
+     163.5
+    ],
+    [
+     151.7,
+     169.5
+    ],
+    [
+     146.6,
+     158.5
+    ],
+    [
+     157.7,
+     156.6
+    ],
+    [
+     162.0,
+     159.0
+    ]
+   ],
+   "stage": "Chưa rõ",
+   "obs": "Đến 5/2026 sân trước bảo tàng vẫn nền xanh/đỏ như 2025; từ ảnh 10/2026 xuất hiện mảng sáng trắng mới ở mũi đất (khoảng 50 m), giữ nguyên 11/2026 — khớp thước phim 8/2026 ghi lát đá hoa cương, trồng cây sân trước bảo tàng, nhưng chưa rõ là hạng mục của dự án hay chỉnh trang riêng của khu di tích."
+  },
+  {
+   "id": "B",
+   "name": "Công viên văn hoá Bến Nhà Rồng – Khánh Hội: khu cảng phía bắc (Nhà Rồng tới khoảng hẻm 330 Nguyễn Tất Thành)",
+   "lots": "đất Cảng Sài Gòn giữa đường Nguyễn Tất Thành và sông; nhà văn phòng, bãi cảng",
+   "area_m2": 185500,
+   "max_floors": 0,
+   "poly": [
+    [
+     220.4,
+     231.0
+    ],
+    [
+     194.8,
+     209.0
+    ],
+    [
+     186.6,
+     199.4
+    ],
+    [
+     177.3,
+     186.7
+    ],
+    [
+     166.9,
+     165.0
+    ],
+    [
+     164.4,
+     163.5
+    ],
+    [
+     151.7,
+     169.5
+    ],
+    [
+     177.3,
+     224.2
+    ],
+    [
+     217.4,
+     248.6
+    ],
+    [
+     229.1,
+     236.7
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Nhà xưởng, văn phòng cảng và bãi trống giữ nguyên hiện trạng suốt 1/2025–11/2026, chưa thấy phá dỡ hay san nền (thước phim 8/2026 cũng ghi khu cảng chưa thi công; tin 25/10/2026: mặt bằng hải quan/cảng bàn giao tạm khoảng 1/11/2026)."
+  },
+  {
+   "id": "C",
+   "name": "Công viên văn hoá Bến Nhà Rồng – Khánh Hội: dãy kho cảng Khánh Hội phía nam (cải tạo kho cũ, cây xanh ven sông)",
+   "lots": "dãy khoảng 10 kho mái đỏ dọc kè cảng, tới mép đông nam khung",
+   "area_m2": 141300,
+   "max_floors": 0,
+   "poly": [
+    [
+     287.5,
+     286.2
+    ],
+    [
+     291.2,
+     276.4
+    ],
+    [
+     293.2,
+     274.6
+    ],
+    [
+     296.4,
+     274.8
+    ],
+    [
+     311.4,
+     281.2
+    ],
+    [
+     312.5,
+     278.6
+    ],
+    [
+     293.6,
+     270.8
+    ],
+    [
+     294.4,
+     268.8
+    ],
+    [
+     280.4,
+     263.3
+    ],
+    [
+     229.1,
+     236.7
+    ],
+    [
+     217.4,
+     248.6
+    ],
+    [
+     281.1,
+     284.7
+    ],
+    [
+     285.4,
+     288.3
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Dãy kho mái đỏ và mặt kè cảng không đổi qua mọi ảnh rõ 2025–11/2026 (ảnh 22/11/2026 vẫn đủ các kho), chưa thấy dỡ kho, rào công trường hay cây xanh mới."
+  },
+  {
+   "id": "D",
+   "name": "Mở rộng đường Nguyễn Tất Thành lên 10 làn (gồm nút hầm chui Hoàng Diệu)",
+   "lots": "đoạn trong khung: từ chân cầu Khánh Hội tới khoảng hẻm 466 (khoảng 1,8 km); vẽ dải ±25 m quanh tim đường hiện hữu, không phải lộ giới quy hoạch",
+   "area_m2": 99500,
+   "max_floors": 0,
+   "poly": [
+    [
+     149.9,
+     177.0
+    ],
+    [
+     173.3,
+     227.6
+    ],
+    [
+     222.5,
+     257.5
+    ],
+    [
+     278.3,
+     288.9
+    ],
+    [
+     283.2,
+     293.1
+    ],
+    [
+     288.8,
+     293.9
+    ],
+    [
+     289.6,
+     288.9
+    ],
+    [
+     285.4,
+     288.3
+    ],
+    [
+     281.1,
+     284.7
+    ],
+    [
+     225.1,
+     253.1
+    ],
+    [
+     177.3,
+     224.2
+    ],
+    [
+     149.3,
+     164.4
+    ],
+    [
+     145.4,
+     165.0
+    ],
+    [
+     146.5,
+     171.7
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Mặt đường và dãy nhà hai bên giữ nguyên đến 11/2026, chưa thấy giải toả hay đào nút hầm Hoàng Diệu (giao Nguyễn Tất Thành – Hoàng Diệu ở khoảng x≈162, y≈197). Cầu Tân Thuận 1/2 nằm ngoài khung ảnh (phía đông nam)."
+  },
+  {
+   "id": "E1",
+   "name": "Cây xanh Bến Bạch Đằng — đoạn bắc (Ba Son tới khoảng Bảo tàng Tôn Đức Thắng)",
+   "lots": "dải công viên ven sông bờ quận 1 (bờ đối diện Nhà Rồng)",
+   "area_m2": 8600,
+   "max_floors": 0,
+   "poly": [
+    [
+     172.2,
+     21.0
+    ],
+    [
+     157.3,
+     82.3
+    ],
+    [
+     159.3,
+     83.1
+    ],
+    [
+     159.8,
+     72.3
+    ],
+    [
+     169.8,
+     36.2
+    ],
+    [
+     172.0,
+     28.8
+    ],
+    [
+     175.0,
+     28.7
+    ],
+    [
+     176.5,
+     23.6
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Dải cây xanh và bến tàu không đổi trên ảnh 2025–11/2026; thước phim 8/2026 ghi thêm 2 ki-ốt dịch vụ ở cầu tàu Ba Son — quá nhỏ để thấy trên ảnh 10 m."
+  },
+  {
+   "id": "E2",
+   "name": "Cây xanh Bến Bạch Đằng — đoạn nam (bến Bạch Đằng tới cầu Khánh Hội; bãi xe ngầm, trung tâm thương mại ngầm)",
+   "lots": "dải công viên ven sông bờ quận 1, có đầu cầu đi bộ sang Thủ Thiêm",
+   "area_m2": 16000,
+   "max_floors": 0,
+   "poly": [
+    [
+     148.8,
+     149.3
+    ],
+    [
+     153.8,
+     147.8
+    ],
+    [
+     155.4,
+     145.2
+    ],
+    [
+     154.9,
+     130.7
+    ],
+    [
+     160.2,
+     97.3
+    ],
+    [
+     159.3,
+     90.2
+    ],
+    [
+     158.5,
+     90.1
+    ],
+    [
+     158.7,
+     86.7
+    ],
+    [
+     156.9,
+     87.5
+    ],
+    [
+     153.3,
+     134.1
+    ],
+    [
+     154.1,
+     137.3
+    ],
+    [
+     151.3,
+     146.3
+    ]
+   ],
+   "stage": "Chưa rõ",
+   "obs": "Từ ảnh 3–5/2026 xuất hiện dải sáng (mặt bằng thi công) sát mép sông khoảng y≈90–125; 9/2026 sáng rõ hơn; 11/2026 thấy mố và thân cầu đi bộ vắt sang Thủ Thiêm tại y≈93 (cầu đi bộ là dự án riêng, tid 1319, hợp long 10/2026). Chưa thấy hố đào lớn cho bãi xe/trung tâm thương mại ngầm; mảng cây xanh còn lại không đổi."
+  }
+ ],
+ "assess_asof": "2026-11-22",
+ "assess_note": "Ranh hạng mục là ước định theo ảnh 10 m (không có bản vẽ quy hoạch công khai), dựa trên mép bờ, tim đường và ranh khu di tích, công viên theo OpenStreetMap đã soi lại trên ảnh: sai số khoảng 1–2 px (10–20 m) ở mép rõ (mép sông, kè cảng), lớn hơn ở ranh phía trong (giáp đường, khu dân cư). Đường Nguyễn Tất Thành vẽ thành dải ±25 m quanh tim đường hiện hữu — chưa có lộ giới mở rộng công bố nên không vẽ ranh giải toả. Ranh giữa B và C (khoảng hẻm 330 Nguyễn Tất Thành) chỉ để chia nhận xét, không phải ranh phân khu quy hoạch. Diện tích khu cảng + khu di tích vẽ được khoảng 34 ha, nhỏ hơn 39,51 ha của phương án tổng mặt bằng — phần chênh chưa định vị được nên không vẽ. Ngoài khung: cầu Tân Thuận 1/2 và đoạn Nguyễn Tất Thành phía nam; ảnh 9/2026 và 10/2026 nhiễu (phù sa, mây mỏng) nên nhận xét chủ yếu so 5/2026 với 11/2026. Đến 22/11/2026 khu cảng, dãy kho và đường Nguyễn Tất Thành chưa có dấu hiệu thi công; thay đổi thấy được chỉ ở mũi đất Nhà Rồng (mảng sáng từ 10/2026) và mép sông Bến Bạch Đằng (khu đầu cầu đi bộ). Mốc đã công bố: khởi công 1/7/2026; TP.HCM yêu cầu hoàn thành trước Tết 2027 (tin 25/10/2026); mặt bằng hải quan/cảng bàn giao tạm khoảng 1/11/2026; kế hoạch thi công chung 7/2026–12/2028."
+}

@@ -1,0 +1,12 @@
+{
+ "_note": "ĐÃ THAY bằng zones.json vẽ theo ảnh vệ tinh (quyết định của user 10/12/2026). Đã tìm (12/2026) bản vẽ quy hoạch khu cảng Nhà Rồng – Khánh Hội: chỉ có tin về phương án tổng mặt bằng khoảng 39,51 ha (nhandan.vn), tỷ lệ công viên 50–60% (baolamdong.vn), giao lập QHCT 1/500 (znews.vn), thi tuyển ý tưởng 3–4/2026 (vtcnews.vn); báo chí chỉ đăng phối cảnh, không có mặt bằng sử dụng đất/tổng mặt bằng có kích thước để tải. Cần: bản vẽ QHCT 1/500 khu cảng Nhà Rồng – Khánh Hội hoặc tổng mặt bằng dự án PPP-BT — có thì tải vào src/ rồi dựng lại như plan_data/phu_quoc_airport.",
+ "site_key": "sun_ben_nha_rong_nguyen_tat_thanh",
+ "sat_dir": "satellite_export/sun_ben_nha_rong_nguyen_tat_thanh (320x320 px, 10 m/px, tâm 10.7685;106.707)",
+ "tid": 1282,
+ "known": {
+  "quy_mo": "PPP-BT (Sun Group), tổng mức đầu tư 29.317 tỷ đồng, 73,3 ha; khởi công 1/7/2026",
+  "hang_muc": "Công viên văn hoá Bến Nhà Rồng – Khánh Hội (khu cảng khoảng 39,51 ha, mở rộng Bảo tàng Hồ Chí Minh, cải tạo kho cũ, cây xanh ven sông); cây xanh Bến Bạch Đằng, bãi xe ngầm và trung tâm thương mại ngầm; mở rộng đường Nguyễn Tất Thành lên 10 làn; hầm chui Hoàng Diệu; xây mới cầu Tân Thuận 1, mở rộng cầu Tân Thuận 2",
+  "moc": "TP.HCM yêu cầu hoàn thành trước Tết 2027 (tin 25/10/2026); mặt bằng hải quan/cảng bàn giao tạm khoảng 1/11/2026",
+  "khong_dung": "satellite_export/khu_vuc_cang_nha_rong_khanh_hoi là của dự án cũ đã gộp (tid 222) — không dùng"
+ }
+}

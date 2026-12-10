@@ -1,0 +1,253 @@
+{
+ "_note": "Phân khu Nhà máy sản xuất thép VinMetal Hà Tĩnh gom theo các ô đất bao bởi đường nội bộ trên 'Sơ đồ tổ chức không gian, kiến trúc, cảnh quan' của QHCT 1/500 (ảnh Báo Hà Tĩnh đăng 27/7/2026, src/bht_1.jpg; bản cắt khác src/bht_2..4.jpg). Ranh ngoài đối chiếu hình vị trí dự án trong báo cáo đề xuất cấp giấy phép môi trường (src/gpmt_p13_vi_tri.png, CafeLand đăng 11/8/2026). Toạ độ đỉnh theo px của work/plan.jpg. Khung ảnh: chuỗi ind_vinmetal_ha_tinh (320x320 px, bán kính 2,5 km, khoảng 15,6 m/px). Bản vẽ không ghi chú tên hạng mục; chức năng ghi ở đây là SUY từ ký hiệu trên sơ đồ, đối chiếu danh mục khu chức năng QĐ 159/QĐ-KKT công bố (bãi nguyên liệu, luyện cốc, luyện gang, luyện thép, cán/cán nóng, nhiệt điện, vôi – xi măng, kho thành phẩm, xử lý xỉ, hạ tầng kỹ thuật, điều hành).",
+ "site_key": "ind_vinmetal_ha_tinh",
+ "tid": 1399,
+ "plan_image": "work/plan.jpg",
+ "plan": "Quy hoạch chi tiết tỷ lệ 1/500 Nhà máy sản xuất thép VinMetal Hà Tĩnh — QĐ 159/QĐ-KKT của Ban Quản lý Khu kinh tế tỉnh Hà Tĩnh (công bố 7/2026), khoảng 459,68 ha trên các lô CN5-1, CN5-4…CN5-9, CC5-1, CC5-2 thuộc Khu công nghiệp trung tâm lô CN4, CN5 (KCN Vinhomes Vũng Áng), KKT Vũng Áng; ranh: bắc đường quy hoạch N.01, nam đường N.05, đông đường Nguyễn Chí Thanh, tây đường quy hoạch lộ giới 60 m. Đất sản xuất công nghiệp, kho tàng hơn 263 ha (57,26%), cây xanh – mặt nước khoảng 131 ha (28,6%). Bản vẽ dùng: sơ đồ tổ chức không gian, kiến trúc, cảnh quan (Báo Hà Tĩnh).",
+ "fit": {
+  "plan_px": [
+   985,
+   965
+  ],
+  "sat_px": [
+   207,
+   242
+  ],
+  "scale": 0.165,
+  "rot_deg": 0,
+  "sat_size": [
+   320,
+   320
+  ],
+  "_": "Sơ đồ đặt bắc lên trên như ảnh (trục dải nhà máy nghiêng khoảng 23° trên cả bản vẽ lẫn ảnh) nên rot = 0. Scale 0,165 px ảnh/px bản vẽ (khoảng 2,58 m/px bản vẽ; ảnh báo không có thước tỷ lệ) và vị trí tìm bằng cách khớp ranh ngoài bản vẽ với vùng vàng 'vị trí dự án' trong hình 13 báo cáo đề xuất GPMT (hình đó là nền Google, đặt lên khung ảnh theo nhà máy nhiệt điện Vũng Áng 1, nhà máy VinFast và quốc lộ AH131; IoU tốt nhất 0,83). Kiểm tra độc lập: (1) diện tích ranh ngoài bản vẽ đo ra khoảng 449 ha, QĐ ghi 459,68 ha; (2) dải cát đắp đường công vụ thấy trên ảnh 5–8/2026 chạy đúng dọc đường nội bộ ngăn khối B và C (lệch dưới 50 m) và dọc ranh tây khối E; (3) khu dân cư cũ (xóm giữa lô) nằm trọn trong ô đất trắng 'ngoài ranh' phía đông khối C; (4) trên ảnh 10/2026 mép đắp cát phía tây chạy song song ranh tây khối A, lệch ra ngoài khoảng 50–100 m ở nửa bắc; nền cát phía bắc khối B, D, E phủ thêm dải hành lang đường N.01 nằm ngoài các khối. Neo bản vẽ (985;965) = giao đường nội bộ phía nam giữa dải nhà máy."
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Dải phụ trợ phía tây (kho thành phẩm, công trình kỹ thuật, cây xanh)",
+   "lots": "Theo ký hiệu: 2 nhà kho mái xám dài (nhiều khả năng kho thành phẩm), cụm công trình nhỏ, bể nước, 2 bể tròn và dải cây xanh dọc đường quy hoạch 60 m phía tây",
+   "area_m2": 712000,
+   "max_floors": 0,
+   "poly": [
+    [
+     68,
+     728
+    ],
+    [
+     270,
+     655
+    ],
+    [
+     500,
+     1212
+    ],
+    [
+     395,
+     1238
+    ],
+    [
+     280,
+     1110
+    ],
+    [
+     150,
+     905
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "1/2025–3/2026 còn bãi cỏ, lạch nước. Ảnh 26/5/2026 có dải cát đắp chạy ngang nửa bắc từ phía đường quốc lộ; 8/2026 cát phủ phần lớn nửa bắc và giữa; đến 1/10/2026 khoảng 2/3 khu đã là nền cát, mũi nam còn cỏ và vũng nước. Ảnh 2/11/2026 nhiều mây, phần nhìn thấy vẫn là nền cát, chưa có công trình."
+  },
+  {
+   "id": "B",
+   "name": "Khối nhà xưởng phía bắc lô tây (xưởng mái dài, khối kỹ thuật hình chéo)",
+   "lots": "Theo ký hiệu: 2 nhà xưởng mái cam dài song song đường N.01 (dạng xưởng cán/luyện thép) và một khối kỹ thuật đặt chéo ở góc đông",
+   "area_m2": 632000,
+   "max_floors": 0,
+   "poly": [
+    [
+     285,
+     650
+    ],
+    [
+     745,
+     425
+    ],
+    [
+     800,
+     605
+    ],
+    [
+     650,
+     690
+    ],
+    [
+     345,
+     815
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Đến 1/2026 vẫn là bãi cỏ có lạch nước uốn khúc. Dải cát đắp đầu tiên của cả dự án xuất hiện ở đây trên ảnh 30/3/2026 (đường công vụ chạy từ quốc lộ xuống); 5–8/2026 thêm dải đắp dọc đường nội bộ giáp khối C và các dải ngang, còn xen vũng nước; ảnh 1/10/2026 gần như phủ kín nền cát, còn thấy vệt các đường công vụ. Chưa có móng hay công trình."
+  },
+  {
+   "id": "C",
+   "name": "Khối nhà xưởng lớn phía nam lô tây",
+   "lots": "Theo ký hiệu: nhà xưởng mái cam lớn nhất (dạng xưởng cán nóng/cán thép), cụm bể tròn và đường ống kỹ thuật",
+   "area_m2": 888000,
+   "max_floors": 0,
+   "poly": [
+    [
+     345,
+     815
+    ],
+    [
+     650,
+     695
+    ],
+    [
+     805,
+     1010
+    ],
+    [
+     500,
+     1212
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Thân khu vẫn là ruộng cỏ trũng đến 8/2026 và ngập thành ao trên ảnh 1/10/2026. Chỉ có dải cát đắp đường nội bộ chạy dọc mép bắc (thấy từ 5/2026) và phần cát tràn vào góc tây bắc; chưa san nền thân khu."
+  },
+  {
+   "id": "D",
+   "name": "Khối công nghệ trung tâm (cụm thiết bị, đường ống dày đặc)",
+   "lots": "Theo ký hiệu: cụm thiết bị – đường ống dày đặc màu xanh và nhà xưởng mái cam ở trung tâm dải (dạng khu luyện gang/lò cao hoặc luyện thép)",
+   "area_m2": 569000,
+   "max_floors": 0,
+   "poly": [
+    [
+     745,
+     425
+    ],
+    [
+     970,
+     345
+    ],
+    [
+     1110,
+     665
+    ],
+    [
+     850,
+     735
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Đến 3/2026 là bãi cỏ, vài hố đào nhỏ; 6/2026 có dải đắp ở phía nam; ảnh 12/8/2026 cát đã phủ khoảng 2/3 phía bắc; ảnh 1/10/2026 gần kín nền cát, chỉ góc tây nam giáp xóm dân cư còn đất trũng. Chưa thấy móng, cọc hay công trình."
+  },
+  {
+   "id": "E",
+   "name": "Khối công nghệ phía bắc giữa (dãy xưởng dài, bể tròn)",
+   "lots": "Theo ký hiệu: dãy nhà xưởng dài kèm bể tròn và đường ống (dạng khu luyện cốc và xử lý khí)",
+   "area_m2": 265000,
+   "max_floors": 0,
+   "poly": [
+    [
+     970,
+     345
+    ],
+    [
+     1195,
+     245
+    ],
+    [
+     1240,
+     415
+    ],
+    [
+     1040,
+     500
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Cỏ, lạch nước đến 3/2026; 5–6/2026 có các dải đường công vụ dọc mép đông và cắt ngang; ảnh 8/2026 cát phủ phần lớn; ảnh 1/10/2026 kín nền cát. Chưa có công trình."
+  },
+  {
+   "id": "F",
+   "name": "Khối công nghệ hàng thứ hai (nhà xưởng, công trình phụ trợ, dải cây xanh)",
+   "lots": "Theo ký hiệu: cụm nhà xưởng và thiết bị (dạng khu thiêu kết/vôi) kèm dải cây xanh ở mép nam",
+   "area_m2": 264000,
+   "max_floors": 0,
+   "poly": [
+    [
+     1040,
+     500
+    ],
+    [
+     1275,
+     405
+    ],
+    [
+     1330,
+     550
+    ],
+    [
+     1110,
+     650
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Ảnh 26/5/2026 có dải cát đắp chạy ngang giữa khu; 8/2026 cát phủ quanh một ao ở giữa; ảnh 1/10/2026 khoảng 2/3 phía bắc là nền cát, mép nam còn ngập nước. Chưa có công trình."
+  },
+  {
+   "id": "G",
+   "name": "Bãi nguyên liệu phía đông (3 ô bãi quặng – than)",
+   "lots": "Theo ký hiệu: 3 ô bãi chứa dạng dải dài có máy đánh đống – phá đống (bãi nguyên liệu quặng, than), dải cây xanh dọc đường Nguyễn Chí Thanh",
+   "area_m2": 721000,
+   "max_floors": 0,
+   "poly": [
+    [
+     1195,
+     245
+    ],
+    [
+     1305,
+     205
+    ],
+    [
+     1450,
+     330
+    ],
+    [
+     1540,
+     480
+    ],
+    [
+     1620,
+     705
+    ],
+    [
+     1445,
+     760
+    ],
+    [
+     1370,
+     570
+    ],
+    [
+     1330,
+     550
+    ],
+    [
+     1275,
+     405
+    ],
+    [
+     1240,
+     415
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Ảnh 30/3/2026 đã có bãi cát đắp ở góc đông nam sát đường Nguyễn Chí Thanh; 5–6/2026 thêm lưới đường công vụ ở nửa bắc; ảnh 8/2026 nửa bắc phần lớn là nền cát; ảnh 1/10/2026 nửa bắc và mép đông kín cát, nửa tây nam (ô bãi thứ ba) vẫn là ao nước."
+  }
+ ],
+ "assess_asof": "2026-11-02",
+ "assess_note": "Khung ảnh 5 x 5 km phủ trọn ranh dự án. Phân khu là các ô đất bao bởi đường nội bộ trên sơ đồ tổ chức không gian của QHCT 1/500; tổng 7 khu khoảng 400 ha, phần còn lại của 459,68 ha là đường ranh (N.01, đường 60 m phía tây, đường Nguyễn Chí Thanh), đường nội bộ và dải cây xanh ven ranh không lập phân khu. Các ô đất trắng có đường đồng mức ở giữa lô (bao quanh xóm dân cư cũ) nằm ngoài ranh dự án theo hình vị trí trong báo cáo GPMT, không vẽ. Tên chức năng của từng khối là suy từ ký hiệu bản vẽ (bản vẽ báo đăng không có chú thích), có thể khác hồ sơ gốc. Sai lệch khớp ước 50–120 m (ảnh báo độ phân giải thấp, không có thước tỷ lệ; khung ảnh 15,6 m/px). Trên ảnh, cả dự án mới ở giai đoạn đắp cát san nền: bắt đầu từ 3/2026, lan nhanh 5–8/2026, đến 1/10/2026 nền cát phủ gần kín dải phía bắc (khối B, D, E), phần lớn khối A, F và nửa bắc khối G; khối C và nửa nam khối G còn là ao trũng. Chưa thấy móng, cọc hay kết cấu nào. Ảnh 2/11/2026 bị mây che khoảng 80%, ảnh rõ cuối cùng là 1/10/2026 (ảnh tháng 9 và tháng 10 cùng là cảnh ngày 1/10). Mốc đã công bố: GCN đăng ký đầu tư 27/2/2026; QHCT 1/500 duyệt 7/2026 (QĐ 159/QĐ-KKT); dự kiến khởi công xây dựng quý 4/2026, vận hành thương mại từ quý 1/2031; công suất thiết kế 5 triệu tấn thép/năm (lò cao – lò thổi BOF)."
+}

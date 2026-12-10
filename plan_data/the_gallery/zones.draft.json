@@ -1,0 +1,17 @@
+{
+ "_note": "đã thay bằng zones.json vẽ theo ảnh (ảnh vệ tinh 9–11/2026, xem work/build.py). Đã tìm bản vẽ điều chỉnh tổng thể QHCT 1/500 tổ hợp TM-DV-văn hoá 148 Giảng Võ (UBND TP Hà Nội ký 7/2024, điều chỉnh QĐ 3560/QĐ-UBND) trên báo (Người Quan Sát/VietNamNet, Đại Đoàn Kết, Lao Động, Thị trường Tài chính Tiền tệ) và cổng Hà Nội: chỉ có bảng chỉ tiêu (src/nqs_2-1017.png, src/nqs_3-1018.png), không có bản đồ sử dụng đất/tổng mặt bằng.",
+ "tid": 1395,
+ "site_key": "re_vinhomes_the_gallery",
+ "known": {
+  "dien_tich_nghien_cuu_m2": 68379.99,
+  "dat_lap_quy_hoach_m2": 58776.04,
+  "mo_duong_m2": 9603.95,
+  "TM": "8 lô TM-01…08, 20.912 m², 5 tầng, 199 lô (TM-01 6.431 m² 55 lô; TM-02 2.387/24; TM-03 1.906/19; TM-04 1.104/11; TM-05 944/12; TM-06 1.982/21; TM-07 1.982/18; TM-08 4.177/39)",
+  "HH": "HH-01 5.302 m² (đế 5 tầng + tháp 33 tầng, 5–39 tầng); HH-02 7.210 m² (đế 5 + tháp 34, 5–40 tầng); 4 hầm",
+  "GD": "trường liên cấp 8.814 m², 5 tầng",
+  "CX": "CX-01 1.921, CX-02 469, CX-03 1.776, CX-04 1.500 (trạm biến áp GIS) m²",
+  "GT": "10.872 m²",
+  "ranh": "Bắc: KS Lake Side + hồ Giảng Võ; Đông Bắc: tập thể Giảng Võ; Đông Nam: phố Giảng Võ; Tây Nam: phố Ngọc Khánh",
+  "dan_so": "0 (bỏ chức năng ở, giảm 7.345 người)"
+ }
+}

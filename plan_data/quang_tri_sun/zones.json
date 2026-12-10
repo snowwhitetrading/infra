@@ -1,0 +1,314 @@
+{
+ "_note": "Ranh vẽ theo hiện trạng ảnh vệ tinh (không có bản vẽ quy hoạch công khai). poly = px ảnh town_9209 480x480, 10 m/px, fit đồng nhất. Sinh bởi work/build.py.",
+ "site_key": "town_9209",
+ "tid": 1311,
+ "plan_image": "",
+ "plan": "Ranh vẽ theo hiện trạng ảnh vệ tinh 10/2026 (đối chiếu 1–11/2026) — chưa có bản vẽ quy hoạch công khai (đã tìm 1/12 và 10/12/2026: không thấy quyết định phê duyệt QHCT 1/500 hay tổng mặt bằng của cả ba khu; báo chí 10/2026 chỉ đăng phối cảnh khu Tây sông Lệ Kỳ, GPMB còn vướng). Tên khu theo công bố khởi động dự án 2/10/2025: ven biển Nhật Lệ 276,7 ha, trung tâm Đồng Hới (tây hồ Bàu Tró) 212,2 ha, Tây sông Lệ Kỳ 291,5 ha.",
+ "fit": {
+  "plan_px": [
+   0,
+   0
+  ],
+  "sat_px": [
+   0,
+   0
+  ],
+  "scale": 1,
+  "rot_deg": 0,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "fit đồng nhất: đỉnh đa giác là px của chính ảnh vệ tinh town_9209 (tâm 17,512; 106,597; 4,8 x 4,8 km). Ranh khu là ước định từ đặc điểm nhìn thấy (mép đồi cát, mép nước, mép ruộng, mép đường), không phải ranh pháp lý."
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Khu Nhật Lệ — đồi cát Quang Phú",
+   "lots": "Khu đô thị hỗn hợp ven biển Nhật Lệ (276,7 ha, 12.500 tỷ) — phần đồi cát trong khung; ranh = mép cát trắng nhìn thấy",
+   "area_m2": 507200.0,
+   "max_floors": 0,
+   "poly": [
+    [
+     165,
+     35
+    ],
+    [
+     190,
+     35
+    ],
+    [
+     200,
+     55
+    ],
+    [
+     212,
+     75
+    ],
+    [
+     232,
+     95
+    ],
+    [
+     245,
+     110
+    ],
+    [
+     240,
+     124
+    ],
+    [
+     232,
+     134
+    ],
+    [
+     222,
+     140
+    ],
+    [
+     205,
+     132
+    ],
+    [
+     195,
+     120
+    ],
+    [
+     178,
+     105
+    ],
+    [
+     160,
+     90
+    ],
+    [
+     152,
+     60
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Đồi cát trắng nguyên trạng, mép cát không đổi từ 1/2026 đến 11/2026; chưa thấy san gạt hay đường công vụ cắt qua đồi."
+  },
+  {
+   "id": "B",
+   "name": "Khu Nhật Lệ — công trường phía đông nam đồi cát",
+   "lots": "mặt bằng đã phát quang, san nền giữa đồi cát và dải resort ven biển (chưa xác minh được thuộc hạng mục nào của Sun Group)",
+   "area_m2": 215400.0,
+   "max_floors": 0,
+   "poly": [
+    [
+     240,
+     126
+    ],
+    [
+     258,
+     122
+    ],
+    [
+     278,
+     130
+    ],
+    [
+     293,
+     150
+    ],
+    [
+     290,
+     168
+    ],
+    [
+     262,
+     172
+    ],
+    [
+     245,
+     168
+    ],
+    [
+     236,
+     150
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Ảnh 1/2026 đã có mảng đất đỏ phát quang ở giữa khu; 2–6/2026 mảng san nền mở rộng ra phía đông và nam; từ 8/2026 hiện lưới đường nội bộ vuông góc trên nền đỏ và vài mái xanh (lán trại hoặc nhà tạm); đến 11/2026 lưới đường rõ, chưa thấy khối nhà lớn."
+  },
+  {
+   "id": "C",
+   "name": "Khu Nhật Lệ — hồ phía tây nam đồi cát và bờ hồ",
+   "lots": "mặt nước và bờ hồ nằm giữa đồi cát và đường băng sân bay Đồng Hới (ranh = mép nước, bờ hồ)",
+   "area_m2": 285400.0,
+   "max_floors": 0,
+   "poly": [
+    [
+     142,
+     118
+    ],
+    [
+     160,
+     115
+    ],
+    [
+     172,
+     122
+    ],
+    [
+     185,
+     122
+    ],
+    [
+     200,
+     130
+    ],
+    [
+     205,
+     150
+    ],
+    [
+     212,
+     172
+    ],
+    [
+     200,
+     180
+    ],
+    [
+     180,
+     178
+    ],
+    [
+     170,
+     165
+    ],
+    [
+     162,
+     150
+    ],
+    [
+     145,
+     150
+    ],
+    [
+     140,
+     135
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "1–3/2026 mặt hồ xanh sẫm, bờ tự nhiên; từ 5–6/2026 xuất hiện dải bờ sáng màu chạy quanh hồ, 8/2026 mực nước hạ, lộ bờ đất đỏ bị đào đắp; 9–10/2026 nước hồ đục màu xanh ngọc (bùn), 11/2026 trở lại xanh. Cho thấy đang nạo vét, đắp bờ hồ — chưa thấy công trình."
+  },
+  {
+   "id": "D",
+   "name": "Khu trung tâm Đồng Hới — cánh đồng phía tây trục mới",
+   "lots": "Khu đô thị hỗn hợp trung tâm Đồng Hới, tây hồ Bàu Tró (212,2 ha, 11.900 tỷ) — phần ruộng giữa đường chéo qua sân vận động và trục mới",
+   "area_m2": 985700.0,
+   "max_floors": 0,
+   "poly": [
+    [
+     252,
+     362
+    ],
+    [
+     312.2,
+     303.9
+    ],
+    [
+     345.3,
+     373.0
+    ],
+    [
+     388.3,
+     438.1
+    ],
+    [
+     300,
+     436
+    ],
+    [
+     270,
+     410
+    ],
+    [
+     245,
+     378
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Ruộng lúa, ao nuôi chia ô; chỉ đổi theo mùa (khô nâu 1/2026, xanh 3–6/2026, ngập sẫm 9–11/2026). Không thấy san lấp, đắp nền hay đường nội khu mới."
+  },
+  {
+   "id": "E",
+   "name": "Khu trung tâm Đồng Hới — dải ruộng phía đông trục mới (tây hồ Bàu Tró)",
+   "lots": "ruộng giữa trục mới và rừng phi lao bao quanh hồ Bàu Tró",
+   "area_m2": 308100.0,
+   "max_floors": 0,
+   "poly": [
+    [
+     315.8,
+     302.1
+    ],
+    [
+     345,
+     300
+    ],
+    [
+     372,
+     340
+    ],
+    [
+     378,
+     400
+    ],
+    [
+     393,
+     434
+    ],
+    [
+     391.7,
+     435.9
+    ],
+    [
+     348.7,
+     371.0
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Ruộng và ao, giáp rừng phi lao phía đông; không đổi ngoài biến đổi mùa vụ từ 1/2026 đến 11/2026."
+  },
+  {
+   "id": "F",
+   "name": "Khu trung tâm Đồng Hới — trục đường mới xuyên khu",
+   "lots": "tuyến đường bắc – nam (gãy nhẹ giữa tuyến) dài khoảng 1,6 km cắt giữa khu ruộng (chưa xác minh là đường nội khu của dự án hay tuyến đường đô thị riêng)",
+   "area_m2": 61500.0,
+   "max_floors": 0,
+   "poly": [
+    [
+     312.2,
+     303.9
+    ],
+    [
+     345.3,
+     373.0
+    ],
+    [
+     388.3,
+     438.1
+    ],
+    [
+     391.7,
+     435.9
+    ],
+    [
+     348.7,
+     371.0
+    ],
+    [
+     315.8,
+     302.1
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "1/2026 đã có nền đất đỏ đoạn phía bắc (khoảng 0,8 km); 3–4/2026 thêm đoạn phía nam; 6/2026 nối liền cả tuyến; đến 11/2026 vẫn là nền đất/cấp phối màu nâu nhạt, chưa thấy mặt nhựa."
+  }
+ ],
+ "assess_asof": "2026-11-02",
+ "assess_note": "Ranh là ước định theo ảnh Sentinel-2 10 m: sai số khoảng 1–2 px (10–20 m) ở mép rõ (mép cát, mép nước, nền đường), lớn hơn ở mép mờ (ranh ruộng giáp khu dân cư, mép rừng phi lao). Vì chưa có bản vẽ nên chỉ vẽ phần có ranh nhìn thấy được: khu Nhật Lệ (A–C) mới phủ đồi cát, công trường đông nam đồi và hồ phía tây nam — phần làng mạc, ruộng phía tây và phía bắc khung ảnh (phần xã Nam Trạch, trước là Lý Nam/Nhân Trạch) có thể thuộc dự án nhưng không có ranh nên không vẽ; tổng A–C nhỏ hơn nhiều so với 276,7 ha công bố. Dải resort hiện hữu trong rừng phi lao ven biển không vẽ. Khu trung tâm Đồng Hới (D–F) vẽ theo khối ruộng giữa sân vận động và hồ Bàu Tró (tổng khoảng 2/3 diện tích 212,2 ha công bố — phần còn lại có thể là khu dân cư, rừng ven hồ). Khu Tây sông Lệ Kỳ (291,5 ha, bờ tây sông Lệ Kỳ phía nam trung tâm Đồng Hới, gần cầu Nhật Lệ 3) nằm NGOÀI khung ảnh (cách tâm khung khoảng 8–9 km về phía nam), không vẽ — cần khung ảnh riêng. Công trường B và việc đắp bờ hồ C chưa xác minh được là của Sun Group; trục đường F có thể là tuyến đường đô thị riêng. Mốc đã công bố: lễ khởi động 3 dự án ngày 2/10/2025 (tổng hơn 38.000 tỷ); 10/2026 GPMB, đo đạc kiểm đếm còn vướng, chưa có tin khởi công xây dựng công trình."
+}

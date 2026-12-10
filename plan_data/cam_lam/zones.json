@@ -1,0 +1,325 @@
+{
+ "_note": "Ranh vẽ theo hiện trạng ảnh vệ tinh, riêng ranh Khu 1 theo toạ độ mốc VN2000 trong ĐTM Khu 1 (không có bản vẽ quy hoạch chi tiết công khai). poly = px ảnh town_9103 320x320 (~12,6 m/px), fit đồng nhất. Sinh bởi work/build.py.",
+ "site_key": "town_9103",
+ "tid": 1303,
+ "plan_image": "",
+ "plan": "Ranh vẽ theo hiện trạng ảnh vệ tinh 4/2025 và 10–11/2026 — chưa có bản vẽ quy hoạch công khai đủ chi tiết (đã tìm 10/12/2026: chỉ có bản đồ quy hoạch chung đô thị mới Cam Lâm đến 2045 (QĐ 205/QĐ-TTg, 2/2024) và phối cảnh tổng mặt bằng dạng ảnh nhỏ trên báo, QHPK 1/2000 Khu 1 (UBND tỉnh duyệt 8/2025) không công bố bản vẽ). Ranh Khu 1 (2.049,68 ha, đầm Thủy Triều và hai bờ) lấy từ bảng 282 mốc toạ độ VN2000 trong báo cáo ĐTM 'Khu 1 – Khu đô thị mới Cam Lâm' (Liên danh Công ty đô thị mới Cam Lâm, đại diện Vinhomes, 7/2025). Cả dự án 10.356,5 ha, 14 xã/phường (Cam Lâm cũ và Cam Ranh), chủ trương đầu tư QĐ của Thủ tướng 25/3/2025, chọn nhà đầu tư 2/6/2025, thực hiện 2025–2037.",
+ "fit": {
+  "plan_px": [
+   0,
+   0
+  ],
+  "sat_px": [
+   0,
+   0
+  ],
+  "scale": 1,
+  "rot_deg": 0,
+  "sat_size": [
+   320,
+   320
+  ],
+  "_": "fit đồng nhất: đỉnh đa giác là px của chính ảnh town_9103 (khung UTM 49N bao bbox 12,03±0,018; 109,18±0,0184, ~4,0x4,0 km). Mốc Khu 1 đổi VN2000 (KTT 108°15', múi 3°) -> WGS84 (7 tham số) -> px theo đúng cách export_satellite.py cắt khung. Kiểm tra độc lập: mốc M80–M81 trùng mép tây và góc tây nam khối nhà trên bán đảo Cam Ranh (lệch ≤1–2 px); tuyến M168–M167 chạy sát mép nước bờ tây nam đầm; diện tích 282 mốc 2.061,7 ha so với 2.049,68 ha công bố (0,6%). Mép nước, dải đắp C đo tay trên ảnh."
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Khu 1 — mặt đầm Thủy Triều (phần trong khung)",
+   "lots": "Khu 1 – KĐT mới Cam Lâm (2.049,68 ha; theo ĐTM 58% là mặt đầm Thủy Triều, quy hoạch đô thị du thuyền, đảo biệt thự, nhà liền kề, chung cư ≤8 tầng) — ranh theo toạ độ mốc chính thức (mốc M80–M86, M165–M202), phần mặt nước từ bờ tây (Cam Đức) sang mép bán đảo Cam Ranh",
+   "area_m2": 2553800.0,
+   "max_floors": 0,
+   "poly": [
+    [
+     277.8,
+     43.0
+    ],
+    [
+     272.0,
+     8.8
+    ],
+    [
+     267.3,
+     0.0
+    ],
+    [
+     182.5,
+     0.0
+    ],
+    [
+     201.2,
+     31.8
+    ],
+    [
+     194.9,
+     69.2
+    ],
+    [
+     171.0,
+     90.1
+    ],
+    [
+     161.6,
+     90.9
+    ],
+    [
+     178.0,
+     100.0
+    ],
+    [
+     210.0,
+     110.0
+    ],
+    [
+     227.6,
+     122.1
+    ],
+    [
+     232.7,
+     124.6
+    ],
+    [
+     300.6,
+     173.2
+    ],
+    [
+     320.0,
+     205.7
+    ],
+    [
+     320.0,
+     48.8
+    ],
+    [
+     297.7,
+     62.7
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Mặt đầm chỉ đổi màu theo nước và mùa (sáng đục 3–8/2025 và 4–8/2026, xanh sẫm 10/2025–3/2026 và 9–11/2026); suốt 3/2025–11/2026 không thấy dải bồi lấp, đê bao, đường công vụ hay vệt nạo vét nào. Mép bán đảo Cam Ranh (góc đông bắc khung) không đổi."
+  },
+  {
+   "id": "B",
+   "name": "Khu 1 — dải ao nuôi ven bờ tây đầm (thị trấn Cam Đức cũ)",
+   "lots": "phần đất của Khu 1 giữa mép nước và ranh mốc M174–M197: ao, đìa nuôi trồng thủy sản và nhà dân ven đầm (thuộc nhóm đất nuôi trồng thủy sản/làng xóm đô thị hóa của Khu 1)",
+   "area_m2": 348700.0,
+   "max_floors": 0,
+   "poly": [
+    [
+     141.4,
+     92.6
+    ],
+    [
+     114.1,
+     74.0
+    ],
+    [
+     109.8,
+     54.5
+    ],
+    [
+     108.4,
+     36.8
+    ],
+    [
+     103.7,
+     27.4
+    ],
+    [
+     93.1,
+     33.1
+    ],
+    [
+     95.4,
+     48.9
+    ],
+    [
+     100.4,
+     65.2
+    ],
+    [
+     108.6,
+     81.4
+    ],
+    [
+     110.1,
+     85.9
+    ],
+    [
+     108.8,
+     93.0
+    ],
+    [
+     100.9,
+     106.5
+    ],
+    [
+     110.4,
+     118.1
+    ],
+    [
+     115.3,
+     110.8
+    ],
+    [
+     116.0,
+     111.6
+    ],
+    [
+     115.8,
+     112.6
+    ],
+    [
+     119.2,
+     108.3
+    ],
+    [
+     118.2,
+     108.7
+    ],
+    [
+     117.4,
+     108.3
+    ],
+    [
+     122.2,
+     103.4
+    ],
+    [
+     125.6,
+     102.3
+    ],
+    [
+     146.0,
+     109.4
+    ],
+    [
+     164.1,
+     110.1
+    ],
+    [
+     177.4,
+     107.3
+    ],
+    [
+     175.6,
+     110.9
+    ],
+    [
+     178.5,
+     110.9
+    ],
+    [
+     182.1,
+     104.9
+    ],
+    [
+     196.2,
+     106.4
+    ],
+    [
+     227.6,
+     122.1
+    ],
+    [
+     210.0,
+     110.0
+    ],
+    [
+     178.0,
+     100.0
+    ],
+    [
+     161.6,
+     90.9
+    ]
+   ],
+   "stage": "Chưa động thổ",
+   "obs": "Các bờ ao chạy vuông góc với bờ đầm và dãy nhà dân giữ nguyên từ 3/2025 đến 11/2026; không thấy san lấp ao, phá dỡ nhà hay rào chắn công trường."
+  },
+  {
+   "id": "C",
+   "name": "Dải đắp dọc lạch phía nam (Cam Thành Bắc cũ) — chưa xác minh thuộc dự án",
+   "lots": "dải đất sáng màu rộng ~30–40 m, dài ~0,9 km chạy dọc bờ bắc khu ao lót bạt ven lạch đổ ra đầm; nằm trong vùng ranh thu hồi chung 10.357 ha (sơ đồ báo chí) nhưng ngoài Khu 1, chưa thấy tin nào nói đây là hạng mục của dự án",
+   "area_m2": 36800.0,
+   "max_floors": 0,
+   "poly": [
+    [
+     267.0,
+     263.3
+    ],
+    [
+     272.2,
+     257.1
+    ],
+    [
+     278.1,
+     251.2
+    ],
+    [
+     283.7,
+     246.5
+    ],
+    [
+     291.0,
+     244.6
+    ],
+    [
+     299.5,
+     246.5
+    ],
+    [
+     307.6,
+     250.5
+    ],
+    [
+     319.7,
+     252.6
+    ],
+    [
+     320.3,
+     249.4
+    ],
+    [
+     308.5,
+     247.5
+    ],
+    [
+     300.5,
+     243.5
+    ],
+    [
+     291.2,
+     241.4
+    ],
+    [
+     282.6,
+     243.4
+    ],
+    [
+     275.9,
+     248.9
+    ],
+    [
+     269.9,
+     254.9
+    ],
+    [
+     264.9,
+     260.8
+    ],
+    [
+     257.0,
+     266.7
+    ],
+    [
+     259.0,
+     269.3
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Đến 1/2026 vẫn là con lạch tự nhiên; 2–3/2026 xuất hiện dải đắp sáng màu ở đoạn phía đông (giáp khu ao lót bạt); 5–7/2026 dải đắp kéo dài về phía tây theo lạch; 9–11/2026 tuyến liền khoảng 0,9 km, màu đất/cấp phối, chưa thấy mặt nhựa. Có thể là kè hoặc đường ven lạch."
+  }
+ ],
+ "assess_asof": "2026-11-17",
+ "assess_note": "Khung ảnh chỉ 4x4 km quanh thị trấn Cam Đức cũ — khoảng 1,5% của 10.356,5 ha toàn dự án, gồm khoảng 290 ha của Khu 1 (14% Khu 1): mặt đầm Thủy Triều đoạn giữa và dải ao bờ tây. Phần lớn dự án (đầu bắc đầm, suối Bà Cử – chân núi Cù Hin, khu đồng bằng phía tây tới QL1, các phân khu phía nam tới Cam Ranh) nằm ngoài khung. Ranh A, B là ranh pháp lý Khu 1 đổi từ toạ độ mốc, sai số khớp ước 1–2 px (12–25 m); mép nước chia A/B đo tay trên ảnh 10 m nên sai số 1–2 px ở bờ rõ, lớn hơn ở dải ao. Mảng mặt đầm phía tây bắc khung (giữa mốc M197–M202 và bờ tây) nằm NGOÀI ranh Khu 1 theo bảng toạ độ nên không vẽ; thị trấn và đồng ruộng phía tây thuộc vùng ranh thu hồi chung nhưng không có toạ độ phân khu nên không vẽ. Ranh C là dải đắp nhìn thấy trên ảnh, chưa xác minh là hạng mục của dự án. Mốc đã công bố: ĐTM Khu 1 dự kiến GPMB, san nền và hạ tầng kỹ thuật 2026–2028; Vinhomes khởi công cầu Nguyễn Tất Thành (vượt kênh đào Thủy Triều, ~400 m) ngày 15/12/2025 — vị trí cầu không nằm trong khung (không thấy công trường cầu nào trên ảnh). Đến 11/2026 phần trong khung chưa thấy san lấp hay nạo vét."
+}

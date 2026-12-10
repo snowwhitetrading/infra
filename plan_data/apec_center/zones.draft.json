@@ -1,0 +1,21 @@
+{
+ "_note": "ĐÃ THAY bằng zones.json vẽ theo ảnh vệ tinh (quyết định của user 10/12/2026). Ghi chú cũ: CHƯA DỰNG RANH: không tìm được bản vẽ quy hoạch chính thức (1/500 hay tổng mặt bằng sử dụng đất) của khu Trung tâm Hội nghị APEC, nên không vẽ phân khu theo cảm tính (quy tắc cứng). Đã tìm (12/2026): (1) cổng angiang.gov.vn/phuquoc.angiang.gov.vn: chỉ thấy QĐ 996/QĐ-UBND (QHPK TĐC Hàm Ninh, không liên quan) và các thông báo niêm yết bồi thường Đại lộ APEC/khu 260 ha (bản đồ bồi thường, không phải mặt bằng sử dụng đất); (2) QĐ 1623/QĐ-UBND ngày 06/6/2025 (quy hoạch phân khu được QĐ 2136 Bãi Đất Đỏ dẫn làm ranh phía tây: 'đất công viên cây xanh, đất hỗn hợp') — không tìm được văn bản/bản vẽ trên mạng; (3) QĐ 4557/QĐ-UBND ngày 5/10/2026 (QHPK khu vực An Thới, phân khu 6, 1/2.000, 1.694,36 ha; khu APEC 57 ha thuộc đơn vị ở số 1) — chỉ có tin cafeland, ảnh sơ đồ trong bài là ảnh giữ chỗ, không tải được bản vẽ; (4) ĐTM của dự án: không thấy công bố; (5) báo chí (VnExpress, Tuổi Trẻ, cafef, SOM.com): chỉ có ảnh phối cảnh/ảnh thi công, không có mặt bằng tổng thể có kích thước. Cần: bản vẽ QHCT 1/500 khu APEC (57 ha) hoặc bản đồ sử dụng đất QHPK An Thới QĐ 4557 / QĐ 1623 — có thì tải vào src/ rồi dựng như plan_data/phu_quoc_airport. Không trùng plan_data/bai_dat_do: khu APEC nằm trên nền lấn biển phía TÂY ranh Bãi Đất Đỏ (QĐ 2136 ghi phía tây giáp biển và đất công viên, hỗn hợp của QHPK 1623).",
+ "site_key": "apec_center",
+ "sat_dir": "satellite_export/01_apec_center (264x266 px, 10 m/px, tâm 10.0464;103.9996)",
+ "tid": 1,
+ "known": {
+  "dien_tich": "Khu APEC 57 ha (SOM 'Strategic Vision Plan'; QHPK An Thới QĐ 4557/QĐ-UBND 5/10/2026 ghi khu vực APEC 57 ha, đơn vị ở số 1). Chủ trương đầu tư HĐND An Giang 11/2025: Trung tâm Hội nghị APEC hơn 16 ha, TMĐT khoảng 21.860 tỷ đồng; điều chỉnh 7/2026 nêu khu đất khoảng 34,89 ha (số liệu các nguồn chưa thống nhất).",
+  "hang_muc": "Trung tâm Hội nghị và Triển lãm (khoảng 153.000 m² sàn, 3–4 tầng nổi + 1 hầm, cao gần 40 m, mái thép 13 nhịp, nhịp 81 m không cột); Nhà biểu diễn đa năng hình tròn (khoảng 54.600 m² sàn, 4.030 chỗ, mái hơn 17.200 m², cách TTHN khoảng 200 m); tháp biểu tượng (báo chí nêu 69 tầng) cuối đại lộ APEC; công viên APEC, quảng trường, hơn 2 km lối đi bộ ven biển; khách sạn (Aedas) giai đoạn 1. Thiết kế: SOM.",
+  "phap_ly": "QĐ 948/QĐ-TTg 17/5/2025 (danh mục dự án APEC 2027); NQ 66.20/2026/NQ-CP cho dùng quỹ đất lấn biển thanh toán dự án BT; QĐ 1623/QĐ-UBND 6/6/2025 (QHPK, Kiên Giang) và QĐ 4557/QĐ-UBND 5/10/2026 (QHPK An Thới 1/2.000, An Giang).",
+  "moc": "Khởi công 2025; tin 10/2026: đạt 98% khối lượng xây dựng TTHN, đủ 13/13 nhịp thép mái 30/9/2026, mặt ngoài xong quý IV/2026, nội thất trước 31/3/2027; nhà biểu diễn dự kiến xong cuối 6/2027; cam kết toàn khu xong trước 30/6/2027.",
+  "anh_ve_tinh": "Quan sát chuỗi 01_apec_center (chưa có ranh, chỉ định vị gần đúng theo px ảnh gốc): 1/2025 còn là bãi biển tự nhiên, chưa có công trình; 5/2025 bắt đầu bơm cát lấn biển ở vịnh phía tây nam chân núi; 8/2025 đã thành nền lấn biển hình chữ nhật (khoảng 50–235 x 135–165 px ảnh gốc, cỡ 1,8 x 0,35 km); 12/2025 thấy móng tròn nhà biểu diễn ở đầu tây (khoảng 62;153) và mặt bằng khối TTHN (khoảng 98;155); 2–4/2026 kết cấu lên, nền lấn biển mở rộng về phía tây và bắt đầu đê chắn sóng; 7/2026 mái trắng TTHN thấy rõ; 9/2026 đê chắn sóng hình chữ L bao vũng nước phía nam (dài khoảng 0,8 km xuống nam rồi bẻ đông); 11/2026 mái TTHN trắng kín, khối nhà biểu diễn tối màu kế bên, đầu tây nền lấn biển vẫn là bãi cát, phía đông (giáp Bãi Đất Đỏ) là công trường san nền.",
+  "nguon": [
+   "https://cafeland.vn/quy-hoach/an-giang-duyet-quy-hoach-do-thi-cang-gan-1700ha-voi-dai-lo-rong-68m-155633.html",
+   "https://www.som.com/projects/phu-quoc-convention-center-arena-and-strategic-vision-plan/",
+   "https://vnexpress.net/hinh-hai-trung-tam-hoi-nghi-va-nha-bieu-dien-apec-2027-5136496.html",
+   "https://baoangiang.com.vn/hdnd-tinh-an-giang-thong-qua-chu-truong-dau-tu-trung-tam-hoi-nghi-apec-hon-21-860-ty-dong-a467139.html",
+   "https://petrotimes.vn/an-giang-dieu-chinh-chu-truong-dau-tu-trung-tam-hoi-nghi-apec-743942.html",
+   "plan_data/bai_dat_do/work/qd2136.txt (ranh phía tây Bãi Đất Đỏ dẫn QĐ 1623/QĐ-UBND 6/6/2025)"
+  ]
+ }
+}

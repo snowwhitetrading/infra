@@ -6,12 +6,17 @@ on:
     types: [completed]
   workflow_dispatch:           # cho phép bấm chạy tay
 
+permissions:
+  contents: write            # commit ranh quy hoạch (plan_data/)
+
 jobs:
   sat:
     runs-on: ubuntu-latest
     timeout-minutes: 350        # ~100+ dự án × claude đọc ảnh → có thể lâu
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main                # lấy cả ảnh vệ tinh/thước phim mà bước trước vừa commit
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -30,3 +35,20 @@ jobs:
           IRIS_MONGO_URI: ${{ secrets.DATABASE }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: bash run_sat.sh
+
+      - name: Ranh quy hoạch — dựng cho dự án quan trọng mới + cập nhật tiến độ từng phân khu theo ảnh mới (Claude)
+        env:
+          IRIS_MONGO_URI: ${{ secrets.DATABASE }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          PYTHONIOENCODING: utf-8
+        run: timeout 7200 python zones_monthly.py || echo "ranh quy hoạch bỏ qua — tháng sau làm tiếp"
+
+      - name: Commit ranh quy hoạch
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add plan_data
+          if git diff --cached --quiet; then echo "Không đổi ranh."; else
+            git commit -m "Ranh quy hoạch: dự án mới + tiến độ phân khu theo ảnh tháng (tự động)"
+            git pull --rebase -q && git push
+          fi

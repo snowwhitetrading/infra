@@ -1,0 +1,180 @@
+{
+ "_note": "Ranh hạng mục vẽ theo hiện trạng ảnh vệ tinh (chủ yếu ảnh 29/9/2026 — sáng rõ nhất, đối chiếu 27/5/2026 và 28/11/2026), không phải bản vẽ quy hoạch. Toạ độ = px ảnh gốc 320x320 (10 m/px) chuỗi re_vinhomes_the_gallery, fit đồng nhất. Tên/chỉ tiêu ghép từ bảng chỉ tiêu điều chỉnh QHCT 1/500 (báo Người Quan Sát/VietNamNet 19/7/2024, lưu ở src/). Sinh bởi work/build.py.",
+ "site_key": "re_vinhomes_the_gallery",
+ "tid": 1395,
+ "plan_image": "",
+ "plan": "Ranh vẽ theo hiện trạng ảnh vệ tinh 9–11/2026 — chưa có bản vẽ quy hoạch công khai (đã tìm bản vẽ điều chỉnh tổng thể QHCT 1/500 tổ hợp TM-DV-văn hoá 148 Giảng Võ, UBND TP Hà Nội 7/2024, điều chỉnh từ QĐ 3560/QĐ-UBND: báo chỉ đăng bảng chỉ tiêu, không đăng bản đồ sử dụng đất/tổng mặt bằng). Chỉ tiêu đã duyệt: khu nghiên cứu 68.380 m², đất lập quy hoạch 58.776 m² gồm 8 lô thương mại dịch vụ TM-01…08 (20.912 m², 5 tầng, 199 lô), 2 lô hỗn hợp HH-01/HH-02 (12.512 m², khối đế 5 tầng + tháp 33–34 tầng, tối đa 39–40 tầng), trường liên cấp (8.814 m²), cây xanh CX-01…04 (5.666 m², CX-04 trạm biến áp GIS), giao thông 10.872 m²; 4 tầng hầm; không còn chức năng ở",
+ "fit": {
+  "plan_px": [
+   0,
+   0
+  ],
+  "sat_px": [
+   0,
+   0
+  ],
+  "scale": 1,
+  "rot_deg": 0,
+  "sat_size": [
+   320,
+   320
+  ],
+  "_": "Không có bản vẽ nên poly vẽ thẳng trên px ảnh vệ tinh gốc 320x320 (10 m/px), phép biến đổi đồng nhất. Kiểm tra: (1) diện tích ranh ngoài A+B+C+D ≈ 684 px² ≈ 6.8 ha, khớp tổng diện tích nghiên cứu QHCT 6,84 ha (gồm 5,88 ha đất lập quy hoạch + 0,96 ha mở đường dọc các phố bao quanh, khó tách trên ảnh 10 m nên để chung trong ranh); (2) mép bắc trùng bờ nam hồ Giảng Võ (mặt nước tối rõ mọi tháng); (3) mép đông nam chạy song song hàng cây phố Giảng Võ, góc nam ở nút Giảng Võ – Ngọc Khánh như các bài báo mô tả vị trí."
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Dãy nhà phố thương mại vòng cung phía tây bắc (khối thấp tầng, ven hồ Giảng Võ)",
+   "lots": "các lô TM 5 tầng (TM-01 lớn nhất 6.431 m², 55 lô); vị trí từng lô TM chưa xác định trên ảnh",
+   "area_m2": 19500.0,
+   "max_floors": 5,
+   "poly": [
+    [
+     142,
+     149
+    ],
+    [
+     145,
+     145.5
+    ],
+    [
+     166,
+     145.3
+    ],
+    [
+     161,
+     151
+    ],
+    [
+     155,
+     158
+    ],
+    [
+     150.8,
+     159.2
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Khu đất trống cỏ mọc 1/2025; san gạt trơ đất nâu 5/2025; từ 10/2025 hiện các dãy nhà xếp vòng cung (mặt bằng hình quạt quay về phía hồ); 1–5/2026 các dãy vòng cung sáng rõ, đủ dài; 9–11/2026 giữ nguyên hình dãy, mái sáng đều — phần thô đã định hình, chưa phân biệt được hoàn thiện mặt ngoài ở ảnh 10 m."
+  },
+  {
+   "id": "B",
+   "name": "Khối công trình lớn trung tâm phía bắc (nghi là khối đế các lô hỗn hợp HH và hầm)",
+   "lots": "HH-01 5.302 m² (đế 5 tầng + tháp 33 tầng), HH-02 7.210 m² (đế 5 tầng + tháp 34 tầng) — nhận định vị trí theo ảnh, chưa có bản vẽ xác nhận",
+   "area_m2": 14800.0,
+   "max_floors": 40,
+   "poly": [
+    [
+     161,
+     151
+    ],
+    [
+     166,
+     145.3
+    ],
+    [
+     170,
+     149
+    ],
+    [
+     177,
+     155.6
+    ],
+    [
+     170.5,
+     162
+    ],
+    [
+     163,
+     158.5
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "1/2025 đất trống cỏ mọc; 5/2025 san gạt trơ đất; từ 10/2025 có kết cấu sáng (các khối chữ nhật và đầu các dãy vòng cung); 5/2026 thấy các khối mái trắng chữ nhật; 8–9/2026 thành một khối trắng lớn liền mảng; 11/2026 mảng này xám hơn (nắng xiên, có thể đã phủ mái/hoàn thiện khác màu) và không thấy bóng đổ dài của nhà trên 30 tầng — tháp chưa lên cao hoặc chưa thi công phần tháp."
+  },
+  {
+   "id": "C",
+   "name": "Dãy nhà phố thương mại thẳng phía nam (giáp phố Ngọc Khánh, về nút Giảng Võ – Ngọc Khánh)",
+   "lots": "các lô TM 5 tầng phía nam (thuộc nhóm TM-02…TM-08); vị trí từng lô chưa xác định trên ảnh",
+   "area_m2": 18700.0,
+   "max_floors": 5,
+   "poly": [
+    [
+     150.8,
+     159.2
+    ],
+    [
+     155,
+     158
+    ],
+    [
+     161,
+     151
+    ],
+    [
+     163,
+     158.5
+    ],
+    [
+     170.5,
+     162
+    ],
+    [
+     164.5,
+     170
+    ],
+    [
+     167,
+     175.5
+    ],
+    [
+     167,
+     177.5
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "5/2025 san gạt, thấy một khung chữ nhật sáng (khoảng 230 x 130 m, nghi tường vây hố đào tầng hầm) phủ phần lớn mảng này và dải D; 10/2025 – 1/2026 hiện các dãy thẳng song song chạy chéo về góc nam; 5/2026 các dãy mái sáng rõ; 9/2026 phần lớn bị phủ mảng trắng (vật liệu/mái che); 11/2026 lại thấy rõ 4–5 dãy song song, mép góc nam có khối sáng mới."
+  },
+  {
+   "id": "D",
+   "name": "Dải phía đông nam giáp phố Giảng Võ (nhà mái xanh tạm/ban điều hành; chức năng quy hoạch chưa xác định — có thể là trường liên cấp hoặc cây xanh)",
+   "lots": "trường học liên cấp 8.814 m² (5 tầng) và cây xanh CX-01…04 chưa định vị được trên ảnh",
+   "area_m2": 15400.0,
+   "max_floors": 0,
+   "poly": [
+    [
+     170.5,
+     162
+    ],
+    [
+     177,
+     155.6
+    ],
+    [
+     181,
+     159.5
+    ],
+    [
+     181.5,
+     162
+    ],
+    [
+     167,
+     177.5
+    ],
+    [
+     167,
+     175.5
+    ],
+    [
+     164.5,
+     170
+    ]
+   ],
+   "stage": "Hạ tầng, móng",
+   "obs": "Từ 10/2025 xuất hiện mảng mái xanh tím chữ nhật (khoảng 90 x 130 m, nhà tạm hoặc khu điều hành/trưng bày) giữ nguyên tới 11/2026; dải đất quanh đó là mặt bằng công trường, chưa thấy khối nhà kiên cố cao tầng."
+  }
+ ],
+ "assess_asof": "2026-11-28",
+ "assess_note": "Ranh là ước định theo ảnh 10 m (không có bản vẽ quy hoạch công khai, chỉ có bảng chỉ tiêu): sai số khoảng 1–2 px (10–20 m) ở mép rõ (bờ hồ, hàng cây phố Giảng Võ), lớn hơn (20–40 m) ở các ranh giới bên trong giữa các hạng mục vì ảnh không tách được từng lô. Chia 4 mảng theo hình thái nhìn thấy (dãy vòng cung, khối lớn trung tâm, dãy thẳng phía nam, dải đông nam) — không trùng 1-1 với các lô TM/HH/GD/CX của QHCT; gán chức năng HH cho khối B và trường/cây xanh cho dải D chỉ là suy đoán từ hình khối, chưa có nguồn. Ranh ngoài bám mép công trường/hàng rào nên đã gồm cả phần mở đường 0,96 ha dọc các phố. Dải đường rộng sáng màu chạy ngang phía nam khung từ 1/2026 là công trình khác (không thuộc dự án). Ảnh 3, 4, 6, 7/2026 nhiều mây/mù nên mốc trong các tháng đó dựa vào ảnh 1, 5, 8/2026. Mốc công bố: khởi công đầu 2025; báo/sàn giao dịch nêu bàn giao khối thấp tầng quý II–III/2026, chưa có nguồn chính thức về tiến độ phần tháp."
+}

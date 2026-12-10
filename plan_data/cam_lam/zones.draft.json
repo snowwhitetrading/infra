@@ -1,0 +1,15 @@
+{
+ "_note": "Đã thay bằng zones.json vẽ theo ảnh (10/12/2026). Đã tìm: thuviennhadat.vn (bản đồ ranh thu hồi, quy hoạch chung, phối cảnh tổng mặt bằng — ảnh nhỏ), báo cáo ĐTM Khu 1 (có bảng 282 mốc toạ độ VN2000 nhưng không có bản vẽ QHPK 1/2000), cafeland/laodong/sggp/baodautu. Không thấy bản vẽ QHPK 1/2000 hay QHCT 1/500 công khai.",
+ "tid": 1303,
+ "site_key": "town_9103",
+ "known": {
+  "tong_dien_tich_ha": 10356.5,
+  "tmdt_ty": 285267,
+  "khu1_ha": 2049.68,
+  "khu1_ranh": "Đông: bán đảo Cam Ranh, Biển Đông; Tây: đầm Thủy Triều/khu dân cư Cam Đức; Nam: đường Nguyễn Chí Thanh (ĐT.657I); Bắc: suối Bà Cử, chân núi Cù Hin",
+  "khu1_dat": "đầm Thủy Triều 58,09%, nuôi trồng thủy sản 14,16%, lúa 8,98%",
+  "khu1_tien_do_DTM": "GPMB, san nền, hạ tầng kỹ thuật 2026–2028",
+  "quyet_dinh": "QĐ 205/QĐ-TTg (2/2024) QH chung đô thị mới Cam Lâm đến 2045; QHPK phân khu phía Bắc 2076/QĐ-UBND 12/8/2024; chủ trương đầu tư 25/3/2025; chọn nhà đầu tư 2/6/2025",
+  "cau_nguyen_tat_thanh": "khởi công 15/12/2025, ~400 m vượt kênh đào Thủy Triều"
+ }
+}

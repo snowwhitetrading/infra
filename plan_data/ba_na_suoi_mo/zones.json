@@ -1,0 +1,322 @@
+{
+ "_note": "Ranh vẽ theo hiện trạng ảnh vệ tinh (không phải bản vẽ quy hoạch). Đỉnh đa giác = px ảnh town_9205 (480x480, 10 m/px, tâm 16,022; 108,045) đối chiếu ảnh 10–11/2026; diện tích đếm px. Sinh bằng work/build.py từ work/polys.py.",
+ "site_key": "town_9205",
+ "tid": 1309,
+ "plan_image": "",
+ "plan": "Ranh vẽ theo hiện trạng ảnh vệ tinh 11/2026 (đối chiếu 10/2026 cho phần mây che) — chưa có bản vẽ quy hoạch công khai (đã tìm tổng mặt bằng 1/500 khu chân núi trên báo chí, cổng Đà Nẵng, hồ sơ lấy ý kiến 2025–2026 và báo cáo ĐTM, không có sơ đồ dùng được). Dự án: Quần thể khu du lịch sinh thái và đô thị Bà Nà – Suối Mơ, Sun Group, 806 ha (đỉnh núi khoảng 169 ha, chân núi khoảng 636 ha); QĐ 946/QĐ-TTg (5/2025) điều chỉnh chủ trương, vốn khoảng 52.000 tỷ đồng; khởi công giai đoạn 2 ngày 27/8/2025.",
+ "fit": {
+  "plan_px": [
+   0,
+   0
+  ],
+  "sat_px": [
+   0,
+   0
+  ],
+  "scale": 1,
+  "rot_deg": 0,
+  "sat_size": [
+   480,
+   480
+  ],
+  "_": "đồng nhất: poly đã là px ảnh vệ tinh town_9205; không có bản vẽ để khớp"
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Cụm công trình dịch vụ chân núi phía tây (khu Suối Mơ)",
+   "lots": "khu dịch vụ, nhà hàng, công trình phụ trợ hiện hữu cuối đường vào chân núi",
+   "area_m2": 188800,
+   "max_floors": 0,
+   "poly": [
+    [
+     108,
+     195
+    ],
+    [
+     118,
+     180
+    ],
+    [
+     128,
+     168
+    ],
+    [
+     142,
+     166
+    ],
+    [
+     150,
+     178
+    ],
+    [
+     152,
+     205
+    ],
+    [
+     146,
+     218
+    ],
+    [
+     128,
+     222
+    ],
+    [
+     112,
+     215
+    ]
+   ],
+   "stage": "Công trình đang lên",
+   "obs": "Cụm nhà mái màu hiện hữu đã có từ ảnh 12/2025, xen nhiều mảng đất trống. Mép bắc là công trường đất đỏ hoạt động suốt 2026; từ khoảng 5/2026 thấy thêm một khối mái trắng mới ở góc bắc, đến 10–11/2026 vẫn còn đất trống quanh khối này."
+  },
+  {
+   "id": "B",
+   "name": "Bãi đỗ xe và khu đón khách chân núi Bà Nà",
+   "lots": "bãi đỗ xe lớn và cụm nhà đón khách ở đầu bắc (hiện hữu)",
+   "area_m2": 133400,
+   "max_floors": 0,
+   "poly": [
+    [
+     184,
+     180
+    ],
+    [
+     197,
+     180
+    ],
+    [
+     199,
+     205
+    ],
+    [
+     208,
+     238
+    ],
+    [
+     201,
+     247
+    ],
+    [
+     191,
+     247
+    ],
+    [
+     183,
+     232
+    ],
+    [
+     176,
+     212
+    ],
+    [
+     184,
+     204
+    ]
+   ],
+   "stage": "Đã hoàn thành",
+   "obs": "Bãi đỗ xe mặt bằng xám và cụm nhà đón khách đã có trước 12/2025, không đổi đáng kể đến 11/2026 (mức xe đỗ thay đổi theo ngày chụp)."
+  },
+  {
+   "id": "C",
+   "name": "Sân golf Bà Nà Hills (hiện hữu)",
+   "lots": "Ba Na Hills Golf Club, 18 hố (khai thác từ 2016)",
+   "area_m2": 541400,
+   "max_floors": 0,
+   "poly": [
+    [
+     266,
+     270
+    ],
+    [
+     282,
+     267
+    ],
+    [
+     300,
+     279
+    ],
+    [
+     330,
+     298
+    ],
+    [
+     346,
+     304
+    ],
+    [
+     346,
+     330
+    ],
+    [
+     332,
+     346
+    ],
+    [
+     316,
+     363
+    ],
+    [
+     305,
+     373
+    ],
+    [
+     292,
+     362
+    ],
+    [
+     277,
+     336
+    ],
+    [
+     267,
+     318
+    ],
+    [
+     268,
+     295
+    ]
+   ],
+   "stage": "Đã hoàn thành",
+   "obs": "Các đường fairway và hố cát sáng màu ổn định suốt 12/2025–11/2026; không thấy đào đắp mới trong ranh sân."
+  },
+  {
+   "id": "D",
+   "name": "Khu clubhouse – dịch vụ sân golf và bãi đất trống liền kề",
+   "lots": "clubhouse, khách sạn hiện hữu đầu sân golf; bãi đất đỏ phía tây bắc và phía nam",
+   "area_m2": 211600,
+   "max_floors": 0,
+   "poly": [
+    [
+     236,
+     262
+    ],
+    [
+     252,
+     262
+    ],
+    [
+     264,
+     271
+    ],
+    [
+     266,
+     295
+    ],
+    [
+     267,
+     318
+    ],
+    [
+     250,
+     327
+    ],
+    [
+     232,
+     326
+    ],
+    [
+     229,
+     305
+    ],
+    [
+     233,
+     285
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Khối mái trắng của clubhouse, khách sạn có từ trước. Bãi đất đỏ phía tây bắc và dải đất trống phía nam (dọc đường) đã có từ 12/2025 và còn trơ đất đến 11/2026; trong năm 2026 chưa thấy khối nhà mới mọc trên các bãi này."
+  },
+  {
+   "id": "E",
+   "name": "Mặt bằng san gạt mới phía bắc đường vào Bà Nà",
+   "lots": "chưa rõ hạng mục (khu đất đồi giữa đường vào Bà Nà và đường tránh Nam hầm Hải Vân – Túy Loan)",
+   "area_m2": 116600,
+   "max_floors": 0,
+   "poly": [
+    [
+     275,
+     247
+    ],
+    [
+     289,
+     236
+    ],
+    [
+     299,
+     224
+    ],
+    [
+     310,
+     207
+    ],
+    [
+     322,
+     203
+    ],
+    [
+     337,
+     206
+    ],
+    [
+     338,
+     218
+    ],
+    [
+     326,
+     222
+    ],
+    [
+     319,
+     233
+    ],
+    [
+     306,
+     239
+    ],
+    [
+     291,
+     248
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Còn là đồi cây đến 5/2026. Bắt đầu phát quang ở giữa khu từ ảnh 6/2026, mở rộng dần qua 9–10/2026; đến 11/2026 đất đỏ đã phủ khoảng nửa ranh vẽ, thành dải dài khoảng 700 m chạy từ đường vào Bà Nà lên phía đông bắc. Chưa thấy đường nội bộ hay công trình."
+  },
+  {
+   "id": "F",
+   "name": "Bãi san gạt phía nam sân golf",
+   "lots": "chưa rõ hạng mục (cạnh đường dọc suối phía nam sân golf)",
+   "area_m2": 48900,
+   "max_floors": 0,
+   "poly": [
+    [
+     271,
+     380
+    ],
+    [
+     283,
+     375
+    ],
+    [
+     293,
+     387
+    ],
+    [
+     291,
+     401
+    ],
+    [
+     278,
+     401
+    ],
+    [
+     269,
+     392
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Còn là cây xanh đến 5/2026; một chấm đất trống nhỏ xuất hiện 6/2026, mở rộng mạnh từ 9/2026 và đến 11/2026 đã thành bãi đất đỏ khoảng 2–3 ha. Chưa thấy công trình."
+  }
+ ],
+ "assess_asof": "2026-11-17",
+ "assess_note": "Ranh là ước định theo ảnh Sentinel-2 10 m/px (khung 4,8 x 4,8 km quanh sân golf Bà Nà Hills), KHÔNG phải ranh quy hoạch: sai số khoảng 1–2 px (10–20 m) ở mép rõ (mép bãi đất đỏ, bãi đỗ xe), lớn hơn (30–50 m) ở mép mờ lẫn vào rừng (sân golf, cụm dịch vụ phía tây). Chỉ vẽ những khu nhận ra được trên ảnh; phần lớn diện tích 636 ha chân núi vẫn là đồi rừng, chưa có hàng rào hay đường bao để vẽ ranh nên không lập phân khu, không đặt được vị trí 456 biệt thự, gần 2.200 căn liền kề, công viên chuyên đề 49 ha, công viên nước 17 ha, máng trượt 24 ha hay SunFarm 24 ha mà báo chí nêu. Hai khu E và F chưa gán được hạng mục nào của dự án; chúng nằm sát sân golf và đường vào Bà Nà nhưng có thể thuộc dự án khác giáp ranh (ví dụ khu chức năng số 5 Khu thương mại tự do khoảng 90 ha ở chân núi). Dải đồi bậc thang phía tây sân golf trơ đất ở ảnh 12/2025 rồi xanh lại trong 2026, giống canh tác hơn là thi công nên không vẽ. Các mảng đất trống ở rìa bắc khung (dọc tuyến đường tránh) là khai thác rừng trồng/công trình khác, không thuộc phân khu nào. Ảnh 7 và 8/2026 nhiều mây, ảnh 11/2026 có mây ở rìa tây (khu A dùng thêm ảnh 10/2026). Mốc đã công bố: khởi công giai đoạn 2 ngày 27/8/2025."
+}

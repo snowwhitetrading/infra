@@ -1,0 +1,149 @@
+{
+ "_note": "Ranh hạng mục vẽ theo hiện trạng ảnh vệ tinh 22/11/2026 (đối chiếu 30/9/2026), không phải bản vẽ quy hoạch. Toạ độ = px ảnh gốc 320x320 (10 m/px) chuỗi thu_thiem_hanh_chinh, fit đồng nhất. Tên/chức năng ghép từ tin (Tiền Phong 18/11/2026, VnEconomy 6/4/2026, Nhà Đầu Tư, Tuổi Trẻ). Sinh bởi work/build.py.",
+ "site_key": "thu_thiem_hanh_chinh",
+ "tid": 1263,
+ "plan_image": "",
+ "plan": "Ranh vẽ theo hiện trạng ảnh vệ tinh 9–11/2026 — chưa có bản vẽ quy hoạch công khai (đồ án QHCT 1/500 Trung tâm chính trị – hành chính – văn hoá và Công viên hồ trung tâm 33,04 ha đã được UBND TP.HCM duyệt ~4/2026 và quyết định duyệt dự án ~11/2026, nhưng báo chí chỉ đăng phối cảnh, không đăng mặt bằng sử dụng đất; không tìm được số quyết định/bản vẽ trên cổng Sở QH-KT). Dự án PPP-BT gần 47 ha của Sun Group (Cty TNHH ĐT&PT Mặt Trời Sài Gòn), khởi công 29/4/2026",
+ "fit": {
+  "plan_px": [
+   0,
+   0
+  ],
+  "sat_px": [
+   0,
+   0
+  ],
+  "scale": 1,
+  "rot_deg": 0,
+  "sat_size": [
+   320,
+   320
+  ],
+  "_": "Không có bản vẽ nên poly vẽ thẳng trên px ảnh vệ tinh gốc 320x320 (10 m/px), phép biến đổi đồng nhất. Kiểm tra: (1) khu lõi bao bởi Tố Hữu (cung tây bắc), Nguyễn Cơ Thạch (đông, x≈258) và Mai Chí Thọ (nam, dải tối chéo) — đúng ranh tin VnEconomy nêu cho đồ án 1/500 — đo được khoảng 34 ha, khớp 33,04 ha công bố; (2) sông Sài Gòn đoạn trước Thủ Thiêm rộng khoảng 30 px (≈300 m) đúng cỡ thực tế; (3) cầu Ba Son cập bờ Thủ Thiêm ở y≈160–175, trục Nguyễn Huệ (vĩ độ ≈10,774) rơi vào y≈227 — giữa dải phía tây Tố Hữu, khớp mô tả quảng trường hướng ra sông đối diện Q.1."
+ },
+ "zones": [
+  {
+   "id": "A",
+   "name": "Lõi hồ trung tâm — Trung tâm chính trị – hành chính, Trung tâm hội nghị – biểu diễn, Công viên hồ trung tâm (khu QHCT 1/500)",
+   "lots": "33,04 ha theo đồ án 1/500; TTHC trên đất hơn 78.300 m² (2 hầm, 30 tầng, cao 178,9 m) dọc Tố Hữu hướng về quảng trường; TT hội nghị – biểu diễn; hồ trung tâm và cầu đi bộ Sunset Bridge — vị trí từng công trình trong khu chưa định được trên ảnh",
+   "area_m2": 330400,
+   "max_floors": 30,
+   "poly": [
+    [
+     196,
+     210
+    ],
+    [
+     201,
+     200
+    ],
+    [
+     209,
+     192
+    ],
+    [
+     220,
+     186
+    ],
+    [
+     235,
+     183
+    ],
+    [
+     252,
+     182
+    ],
+    [
+     257,
+     186
+    ],
+    [
+     257,
+     232
+    ],
+    [
+     198,
+     254
+    ],
+    [
+     195,
+     240
+    ],
+    [
+     195,
+     222
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "Đến 10/2025 vẫn là bãi cỏ, cây bụi; 11/2025 xuất hiện mảng san cát đầu tiên ở góc đông nam (giáp Nguyễn Cơ Thạch – Mai Chí Thọ), mở rộng dần tới 3/2026; 4–5/2026 (quanh lễ khởi công 29/4/2026) phát quang gần hết khu và rải cát dải sát Tố Hữu phía tây; 9/2026 toàn khu là đất trống màu nâu, thấy một nhà mái xanh nhạt (khoảng 140 x 60 m, có thể là nhà điều hành/lán trại) sát mép Tố Hữu phía bắc; 11/2026 giữa khu có mảng xám ẩm rộng khoảng 300 x 400 m (đào đất hoặc đọng nước — có thể là hố móng/lòng hồ), chưa thấy kết cấu công trình nổi lên."
+  },
+  {
+   "id": "B",
+   "name": "Dải phía tây Tố Hữu hướng ra sông — Quảng trường trung tâm (theo tin: khoảng 6,6 ha, 4 tầng hầm đỗ xe) và hạ tầng phụ trợ",
+   "lots": "quảng trường sức chứa lớn trên 4 tầng hầm (gần 2.700 chỗ ô tô cho sự kiện), hầm xe 50.000 m², mở rộng đường Tố Hữu — ranh dải đất trống thấy trên ảnh rộng hơn diện tích quảng trường công bố",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     152,
+     205
+    ],
+    [
+     189,
+     205
+    ],
+    [
+     191,
+     222
+    ],
+    [
+     191,
+     240
+    ],
+    [
+     194,
+     257
+    ],
+    [
+     152,
+     262
+    ]
+   ],
+   "stage": "San nền",
+   "obs": "2025 là bãi cỏ có ao trũng ở phía nam (khoảng x 150–180, y 225–260); 4–5/2026 còn thảm thực vật; từ 6/2026 phát quang, 9/2026 toàn dải là đất nâu, ao cũ đã lấp; 11/2026 thấy đường viền cong sáng màu ở nửa nam (có thể là vành tường vây/hố đào hầm), chưa thấy kết cấu nổi."
+  },
+  {
+   "id": "C",
+   "name": "Công viên bờ sông Sài Gòn (đoạn trước quảng trường)",
+   "lots": "giai đoạn 1 xã hội hoá 13 hạng mục, đã xong 12/13, khoảng 106.000 m² (tin) — chỉ vẽ đoạn nằm trong khung, giữa sông và đường x≈150",
+   "area_m2": 0,
+   "max_floors": 0,
+   "poly": [
+    [
+     118,
+     207
+    ],
+    [
+     148,
+     207
+    ],
+    [
+     150,
+     262
+    ],
+    [
+     120,
+     265
+    ],
+    [
+     116,
+     240
+    ]
+   ],
+   "stage": "Đã hoàn thành",
+   "obs": "Thảm cỏ, lối đi và nhà mái cam ven sông có sẵn từ ảnh 1/2025; không đổi đáng kể qua các tháng đến 11/2026 (không phải công trường của dự án BT)."
+  }
+ ],
+ "assess_asof": "2026-11-22",
+ "assess_note": "Ranh là ước định theo ảnh 10 m (không có bản vẽ quy hoạch công khai): sai số khoảng 1–2 px (10–20 m) ở mép rõ (mép đường Tố Hữu, Nguyễn Cơ Thạch, Mai Chí Thọ), lớn hơn (30–50 m) ở mép bắc dải B và mép công viên bờ sông. Khu A đo được khoảng 34 ha khớp đồ án 1/500 33,04 ha; khu A + B khoảng 55 ha, lớn hơn quy mô dự án gần 47 ha công bố — ranh dải B (lấy theo phần đất đã phát quang) có thể gồm cả đất đường/hạ tầng ngoài dự án. Chưa định vị được riêng TTHC, TT hội nghị – biểu diễn, hồ, Sunset Bridge trong khu A nên không vẽ tách. Ngoài khung hạng mục: mảng đất phía nam Mai Chí Thọ (x 195–255, y 262–300) cũng phát quang từ 9/2026 nhưng chưa rõ thuộc dự án nên không vẽ. Mốc đã công bố: hạ tầng kỹ thuật, công trình phụ trợ xong 5/2027; Quảng trường trung tâm xong 30/11/2027; TT hội nghị – biểu diễn 2/2028."
+}
