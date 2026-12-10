@@ -1,5 +1,5 @@
 {
- "_note": "Đã thay bằng zones.json vẽ theo ảnh (10/12/2026). Đã tìm: thuviennhadat.vn (bản đồ ranh thu hồi, quy hoạch chung, phối cảnh tổng mặt bằng — ảnh nhỏ), báo cáo ĐTM Khu 1 (có bảng 282 mốc toạ độ VN2000 nhưng không có bản vẽ QHPK 1/2000), cafeland/laodong/sggp/baodautu. Không thấy bản vẽ QHPK 1/2000 hay QHCT 1/500 công khai.",
+ "_note": "Đã thay bằng zones.json vẽ theo ảnh (10/12/2026; dựng lại trên khung 900 px phủ trọn Khu 1). Đã tìm: thuviennhadat.vn (bản đồ ranh thu hồi, quy hoạch chung, phối cảnh tổng mặt bằng — ảnh nhỏ), báo cáo ĐTM Khu 1 (có bảng 282 mốc toạ độ VN2000 nhưng không có bản vẽ QHPK 1/2000), cafeland/laodong/sggp/baodautu. Không thấy bản vẽ QHPK 1/2000 hay QHCT 1/500 công khai.",
  "tid": 1303,
  "site_key": "town_9103",
  "known": {
