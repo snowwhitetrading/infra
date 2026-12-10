@@ -247,7 +247,7 @@ def run(inp, month=None, hist_only=False):
             st["deadlineLLMSrc"] = (v.get("deadline_src") or "").strip()
             n_dl += 1
         else:
-            unset["deadlineLLM"] = ""; unset["deadlineLLMSrc"] = ""
+            pass   # agent không nhắc lại → GIỮ giá trị cũ (có nguồn); trước đây xoá → mất TMĐT/hạn/chủ đầu tư (10/12)
 
         tm = v.get("tmdt")
         try:
@@ -259,7 +259,7 @@ def run(inp, month=None, hist_only=False):
             st["tmdtLLMSrc"] = (v.get("tmdt_src") or "").strip()
             n_tmdt += 1
         else:
-            unset["tmdtLLM"] = ""; unset["tmdtLLMSrc"] = ""
+            pass   # agent không nhắc lại → GIỮ giá trị cũ (có nguồn); trước đây xoá → mất TMĐT/hạn/chủ đầu tư (10/12)
 
         own = (v.get("owner") or "").strip()
         if own:
@@ -267,7 +267,7 @@ def run(inp, month=None, hist_only=False):
             st["ownerLLMSrc"] = (v.get("owner_src") or "").strip()
             n_own += 1
         else:
-            unset["ownerLLM"] = ""; unset["ownerLLMSrc"] = ""
+            pass   # agent không nhắc lại → GIỮ giá trị cũ (có nguồn); trước đây xoá → mất TMĐT/hạn/chủ đầu tư (10/12)
 
         if not hist_only:               # hồi tố: CHỈ ghi lịch sử, KHÔNG đè verdict hiện tại trên tracker
             upd = {"$set": st}
