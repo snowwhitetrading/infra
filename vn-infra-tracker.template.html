@@ -718,11 +718,9 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .tm-parts li{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:12px;line-height:1.45;padding-left:10px;border-left:2px solid var(--rule2)}
 .tm-parts .tp-v{font-family:"Manrope",monospace;color:var(--ink);white-space:nowrap}
 .tm-parts .tp-s{grid-column:1 / 3;font-size:10.5px;color:var(--ink3)}
-.fxw .eco-bars .col{cursor:pointer;border-radius:4px 4px 0 0}.fxw .eco-bars .col:not(.on) .fx-stk{opacity:.5}.fxw .eco-bars .col.on b{color:var(--brand)}
-.fx-stk{display:flex;flex-direction:column-reverse;width:100%;max-width:64px;border-radius:4px 4px 0 0;overflow:hidden;min-height:2px}
-.fxw .eco-xl span.on{color:var(--ink);font-weight:700}
-.fx-scroll{max-height:300px;overflow:auto;margin:0 0 8px}.fx-tb tr.fx-r{cursor:pointer}.fx-tb tr.fx-r:hover td{background:var(--sunk)}.fx-tb tr.fx-r.on td{background:color-mix(in srgb,var(--brand) 9%,transparent)}
-.fx-tb .eco-pb .t{flex-basis:70px}.fxw .fcn-i p{font-size:12.5px}
+.fx-yr{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:12px;cursor:pointer;border-radius:2px}.fx-yr:hover{background:var(--hover)}
+.fxw .tb a{color:inherit;text-decoration:none}.fxw .tb a:hover{text-decoration:underline}
+.fx-yr:not(.on)>span:nth-child(2)>span{opacity:.45}.fx-yr.on>span:first-child{color:var(--ink)!important;font-weight:700}
 .eco-fcw{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:18px;align-items:start}
 .eco-fcn{border:1px solid var(--rule2);border-radius:8px;padding:14px 16px;background:var(--card,#fff)}
 .eco-fcn .pj-h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px}
@@ -3214,7 +3212,7 @@ function _fxInit(L,ST,ELB){
   const opt=(v,t,cur)=>'<option value="'+v+'"'+(cur===v?' selected':'')+'>'+t+'</option>';
   box.className='sum-sec fxw';
   const mf=(lb,ctl)=>'<div class="mf"><span>'+lb+'</span>'+ctl+'</div>';
-  box.innerHTML='<h3 class="sum-h">Nhu cầu vốn các năm tới</h3>'
+  box.innerHTML='<h3 class="sum-h" style="margin:0 0 8px">Nhu cầu vốn các năm tới</h3>'
     +'<div class="map-bar">'
       +mf('Loại dự án','<select id="fx-type">'+opt('','Tất cả',_fx.type)+cats.map(c=>opt(c[0],c[1],_fx.type)).join('')+'</select>')
       +mf('Phạm vi','<select id="fx-cov">'+opt('base','Kịch bản cơ sở',_fx.cov)+opt('all','Cơ sở + đề xuất',_fx.cov)+opt('opt','Chỉ dự án đề xuất',_fx.cov)+'</select>')
@@ -3222,9 +3220,8 @@ function _fxInit(L,ST,ELB){
       +mf('Tìm dự án','<input id="fx-q" type="search" placeholder="Gõ tên dự án…" value="'+esc(_fx.q)+'">')
       +'<div class="mf" id="fx-rankw">'+'<span>Xếp theo</span><select id="fx-rank">'+opt('draw','Vốn năm đang chọn',_fx.rank)+opt('size','Tổng quy mô',_fx.rank)+'</select></div>'
     +'</div>'
-    +'<p class="sum-note" id="fx-sub" style="margin:0 0 10px"></p>'
-    +'<div class="eco-fcw"><div><div class="eco-bars" id="fx-chart" role="img" aria-label="Nhu cầu vốn theo năm"></div><div class="eco-xl" id="fx-xl"></div><div class="eco-lg" id="fx-lg"></div></div>'
-    +'<aside class="eco-fcn"><p class="pj-h" id="fx-rt"></p><div class="fx-scroll"><table class="tb fx-tb" id="fx-list"></table></div><div class="fcn-i" id="fx-det"></div></aside></div>'
+    +'<p class="narr" id="fx-sub"></p><div id="fx-bars" style="margin:0 0 14px"></div>'
+    +'<div id="fx-tabs"></div><div id="fx-pj"></div>'
     +'<p class="sum-note" id="fx-note"></p>';
   const on=(id,ev,f)=>{ const e=document.getElementById(id); if(e) e.addEventListener(ev,f); };
   on('fx-type','change',e=>{ _fx.type=e.target.value; _fx.sel=null; _fxDraw(); });
@@ -3249,47 +3246,40 @@ function _fxDraw(){
   const SS=S.filter(s=>s.y.some(v=>v>0)), T=YS.map((_,i)=>SS.reduce((a,s)=>a+s.y[i],0));
   let pk=0; T.forEach((v,i)=>{ if(v>T[pk]) pk=i; });
   const rk=R.slice().sort((a,b)=>pv(b,yi)-pv(a,yi)), top=rk[0];
+  const U=UKD(), th=(t,i)=>'<th class="n"'+(i===yi?' style="color:var(--ink)"':'')+'>'+t+'</th>', cell=(v,i)=>'<td class="n">'+(v>0?(i===yi?'<b>'+_ek(v)+'</b>':_ek(v)):'—')+'</td>';
   document.getElementById('fx-sub').innerHTML=T[pk]>0
-    ? 'Giai đoạn '+YS[0]+'–'+YS[YS.length-1]+' cần khoảng <b>'+_ek(T.reduce((a,v)=>a+v,0))+' '+UK()+'</b>, cao nhất vào năm <b>'+FX_Y[pk]+'</b> ('+_ek(T[pk])+' '+UK()+'). '
-      +'Năm <b>'+Y+'</b> cần <b>'+_ek(T[yi])+' '+UK()+'</b>'+(top&&pv(top,yi)>0&&T[yi]>0?', lớn nhất là '+esc(top.name)+' ('+_ek(pv(top,yi))+', '+Math.round(pv(top,yi)/T[yi]*100)+'%)':'')+'. Bấm cột để chọn năm.'
+    ? 'Giai đoạn '+YS[0]+'–'+YS[YS.length-1]+' ước cần <b>'+_ek(T.reduce((a,v)=>a+v,0))+' '+U+'</b> cho '+R.length+' dự án, cao nhất vào <b>năm '+FX_Y[pk]+'</b> ('+_ek(T[pk])+' '+U+'). '
+      +'Năm '+Y+' cần <b>'+_ek(T[yi])+' '+U+'</b>'+(top&&pv(top,yi)>0&&T[yi]>0?', lớn nhất là <b>'+esc(top.name)+'</b> ('+_ek(pv(top,yi))+' '+U+', '+Math.round(pv(top,yi)/T[yi]*100)+'%)':'')+'.'
     : 'Không có dự án nào có vốn theo năm trong lựa chọn này.';
+  // thanh ngang theo năm — cùng kiểu "Ước tính vốn giải ngân theo từng năm"; bấm một năm để xếp bảng dự án theo năm đó
   const mx=Math.max.apply(null,T)||1;
-  document.getElementById('fx-chart').innerHTML=YS.map(function(Yr,i){
-    return '<div class="col'+(i===yi?' on':'')+'" data-i="'+i+'" title="'+Yr+': '+_ek(T[i])+' '+UK()+(SS.length>1?' ('+SS.filter(s=>s.y[i]>0).map(s=>s.n+' '+_ek(s.y[i])).join(' · ')+')':'')+'"><b>'+_ek(T[i])+'</b>'
-      +'<div class="fx-stk" style="height:'+(T[i]/mx*82).toFixed(1)+'%">'+SS.map(s=>'<i style="flex:'+s.y[i]+' 1 0;background:'+s.col+'"></i>').join('')+'</div></div>'; }).join('');
-  document.getElementById('fx-xl').innerHTML=YS.map((Yr,i)=>'<span'+(i===yi?' class="on"':'')+'>'+Yr+'</span>').join('');
-  document.querySelectorAll('#fx-chart .col').forEach(b=>b.onclick=()=>{ _fx.y=+b.dataset.i; _fx.sel=null; _fxDraw(); });
-  document.getElementById('fx-lg').innerHTML=SS.map(s=>'<span><i style="background:'+s.col+'"></i>'+s.n+': <b style="color:var(--ink)">'+_ek(s.y[yi])+'</b> '+UK()+' ('+Y+')</span>').join('');
-  // xếp hạng
-  const ecoView=!C.ST&&_ecoCur===ECO_ALL&&!_fx.type&&!_fx.q;
-  document.getElementById('fx-rankw').style.display=ecoView?'none':'';
-  let E;
-  if(ecoView) E=ECOS.map(g=>{ const rs=R.filter(r=>r.eco===g); return {id:'g'+g, name:g, v:rs.reduce((a,r)=>a+r.y[yi],0), ys:YS.map((_,i)=>rs.reduce((a,r)=>a+r.y[i],0)), n:rs.filter(r=>r.y[yi]>0).length}; });
-  else E=R.map(r=>({id:r.id, name:r.name, v:_fx.rank==='size'?(+r.size||r.tot):pv(r,yi), r:r}));
-  E=E.filter(e=>e.v>0).sort((a,b)=>b.v-a.v||a.name.localeCompare(b.name,'vi'));
-  document.getElementById('fx-rt').textContent=(ecoView?'Nhu cầu vốn theo tập đoàn':'Dự án cần vốn lớn nhất')+' · '+(ecoView||_fx.rank!=='size'?'năm '+Y:'theo tổng quy mô')+' ('+E.length+')';
-  if(!E.some(e=>e.id===_fx.sel)) _fx.sel=E[0]?E[0].id:null;
-  const m=E[0]?E[0].v:1, tot=E.reduce((a,e)=>a+e.v,0);
-  const list=document.getElementById('fx-list');
-  list.innerHTML='<tr><th>'+(ecoView?'Tập đoàn':'Dự án')+'</th><th class="n">'+(ecoView||_fx.rank!=='size'?'Vốn '+Y:'Quy mô')+' ('+UK()+')</th></tr>'
-    +(E.length?E.map(e=>'<tr class="fx-r'+(e.id===_fx.sel?' on':'')+'" data-id="'+esc(e.id)+'"><td><b>'+esc(e.name)+'</b>'+(e.r&&e.r.opt?' <span class="cap" style="display:inline">· đề xuất</span>':'')+'</td>'
-      +'<td class="n"><div class="eco-pb vcap"><div class="t"><i style="width:'+Math.max(2,e.v/m*100).toFixed(1)+'%"></i></div><span>'+_ek(e.v)+'</span></div></td></tr>').join('')
-      :'<tr><td colspan="2">Không có dự án phù hợp.</td></tr>');
-  list.querySelectorAll('.fx-r').forEach(b=>b.onclick=()=>{ _fx.sel=b.dataset.id; list.querySelectorAll('.fx-r').forEach(x=>x.classList.toggle('on',x===b)); det(E.find(e=>e.id===_fx.sel)); });
-  const met=a=>'<table class="tb" style="margin:6px 0"><tr>'+a.map(x=>'<th class="n">'+x[0]+'</th>').join('')+'</tr><tr>'+a.map(x=>'<td class="n"><b>'+x[1]+'</b></td>').join('')+'</tr></table>';
-  function det(e){
-    const d=document.getElementById('fx-det');
-    if(!e){ d.innerHTML=''; return; }
-    if(!e.r){ d.innerHTML='<b>'+esc(e.name)+'</b><p>'+Y+': '+_ek(e.v)+' '+UK()+' trên '+e.n+' dự án · '+(tot?Math.round(e.v/tot*100):0)+'% nhu cầu các chaebol</p>'
-      +met(YS.map((Yr,i)=>[String(Yr),_ek(e.ys[i])]))+'<p><a href="#" onclick="event.preventDefault();_ecoCur=\''+esc(e.name)+'\';document.getElementById(\'eco-sel\').value=_ecoCur;renderEco();">Xem riêng '+esc(e.name)+' →</a></p>'; return; }
-    const r=e.r, p=r.p, cn=(FX_CAT.find(c=>c[0]===r.cat)||FX_CAT[6])[1];
-    const win=p&&(_startPlan(p)||_dlEff(p))?[_startPlan(p)?_ymVN(_startPlan(p)):'',_dlEff(p)?_ymVN(_dlEff(p)):''].filter(Boolean).join(' → '):'';
-    d.innerHTML='<b>'+esc(r.name)+'</b><p>'+[r.eco,cn,r.opt?'dự án đề xuất':''].filter(Boolean).map(esc).join(' · ')+'</p>'
-      +met([['Quy mô',r.size?_ek(r.size):'—']].concat(YS.map((Yr,i)=>[String(Yr),_ek(r.y[i])])))
-      +'<p>'+[p&&p.status, p&&p.loc||r.loc, win].filter(Boolean).map(esc).join(' · ')+'</p>'
-      +'<p>'+(r.src==='model'?'Mô hình nhu cầu vốn DC':'Ước tính từ TMĐT, tiến độ và hạn — '+esc(r.basis||''))+(p?' · <a href="#" onclick="event.preventDefault();_ecoGo('+p.id+')">Xem dự án →</a>':'')+'</p>';
+  document.getElementById('fx-bars').innerHTML=YS.map((Yr,i)=>'<div class="fx-yr'+(i===yi?' on':'')+'" data-i="'+i+'" title="Bấm để xếp bảng dự án theo năm '+Yr+'"><span style="width:70px;color:var(--ink2)">Năm '+Yr+'</span>'
+      +'<span style="flex:1;max-width:420px;height:14px;background:var(--rule2);border-radius:2px;overflow:hidden"><span style="display:block;height:100%;width:'+(T[i]/mx*100).toFixed(1)+'%;background:var(--build)"></span></span>'
+      +'<b style="width:150px;font-family:Manrope,monospace;font-variant-numeric:tabular-nums">'+_ek(T[i])+' '+U+'</b></div>').join('')
+    +'<p class="sum-note" style="margin:4px 0 0">Bấm một năm để xếp bảng dự án theo năm đó (đang chọn: '+Y+').</p>';
+  document.querySelectorAll('#fx-bars .fx-yr').forEach(b=>b.onclick=()=>{ _fx.y=+b.dataset.i; _fxDraw(); });
+  // bảng theo loại dự án (+ theo tập đoàn khi xem tất cả chaebol) — cùng kiểu bảng "Hình thức / Hệ sinh thái"
+  const hd=lb=>'<tr><th>'+lb+'</th><th class="n">Số dự án</th>'+YS.map((Yr,i)=>th(String(Yr),i)).join('')+'<th class="n">Tổng</th></tr>';
+  const line=(nm,n,ys,bold)=>'<tr><td><b>'+nm+'</b></td><td class="n">'+n+'</td>'+ys.map(cell).join('')+'<td class="n">'+(bold?'<b>'+_ek(ys.reduce((a,v)=>a+v,0))+'</b>':_ek(ys.reduce((a,v)=>a+v,0)))+'</td></tr>';
+  const nOf=k=>R.filter(r=>k==='opt'?r.opt:(!(hatch&&r.opt)&&r.parts.some(x=>x.c===k&&x.y.some(v=>v>0)))).length;
+  let tabs=SS.length>1?'<table class="tb" style="max-width:820px;margin-bottom:14px">'+hd('Loại dự án')+SS.map(x=>line(x.n,nOf(x.k),x.y)).join('')
+    +'<tr><td><b>Tổng</b></td><td class="n">'+R.length+'</td>'+T.map((v,i)=>'<td class="n"><b>'+_ek(v)+'</b></td>').join('')+'<td class="n"><b>'+_ek(T.reduce((a,v)=>a+v,0))+'</b></td></tr></table>':'';
+  if(!C.ST&&_ecoCur===ECO_ALL){
+    const G=ECOS.map(g=>{ const rs=R.filter(r=>r.eco===g); return {g:g, n:rs.length, ys:YS.map((_,i)=>rs.reduce((a,r)=>a+pv(r,i),0))}; }).filter(x=>x.ys.some(v=>v>0)).sort((a,b)=>b.ys[yi]-a.ys[yi]);
+    if(G.length) tabs+='<table class="tb" style="max-width:820px;margin-bottom:14px">'+hd('Tập đoàn')+G.map(x=>line('<a href="#" onclick="event.preventDefault();_ecoCur=\''+esc(x.g)+'\';document.getElementById(\'eco-sel\').value=_ecoCur;renderEco();">'+esc(x.g)+'</a>',x.n,x.ys)).join('')+'</table>';
   }
-  det(E.find(e=>e.id===_fx.sel));
+  document.getElementById('fx-tabs').innerHTML=tabs;
+  // bảng dự án — cùng kiểu bảng "Dự án" bên dưới (tên + dòng phụ, số theo năm)
+  const E=R.map(r=>({r:r, v:_fx.rank==='size'?(+r.size||r.tot):pv(r,yi)})).filter(e=>e.v>0).sort((a,b)=>b.v-a.v||a.r.name.localeCompare(b.r.name,'vi'));
+  const LIM=_fx.all?E.length:Math.min(E.length,15);
+  document.getElementById('fx-pj').innerHTML=E.length?'<table class="tb"><tr><th>Dự án</th><th class="n">Quy mô</th>'+YS.map((Yr,i)=>th(String(Yr),i)).join('')+'</tr>'
+    +E.slice(0,LIM).map(function(e){ const r=e.r, p=r.p, cn=(FX_CAT.find(c=>c[0]===r.cat)||FX_CAT[6])[1];
+      const nm=p?'<a href="#" onclick="event.preventDefault();_ecoGo('+p.id+')">'+esc(r.name)+'</a>':esc(r.name);
+      return '<tr><td><b>'+nm+'</b><span class="cap">'+[r.eco,cn,r.opt?'đề xuất':'',r.src==='model'?'mô hình DC':'ước tính từ TMĐT, tiến độ, hạn'].filter(Boolean).map(esc).join(' · ')+'</span></td>'
+        +'<td class="n">'+(r.size?_ek(r.size):'—')+'</td>'+YS.map((_,i)=>cell(pv(r,i),i)).join('')+'</tr>'; }).join('')+'</table>'
+    +(E.length>15?'<p class="sum-note"><a href="#" id="fx-more">'+(_fx.all?'Thu gọn':'Xem tất cả '+E.length+' dự án')+'</a></p>':'')
+    :'<p class="sum-note">Không có dự án phù hợp.</p>';
+  const mo=document.getElementById('fx-more'); if(mo) mo.onclick=ev=>{ ev.preventDefault(); _fx.all=!_fx.all; _fxDraw(); };
   const nM=R.filter(r=>r.src==='model').length, nE=R.length-nM, nX=C.rows.filter(r=>r.src==='est').length;
   document.getElementById('fx-note').innerHTML='Đơn vị: '+UKD()+(_usd()?' (quy đổi '+nf(FX)+' đồng/USD)':'')+'. '
     +(nM?nM+' dự án theo mô hình nhu cầu vốn DC'+(nE?', '+nE+' dự án chưa có trong mô hình được ước từ TMĐT, tiến độ và hạn hoàn thành. ':'. '):'')
