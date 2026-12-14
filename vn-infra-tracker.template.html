@@ -718,25 +718,11 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .tm-parts li{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:12px;line-height:1.45;padding-left:10px;border-left:2px solid var(--rule2)}
 .tm-parts .tp-v{font-family:"Manrope",monospace;color:var(--ink);white-space:nowrap}
 .tm-parts .tp-s{grid-column:1 / 3;font-size:10.5px;color:var(--ink3)}
-.fx-lead{font-size:15px;line-height:1.5;margin:0 0 12px;color:var(--ink2)}.fx-lead b{color:var(--ink)}
-.fx-ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 14px}.fx-ctl .mf{display:flex;flex-direction:column;gap:4px}.fx-ctl .fx-q input{min-width:200px}
-.fx-reset{border:1px solid var(--rule2);background:none;border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--ink2);font:inherit;font-size:13px}
-.fx-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(300px,2fr);gap:22px;align-items:start}
-.fx-big b{font-size:34px;font-weight:700;color:var(--ink);letter-spacing:-.5px}.fx-big span{margin-left:8px;font-size:13px;color:var(--ink3)}
-.fx-chart{display:flex;gap:10px;align-items:stretch;height:230px;margin:10px 0 6px;border-bottom:1px solid var(--rule2)}
-.fx-col{flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;padding:0 0 4px;cursor:pointer;border-radius:6px 6px 0 0;font:inherit;position:relative}
-.fx-col b{font-size:12px;color:var(--ink2);margin-bottom:4px}.fx-col em{position:absolute;bottom:-22px;font-style:normal;font-size:12px;color:var(--ink3)}
-.fx-col .fx-stk{display:flex;flex-direction:column-reverse;width:70%;max-width:64px;min-height:1px;opacity:.55;transition:opacity .15s}
-.fx-col:hover .fx-stk,.fx-col.on .fx-stk{opacity:1}.fx-col.on{background:color-mix(in srgb,var(--brand) 7%,transparent)}.fx-col.on b,.fx-col.on em{color:var(--ink);font-weight:700}
-.fx-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:30px 0 0;font-size:12.5px;color:var(--ink2)}.fx-lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}.fx-lg b{color:var(--ink);margin-left:3px}
-.fx-list{max-height:330px;overflow:auto;border-top:1px solid var(--rule2)}
-.fx-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(60px,1fr) 52px;gap:10px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--rule2);padding:7px 4px;cursor:pointer;text-align:left;font:inherit;font-size:13px;color:var(--ink)}
-.fx-row.on{background:color-mix(in srgb,var(--brand) 8%,transparent)}.fx-row:hover{background:color-mix(in srgb,var(--brand) 5%,transparent)}
-.fx-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fx-opt{font-size:10.5px;color:var(--ink3);border:1px dashed var(--ink3);border-radius:3px;padding:0 3px}
-.fx-mt{height:8px;background:var(--rule2);border-radius:4px;overflow:hidden}.fx-mt i{display:block;height:100%;border-radius:4px}.fx-row small{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
-.fx-det{margin-top:12px;border:1px solid var(--rule2);border-radius:8px;padding:12px 14px}.fx-det h4{margin:0 0 2px;font-size:14px}.fx-det p{margin:4px 0;font-size:12.5px;color:var(--ink2)}
-.fx-nums{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0}.fx-nums span{display:flex;flex-direction:column;font-size:11px;color:var(--ink3)}.fx-nums b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
-@media (max-width:900px){.fx-grid{grid-template-columns:1fr}.fx-chart{height:190px}.fx-ctl .fx-q input{min-width:0;width:100%}.fx-ctl .mf{flex:1 1 45%}}
+.fxw .eco-bars .col{cursor:pointer;border-radius:4px 4px 0 0}.fxw .eco-bars .col:not(.on) .fx-stk{opacity:.5}.fxw .eco-bars .col.on b{color:var(--brand)}
+.fx-stk{display:flex;flex-direction:column-reverse;width:100%;max-width:64px;border-radius:4px 4px 0 0;overflow:hidden;min-height:2px}
+.fxw .eco-xl span.on{color:var(--ink);font-weight:700}
+.fx-scroll{max-height:300px;overflow:auto;margin:0 0 8px}.fx-tb tr.fx-r{cursor:pointer}.fx-tb tr.fx-r:hover td{background:var(--sunk)}.fx-tb tr.fx-r.on td{background:color-mix(in srgb,var(--brand) 9%,transparent)}
+.fx-tb .eco-pb .t{flex-basis:70px}.fxw .fcn-i p{font-size:12.5px}
 .eco-fcw{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:18px;align-items:start}
 .eco-fcn{border:1px solid var(--rule2);border-radius:8px;padding:14px 16px;background:var(--card,#fff)}
 .eco-fcn .pj-h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px}
@@ -3173,12 +3159,13 @@ function renderEco(){
   _fxInit(L,ST,ELB);
   _ecoPjInit(L);
 }
-// ===== NHU CẦU VỐN THEO NĂM (tab Tập đoàn / Nhà nước) — mô phỏng "project explorer" của Dragon Day 2026 =====
+// ===== NHU CẦU VỐN THEO NĂM (tab Tập đoàn / Nhà nước) — format theo Dragon Day 2026 (slide "Explore megaprojects" + slide capex từng tập đoàn) =====
 // Nguồn: mô hình nhu cầu vốn DC theo dự án (CAPEX_MODEL ← Infra_Project_Capex_Estimates); dự án chưa có trong mô hình thì ước từ
 // TMĐT, tiến độ và hạn (_fcOf). Chỉ phía CẦU vốn — không gồm nguồn tài trợ (ngân hàng, trái phiếu, ngân sách).
 const FX_Y=[2026,2027,2028,2029,2030,2031];
-const FX_CAT=[['air','Sân bay','#1d4e89'],['road','Đường bộ & cầu','#3b8bc2'],['rail','Đường sắt & metro','#7b5ea7'],['port','Cảng & logistics','#2f9e8f'],
-  ['re','Bất động sản & đô thị','#d08c2c'],['acq','Mua dự án','#a8553a'],['oth','Khác','#8d939c']];
+const FX_CAT=[['air','Sân bay','var(--brand)'],['road','Đường bộ & cầu','var(--accent)'],['rail','Đường sắt & metro','#5FB3A9'],['port','Cảng & logistics','#A9D4CE'],   // bảng màu sẵn có của web: hạ tầng = các sắc teal
+  ['re','Bất động sản & đô thị','var(--gpmb)'],['acq','Mua dự án','var(--swap)'],['oth','Khác','var(--ink3)']];                                                         // bất động sản = nâu đất
+const FX_OPT='repeating-linear-gradient(45deg,var(--ink3) 0 3px,transparent 3px 6px)';   // cùng kiểu sọc "dự án đề xuất" cũ
 let _fx={y:1, type:'', cov:'base', q:'', rank:'draw', sel:null, src:null}, _fxCtx=null;
 function _fxCatOf(g,kind,type,cat,name){
   const s=_norm([g,cat,name].join(' '));
@@ -3206,9 +3193,8 @@ function _fxRows(L,ST){
       rows.push({id:'p'+p.id, p:p, name:p.name, eco:_ecos(p)[0]||'', cat:cat, opt:!!p.proposal, size:+p.tmdt||null, parts:[{c:cat,y:y}], src:'est', basis:r.basis});
     }
   });
-  // dòng chỉ có trong mô hình (dự án con, danh mục BĐS, mua dự án…) của tập đoàn đang xem
   const want=ST?(e=>e==='Nhà nước'):(e=>_ecoCur===ECO_ALL?ECOS.indexOf(e)>=0:e===_ecoCur);
-  M.forEach(function(r){
+  M.forEach(function(r){                          // dòng chỉ có trong mô hình (dự án con, danh mục BĐS, mua dự án…)
     if(!want(r.eco)) return;
     if(r.tid!=null && ids.has(r.tid)) return;
     const cat=_fxCatOf('', '', r.type, r.cat, r.name), parts=[{c:cat,y:pick(r.dev)}];
@@ -3223,18 +3209,22 @@ function _fxRows(L,ST){
 function _fxInit(L,ST,ELB){
   const box=document.getElementById('fx-sec'); if(!box) return;
   _fxCtx={rows:_fxRows(L,ST), ST:ST, ELB:ELB}; _fx.sel=null;
-  if(_fx.src==null||_fxCtx.ST!==_fx.srcST){ _fx.src=ST?'all':'model'; _fx.srcST=ST; }   // Tập đoàn: mặc định chỉ số mô hình DC (như Dragon Day); Nhà nước: mô hình còn mỏng → gồm ước tính
+  if(_fx.src==null||_fx.srcST!==ST){ _fx.src=ST?'all':'model'; _fx.srcST=ST; }   // Tập đoàn: mặc định chỉ số mô hình DC (như Dragon Day); Nhà nước: mô hình còn mỏng → gồm ước tính
   const cats=FX_CAT.filter(c=>_fxCtx.rows.some(r=>r.parts.some(x=>x.c===c[0])));
-  box.innerHTML='<h3 class="sum-h">Nhu cầu vốn các năm tới</h3><p class="fx-lead" id="fx-lead"></p>'
-    +'<form class="fx-ctl" onsubmit="return false">'
-      +'<label class="mf"><span>Loại dự án</span><select id="fx-type"><option value="">Tất cả</option>'+cats.map(c=>'<option value="'+c[0]+'"'+(_fx.type===c[0]?' selected':'')+'>'+c[1]+'</option>').join('')+'</select></label>'
-      +'<label class="mf"><span>Phạm vi</span><select id="fx-cov">'+[['base','Kịch bản cơ sở'],['all','Cơ sở + đề xuất'],['opt','Chỉ dự án đề xuất']].map(o=>'<option value="'+o[0]+'"'+(_fx.cov===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>'
-      +'<label class="mf"><span>Nguồn số</span><select id="fx-src"><option value="model">Mô hình DC</option><option value="all"'+(_fx.src==='all'?' selected':'')+'>Mô hình DC + ước tính bổ sung</option></select></label>'
-      +'<label class="mf fx-q"><span>Tìm dự án</span><input id="fx-q" type="search" placeholder="Tên, địa phương…" value="'+esc(_fx.q)+'"></label>'
-      +'<label class="mf" id="fx-rankw"><span>Xếp theo</span><select id="fx-rank"><option value="draw">Vốn năm đang chọn</option><option value="size"'+(_fx.rank==='size'?' selected':'')+'>Tổng quy mô dự án</option></select></label>'
-      +'<button type="button" class="fx-reset" id="fx-reset">Đặt lại</button></form>'
-    +'<div class="fx-grid"><div class="fx-left"><div class="fx-big"><b id="fx-amt"></b><span id="fx-amtl"></span></div><div class="fx-chart" id="fx-chart"></div><div class="fx-lg" id="fx-lg"></div></div>'
-    +'<div class="fx-right"><p class="pj-h" id="fx-rt"></p><p class="sum-note" id="fx-res" style="margin:0 0 6px"></p><div class="fx-list" id="fx-list"></div><div class="fx-det" id="fx-det"></div></div></div>'
+  const opt=(v,t,cur)=>'<option value="'+v+'"'+(cur===v?' selected':'')+'>'+t+'</option>';
+  box.className='sum-sec fxw';
+  const mf=(lb,ctl)=>'<div class="mf"><span>'+lb+'</span>'+ctl+'</div>';
+  box.innerHTML='<h3 class="sum-h">Nhu cầu vốn các năm tới</h3>'
+    +'<div class="map-bar">'
+      +mf('Loại dự án','<select id="fx-type">'+opt('','Tất cả',_fx.type)+cats.map(c=>opt(c[0],c[1],_fx.type)).join('')+'</select>')
+      +mf('Phạm vi','<select id="fx-cov">'+opt('base','Kịch bản cơ sở',_fx.cov)+opt('all','Cơ sở + đề xuất',_fx.cov)+opt('opt','Chỉ dự án đề xuất',_fx.cov)+'</select>')
+      +mf('Nguồn số','<select id="fx-src">'+opt('model','Mô hình DC',_fx.src)+opt('all','Mô hình DC + ước tính',_fx.src)+'</select>')
+      +mf('Tìm dự án','<input id="fx-q" type="search" placeholder="Gõ tên dự án…" value="'+esc(_fx.q)+'">')
+      +'<div class="mf" id="fx-rankw">'+'<span>Xếp theo</span><select id="fx-rank">'+opt('draw','Vốn năm đang chọn',_fx.rank)+opt('size','Tổng quy mô',_fx.rank)+'</select></div>'
+    +'</div>'
+    +'<p class="sum-note" id="fx-sub" style="margin:0 0 10px"></p>'
+    +'<div class="eco-fcw"><div><div class="eco-bars" id="fx-chart" role="img" aria-label="Nhu cầu vốn theo năm"></div><div class="eco-xl" id="fx-xl"></div><div class="eco-lg" id="fx-lg"></div></div>'
+    +'<aside class="eco-fcn"><p class="pj-h" id="fx-rt"></p><div class="fx-scroll"><table class="tb fx-tb" id="fx-list"></table></div><div class="fcn-i" id="fx-det"></div></aside></div>'
     +'<p class="sum-note" id="fx-note"></p>';
   const on=(id,ev,f)=>{ const e=document.getElementById(id); if(e) e.addEventListener(ev,f); };
   on('fx-type','change',e=>{ _fx.type=e.target.value; _fx.sel=null; _fxDraw(); });
@@ -3242,67 +3232,69 @@ function _fxInit(L,ST,ELB){
   on('fx-src','change',e=>{ _fx.src=e.target.value; _fx.sel=null; _fxDraw(); });
   on('fx-rank','change',e=>{ _fx.rank=e.target.value; _fx.sel=null; _fxDraw(); });
   on('fx-q','input',e=>{ _fx.q=e.target.value; _fx.sel=null; _fxDraw(); });
-  on('fx-reset','click',()=>{ _fx={y:1,type:'',cov:'base',q:'',rank:'draw',sel:null,src:null}; _fxInit(L,ST,ELB); });
   _fxDraw();
 }
+function _fxNice(max){ if(max<=0) return {step:1,lim:4}; const n=max*1.09/4, pw=10**Math.floor(Math.log10(n)), st=([1,2,2.5,5,10].find(x=>x>=n/pw)||10)*pw; return {step:st, lim:Math.ceil(max*1.11/st)*st}; }
 function _fxDraw(){
   const C=_fxCtx; if(!C) return;
   const nq=_norm(_fx.q).split(/\s+/).filter(Boolean);
   const R=C.rows.filter(r=>(_fx.src==='all'||r.src==='model') && (_fx.cov==='all'||(_fx.cov==='opt'?r.opt:!r.opt)) && (!_fx.type||r.parts.some(x=>x.c===_fx.type)) && nq.every(w=>r.nq.includes(w)));
-  const yv=(r,i)=>_fx.type?r.parts.filter(x=>x.c===_fx.type).reduce((a,x)=>a+x.y[i],0):r.y[i];
-  const cats=FX_CAT.filter(c=>!_fx.type||c[0]===_fx.type);
-  const S=cats.map(c=>({c:c, y:FX_Y.map((_,i)=>R.reduce((a,r)=>a+r.parts.filter(x=>x.c===c[0]).reduce((b,x)=>b+x.y[i],0),0))})).filter(s=>s.y.some(v=>v>0));
-  // ước tính bổ sung chỉ rải tới 2030 → có dòng ước tính thì không vẽ 2031 (tránh cột "rơi" giả)
-  const NY=R.some(r=>r.src==='est')?FX_Y.indexOf(2030)+1:FX_Y.length; if(_fx.y>=NY) _fx.y=1;
-  const T=FX_Y.slice(0,NY).map((_,i)=>S.reduce((a,s)=>a+s.y[i],0)), mx=Math.max.apply(null,T)||1, yi=_fx.y, Y=FX_Y[yi];
+  const pv=(r,i)=>r.parts.filter(x=>!_fx.type||x.c===_fx.type).reduce((a,x)=>a+x.y[i],0);
+  const NY=R.some(r=>r.src==='est')?FX_Y.indexOf(2030)+1:FX_Y.length; if(_fx.y>=NY) _fx.y=1;   // ước tính bổ sung chỉ rải tới 2030
+  const YS=FX_Y.slice(0,NY), yi=_fx.y, Y=FX_Y[yi];
+  // chuỗi: dự án cơ sở theo loại; dự án đề xuất gộp một lớp sọc ở trên cùng (như "Optional projects" của Dragon Day)
+  const hatch=_fx.cov==='all';
+  const S=FX_CAT.filter(c=>!_fx.type||c[0]===_fx.type).map(c=>({k:c[0], n:c[1], col:c[2], y:YS.map((_,i)=>R.filter(r=>!(hatch&&r.opt)).reduce((a,r)=>a+r.parts.filter(x=>x.c===c[0]).reduce((b,x)=>b+x.y[i],0),0))}));
+  if(hatch) S.push({k:'opt', n:'Dự án đề xuất', col:FX_OPT, y:YS.map((_,i)=>R.filter(r=>r.opt).reduce((a,r)=>a+pv(r,i),0))});
+  const SS=S.filter(s=>s.y.some(v=>v>0)), T=YS.map((_,i)=>SS.reduce((a,s)=>a+s.y[i],0));
   let pk=0; T.forEach((v,i)=>{ if(v>T[pk]) pk=i; });
-  // dòng dẫn kiểu tiêu đề slide: cao điểm + năm đang chọn + động lực lớn nhất
-  const top=R.slice().sort((a,b)=>yv(b,yi)-yv(a,yi))[0];
-  document.getElementById('fx-lead').innerHTML=T[pk]>0
-    ? 'Vốn dự án của <b>'+esc(C.ELB)+'</b> lên đỉnh <b>'+_ek(T[pk])+' '+UK()+'</b> vào năm <b>'+FX_Y[pk]+'</b>'+(pk!==yi?'; năm '+Y+' cần '+_ek(T[yi])+' '+UK():'')+'.'
-      +(top&&yv(top,yi)>0&&T[yi]>0?' Lớn nhất năm '+Y+' là <b>'+esc(top.name)+'</b> ('+_ek(yv(top,yi))+' '+UK()+', '+Math.round(yv(top,yi)/T[yi]*100)+'%).':'')
+  const rk=R.slice().sort((a,b)=>pv(b,yi)-pv(a,yi)), top=rk[0];
+  document.getElementById('fx-sub').innerHTML=T[pk]>0
+    ? 'Giai đoạn '+YS[0]+'–'+YS[YS.length-1]+' cần khoảng <b>'+_ek(T.reduce((a,v)=>a+v,0))+' '+UK()+'</b>, cao nhất vào năm <b>'+FX_Y[pk]+'</b> ('+_ek(T[pk])+' '+UK()+'). '
+      +'Năm <b>'+Y+'</b> cần <b>'+_ek(T[yi])+' '+UK()+'</b>'+(top&&pv(top,yi)>0&&T[yi]>0?', lớn nhất là '+esc(top.name)+' ('+_ek(pv(top,yi))+', '+Math.round(pv(top,yi)/T[yi]*100)+'%)':'')+'. Bấm cột để chọn năm.'
     : 'Không có dự án nào có vốn theo năm trong lựa chọn này.';
-  document.getElementById('fx-amt').textContent=_ek(T[yi]);
-  document.getElementById('fx-amtl').textContent=UK()+' · năm '+Y+(Y>=2027||Y>_NOW.getFullYear()?' (dự phóng)':' (ước tính)');
-  document.getElementById('fx-chart').innerHTML=FX_Y.slice(0,NY).map(function(Yr,i){
-    return '<button type="button" class="fx-col'+(i===yi?' on':'')+'" data-i="'+i+'" title="'+Yr+': '+_ek(T[i])+' '+UK()+(S.length>1?' — '+S.map(s=>s.c[1]+' '+_ek(s.y[i])).join(' · '):'')+'">'
-      +'<b>'+_ek(T[i])+'</b><span class="fx-stk" style="height:'+(T[i]/mx*100).toFixed(1)+'%">'+S.map(s=>'<i style="flex:'+s.y[i]+' 1 0;background:'+s.c[2]+'"></i>').join('')+'</span><em>'+Yr+'</em></button>'; }).join('');
-  document.querySelectorAll('#fx-chart .fx-col').forEach(b=>b.onclick=()=>{ _fx.y=+b.dataset.i; _fx.sel=null; _fxDraw(); });
-  document.getElementById('fx-lg').innerHTML=S.map(s=>'<span><i style="background:'+s.c[2]+'"></i>'+s.c[1]+' <b>'+_ek(s.y[yi])+'</b></span>').join('');
-  // xếp hạng: "Tất cả chaebol" không lọc → theo tập đoàn; còn lại → theo dự án
+  const mx=Math.max.apply(null,T)||1;
+  document.getElementById('fx-chart').innerHTML=YS.map(function(Yr,i){
+    return '<div class="col'+(i===yi?' on':'')+'" data-i="'+i+'" title="'+Yr+': '+_ek(T[i])+' '+UK()+(SS.length>1?' ('+SS.filter(s=>s.y[i]>0).map(s=>s.n+' '+_ek(s.y[i])).join(' · ')+')':'')+'"><b>'+_ek(T[i])+'</b>'
+      +'<div class="fx-stk" style="height:'+(T[i]/mx*82).toFixed(1)+'%">'+SS.map(s=>'<i style="flex:'+s.y[i]+' 1 0;background:'+s.col+'"></i>').join('')+'</div></div>'; }).join('');
+  document.getElementById('fx-xl').innerHTML=YS.map((Yr,i)=>'<span'+(i===yi?' class="on"':'')+'>'+Yr+'</span>').join('');
+  document.querySelectorAll('#fx-chart .col').forEach(b=>b.onclick=()=>{ _fx.y=+b.dataset.i; _fx.sel=null; _fxDraw(); });
+  document.getElementById('fx-lg').innerHTML=SS.map(s=>'<span><i style="background:'+s.col+'"></i>'+s.n+': <b style="color:var(--ink)">'+_ek(s.y[yi])+'</b> '+UK()+' ('+Y+')</span>').join('');
+  // xếp hạng
   const ecoView=!C.ST&&_ecoCur===ECO_ALL&&!_fx.type&&!_fx.q;
   document.getElementById('fx-rankw').style.display=ecoView?'none':'';
   let E;
-  if(ecoView) E=ECOS.map(g=>{ const rs=R.filter(r=>r.eco===g); return {id:'g'+g, name:g, v:rs.reduce((a,r)=>a+r.y[yi],0), ys:FX_Y.map((_,i)=>rs.reduce((a,r)=>a+r.y[i],0)), n:rs.filter(r=>r.y[yi]>0).length}; });
-  else E=R.map(r=>({id:r.id, name:r.name, v:_fx.rank==='size'?(+r.size||r.tot):yv(r,yi), r:r}));
+  if(ecoView) E=ECOS.map(g=>{ const rs=R.filter(r=>r.eco===g); return {id:'g'+g, name:g, v:rs.reduce((a,r)=>a+r.y[yi],0), ys:YS.map((_,i)=>rs.reduce((a,r)=>a+r.y[i],0)), n:rs.filter(r=>r.y[yi]>0).length}; });
+  else E=R.map(r=>({id:r.id, name:r.name, v:_fx.rank==='size'?(+r.size||r.tot):pv(r,yi), r:r}));
   E=E.filter(e=>e.v>0).sort((a,b)=>b.v-a.v||a.name.localeCompare(b.name,'vi'));
-  document.getElementById('fx-rt').textContent=ecoView?'Nhu cầu vốn theo tập đoàn':'Dự án cần vốn lớn nhất';
-  document.getElementById('fx-res').textContent=E.length?(E.length+(ecoView?' tập đoàn':' dự án')+' · '+(ecoView||_fx.rank!=='size'?'vốn năm '+Y:'tổng quy mô')+' · '+UK()):'Không có dự án phù hợp.';
+  document.getElementById('fx-rt').textContent=(ecoView?'Nhu cầu vốn theo tập đoàn':'Dự án cần vốn lớn nhất')+' · '+(ecoView||_fx.rank!=='size'?'năm '+Y:'theo tổng quy mô')+' ('+E.length+')';
   if(!E.some(e=>e.id===_fx.sel)) _fx.sel=E[0]?E[0].id:null;
   const m=E[0]?E[0].v:1, tot=E.reduce((a,e)=>a+e.v,0);
   const list=document.getElementById('fx-list');
-  list.innerHTML=E.map(e=>'<button type="button" class="fx-row'+(e.id===_fx.sel?' on':'')+'" data-id="'+esc(e.id)+'"><span class="fx-nm" title="'+esc(e.name)+'">'+esc(e.name)+(e.r&&e.r.opt?' <small class="fx-opt">đề xuất</small>':'')+'</span><span class="fx-mt"><i style="width:'+(e.v/m*100).toFixed(1)+'%;background:'+(e.r?(FX_CAT.find(c=>c[0]===e.r.cat)||FX_CAT[6])[2]:'var(--brand)')+'"></i></span><small>'+_ek(e.v)+'</small></button>').join('');
-  list.querySelectorAll('.fx-row').forEach(b=>b.onclick=()=>{ _fx.sel=b.dataset.id; list.querySelectorAll('.fx-row').forEach(x=>x.classList.toggle('on',x===b)); det(E.find(e=>e.id===_fx.sel)); });
-  const met=a=>'<div class="fx-nums">'+a.map(x=>'<span>'+x[0]+'<b>'+x[1]+'</b></span>').join('')+'</div>';
+  list.innerHTML='<tr><th>'+(ecoView?'Tập đoàn':'Dự án')+'</th><th class="n">'+(ecoView||_fx.rank!=='size'?'Vốn '+Y:'Quy mô')+' ('+UK()+')</th></tr>'
+    +(E.length?E.map(e=>'<tr class="fx-r'+(e.id===_fx.sel?' on':'')+'" data-id="'+esc(e.id)+'"><td><b>'+esc(e.name)+'</b>'+(e.r&&e.r.opt?' <span class="cap" style="display:inline">· đề xuất</span>':'')+'</td>'
+      +'<td class="n"><div class="eco-pb vcap"><div class="t"><i style="width:'+Math.max(2,e.v/m*100).toFixed(1)+'%"></i></div><span>'+_ek(e.v)+'</span></div></td></tr>').join('')
+      :'<tr><td colspan="2">Không có dự án phù hợp.</td></tr>');
+  list.querySelectorAll('.fx-r').forEach(b=>b.onclick=()=>{ _fx.sel=b.dataset.id; list.querySelectorAll('.fx-r').forEach(x=>x.classList.toggle('on',x===b)); det(E.find(e=>e.id===_fx.sel)); });
+  const met=a=>'<table class="tb" style="margin:6px 0"><tr>'+a.map(x=>'<th class="n">'+x[0]+'</th>').join('')+'</tr><tr>'+a.map(x=>'<td class="n"><b>'+x[1]+'</b></td>').join('')+'</tr></table>';
   function det(e){
     const d=document.getElementById('fx-det');
     if(!e){ d.innerHTML=''; return; }
-    if(!e.r){ d.innerHTML='<h4>'+esc(e.name)+'</h4><p>'+e.n+' dự án có vốn năm '+Y+' · chiếm '+(tot?Math.round(e.v/tot*100):0)+'% nhu cầu các chaebol năm '+Y+'</p>'
-      +met(FX_Y.slice(0,NY).map((Yr,i)=>[String(Yr),_ek(e.ys[i])]))+'<p><a href="#" onclick="event.preventDefault();_ecoCur=\''+esc(e.name)+'\';document.getElementById(\'eco-sel\').value=_ecoCur;renderEco();">Xem riêng '+esc(e.name)+' →</a></p>'; return; }
+    if(!e.r){ d.innerHTML='<b>'+esc(e.name)+'</b><p>'+Y+': '+_ek(e.v)+' '+UK()+' trên '+e.n+' dự án · '+(tot?Math.round(e.v/tot*100):0)+'% nhu cầu các chaebol</p>'
+      +met(YS.map((Yr,i)=>[String(Yr),_ek(e.ys[i])]))+'<p><a href="#" onclick="event.preventDefault();_ecoCur=\''+esc(e.name)+'\';document.getElementById(\'eco-sel\').value=_ecoCur;renderEco();">Xem riêng '+esc(e.name)+' →</a></p>'; return; }
     const r=e.r, p=r.p, cn=(FX_CAT.find(c=>c[0]===r.cat)||FX_CAT[6])[1];
     const win=p&&(_startPlan(p)||_dlEff(p))?[_startPlan(p)?_ymVN(_startPlan(p)):'',_dlEff(p)?_ymVN(_dlEff(p)):''].filter(Boolean).join(' → '):'';
-    d.innerHTML='<h4>'+esc(r.name)+'</h4><p>'+[r.eco,cn,r.opt?'dự án đề xuất, ngoài kịch bản cơ sở':''].filter(Boolean).map(esc).join(' · ')+'</p>'
-      +met([['Quy mô',r.size?_ek(r.size)+' '+UK():'chưa rõ']].concat(FX_Y.slice(0,NY).map((Yr,i)=>[String(Yr),_ek(r.y[i])])))
+    d.innerHTML='<b>'+esc(r.name)+'</b><p>'+[r.eco,cn,r.opt?'dự án đề xuất':''].filter(Boolean).map(esc).join(' · ')+'</p>'
+      +met([['Quy mô',r.size?_ek(r.size):'—']].concat(YS.map((Yr,i)=>[String(Yr),_ek(r.y[i])])))
       +'<p>'+[p&&p.status, p&&p.loc||r.loc, win].filter(Boolean).map(esc).join(' · ')+'</p>'
-      +'<p class="sum-note" style="margin:4px 0 0">'+(r.src==='model'?'Theo mô hình nhu cầu vốn DC'+(CAPEX_MODEL.asof?' (cập nhật '+_ymdVN(CAPEX_MODEL.asof)+')':''):'Ước tính từ TMĐT, tiến độ và hạn — '+esc(r.basis||''))+'</p>'
-      +(p?'<p><a href="#" onclick="event.preventDefault();_ecoGo('+p.id+')">Xem ảnh, bản đồ, tiến độ dự án →</a></p>':'');
+      +'<p>'+(r.src==='model'?'Mô hình nhu cầu vốn DC':'Ước tính từ TMĐT, tiến độ và hạn — '+esc(r.basis||''))+(p?' · <a href="#" onclick="event.preventDefault();_ecoGo('+p.id+')">Xem dự án →</a>':'')+'</p>';
   }
   det(E.find(e=>e.id===_fx.sel));
-  const nM=R.filter(r=>r.src==='model').length, nE=R.length-nM;
-  document.getElementById('fx-note').innerHTML='Đơn vị: '+UKD()+(_usd()?' (quy đổi '+nf(FX)+' đồng/USD)':'')+'. Bấm cột để chọn năm. '
-    +(nM?nM+' dự án theo mô hình nhu cầu vốn DC'+(CAPEX_MODEL.asof?' (cập nhật '+_ymdVN(CAPEX_MODEL.asof)+')':'')+(nE?'; ':'. '):'')
-    +(nE?nE+' dự án chưa có trong mô hình được ước từ TMĐT, tiến độ hiện tại và hạn hoàn thành. ':(_fx.src==='model'&&C.rows.some(r=>r.src==='est')?'Chọn "Mô hình DC + ước tính bổ sung" để cộng thêm '+C.rows.filter(r=>r.src==='est').length+' dự án chưa có trong mô hình (ước từ TMĐT, tiến độ và hạn). ':''))
-    +'Là nhu cầu chi cho dự án (gồm cả giá mua dự án), không phải kế hoạch vốn được giao hay số giải ngân đã xác nhận; "Kịch bản cơ sở" bỏ các dự án mới ở dạng đề xuất.';
+  const nM=R.filter(r=>r.src==='model').length, nE=R.length-nM, nX=C.rows.filter(r=>r.src==='est').length;
+  document.getElementById('fx-note').innerHTML='Đơn vị: '+UKD()+(_usd()?' (quy đổi '+nf(FX)+' đồng/USD)':'')+'. '
+    +(nM?nM+' dự án theo mô hình nhu cầu vốn DC'+(nE?', '+nE+' dự án chưa có trong mô hình được ước từ TMĐT, tiến độ và hạn hoàn thành. ':'. '):'')
+    +(!nE&&_fx.src==='model'&&nX?'Chọn "Mô hình DC + ước tính" để cộng thêm '+nX+' dự án chưa có trong mô hình. ':'')
+    +'Là nhu cầu chi cho dự án (gồm cả giá mua dự án), không phải kế hoạch vốn được giao hay số giải ngân đã xác nhận.';
 }
 function _ymdVN(s){ const a=String(s||'').split('-'); return a.length===3?(+a[2])+'/'+(+a[1])+'/'+a[0]:s; }
 function _ecoPjInit(L){
