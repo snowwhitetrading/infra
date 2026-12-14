@@ -214,6 +214,56 @@ def fetch_plan_zones():
 CUR_MONTH = dt.date.today().strftime("%Y-%m")
 
 
+def fetch_capex_model(c):
+    """Mô hình NHU CẦU VỐN theo năm của DC (Infra_Project_Capex_Estimates — nguồn của Dragon Day 2026) → CAPEX_MODEL.
+    Mỗi dòng: tid (dự án đang theo dõi; None nếu chỉ có trong mô hình), tên, tập đoàn, loại, vốn từng năm 2026–2032 (tỷ đồng),
+    tách chi phát triển / mua dự án nếu có, đề xuất (ngoài kịch bản cơ sở) hay không. Chỉ phía CẦU vốn.
+    Quy tắc tránh đếm trùng: tập đoàn có danh mục 'approved base' (Masterise: masterise_approved_base; Sun: model_included)
+    thì CHỈ lấy danh mục đó; các tập đoàn khác lấy capex_YYYY_bn."""
+    ECO = {"Sun": "Sun Group", "VIC": "Vingroup", "Masterise": "Masterise", "Sovico": "Sovico", "THACO": "THACO"}
+    YS = list(range(2026, 2033))
+    try:
+        docs = list(c["dc_commodity"]["Infra_Project_Capex_Estimates"].find({}, {"comments_source": 0, "source_urls": 0}))
+    except Exception as e:
+        print(f"  (mô hình nhu cầu vốn bỏ qua: {e})")
+        return {"rows": [], "asof": None}
+    has_mab = {d.get("ecosystem") for d in docs if (d.get("masterise_approved_base") or {}).get("model_included")}
+    has_inc = {d.get("ecosystem") for d in docs if d.get("model_included")}
+    rows, asof = [], []
+    for d in docs:
+        eco = d.get("ecosystem"); mab = d.get("masterise_approved_base") or {}
+        dev, acq = {}, {}
+        if eco in has_mab:
+            if not mab.get("model_included"):
+                continue
+            for y in YS:
+                a = (mab.get("annual") or {}).get(str(y)) or {}
+                dev[y] = float(a.get("development_bn") or 0); acq[y] = float(a.get("acquisition_bn") or 0)
+            cat = mab.get("category") or ""; asof.append(mab.get("estimate_as_of") or d.get("estimate_as_of"))
+        else:
+            if eco in has_inc and not d.get("model_included"):
+                continue
+            v = {y: d.get(f"capex_{y}_bn") for y in YS}
+            if all(x is None for x in v.values()):
+                g = ((d.get("megaproject_credit_model") or {}).get("gross_capex_bn")) or {}
+                v = {y: g.get(str(y)) for y in YS}
+            dev = {y: float(x or 0) for y, x in v.items()}
+            cat = ""; asof.append(d.get("estimate_as_of"))
+        if sum(dev.values()) + sum(acq.values()) <= 0:
+            continue
+        m = d.get("megaproject_credit_model") or {}
+        opt = bool(m.get("outside_base_case") or m.get("included_in_optional_capex")) or "outside base case" in str(d.get("portfolio_rollup") or "").lower()
+        pid = d.get("project_id")
+        rows.append({"tid": pid if isinstance(pid, int) and pid > 0 else None, "name": d.get("project_name") or mab.get("project_name"),
+                     "eco": ECO.get(eco, eco), "type": d.get("project_type"), "cat": cat, "opt": opt,
+                     "size": d.get("total_capex_bn"), "st": d.get("estimate_status"), "loc": d.get("location"),
+                     "dev": [round(dev.get(y, 0), 1) for y in YS], "acq": [round(acq.get(y, 0), 1) for y in YS]})
+    a = sorted(x for x in asof if x)
+    print(f"  mô hình nhu cầu vốn: {len(rows)} dòng có số theo năm · cập nhật {a[-1] if a else '?'}")
+    base = sorted(ECO.get(e, e) for e in (has_mab | has_inc) if e)      # tập đoàn có danh mục cơ sở TRỌN VẸN → không cộng thêm ước tính
+    return {"rows": rows, "years": YS, "asof": a[-1] if a else None, "base_ecos": base}
+
+
 def fetch_line_sat():
     """Ảnh vệ tinh cách đều dọc tuyến (export_line_satellite.py → satellite_export/line_manifest.csv)
     → {tid: [{km, lat, lng, sat:[{month,date,cloud,ok,file}]}]} xếp theo km từ đầu tuyến."""
@@ -1044,6 +1094,7 @@ def main():
     out = out.replace("const NEWSFLOW = []", "const NEWSFLOW = " + json.dumps(newsflow, ensure_ascii=False), 1)
     out = out.replace("const SATELLITE = {}", "const SATELLITE = " + json.dumps(satellite, ensure_ascii=False), 1)
     out = out.replace("const PLAN_ZONES = {}", "const PLAN_ZONES = " + json.dumps(fetch_plan_zones(), ensure_ascii=False), 1)
+    out = out.replace("const CAPEX_MODEL = {rows:[]}", "const CAPEX_MODEL = " + json.dumps(fetch_capex_model(c), ensure_ascii=False), 1)
     out = out.replace("const LINE_SAT = {}", "const LINE_SAT = " + json.dumps(fetch_line_sat(), ensure_ascii=False), 1)
     out = out.replace("const VIDEO = {}", "const VIDEO = " + json.dumps(fetch_video(c, projects), ensure_ascii=False), 1)
     out = out.replace("const LINE_ASSESS = {}", "const LINE_ASSESS = " + json.dumps(fetch_line_assess(), ensure_ascii=False), 1)
