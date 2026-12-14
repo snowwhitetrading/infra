@@ -2554,7 +2554,7 @@ function _drawLineAssess(tid, LS){
   const d=(A.asof||'').split('-');
   document.getElementById('sat-km-sum').innerHTML=esc(A.summary||'')+' <span style="color:var(--ink3)">Đọc từ ảnh vệ tinh 10 m'+(d.length===3?' đến '+d[2]+'/'+d[1]+'/'+d[0]:'')+'; thấy được phát quang, nền đường, mặt đường và cầu lớn, không thấy được hạng mục nhỏ. Lý trình tính dọc hình tuyến trên bản đồ, không phải lý trình thiết kế.</span>';
 }
-function _satLastOk(a){ for(let i=a.length-1;i>=0;i--) if(a[i].ok) return i; return Math.max(0,a.length-1); }   // mặc định: ảnh rõ mới nhất, không phải ảnh mây/hỏng cuối cùng
+function _satLastOk(a){ return Math.max(0,a.length-1); }   // mặc định: ảnh MỚI NHẤT (user 14/12) — kể cả tháng nhiều mây; kéo thanh trượt để xem tháng rõ hơn
 let _imgMode='sat', _vidIdx=0;
 function _hasSat(t){ return !!((SATELLITE[t]||[]).length || (LINE_SAT[t]||[]).length); }
 let _projMap=false, _mapCur=null;                 // tab Dự án: sub-tab Bản đồ đang mở? · dự án đang chọn trên bản đồ
@@ -3110,7 +3110,7 @@ function renderEco(){
   const fc={}; FC_YEARS.forEach(function(Y){ fc[Y]=0; }); let fcOut=0, fcUnk=0;
   L.forEach(function(p){ const r=_fcOf(p); if(!r) return; FC_YEARS.forEach(function(Y){ fc[Y]+=r.y[Y]||0; }); fcOut+=r.out||0; fcUnk+=r.unk||0; });
   const sat=L.filter(p=>(SATELLITE[p.id]||[]).length);
-  const last=p=>{ const A=SATELLITE[p.id]||[], ok=A.filter(x=>x.ok); return ok.length?ok[ok.length-1]:A[A.length-1]; };
+  const last=p=>{ const A=SATELLITE[p.id]||[]; return A[A.length-1]; };   // ảnh mới nhất
   // so sánh các tập đoàn: độ dài = tổng vốn; phần đậm = vốn ước đã thực hiện (tiến độ bình quân theo vốn × tổng vốn)
   const GS=ECOS.map(function(g){ const l=of(g); let s2=0,t2=0; l.forEach(function(p){ const pr=stageOf(p)==='done'?100:_progLatest(p); if(pr!=null&&p.tmdt){ s2+=pr*p.tmdt; t2+=p.tmdt; } });
     return {g:g, n:l.length, cap:_capOf(l), done:t2?s2/100:0, avg:t2?Math.round(s2/t2):null}; }).filter(x=>x.n).sort((x,y)=>y.cap-x.cap);
@@ -4111,7 +4111,7 @@ function renderSat(){
   const t=F.find(x=>String(x.id)===String(sCur))||F[0], A=t.sat, ok=A.filter(x=>x.ok);
   const pj=t.pn?RE.projects.find(p=>p.n===t.pn):null;
   const zOn=t.pz&&window._zOff!==true;
-  if(sIdx<0||sIdx>=A.length) sIdx=A.indexOf(ok.length?ok[ok.length-1]:A[A.length-1]);
+  if(sIdx<0||sIdx>=A.length) sIdx=A.length-1;   // mặc định ảnh mới nhất
   const cur=A[sIdx], src=x=>'satellite_export/'+x.f;
   const first=ok[0], last=ok[ok.length-1];
   const miss=(RE.towns||[]).filter(x=>x.st==='thi công'&&!(x.sat&&x.sat.length));

@@ -307,6 +307,9 @@ def run(a):
                              "capture_date": date, "aoi_cloud_pct": round(cloud, 1),
                              "status": status, "file": rel})
             added += 1
+        if not a.dry_run and added:                          # lưu sau MỖI dự án: job bị ngắt giữa chừng không mất dòng manifest của ảnh đã ghi
+            rows.sort(key=lambda r: (str(r["site_key"]), str(r["month"])))
+            save_manifest(rows)
     if not a.dry_run and added:
         rows.sort(key=lambda r: (str(r["site_key"]), str(r["month"])))
         save_manifest(rows)
