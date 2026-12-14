@@ -3153,6 +3153,7 @@ function renderEco(){
       +'<div class="eco-xl">'+series[0][2].map(c=>'<span>'+c[0]+'</span>').join('')+'</div>'
       +'<div class="eco-lg">'+series.map(sr=>'<span><i style="background:'+sr[1]+'"></i>'+esc(sr[0])+': <b style="color:var(--ink)">'+_ek(sr[2].slice(0,FC_YEARS.length).reduce((a,c)=>a+c[1],0))+'</b> '+UK()+' ('+FC_YEARS[0]+'–'+FC_YEARS[FC_YEARS.length-1]+')</span>').join('')+'</div>'
       +'<p class="sum-note">Đơn vị: '+UKD()+(_usd()?' (quy đổi '+nf(FX)+' đồng/USD)':'')+'. Ước tính từ tổng vốn, tiến độ hiện tại và hạn hoàn thành'+(ST?'; không phải kế hoạch vốn được giao':', cùng cách tính với tab Nhà nước; không phải số công bố của doanh nghiệp')+'. Cột nhạt: “Sau '+FC_YEARS[FC_YEARS.length-1]+'” và “Chưa xác định” (dự án chưa có hạn hoàn thành đáng tin). Phần sọc: dự án doanh nghiệp đề xuất, chưa có quyết định chủ trương đầu tư — có thể thay đổi hoặc không thực hiện.</p></div>'
+      +(ST?_pubInvAside(fcOfL(firm(L))):'')
       +(ECV?'<aside class="eco-fcn"><p class="pj-h">Nhận xét nhu cầu vốn · '+esc(_ecoCur)+'</p><p class="narr" style="margin-top:0">'+esc(ECV.tom_tat||'')+'</p>'
         +(ECV.y||[]).map(x=>'<div class="fcn-i"><b>'+esc(x.tieu_de||'')+'</b><p>'+esc(x.nd||'')+'</p></div>').join('')
         +'<p class="sum-note">Claude viết từ lịch vốn, khối lượng, hạn và cơ cấu nguồn vốn của từng dự án'+(OVERVIEW['eco:'+_ecoCur].asof?', cập nhật '+esc(OVERVIEW['eco:'+_ecoCur].asof.split('-').reverse().join('/')):'')+'.</p></aside>':'')
@@ -3797,6 +3798,29 @@ function renderDisb(){
    Chưa có hạn có nguồn → KHÔNG đoán: để ở cột "chưa xác định thời điểm".
    ============================================================ */
 const FC_YEARS = [2026,2027,2028,2029,2030];
+// CẦU VỐN ĐẦU TƯ CÔNG CẢ NƯỚC (Dragon Capital Macro Research, "Vietnam public finance review", số liệu tới 30/11/2026):
+// giải ngân đầu tư công theo năm, nghìn tỷ đồng — chi ngân sách cho đầu tư phát triển tới 2020, giải ngân vốn đầu tư công (Bộ Tài chính) từ 2021.
+// 2026E–2027F là dự báo DC; 2027F = kế hoạch đầu tư phát triển 1.756 / 1,12 (phần ghi sổ vượt giải ngân thực). Chỉ phía CẦU, không gồm phía cung vốn (trái phiếu, ngân quỹ).
+const PUBINV={asof:'2026-11-30', src:'Dragon Capital Macro Research · Vietnam public finance review (30/11/2026)',
+  y:[[2019,422],[2020,576],[2021,431],[2022,539],[2023,663],[2024,636],[2025,876],[2026,1002,'E',1120],[2027,1568,'F',1756]],
+  m9:{y:2026, v:657, yoy:46}};
+function _pubInvAside(fc){
+  const Y=PUBINV.y, mx=Math.max.apply(null,Y.map(r=>Math.max(r[1],r[3]||0)));
+  const sh=function(yr){ const r=Y.find(x=>x[0]===yr); const v=(fc&&fc.y&&fc.y[yr])||0; return (r&&v)?[v,Math.round(v/(r[1]*1000)*100)]:null; };
+  const s26=sh(2026), s27=sh(2027), last=Y[Y.length-1], prev=Y[Y.length-2];
+  return '<aside class="eco-fcn"><p class="pj-h">Cầu vốn đầu tư công cả nước</p>'
+    +'<p class="narr" style="margin-top:0">Giải ngân đầu tư công năm 2027 ước <b>'+_ek(last[1]*1000)+' '+UK()+'</b>, tăng <b>'+Math.round((last[1]/prev[1]-1)*100)+'%</b> so với '+prev[0]
+      +' (ước '+_ek(prev[1]*1000)+'); kế hoạch Quốc hội giao '+_ek(last[3]*1000)+'. Chín tháng 2026 đã giải ngân '+_ek(PUBINV.m9.v*1000)+' '+UK()+', tăng '+PUBINV.m9.yoy+'% cùng kỳ.</p>'
+    +'<div class="eco-bars" style="height:120px" role="img" aria-label="Giải ngân đầu tư công cả nước theo năm">'
+    +Y.map(function(r){ const est=!!r[2];
+      return '<div class="col" title="'+r[0]+(est?r[2]:'')+': '+_ek(r[1]*1000)+' '+UK()+(r[3]?' · kế hoạch '+_ek(r[3]*1000):'')+'"><b>'+_ek(r[1]*1000)+'</b>'
+        +'<div style="height:'+(r[1]/mx*78).toFixed(1)+'%;width:100%;max-width:34px;margin:0 auto;background:'+(est?'repeating-linear-gradient(45deg,var(--brand) 0 3px,transparent 3px 6px);border:1px solid var(--brand)':'var(--brand)')+'"></div></div>'; }).join('')+'</div>'
+    +'<div class="eco-xl">'+Y.map(r=>'<span>'+String(r[0]).slice(2)+(r[2]||'')+'</span>').join('')+'</div>'
+    +((s26||s27)?'<div class="fcn-i"><b>Các dự án Nhà nước đang theo dõi</b><p>Cần khoảng '
+      +[s26?'<b>'+_ek(s26[0])+' '+UK()+'</b> năm 2026 (~'+s26[1]+'% giải ngân cả nước)':'', s27?'<b>'+_ek(s27[0])+' '+UK()+'</b> năm 2027 (~'+s27[1]+'%)':''].filter(Boolean).join(' và ')
+      +'. Phần còn lại là hàng nghìn dự án nhỏ, vốn đối ứng, GPMB và các khoản đầu tư công khác.</p></div>':'')
+    +'<p class="sum-note">Cột sọc = dự báo (E/F). Đến 2020 là chi đầu tư phát triển; từ 2021 là giải ngân vốn đầu tư công (Bộ Tài chính). 2027F = kế hoạch 1.756 / 1,12 vì phần ghi sổ thường vượt tiền giải ngân thực. Nguồn: '+esc(PUBINV.src)+'.</p></aside>';
+}
 function _fcOf(p){
   const T=+p.tmdt||0; if(!(T>0)) return null;
   const st=stageOf(p), end=_dlEff(p);
