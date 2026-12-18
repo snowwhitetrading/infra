@@ -12,6 +12,9 @@ on:
         description: 'Bán kính AOI (km)'
         required: false
         default: '1.5'
+      frame_tids:
+        description: 'Chỉ soát khung các tid này (CSV, vd 184,72) — bỏ qua xuất ảnh hằng tháng'
+        required: false
 
 permissions:
   contents: write            # để commit ảnh mới
@@ -37,12 +40,14 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code
 
       - name: Toạ độ cho dự án mới (để có ảnh vệ tinh ngay tháng này)
+        if: ${{ !github.event.inputs.frame_tids }}
         env:
           IRIS_MONGO_URI: ${{ secrets.DATABASE }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: timeout 4500 python media_onboard.py || echo "toạ độ dự án mới bỏ qua — tháng sau làm tiếp"
 
       - name: Export Sentinel-2
+        if: ${{ !github.event.inputs.frame_tids }}
         env:
           IRIS_MONGO_URI: ${{ secrets.DATABASE }}
         run: |
@@ -53,6 +58,17 @@ jobs:
           timeout 7200 python export_re_satellite.py --prune --budget-min 100 || echo "export BĐS dừng/timeout (incremental)"
           # ảnh cách đều 5 km dọc các tuyến đang thi công (satellite_export/line/ + line_manifest.csv), giữ 13 tháng
           timeout 5400 python export_line_satellite.py --prune --budget-min 75 || echo "export dọc tuyến dừng/timeout (incremental)"
+
+      - name: Soát khung ảnh (Claude xem ảnh mới nhất; khung lệch thì tự dời + xuất lại)
+        env:
+          IRIS_MONGO_URI: ${{ secrets.DATABASE }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -n "${{ github.event.inputs.frame_tids }}" ]; then
+            timeout 3600 python sat_frame_check.py --tids "${{ github.event.inputs.frame_tids }}" --dry || true
+          else
+            timeout 5400 python sat_frame_check.py --max 25 || echo "soát khung dừng/timeout — tháng sau soát tiếp"
+          fi
 
       - name: Commit ảnh mới
         run: |
