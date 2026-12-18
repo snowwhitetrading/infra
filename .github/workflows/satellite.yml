@@ -59,6 +59,10 @@ jobs:
           # ảnh cách đều 5 km dọc các tuyến đang thi công (satellite_export/line/ + line_manifest.csv), giữ 13 tháng
           timeout 5400 python export_line_satellite.py --prune --budget-min 75 || echo "export dọc tuyến dừng/timeout (incremental)"
 
+      - name: Trust workspace (để Claude được Read ảnh khi soát khung)
+        run: |
+          python -c "import json,os,pathlib;p=pathlib.Path.home()/'.claude.json';d=json.loads(p.read_text()) if p.exists() else {};d.setdefault('projects',{})[os.getcwd()]={'hasTrustDialogAccepted':True};p.write_text(json.dumps(d))"
+
       - name: Soát khung ảnh (Claude xem ảnh mới nhất; khung lệch thì tự dời + xuất lại)
         env:
           IRIS_MONGO_URI: ${{ secrets.DATABASE }}
