@@ -2,7 +2,7 @@ name: Vệ tinh · Nhận xét ảnh (hằng tháng · Claude)
 
 on:
   workflow_run:                # CHUỖI HẰNG THÁNG (user 09/12: đồng bộ job) — chạy khi bước trước xong (thành công hay lỗi đều chạy)
-    workflows: ["Hình ảnh · Video YouTube + thước phim (hằng tháng · Gemini)"]
+    workflows: ["Vệ tinh · Xuất ảnh Sentinel-2 (hằng tháng)"]   # 18/12: thước phim tách sang ngày 2 → nhận xét ảnh chạy ngay sau job xuất ảnh
     types: [completed]
   workflow_dispatch:           # cho phép bấm chạy tay
 

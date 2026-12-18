@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run_pace.sh — Đánh giá NHỊP ĐỘ dự án bằng Claude Code (Pro/Max, headless) trên server.
 #   prepare (pymongo) → chia lô → claude -p đọc-hiểu từng lô → gộp → apply (pymongo).
-# Chạy tay: ./run_pace.sh   ·   Cron: 0 11 * * 6  (18h thứ 7 VN = 11h UTC)
+# Chạy: GitHub Actions pace_weekly.yml (18h thứ 7 VN) — server Viettel đã hết hạn 12/2026
 set -euo pipefail
 export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"   # cron thiếu PATH → khai báo rõ
 export PYTHONIOENCODING=utf-8

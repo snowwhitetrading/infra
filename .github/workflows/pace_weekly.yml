@@ -1,0 +1,32 @@
+name: Tiến độ · Chấm lại nhịp độ lỗi thời (hằng tuần · Claude)
+
+# Trước chạy cron trên server Viettel (0 11 * * 6) — server hết hạn 12/2026 → chuyển sang GitHub Actions (user 18/12).
+# run_pace.sh: qa_check phát hiện dự án có tin MỚI hơn đánh giá nhịp độ → Claude chấm lại riêng nhóm đó.
+on:
+  schedule:
+    - cron: '0 11 * * 6'       # 11:00 UTC thứ Bảy = 18:00 VN
+  workflow_dispatch:
+
+concurrency:
+  group: pace
+  cancel-in-progress: false
+
+jobs:
+  pace-weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install -g @anthropic-ai/claude-code
+
+      - name: Chấm lại nhịp độ các dự án có tin mới hơn đánh giá (qa_check → stale_pace.json)
+        env:
+          IRIS_MONGO_URI: ${{ secrets.DATABASE }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: bash run_pace.sh
