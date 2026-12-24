@@ -3268,14 +3268,11 @@ function _fxDraw(){
   const S=FX_CAT.filter(c=>!_fx.type||c[0]===_fx.type).map(c=>({k:c[0], n:c[1], col:c[2], y:YS.map((_,i)=>R.filter(r=>!(hatch&&r.opt)).reduce((a,r)=>a+r.parts.filter(x=>x.c===c[0]).reduce((b,x)=>b+x.y[i],0),0))}));
   if(hatch) S.push({k:'opt', n:'Dự án đề xuất', col:FX_OPT, y:YS.map((_,i)=>R.filter(r=>r.opt).reduce((a,r)=>a+pv(r,i),0))});
   const SS=S.filter(s=>s.y.some(v=>v>0)), T=YS.map((_,i)=>SS.reduce((a,s)=>a+s.y[i],0));
-  let pk=0; T.forEach((v,i)=>{ if(v>T[pk]) pk=i; });
   const rk=R.slice().sort((a,b)=>pv(b,yi)-pv(a,yi)), top=rk[0];
-  // tiêu đề kiểu slide: "<Nhóm>: vốn dự án lên đỉnh X nghìn tỷ năm Y" · dòng phụ: dự án lớn nhất năm chọn
-  document.getElementById('fx-h').innerHTML=T[pk]>0?'Vốn dự án '+esc(C.ST?'Nhà nước':(_ecoCur===ECO_ALL?'các chaebol':C.ELB))+' lên đỉnh '+_ek(T[pk])+' '+UK()+' năm '+FX_Y[pk]:'Nhu cầu vốn các năm tới';
+  // user 24/12: tiêu đề cố định, không viết nhận xét ở đầu mục; dòng phụ chỉ báo khi bộ lọc không có dữ liệu
+  document.getElementById('fx-h').textContent='Nhu cầu vốn các năm tới';
   document.getElementById('fx-tag').textContent=(_fx.src==='model'?'Mô hình DC':'Mô hình DC + ước tính')+(CAPEX_MODEL.asof?' · '+_ymdVN(CAPEX_MODEL.asof):'');
-  document.getElementById('fx-sub').innerHTML=T[yi]>0&&top&&pv(top,yi)>0
-    ? '<b>'+esc(top.name)+'</b> cần '+_ek(pv(top,yi))+' '+UK()+', tức '+Math.round(pv(top,yi)/T[yi]*100)+'% nhu cầu vốn năm '+Y+(rk[1]&&pv(rk[1],yi)>0?'; tiếp theo là '+esc(rk[1].name)+' ('+_ek(pv(rk[1],yi))+').':'.')
-    : 'Không có dự án nào có vốn theo năm trong lựa chọn này.';
+  document.getElementById('fx-sub').textContent=T[yi]>0?'':'Không có dự án nào có vốn theo năm trong lựa chọn này.';
   document.getElementById('fx-amt').textContent=_ek(T[yi]);
   document.getElementById('fx-amtl').textContent=UK()+' · '+Y+(Y>_NOW.getFullYear()?'F':'E');
   const sc=_fxNice(Math.max.apply(null,T)), pct=v=>(v/sc.lim*100).toFixed(2)+'%';
