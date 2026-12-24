@@ -2743,11 +2743,11 @@
 },
 "77": {
 "asof": "2026-11-22",
-"summary": "Cả 4/4 điểm đều thấy công trình: km 11,0 đã có mặt cầu trắng vượt nhánh sông và đường dẫn, mới hoàn thiện so với ảnh đầu kỳ; km 2,2 có vệt cầu mảnh vắt ngang sông Hậu từ đầu kỳ. Km 6,6 và 15,4 là dải nền liền mạch, nay ngả xám nên có thể đã rải mặt một phần. Ảnh 10 m không cho biết cầu chính đã hợp long hay chưa.",
+"summary": "Cả 4/4 điểm đều thấy công trình: km 11,0 đã có mặt cầu trắng vượt nhánh sông và đường dẫn, mới hoàn thiện so với ảnh đầu kỳ. Khung toàn cảnh ngày 22/11 cho thấy cầu qua luồng Định An đã có mặt cầu ở hai bờ nhưng còn hở một đoạn giữa sông, chưa hợp long; cầu qua luồng Trần Đề đã vắt hết sông. Km 6,6 và 15,4 là dải nền liền mạch, nay ngả xám nên có thể đã rải mặt một phần.",
 "pts": {
 "77_00022": [
 "Có mặt đường, cầu",
-"Vệt cầu mảnh vắt ngang sông Hậu, có từ đầu kỳ; chưa rõ hợp long"
+"Cầu vắt hết sông Hậu nhánh Trần Đề từ đầu kỳ"
 ],
 "77_00066": [
 "Nền đường liền mạch",
@@ -3062,6 +3062,48 @@
 "98_00052": [
 "Phát quang, đắp nền",
 "Dải đất nhạt uốn lượn dọc rạch; ảnh đầu kỳ mù nên khó so"
+]
+}
+},
+"7": {
+"asof": "2026-11-28",
+"summary": "7/9 điểm đã thấy thi công, tất cả đều mới xuất hiện so với ảnh tháng 11/2025. Rõ nhất là km 27,5 và 32,5: dải nền rộng, liền mạch. Km 7,5–22,5 có vệt đào đắp nhưng còn ngắt quãng; km 42,5 đang làm nền và bãi công trường cạnh đường hiện hữu. Km 2,5 (đầu phía đông) và km 37,5 chưa thấy dấu hiệu thi công. Chưa điểm nào có mặt đường.",
+"pts": {
+"7_00025": [
+"Chưa thấy thi công",
+"Ruộng và khu dân cư, không đổi so với ảnh đầu kỳ"
+],
+"7_00075": [
+"Phát quang, đắp nền",
+"Vệt đất mới chạy chéo qua ruộng, còn ngắt quãng"
+],
+"7_00125": [
+"Phát quang, đắp nền",
+"Vệt nền ngang khung và bãi công trường, chưa liền"
+],
+"7_00175": [
+"Phát quang, đắp nền",
+"Vệt nền hai bên đường hiện hữu, có bãi công trường ở chỗ giao"
+],
+"7_00225": [
+"Phát quang, đắp nền",
+"Vệt nền cắt ngang qua khu dân cư, chưa liền"
+],
+"7_00275": [
+"Nền đường liền mạch",
+"Dải nền rộng chạy suốt khung, đầu kỳ còn là ruộng"
+],
+"7_00325": [
+"Nền đường liền mạch",
+"Dải nền rộng chạy suốt khung, sát khu công nghiệp"
+],
+"7_00375": [
+"Chưa thấy thi công",
+"Đường hiện hữu và khu dân cư, không thấy dải đất mới"
+],
+"7_00425": [
+"Phát quang, đắp nền",
+"Vệt nền mới và bãi công trường cạnh đường hiện hữu"
 ]
 }
 }

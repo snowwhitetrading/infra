@@ -161,7 +161,8 @@ def pick_scene(client, bbox_ll, month, candidates):
 LEGACY_TID = {"apec_center": 1, "pq_airport": 2, "bai_dat_do": 3, "nui_ong_quan": 4, "pq_tram": 5,
               "rach_chiec": 6, "gb_road_hn": 7, "gb_road_bn": 8, "cangio_depot": 9, "halong_depot": 10,
               "gia_binh": 11}
-LEGACY_SITES = tuple(LEGACY_TID)
+LEGACY_DROP = {"gb_road_hn", "gb_road_bn", "cangio_depot", "halong_depot"}   # tuyến dài: đã thay bằng ảnh dọc tuyến
+LEGACY_SITES = tuple(k for k in LEGACY_TID if k not in LEGACY_DROP)
 
 
 def legacy_sites(rows):

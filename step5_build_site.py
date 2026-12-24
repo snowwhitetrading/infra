@@ -73,7 +73,12 @@ PROPOSAL_OWNER = {27: "Sovico", 104: "Vingroup", 30: "Đức Long Gia Lai",
 # TOẠ ĐỘ ĐÚNG (lat, lng) ghi đè cho dự án bị cắm sai trên bản đồ — key theo pid (tid).
 COORD_OVERRIDE = {11: (21.0487, 106.1994)}   # Sân bay Gia Bình — node OSM chính danh 106.2015 ≈ Cafeland/AOI gia_binh
 # Site_key vệ tinh SAI toạ độ (AOI lệch) — bỏ khỏi tab Vệ tinh.
-SAT_SITE_BLOCK = {"giabinh_airport"}         # AOI 106.28 lệch ~8km (đúng phải 106.20, dùng site 'gia_binh')
+SAT_SITE_BLOCK = {"giabinh_airport",         # AOI 106.28 lệch ~8km (đúng phải 106.20, dùng site 'gia_binh')
+                  # khung cũ của tuyến dài: chỉ thấy một đoạn, cỡ khung đổi giữa các tháng (có tháng bị cắt theo mép cảnh)
+                  # → đã có ảnh cách đều dọc tuyến thay thế (user 24/12/2026)
+                  "gb_road_hn", "gb_road_bn", "cangio_depot", "halong_depot",
+                  # khung registry của chính các tuyến này đặt lệch tuyến
+                  "road_giabinh_hanoi", "road_giabinh_bacninh", "rail_benthanh_cangio", "rail_hanoi_quangninh"}
 # Dự án PPP (đối tác công-tư) — tách riêng khỏi công/tư trong tab Tổng quan. (theo báo cáo BTC/S&I: các cao tốc PPP)
 PPP_TIDS = {62, 63, 64, 65, 37, 59, 60, 230}   # Đồng Đăng-Trà Linh · Hữu Nghị-Chi Lăng · Tân Phú-Bảo Lộc · Dầu Giây-Tân Phú · Bảo Lộc-Liên Khương · TP.HCM-Mộc Bài · Gia Nghĩa-Chơn Thành · Pháp Vân-Cầu Giẽ
 # TMĐT (tỷ đồng) + HẠN từ báo cáo S&I Ratings Q2/2026 — nguồn có thẩm quyền, ƯU TIÊN CAO NHẤT.
