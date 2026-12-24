@@ -3171,55 +3171,55 @@
 },
 "65": {
 "asof": "2026-11-22",
-"summary": "6/12 điểm đã thấy thi công, tập trung ở nửa phía Dầu Giây: km 37,5, 47,5 và 52,5 có dải nền liền mạch, km 42,5 và 57,5 mới phát quang. Nửa phía Tân Phú chỉ thấy vệt phát quang ở km 12,5; các điểm còn lại vẫn là rừng, vườn như ảnh tháng 11/2025. Chưa điểm nào có mặt đường.",
+"summary": "10/12 điểm đã thấy thi công: 5 điểm có dải nền liền mạch, 5 điểm phát quang hoặc đắp nền từng đoạn. Rõ nhất từ km 7,5 đến km 37,5 (tính từ đầu Dầu Giây), nơi đã thấy hình nút giao. 2 điểm cuối phía Tân Phú (km 52,5 và 57,5) chưa thấy dấu hiệu. Chưa điểm nào có mặt đường.",
 "pts": {
 "65_00025": [
-"Chưa thấy thi công",
-"Vườn cây và dân cư như ảnh đầu kỳ"
+"Phát quang, đắp nền",
+"Vệt đất mới chạy bắc–nam qua tâm, còn đứt đoạn; đầu kỳ chưa có"
 ],
 "65_00075": [
-"Chưa thấy thi công",
-"Ruộng vườn, không thấy dải đất mới"
+"Nền đường liền mạch",
+"Dải đất đỏ liền mạch chéo qua tâm, có nhánh giao cắt; mới hoàn toàn"
 ],
 "65_00125": [
-"Phát quang, đắp nền",
-"Vệt phát quang chéo khung"
+"Nền đường liền mạch",
+"Dải nền nâu liền mạch chéo qua ô, thêm dải đất đỏ phía tây; mới"
 ],
 "65_00175": [
-"Chưa thấy thi công",
-"Ruộng vườn, không thấy dải đất mới"
+"Phát quang, đắp nền",
+"Vệt đất mờ chéo qua khu dân cư, chưa liền; đầu kỳ chưa có"
 ],
 "65_00225": [
-"Chưa thấy thi công",
-"Rừng, không đổi so với ảnh đầu kỳ"
+"Nền đường liền mạch",
+"Dải nền nhạt liền mạch, vươn tới hai bờ sông; đầu kỳ chưa có"
 ],
 "65_00275": [
-"Chưa thấy thi công",
-"Rừng, không đổi so với ảnh đầu kỳ"
+"Phát quang, đắp nền",
+"Dải đất mới ở phía bắc ô, phía nam còn rừng trồng nguyên"
 ],
 "65_00325": [
-"Chưa thấy thi công",
-"Rừng, không đổi so với ảnh đầu kỳ"
+"Nền đường liền mạch",
+"Dải nền nhạt liền mạch chéo qua ô; đầu kỳ là vườn rừng"
 ],
 "65_00375": [
 "Nền đường liền mạch",
-"Dải nền chéo khung, mới so với đầu kỳ"
+"Dải nền liền mạch, có hình nhánh nút giao; mới so với đầu kỳ"
 ],
 "65_00425": [
 "Phát quang, đắp nền",
-"Vệt phát quang còn mờ"
+"Dải nhạt dọc tuyến phía tây bắc rộng hơn đầu kỳ, chưa rõ ràng"
 ],
 "65_00475": [
-"Nền đường liền mạch",
-"Hai dải nền đỏ cắt nhau"
+"Phát quang, đắp nền",
+"Dải đất nhạt mới chéo qua tâm, còn đứt đoạn giữa ruộng"
 ],
 "65_00525": [
-"Nền đường liền mạch",
-"Dải nền đỏ rộng chạy chéo khung"
+"Chưa thấy thi công",
+"Ruộng đồng và xóm nhỏ, không thấy dải phát quang"
 ],
 "65_00575": [
-"Phát quang, đắp nền",
-"Dải phát quang dọc khung"
+"Chưa thấy thi công",
+"Vườn cây và dân cư, không đổi so với đầu kỳ"
 ]
 }
 },
@@ -3313,11 +3313,11 @@
 ],
 "64_00225": [
 "Chưa thấy thi công",
-"Rừng, vườn, dân cư; không thấy dải đất mới"
+"Rừng; hình tuyến ở đoạn này chưa chắc, đường thật có thể nằm ngoài khung"
 ],
 "64_00275": [
 "Chưa thấy thi công",
-"Rừng, vườn, dân cư; không thấy dải đất mới"
+"Rừng; hình tuyến ở đoạn này chưa chắc, đường thật có thể nằm ngoài khung"
 ],
 "64_00325": [
 "Phát quang, đắp nền",
