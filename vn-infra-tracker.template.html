@@ -746,9 +746,6 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .fx-yn{align-self:end;font-size:12.5px;font-weight:700;white-space:nowrap;color:var(--ink3)}.fx-yr[aria-pressed="true"] .fx-yn{color:var(--fx-selk)}
 .fx-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px}.fx-lg span{display:inline-flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap;color:var(--ink2)}
 .fx-lg i{width:10px;height:10px;border-radius:2px;display:inline-block}.fx-lg b{color:var(--ink);font-weight:700}
-.fx-mi{padding:8px 0;border-bottom:1px solid var(--fx-hair)}.fx-mi div{display:flex;justify-content:space-between;gap:10px;font-size:13px}.fx-mi strong{font-size:15px;font-weight:700}
-.fx-mb{display:block;height:6px;background:var(--fx-soft);border-radius:3px;margin:5px 0 4px}.fx-mb i{display:block;height:100%;border-radius:inherit}
-.fx-mi small{font-size:11.5px;color:var(--ink3);line-height:1.35}
 .fx-ph{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}.fx-ph select{font-size:12px;min-height:30px}
 .fx-res{font-size:12px;color:var(--ink3);margin:4px 0 7px}
 .fx-list{max-height:322px;overflow:auto;border-top:1px solid var(--fx-hair);scrollbar-gutter:stable}
@@ -761,6 +758,7 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .fx-det p{font-size:12px;line-height:1.45;margin:4px 0 0;color:var(--ink2)}.fx-det a{color:var(--brand)}
 .fx-nums{display:flex;flex-wrap:wrap;column-gap:15px;row-gap:5px;margin-top:7px}.fx-nums span{font-size:11px;color:var(--ink3);white-space:nowrap}.fx-nums b{display:block;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
 .fx-note{font-size:11px;color:var(--ink3);margin:18px 0 0;line-height:1.5}
+@media (min-width:901px){.fx-chart{height:430px}}   /* biểu đồ cao bằng cột bên phải */
 @media (max-width:900px){.fx-body{grid-template-columns:1fr}.fx-pp{border-left:0;padding-left:0}.fx-f{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fx-f select,.fx-f input{min-width:0;width:100%}.fx-hd{flex-direction:column;gap:4px}.fx-hd h3{font-size:19px}.fx-chart{height:220px;padding-left:38px}.fx-grid{left:38px}.fx-kpi strong{font-size:30px}.fx-mk b{font-size:11.5px}.fx-yrs{gap:4px}.fx-yn{font-size:11px}}
 .eco-fcw{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:18px;align-items:start}
 .eco-fcn{border:1px solid var(--rule2);border-radius:8px;padding:14px 16px;background:var(--card,#fff)}
@@ -3239,7 +3237,7 @@ function _fxInit(L,ST,ELB){
       +'<button type="button" id="fx-reset">Đặt lại</button></form>'
     +'<div class="fx-body"><div class="fx-cp"><div class="fx-ch"><div><p class="fx-ct">Nhu cầu vốn dự án theo năm</p><p class="fx-cs">'+UKD()+' · bấm cột để chọn năm</p></div>'
       +'<div class="fx-kpi"><strong id="fx-amt"></strong><span id="fx-amtl"></span></div></div>'
-      +'<div class="fx-chart" id="fx-chart"></div><div class="fx-lg" id="fx-lg"></div><div class="fx-mix" id="fx-mix"></div></div>'
+      +'<div class="fx-chart" id="fx-chart"></div><div class="fx-lg" id="fx-lg"></div></div>'
     +'<div class="fx-pp"><div class="fx-ph"><p class="fx-ct" id="fx-rt"></p><select id="fx-rank">'+opt('draw','Vốn năm chọn',_fx.rank)+opt('size','Tổng quy mô',_fx.rank)+'</select></div>'
       +'<p class="fx-res" id="fx-res"></p><div class="fx-list" id="fx-list"></div><div class="fx-det" id="fx-det"></div></div></div>'
     +'<p class="fx-note" id="fx-note"></p>';
@@ -3278,13 +3276,6 @@ function _fxDraw(){
         +'<b style="bottom:calc('+pct(T[i])+' + 5px)">'+_ek(T[i])+'</b></span><span class="fx-yn">'+Yr+(Yr>_NOW.getFullYear()?'F':'E')+'</span></button>'; }).join('')+'</div>';
   document.querySelectorAll('#fx-chart .fx-yr').forEach(b=>b.onclick=()=>{ _fx.y=+b.dataset.i; _fx.sel=null; _fxDraw(); });
   document.getElementById('fx-lg').innerHTML=SS.map(s=>'<span><i style="background:'+s.col+'"></i>'+s.n+' <b>'+_ek(s.y[yi])+'</b></span>').join('');
-  // cơ cấu năm chọn theo loại (như "2027 capex by geography and purpose"): thanh + 2 dự án lớn nhất mỗi loại
-  const mixT=SS.reduce((a,s)=>a+s.y[yi],0);
-  document.getElementById('fx-mix').innerHTML=SS.length>1&&mixT>0?'<p class="fx-ct" style="margin-top:18px">Cơ cấu năm '+Y+' theo loại</p>'
-    +SS.slice().sort((a,b)=>b.y[yi]-a.y[yi]).filter(s=>s.y[yi]>0).map(function(s){
-      const tops=R.map(r=>[r.name, r.parts.filter(x=>x.c===s.k).reduce((a,x)=>a+x.y[yi],0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,2);
-      return '<div class="fx-mi"><div><b>'+s.n+'</b><strong>'+_ek(s.y[yi])+'</strong></div><span class="fx-mb"><i style="width:'+(s.y[yi]/mixT*100).toFixed(1)+'%;background:'+s.col+'"></i></span>'
-        +'<small>'+tops.map(t=>esc(t[0])+' '+_ek(t[1])).join(' · ')+'</small></div>'; }).join(''):'';
   // xếp hạng
   const ecoView=!C.ST&&_ecoCur===ECO_ALL&&!_fx.type&&!_fx.q;
   document.getElementById('fx-rank').style.display=ecoView?'none':'';
