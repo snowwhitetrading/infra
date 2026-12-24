@@ -227,6 +227,9 @@ def fetch_capex_model(c):
     except Exception as e:
         print(f"  (mô hình nhu cầu vốn bỏ qua: {e})")
         return {"rows": [], "asof": None}
+    # dự án con đã gộp vào dự án mẹ (merge_projects.py) → trang biết để không đếm cả mẹ lẫn con
+    par = {d["tid"]: d["merged_into"] for d in c["dc_commodity"]["Infra_Projects_Registry"].find(
+        {"merged_into": {"$exists": True}}, {"_id": 0, "tid": 1, "merged_into": 1}) if d.get("merged_into")}
     has_mab = {d.get("ecosystem") for d in docs if (d.get("masterise_approved_base") or {}).get("model_included")}
     has_inc = {d.get("ecosystem") for d in docs if d.get("model_included")}
     rows, asof = [], []
@@ -254,7 +257,7 @@ def fetch_capex_model(c):
         m = d.get("megaproject_credit_model") or {}
         opt = bool(m.get("outside_base_case") or m.get("included_in_optional_capex")) or "outside base case" in str(d.get("portfolio_rollup") or "").lower()
         pid = d.get("project_id")
-        rows.append({"tid": pid if isinstance(pid, int) and pid > 0 else None, "name": d.get("project_name") or mab.get("project_name"),
+        rows.append({"tid": pid if isinstance(pid, int) and pid > 0 else None, "par": par.get(pid), "name": d.get("project_name") or mab.get("project_name"),
                      "eco": ECO.get(eco, eco), "type": d.get("project_type"), "cat": cat, "opt": opt,
                      "size": d.get("total_capex_bn"), "st": d.get("estimate_status"), "loc": d.get("location"),
                      "dev": [round(dev.get(y, 0), 1) for y in YS], "acq": [round(acq.get(y, 0), 1) for y in YS]})
