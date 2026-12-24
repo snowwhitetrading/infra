@@ -3289,7 +3289,7 @@ function _fxDraw(){
   document.getElementById('fx-note').innerHTML='Đơn vị: '+UKD()+(_usd()?' (quy đổi '+nf(FX)+' đồng/USD)':'')+'. E = ước tính, F = dự phóng. '
     +(nM?nM+' dự án theo mô hình nhu cầu vốn DC'+(nE?', '+nE+' dự án chưa có trong mô hình được ước từ TMĐT, tiến độ và hạn hoàn thành. ':'. '):'')
     +(!nE&&_fx.src==='model'&&nX?'Không tính '+nX+' dự án chưa có trong mô hình. ':'')
-    +'Là nhu cầu chi cho dự án (gồm cả giá mua dự án), không phải kế hoạch vốn được giao hay số giải ngân đã xác nhận. Chỉ tính kịch bản cơ sở, không gồm dự án chưa có chủ trương đầu tư.';
+    +'Là nhu cầu chi cho dự án (gồm cả giá mua dự án), không phải kế hoạch vốn được giao hay số giải ngân đã xác nhận. Chỉ tính kịch bản cơ sở: không gồm dự án chưa có chủ trương đầu tư và các dự án mô hình DC xếp ngoài kịch bản cơ sở (phần lớn là điện khí LNG, thủy điện, lưới điện, chuỗi Lô B).';
 }
 function _ymdVN(s){ const a=String(s||'').split('-'); return a.length===3?(+a[2])+'/'+(+a[1])+'/'+a[0]:s; }
 function _ecoPjInit(L){
@@ -3797,7 +3797,7 @@ const _fcIn = r => FC_YEARS.reduce((s,Y)=>s+r.y[Y],0);
 let _fcAll=false;
 function _renderFc(){
   const el=document.getElementById('disb-fc'); if(!el) return;
-  const allRows=P.filter(function(p){ return !_isOldDone(p) && !p.autoRow; }).map(_fcOf)
+  const allRows=P.filter(function(p){ return !_isOldDone(p) && !p.autoRow && !p.proposal; }).map(_fcOf)   // bỏ dự án chưa có chủ trương (user 24/12)
     .filter(function(r){ return r && (_fcIn(r)+r.out+r.unk)>0; })
     .sort(function(a,b){ return (_fcIn(b)+b.out+b.unk)-(_fcIn(a)+a.out+a.unk); });
   const rows=allRows.filter(function(r){ return r.p.kind!=='township'; });        // tổng + biểu đồ: chỉ dự án HẠ TẦNG
@@ -3844,9 +3844,9 @@ function _renderFc(){
       +ecoRows.map(function(x){ return sumRow(x.f,x.L,false); }).join('')+'</table></div>':'')
     +'<div class="eco-scroll"><table class="tb">'+head+show.map(tr).join('')+'</table></div>'
     +(allRows.length>TOP?'<p style="margin:8px 0 0"><button class="linkbtn" id="fc-more">'+(_fcAll?'Thu gọn':'Xem tất cả '+allRows.length+' dự án')+'</button></p>':'')
-    +'<p class="sum-note">Đơn vị: '+UTD()+' (K = '+UK()+'). Đây là <b>ước tính của trang</b>, không phải số công bố: vốn đã thực hiện được quy từ tiến độ từng phần (giải phóng mặt bằng khoảng 12% vốn, xây lắp 85%, hoàn thiện 3%; khâu chuẩn bị đầu tư coi như chưa tốn vốn); '
+    +'<p class="sum-note">Đơn vị: '+UTD()+' (K = '+UK()+'). Đây là <b>ước tính của trang</b>, không phải số công bố, và không gồm dự án chưa có chủ trương đầu tư. Vốn đã thực hiện được quy từ tiến độ từng phần (giải phóng mặt bằng khoảng 12% vốn, xây lắp 85%, hoàn thiện 3%; khâu chuẩn bị đầu tư coi như chưa tốn vốn); '
     +'phần còn lại rải đều theo tháng từ nay tới hạn hoàn thành có nguồn, rồi cộng theo từng năm. Năm '+_NOW.getFullYear()+' gồm phần đã làm từ đầu năm và phần rải cho các tháng còn lại. '
-    +'Dự án có lịch vốn theo năm thì dùng lịch đó. '+(nModel?nModel+' dự án chưa có hạn chính thức (phần lớn đang ở bước đề xuất hoặc mới khởi công) được rải theo khoảng thi công dự kiến của mô hình vốn DC Research (23/11/2026) — đây là giả định của mô hình, không phải cam kết. ':'')+'Hạn nào đòi chi hơn 6% tổng vốn mỗi tháng mới kịp thì coi là không còn khả thi và xếp vào “chưa xác định”. Tính trên toàn bộ vốn dự án (cả tư nhân, PPP), khác với phần trên của tab chỉ là vốn ngân sách theo báo cáo Bộ Tài chính. '
+    +'Dự án có lịch vốn theo năm thì dùng lịch đó. '+(nModel?nModel+' dự án chưa có hạn chính thức (phần lớn đang chuẩn bị đầu tư hoặc mới khởi công) được rải theo khoảng thi công dự kiến của mô hình vốn DC Research (23/11/2026) — đây là giả định của mô hình, không phải cam kết. ':'')+'Hạn nào đòi chi hơn 6% tổng vốn mỗi tháng mới kịp thì coi là không còn khả thi và xếp vào “chưa xác định”. Tính trên toàn bộ vốn dự án (cả tư nhân, PPP), khác với phần trên của tab chỉ là vốn ngân sách theo báo cáo Bộ Tài chính. '
     +'Rải đều là giả định đơn giản: thực tế vốn thường dồn về các năm cuối, và hạn cam kết hay trượt — nên các năm gần có thể đang bị ước cao, phần sau 2030 bị ước thấp.</p></div>';
   const mb=document.getElementById('fc-more'); if(mb) mb.onclick=function(){ _fcAll=!_fcAll; _renderFc(); };
 }
