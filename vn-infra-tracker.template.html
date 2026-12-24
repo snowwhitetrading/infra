@@ -723,7 +723,7 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .fx-hd h3{margin:0;font-size:22px;font-weight:500;letter-spacing:-.015em;line-height:1.25;color:var(--ink)}
 .fx-tag{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
 .fx-sub{font-size:15px;line-height:1.5;margin:12px 0 16px;color:var(--ink)}.fx-sub b{font-weight:700}
-.fx-f{display:grid;grid-template-columns:1fr 1fr 1.6fr auto;gap:12px;align-items:end;margin:0 0 22px}
+.fx-f{display:grid;grid-template-columns:1fr 2fr auto;gap:12px;align-items:end;margin:0 0 22px}
 .fx-f label{display:grid;gap:5px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
 .fxw select,.fxw input,.fx-f button{border:1px solid var(--rule2);border-radius:var(--radius-sm);background:var(--card);color:var(--ink);padding:6px 10px;min-height:36px;font:inherit;font-size:13px;letter-spacing:0;text-transform:none}
 .fx-f button{padding-inline:15px;cursor:pointer}.fx-f button:hover,.fxw select:hover,.fxw input:hover{border-color:var(--ink3)}
@@ -3225,14 +3225,13 @@ function _fxRows(L,ST){
 function _fxInit(L,ST,ELB){
   const box=document.getElementById('fx-sec'); if(!box) return;
   _fxCtx={rows:_fxRows(L,ST), ST:ST, ELB:ELB}; _fx.sel=null;
-  if(_fx.src==null||_fx.srcST!==ST){ _fx.src=ST?'all':'model'; _fx.srcST=ST; }   // Tập đoàn: mặc định chỉ số mô hình DC (như Dragon Day); Nhà nước: mô hình còn mỏng → gồm ước tính
+  if(_fx.src==null||_fx.srcST!==ST){ _fx.src=ST?'all':'model'; _fx.srcST=ST; }   // cố định, không có ô chọn (user 24/12) · Tập đoàn: chỉ số mô hình DC (như Dragon Day); Nhà nước: mô hình còn mỏng → gồm ước tính
   const cats=FX_CAT.filter(c=>_fxCtx.rows.some(r=>r.parts.some(x=>x.c===c[0])));
   const opt=(v,t,cur)=>'<option value="'+v+'"'+(cur===v?' selected':'')+'>'+t+'</option>';
   box.className='sum-sec fxw';
   box.innerHTML='<div class="fx-hd"><h3 id="fx-h"></h3><span class="fx-tag" id="fx-tag"></span></div><p class="fx-sub" id="fx-sub"></p>'
     +'<form class="fx-f" onsubmit="return false">'
       +'<label>Loại dự án<select id="fx-type">'+opt('','Tất cả loại',_fx.type)+cats.map(c=>opt(c[0],c[1],_fx.type)).join('')+'</select></label>'
-      +'<label>Nguồn số<select id="fx-src">'+opt('model','Mô hình DC',_fx.src)+opt('all','Mô hình DC + ước tính',_fx.src)+'</select></label>'
       +'<label>Tìm dự án<input id="fx-q" type="search" placeholder="vd Gia Bình" value="'+esc(_fx.q)+'"></label>'
       +'<button type="button" id="fx-reset">Đặt lại</button></form>'
     +'<div class="fx-body"><div class="fx-cp"><div class="fx-ch"><div><p class="fx-ct">Nhu cầu vốn dự án theo năm</p><p class="fx-cs">'+UKD()+' · bấm cột để chọn năm</p></div>'
@@ -3243,7 +3242,6 @@ function _fxInit(L,ST,ELB){
     +'<p class="fx-note" id="fx-note"></p>';
   const on=(id,ev,f)=>{ const e=document.getElementById(id); if(e) e.addEventListener(ev,f); };
   on('fx-type','change',e=>{ _fx.type=e.target.value; _fx.sel=null; _fxDraw(); });
-  on('fx-src','change',e=>{ _fx.src=e.target.value; _fx.sel=null; _fxDraw(); });
   on('fx-rank','change',e=>{ _fx.rank=e.target.value; _fx.sel=null; _fxDraw(); });
   on('fx-q','input',e=>{ _fx.q=e.target.value; _fx.sel=null; _fxDraw(); });
   on('fx-reset','click',()=>{ _fx={y:1,type:'',q:'',rank:'draw',sel:null,src:null}; _fxInit(L,ST,ELB); });
@@ -3307,7 +3305,7 @@ function _fxDraw(){
   const nM=R.filter(r=>r.src==='model').length, nE=R.length-nM, nX=C.rows.filter(r=>r.src==='est'&&!r.opt).length;
   document.getElementById('fx-note').innerHTML='Đơn vị: '+UKD()+(_usd()?' (quy đổi '+nf(FX)+' đồng/USD)':'')+'. E = ước tính, F = dự phóng. '
     +(nM?nM+' dự án theo mô hình nhu cầu vốn DC'+(nE?', '+nE+' dự án chưa có trong mô hình được ước từ TMĐT, tiến độ và hạn hoàn thành. ':'. '):'')
-    +(!nE&&_fx.src==='model'&&nX?'Chọn "Mô hình DC + ước tính" để cộng thêm '+nX+' dự án chưa có trong mô hình. ':'')
+    +(!nE&&_fx.src==='model'&&nX?'Không tính '+nX+' dự án chưa có trong mô hình. ':'')
     +'Là nhu cầu chi cho dự án (gồm cả giá mua dự án), không phải kế hoạch vốn được giao hay số giải ngân đã xác nhận. Chỉ tính kịch bản cơ sở, không gồm dự án đề xuất.';
 }
 function _ymdVN(s){ const a=String(s||'').split('-'); return a.length===3?(+a[2])+'/'+(+a[1])+'/'+a[0]:s; }
