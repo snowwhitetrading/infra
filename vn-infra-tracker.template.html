@@ -3142,14 +3142,7 @@ function renderEco(){
       +(ECV.y||[]).map(x=>'<div class="fcn-i"><b>'+esc(x.tieu_de||'')+'</b><p>'+esc(x.nd||'')+'</p></div>').join('')
       +'<p class="sum-note">Claude viết từ lịch vốn, khối lượng, hạn và cơ cấu nguồn vốn của từng dự án'+(OVERVIEW['eco:'+_ecoCur].asof?', cập nhật '+esc(OVERVIEW['eco:'+_ecoCur].asof.split('-').reverse().join('/')):'')+'.</p></div></details>';
   // user 08/12: bỏ khối Ảnh vệ tinh mới nhất (xem ở khu 4 ô bên dưới)
-  if(!ST) h+='<details class="sum-sec eco-dd"><summary class="sum-h">Thông tin dự án ('+L.length+')</summary><div class="eco-scroll"><table class="tb eco-tb"><tr><th>Dự án</th><th>Loại</th><th>Tình trạng</th><th class="n">Vốn ('+UT()+')</th><th class="n">Tiến độ</th><th>Nhịp độ</th><th class="n">Tin</th></tr>'
-    +L.map(function(p){ const pr=stg(p)==='done'?100:_progLatest(p), b=PB[_paceB(p)], cMax=(L[0]&&L[0].tmdt)||1;
-      return '<tr><td><a onclick="_openProj('+p.id+')"><b>'+esc(p.name)+'</b></a>'+(p.loc?'<span class="cap">'+esc(p.loc)+'</span>':'')+'</td>'
-        +'<td>'+(p.kind==='township'?'Khu đô thị':esc(p.g||'—'))+'</td><td>'+esc(p.status||'—')+'</td>'
-        +'<td class="n">'+(p.tmdt?'<div class="eco-pb vcap"><div class="t"><i style="width:'+Math.max(2,p.tmdt/cMax*100).toFixed(1)+'%"></i></div><span>'+nf(Math.round(p.tmdt))+'</span></div>':'—')+'</td>'
-        +'<td class="n">'+(pr==null?'—':'<div class="eco-pb"><div class="t"><i style="width:'+Math.max(0,Math.min(100,pr)).toFixed(0)+'%"></i></div><span>'+Math.round(pr)+'%</span></div>')+'</td>'
-        +'<td><span class="sched s-'+b[0]+'">'+b[1]+'</span></td><td class="n">'+(newsN(p)||'—')+'</td></tr>'; }).join('')
-    +'</table></div><p class="sum-note">'+'Gồm cả dự án BT và khu đô thị đối ứng thuộc hệ sinh thái của tập đoàn.'+' Bấm tên dự án để mở ở tab Tiến độ; dự án ít tin có thể chưa hiện ở đó.</p></details>';
+  // user 24/12: bỏ bảng Thông tin dự án ở cả hai tab
   // THÔNG TIN TỪNG DỰ ÁN CỦA TẬP ĐOÀN: ô tìm + 4 ô (thông tin · bản đồ · vệ tinh · thước phim)
   if(!_ecoPj || !L.some(p=>p.id===_ecoPj)){ const sc=p=>(_hasSat(p.id)?2:0)+(VIDEO[p.id]?2:0)+(_mapByPid()[p.id]?1:0); _ecoPj=(L.slice().sort((a,b)=>sc(b)-sc(a))[0]||{}).id; _ecoSatI=null; _ecoVidM=-1; _ecoVidI=0; }
   if(!ST) h+='<div class="sum-sec"><h3 class="sum-h">Thông tin các dự án của tập đoàn</h3>'   // tab Nhà nước: bỏ bảng Thông tin dự án + mục 4 ô (user 24/12)
