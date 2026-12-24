@@ -1011,6 +1011,7 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
   <button class="tab" data-view="sat" aria-pressed="false">Dự án</button>
   <button class="tab" data-view="eco" aria-pressed="false">Tập đoàn</button>
   <button class="tab" data-view="disb" data-sector="infra" aria-pressed="false">Nhà nước</button>
+  <button class="tab" data-view="fc" aria-pressed="false">Giải ngân</button>
   <div class="cur-tg" id="cur-tg" role="group" aria-label="Đơn vị tiền" title="Đổi đơn vị tiền (quy đổi 25.000 đồng/USD)"><button data-c="VND">VND</button><button data-c="USD">USD</button></div>
 </div>
 
@@ -1156,8 +1157,8 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
 
 <div id="view-disb" class="hidden">
   <div id="state-eco"></div>
-  <details class="sum-sec eco-dd" id="disb-fc-d"><summary class="sum-h">Ước tính vốn giải ngân theo từng dự án</summary><div id="disb-fc"></div></details>
 </div>
+<div id="view-fc" class="hidden"><div id="disb-fc"></div></div>  <!-- Ước tính vốn giải ngân: tab riêng (user 24/12) -->
 
 <div id="view-eco" class="hidden">
   <div class="map-bar">
@@ -3052,7 +3053,7 @@ function renderMap(){
   setTimeout(()=>_map.invalidateSize(), 60);
 }
 (function(){ const m=document.getElementById('view-map'), t=document.querySelector('#view-sat .sat-top'); if(m&&t) t.after(m); })();   // Bản đồ = sub-tab của tab Dự án
-const _VIEWS=['summary','gantt','news','sat','disb','eco'];   // tab Dự án (sat) = bản đồ + hình ảnh
+const _VIEWS=['summary','gantt','news','sat','disb','eco','fc'];   // tab Dự án (sat) = bản đồ + hình ảnh
 let _curView='summary';
 function _showView(v){
   if(v==='map') v='sat';                          // tab Bản đồ đã gộp vào tab Dự án
@@ -3071,7 +3072,8 @@ function _showView(v){
   if(v==='resales') REX.renderSales();
   if(v==='news'){ renderNews(); if(reOn) REX.renderNews(); }
   if(v==='sat'){ renderSat(); _projSubApply(); }                      // ảnh BĐS nằm chung danh sách dự án (mục 're:<id>')
-  if(v==='disb'){ renderEco(); _renderFc(); }   // user 24/12: bỏ mục Giải ngân vốn đầu tư công
+  if(v==='disb'){ renderEco(); }   // user 24/12: bỏ mục Giải ngân vốn đầu tư công
+  if(v==='fc') _renderFc();
   if(v==='eco') renderEco();
 }
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>_showView(t.dataset.view));
@@ -3836,11 +3838,11 @@ function _renderFc(){
     +'cao nhất vào <b>năm '+peak+'</b> ('+NT(yT[peak])+'); <b>'+NT(tout)+'</b> chuyển sang sau 2030 ('+_pc(tout,tot)+'%)'
     +(tunk>0?'; còn <b>'+NT(tunk)+'</b> ('+_pc(tunk,tot)+'%) chưa xếp được vào năm nào vì dự án chưa có hạn hoàn thành có nguồn hoặc hạn không còn khả thi':'')+'.</p>'
     +'<div style="margin:0 0 14px">'+FC_YEARS.map(function(Y){return bar('Năm '+Y,yT[Y]);}).join('')+bar('Sau 2030',tout,'var(--ink3)')+'</div>'
-    +'<table class="tb" style="max-width:820px;margin-bottom:14px"><tr><th>Hình thức</th><th class="n">Số dự án</th>'+yTh+'<th class="n">Sau 2030</th><th class="n">Chưa xác định</th></tr>'
-    +forms.map(function(x){ return sumRow(x.f,x.L,false); }).join('')+sumRow('Tổng hạ tầng',rows,true)+(town.length?sumRow('Khu đô thị đối ứng (ngoài tổng)',town,false):'')+'</table>'
-    +(ecoRows.length?'<table class="tb" style="max-width:820px;margin-bottom:14px"><tr><th>Hệ sinh thái <span class="cap" style="display:inline">(gồm cả khu đô thị đối ứng)</span></th><th class="n">Số dự án</th>'+yTh+'<th class="n">Sau 2030</th><th class="n">Chưa xác định</th></tr>'
-      +ecoRows.map(function(x){ return sumRow(x.f,x.L,false); }).join('')+'</table>':'')
-    +'<table class="tb">'+head+show.map(tr).join('')+'</table>'
+    +'<div class="eco-scroll"><table class="tb" style="max-width:820px;margin-bottom:14px"><tr><th>Hình thức</th><th class="n">Số dự án</th>'+yTh+'<th class="n">Sau 2030</th><th class="n">Chưa xác định</th></tr>'
+    +forms.map(function(x){ return sumRow(x.f,x.L,false); }).join('')+sumRow('Tổng hạ tầng',rows,true)+(town.length?sumRow('Khu đô thị đối ứng (ngoài tổng)',town,false):'')+'</table></div>'
+    +(ecoRows.length?'<div class="eco-scroll"><table class="tb" style="max-width:820px;margin-bottom:14px"><tr><th>Hệ sinh thái <span class="cap" style="display:inline">(gồm cả khu đô thị đối ứng)</span></th><th class="n">Số dự án</th>'+yTh+'<th class="n">Sau 2030</th><th class="n">Chưa xác định</th></tr>'
+      +ecoRows.map(function(x){ return sumRow(x.f,x.L,false); }).join('')+'</table></div>':'')
+    +'<div class="eco-scroll"><table class="tb">'+head+show.map(tr).join('')+'</table></div>'
     +(allRows.length>TOP?'<p style="margin:8px 0 0"><button class="linkbtn" id="fc-more">'+(_fcAll?'Thu gọn':'Xem tất cả '+allRows.length+' dự án')+'</button></p>':'')
     +'<p class="sum-note">Đơn vị: '+UTD()+' (K = '+UK()+'). Đây là <b>ước tính của trang</b>, không phải số công bố: vốn đã thực hiện được quy từ tiến độ từng phần (giải phóng mặt bằng khoảng 12% vốn, xây lắp 85%, hoàn thiện 3%; khâu chuẩn bị đầu tư coi như chưa tốn vốn); '
     +'phần còn lại rải đều theo tháng từ nay tới hạn hoàn thành có nguồn, rồi cộng theo từng năm. Năm '+_NOW.getFullYear()+' gồm phần đã làm từ đầu năm và phần rải cho các tháng còn lại. '
