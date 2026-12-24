@@ -1159,25 +1159,6 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
 
 <div id="view-disb" class="hidden">
   <div id="state-eco"></div>
-  <div class="sum-sec" id="db-sec"><h3 class="sum-h">Giải ngân vốn đầu tư công</h3>
-  <div id="db-kpi"></div>
-  <div class="map-bar">
-    <div class="mf"><span>Năm kế hoạch</span><select id="db-year"></select></div>
-    <div class="mf"><span>Sắp xếp</span><select id="db-sort">
-      <option value="prog" selected>Số lượng tin tức (mặc định)</option>
-      <option value="gap">Thấp so với bình quân trước</option>
-      <option value="pct">% giải ngân cao → thấp</option>
-      <option value="delta">Tăng nhiều nhất so kỳ trước</option>
-      <option value="kh">Kế hoạch vốn</option>
-      <option value="gn">Đã giải ngân</option>
-      <option value="name">Tên dự án</option>
-    </select></div>
-    <div class="mf"><span>Dự án</span><select id="db-proj"></select></div>
-    <div class="mf"><span>Tìm</span><input id="db-search" type="search" placeholder="Tên dự án" autocomplete="off"></div>
-  </div>
-  <p class="db-notebox" id="db-note"></p>
-  <div id="disb-list"></div>
-  </div>
   <details class="sum-sec eco-dd" id="disb-fc-d"><summary class="sum-h">Ước tính vốn giải ngân theo từng dự án</summary><div id="disb-fc"></div></details>
 </div>
 
@@ -1243,7 +1224,7 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
   </div>
   <div id="re-news-list"></div>
 </div>
-<div id="re-eco" class="re-x hidden" data-with="eco">  <!-- tab Tập đoàn: chỉ giữ BẢNG GIÁ BĐS (user 08/12: bỏ doanh số, khu đô thị đối ứng, ảnh vệ tinh) -->
+<div id="re-eco" class="re-x hidden" data-with="off">  <!-- bảng giá BĐS theo tập đoàn: đã bỏ (user 24/12) -->
 <h2 class="re-h">Bảng giá bất động sản theo tập đoàn</h2>
 
   <div class="map-bar">
@@ -3097,8 +3078,8 @@ function _showView(v){
   if(v==='resales') REX.renderSales();
   if(v==='news'){ renderNews(); if(reOn) REX.renderNews(); }
   if(v==='sat'){ renderSat(); _projSubApply(); }                      // ảnh BĐS nằm chung danh sách dự án (mục 're:<id>')
-  if(v==='disb'){ renderEco(); renderDisb(); }
-  if(v==='eco'){ renderEco(); if(reOn){ REX.setEco(_ecoCur); REX.renderEco(); } }
+  if(v==='disb'){ renderEco(); _renderFc(); }   // user 24/12: bỏ mục Giải ngân vốn đầu tư công
+  if(v==='eco') renderEco();
 }
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>_showView(t.dataset.view));
 function setCur(c){                                   // VND ⇄ USD: lưu lựa chọn, vẽ lại tab đang xem
@@ -3136,7 +3117,7 @@ function renderEco(){
     const gs=ECOS.filter(g=>of(g).length).sort((a,b)=>_capOf(of(b))-_capOf(of(a)));
     sel.innerHTML='<option value="'+ECO_ALL+'">Tất cả chaebol ('+of(ECO_ALL).length+' dự án)</option>'
       +gs.map(g=>'<option value="'+esc(g)+'">'+esc(g)+' ('+of(g).length+' dự án)</option>').join('');
-    _ecoCur=gs[0]||''; sel.value=_ecoCur; sel.onchange=function(){ _ecoCur=sel.value; renderEco(); if(_sector!=='infra'){ REX.setEco(_ecoCur); REX.renderEco(); } };
+    _ecoCur=gs[0]||''; sel.value=_ecoCur; sel.onchange=function(){ _ecoCur=sel.value; renderEco(); };
   }
   const ELB = ST ? 'Nhà nước' : (_ecoCur===ECO_ALL ? 'các chaebol ('+ECOS.join(', ')+')' : _ecoCur);
   const L=_byCap(ST ? P.filter(p=>live(p)&&_secOk(p)&&_isState(p)&&!p.autoRow) : of(_ecoCur));
@@ -3160,8 +3141,8 @@ function renderEco(){
   const GS=ECOS.map(function(g){ const l=of(g); let s2=0,t2=0; l.forEach(function(p){ const pr=stageOf(p)==='done'?100:_progLatest(p); if(pr!=null&&p.tmdt){ s2+=pr*p.tmdt; t2+=p.tmdt; } });
     return {g:g, n:l.length, cap:_capOf(l), done:t2?s2/100:0, avg:t2?Math.round(s2/t2):null}; }).filter(x=>x.n).sort((x,y)=>y.cap-x.cap);
   const gMax=Math.max.apply(null,GS.map(x=>x.cap))||1;
-  let h='<div class="kpiband eco-kpi">'+kpi('Số dự án',nf(L.length),'')+kpi('Tổng vốn',_ek(cap),UK())
-    +kpi('Đang thi công',nf(build.length),'dự án')+kpi('Tiến độ bình quân theo vốn',avg==null?'—':avg+'%','')+'</div>';   // user 08/12: bỏ Quy mô vốn các tập đoàn + Nhận xét tiến độ (nhận xét từng dự án vẫn hiện ở ô Thông tin dự án)
+  let h=ST?'':'<div class="kpiband eco-kpi">'+kpi('Số dự án',nf(L.length),'')+kpi('Tổng vốn',_ek(cap),UK())
+    +kpi('Đang thi công',nf(build.length),'dự án')+kpi('Tiến độ bình quân theo vốn',avg==null?'—':avg+'%','')+'</div>';   // tab Nhà nước: bỏ dải số này (user 24/12) · user 08/12: bỏ Quy mô vốn các tập đoàn + Nhận xét tiến độ (nhận xét từng dự án vẫn hiện ở ô Thông tin dự án)
   // NHU CẦU VỐN THEO NĂM — kiểu "project explorer" của Dragon Day 2026 (user 14/12): mô hình DC theo dự án + bộ lọc + xếp hạng
   h+='<div class="sum-sec" id="fx-sec"></div>';
   const ECV=(!ST&&typeof OVERVIEW!=='undefined'&&OVERVIEW['eco:'+_ecoCur]&&OVERVIEW['eco:'+_ecoCur].von)||null;
@@ -3776,178 +3757,6 @@ function renderSummary(){
   h+=`<p class="narr">Theo loại hình, ${_narrGroups('',gType)}</p>`;
   h+=_sumTable('Theo loại hình',gType);
   el.innerHTML=h;
-}
-/* ============================================================
-   TAB GIẢI NGÂN
-   - Xem theo NĂM KẾ HOẠCH (luỹ kế giải ngân tính lại từ 0 mỗi năm → không nối 2 năm thành 1 dãy).
-   - Mốc so sánh = tỷ lệ giải ngân BÌNH QUÂN của cả danh mục so với kế hoạch vốn CẢ NĂM tại cùng kỳ
-     (số thực: dòng TỔNG SỐ của báo cáo nếu có trong DISB_META, không thì cộng từ các dự án trong kỳ).
-     KHÔNG dùng đường chia đều theo tháng (lý thuyết — giải ngân thực tế luôn dồn về cuối năm).
-     Mức: Tốt = cách bình quân không quá 10 điểm · Trung bình = kém 10–30 điểm · Thấp = kém hơn 30 điểm.
-   - Dự án không có trong kỳ mới nhất: ghi rõ "số liệu tới Tx", KHÔNG cộng vào tổng.
-   ============================================================ */
-let _dbYear=null, _dbCls='', _dbProj='';      // _dbProj = tid dự án đang chọn ở ô "Dự án" ('' = tất cả)
-const _dbOpen=new Set();
-const DB_CLS={g:'Tốt', m:'Trung bình', l:'Thấp'};
-const _kyP = k => { const m=/(\d+)T(\d{4})/.exec(k||''); return m?{y:+m[2], m:+m[1]}:null; };
-function _dbCalc(year){
-  const rows=[]; let latest=0;
-  Object.keys(DISB).forEach(function(tid){
-    const d=DISB[tid];
-    const ser=(d.series||[]).map(s=>Object.assign({p:_kyP(s.ky)}, s)).filter(s=>s.p && s.p.y===year).sort((a,b)=>a.p.m-b.p.m);
-    if(!ser.length) return;
-    ser.forEach(function(s){ if(s.kh==null && s.pct>0 && s.gn!=null) s.kh=s.gn/s.pct*100; });   // kỳ cũ không lưu KH → suy từ số giải ngân và tỷ lệ
-    const last=ser[ser.length-1], prev=ser.length>1?ser[ser.length-2]:null;
-    if(last.kh==null && d.as_of===last.ky && d.kh!=null) last.kh=d.kh;
-    latest=Math.max(latest, last.p.m);
-    const pj=P.find(x=>x.id===+tid);
-    rows.push({tid:+tid, pj:pj, name:pj?pj.name:(d.name||''), ser:ser, last:last, prev:prev,
-      pct:last.pct||0, gn:last.gn||0, kh:last.kh||0, d:prev?(last.pct||0)-(prev.pct||0):null,
-      warn:ser.some((s,i)=>i>0 && (ser[i-1].gn||0)-(s.gn||0) > Math.max(10, (ser[i-1].gn||0)*0.05))});   // luỹ kế GIẢM rõ (>5% và >10 tỷ) trong cùng năm → cần kiểm tra
-  });
-  // bình quân danh mục theo từng kỳ: {tháng: %} — ưu tiên dòng TỔNG SỐ của báo cáo
-  const sum={};
-  rows.forEach(function(r){ r.ser.forEach(function(s){ if(s.kh>0){ (sum[s.p.m]=sum[s.p.m]||{kh:0,gn:0}); sum[s.p.m].kh+=s.kh; sum[s.p.m].gn+=(s.gn||0); } }); });
-  const avg={}, fromRep={};
-  Object.keys(sum).forEach(function(m){ avg[m]=sum[m].kh?sum[m].gn/sum[m].kh*100:0; });
-  Object.keys(avg).forEach(function(m){ const mt=DISB_META[m+'T'+year]; if(mt && typeof mt.total_pct==='number'){ avg[m]=mt.total_pct; fromRep[m]=true; } });
-  const bm=m=>(avg[m]!=null?avg[m]:0);
-  rows.forEach(function(r){ r.stale=r.last.p.m<latest; r.bm=bm(r.last.p.m); r.gap=r.pct-r.bm; r.cls=r.gap>=-10?'g':(r.gap>=-30?'m':'l'); });
-  return {rows:rows, latest:latest, exp:bm(latest), avg:avg, fromRep:!!fromRep[latest]};
-}
-function _dbBarHTML(pct, cls, exp){
-  return `<div class="db-barwrap"><div class="db-bar db-${cls}" style="width:${Math.min(100,pct)}%"></div><i class="db-tick" style="left:${exp}%"></i></div>`;
-}
-function _dbChart(r, avg){       // luỹ kế % theo tháng trong năm + đường bình quân danh mục (số thực từng kỳ)
-  const W=520,H=190,L=32,R=14,T=16,B=26, pw=W-L-R, ph=H-T-B;
-  const ymax=Math.max(100, ...r.ser.map(s=>s.pct||0));
-  const X=m=>L+m/12*pw, Y=v=>T+ph-(v/ymax)*ph, f=n=>n.toFixed(1);
-  let g='';
-  [0,50,100].forEach(function(v){ g+=`<line class="dbx-grid" x1="${L}" x2="${W-R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text x="${L-5}" y="${f(Y(v)+3.5)}" text-anchor="end">${v}${v===100?'%':''}</text>`; });
-  for(let m=1;m<=12;m++) g+=`<text x="${f(X(m))}" y="${H-8}" text-anchor="middle">T${m}</text>`;
-  const ap=[{m:0,v:0}].concat(Object.keys(avg).map(Number).sort((a,b)=>a-b).map(m=>({m:Math.min(12,m), v:avg[m]})));
-  if(ap.length>1){
-    g+=`<path class="dbx-exp" d="${ap.map((p,i)=>(i?'L':'M')+f(X(p.m))+','+f(Y(p.v))).join('')}"/>`;
-    ap.slice(1).forEach(function(p){ g+=`<circle cx="${f(X(p.m))}" cy="${f(Y(p.v))}" r="2.2" fill="var(--card)" stroke="var(--ink2)" stroke-width="1.2"><title>Bình quân danh mục kỳ ${p.m} tháng: ${p.v.toFixed(1)}% kế hoạch vốn cả năm</title></circle>`; });
-  }
-  const pts=[{m:0,v:0}].concat(r.ser.map(s=>({m:Math.min(12,s.p.m), v:s.pct||0, s:s})));
-  const line=pts.map((p,i)=>(i?'L':'M')+f(X(p.m))+','+f(Y(p.v))).join('');
-  g+=`<path class="dbx-area" d="${line}L${f(X(pts[pts.length-1].m))},${f(Y(0))}L${f(X(0))},${f(Y(0))}Z"/><path class="dbx-line" d="${line}"/>`;
-  pts.slice(1).forEach(function(p){
-    g+=`<circle class="dbx-pt" cx="${f(X(p.m))}" cy="${f(Y(p.v))}" r="3.4"><title>${esc(_kyLong(p.s.ky))}: ${nf(Math.round(mv(p.s.gn||0)))} ${UT()} · ${(p.v).toFixed(1)}% kế hoạch năm</title></circle>`
-      +`<text class="v" x="${f(X(p.m))}" y="${f(Y(p.v)-8)}" text-anchor="middle">${p.v.toFixed(0)}%</text>`;
-  });
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tỷ lệ giải ngân luỹ kế theo tháng">${g}</svg>
-    <div class="dbx-lg"><span><i class="la"></i>đã giải ngân (luỹ kế, % kế hoạch năm)</span><span><i class="lp"></i>bình quân danh mục (% kế hoạch cả năm)</span></div>`;
-}
-function _dbDetail(r, avg){
-  const trs=r.ser.slice().reverse().map(function(s){ const g=(s.pct||0)-(avg[s.p.m]||0);
-    return `<tr><td>${esc(_kyLong(s.ky))}</td><td>${s.kh!=null?nf(Math.round(mv(s.kh))):'—'}</td><td>${nf(Math.round(mv(s.gn||0)*10)/10)}</td><td><b>${(s.pct||0).toFixed(1)}%</b></td><td>${g>0?'+':''}${g.toFixed(0)} điểm</td></tr>`; }).join('');
-  const ht = r.pj ? ((typeof _pstat==='function' ? _pstat(r.pj).act : null) ?? r.pj.paceProgress) : null;
-  return `<div class="dbx c-${r.cls}"><div class="dbx-svg">${_dbChart(r, avg)}</div>
-    <div class="dbx-side">
-      <table class="dbx-t"><tr><th>Kỳ</th><th>KH vốn năm (${UT()})</th><th>Đã giải ngân (${UT()})</th><th>Tỷ lệ</th><th>So bình quân</th></tr>${trs}</table>
-      ${r.warn?'<p class="dbx-note w">⚠ Số luỹ kế có kỳ thấp hơn kỳ trước trong cùng năm — có thể do điều chỉnh kế hoạch vốn hoặc sai số liệu nguồn, cần kiểm tra lại.</p>':''}
-      ${r.stale?`<p class="dbx-note">Dự án không có trong báo cáo kỳ mới nhất; số liệu dừng ở ${esc(_kyLong(r.last.ky)).toLowerCase()} và không được cộng vào tổng.</p>`:''}
-      ${ht!=null?`<p class="dbx-note">% hoàn thành công trình (tab Tiến độ): <b style="color:var(--ink)">${Math.round(ht)}%</b>. Tỷ lệ giải ngân là vốn đã chi so với kế hoạch vốn của năm, không phải % hoàn thành.</p>`:''}
-    </div></div>`;
-}
-function renderDisb(){
-  const el=document.getElementById('disb-list'); if(!el) return;
-  _renderFc();
-  const sortEl=document.getElementById('db-sort'), qEl=document.getElementById('db-search'), yEl=document.getElementById('db-year'), pEl=document.getElementById('db-proj');
-  if(!sortEl.dataset.init){
-    const years=[...new Set([].concat(...Object.keys(DISB).map(t=>(DISB[t].series||[]).map(s=>(_kyP(s.ky)||{}).y))).filter(Boolean))].sort((a,b)=>b-a);
-    yEl.innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');
-    _dbYear=years[0]||null;
-    sortEl.onchange=renderDisb; qEl.oninput=renderDisb;
-    yEl.onchange=function(){ _dbYear=+yEl.value; _dbCls=''; _dbProj=''; _dbOpen.clear(); renderDisb(); };
-    pEl.onchange=function(){ _dbProj=pEl.value; _dbCls=''; if(_dbProj) _dbOpen.add(+_dbProj); renderDisb(); };   // chọn 1 dự án → chỉ hiện dự án đó, mở sẵn biểu đồ
-    sortEl.dataset.init='1';
-  }
-  if(!_dbYear){ el.innerHTML='<div class="mp-empty">Chưa có dữ liệu giải ngân.</div>'; return; }
-  const C=_dbCalc(_dbYear), sort=sortEl.value, q=_norm(qEl.value||'');
-  const cur=C.rows.filter(r=>!r.stale), old=C.rows.filter(r=>r.stale);
-  { // ô số liệu đầu mục giải ngân (user 09/12: tab dễ đọc hơn) — cộng các dự án đang theo dõi có số kỳ mới nhất
-    const kh=cur.reduce((x,r)=>x+(r.kh||0),0), gn=cur.reduce((x,r)=>x+(r.gn||0),0), lag=cur.filter(r=>(r.pct||0)<C.exp-10).length;
-    const k=(t,v,u)=>'<div class="kpi"><div class="kpi-k">'+t+'</div><div class="kpi-v">'+v+(u?'<span class="kpi-u">'+u+'</span>':'')+'</div></div>';
-    document.getElementById('db-kpi').innerHTML='<div class="kpiband">'+k('Kế hoạch vốn '+_dbYear,_ek(kh),UK())+k('Đã giải ngân'+(C.latest?' đến tháng '+C.latest+'/'+_dbYear:''),_ek(gn),UK())
-      +k('Tỷ lệ giải ngân',kh?(gn/kh*100).toFixed(1).replace('.',',')+'%':'—','bình quân cả nước '+C.exp.toFixed(1).replace('.',',')+'%')
-      +k('Dự án giải ngân chậm',nf(lag),'/ '+cur.length+' dự án · thấp hơn bình quân >10 điểm')+'</div>';
-  }
-
-  // ---- ô chọn dự án (như tab Vệ tinh): thứ tự như tab Tiến độ (số tin nhiều → ít, rồi theo tên); ô Tìm lọc danh sách ----
-  const opts=C.rows.filter(r=>!q||_norm(r.name).includes(q))
-    .sort((a,b)=>((b.pj?newsN(b.pj):0)-(a.pj?newsN(a.pj):0)) || a.name.localeCompare(b.name,'vi'));
-  if(_dbProj && !opts.some(r=>String(r.tid)===String(_dbProj))) _dbProj='';
-  pEl.innerHTML=`<option value="">Tất cả dự án (${opts.length})</option>`+opts.map(r=>`<option value="${r.tid}">${esc(r.name)}${r.stale?' — số liệu cũ':''}</option>`).join('');
-  pEl.value=_dbProj;
-
-  // ---- dòng nguồn ----
-  document.getElementById('db-note').innerHTML=
-    `Kế hoạch vốn năm <b>${_dbYear}</b>`
-    +`<br>Vạch đen trên mỗi thanh là mốc so sánh: bình quân cả danh mục đã giải ngân <b>${C.exp.toFixed(1)}%</b> kế hoạch vốn cả năm${C.fromRep?' (dòng tổng của báo cáo)':' (cộng từ các dự án trong kỳ)'}. Tỷ lệ = vốn đã giải ngân / kế hoạch vốn cả năm, không phải % hoàn thành công trình.`;
-
-  // ---- tổng hợp (chỉ dự án có trong kỳ mới nhất) ----
-  const tKH=cur.reduce((a,r)=>a+r.kh,0), tGN=cur.reduce((a,r)=>a+r.gn,0);
-  const oPct=tKH?tGN/tKH*100:0, yrEl=Math.min(100, C.latest/12*100), oc=oPct>=60?'g':(oPct>=30?'m':'l');
-  const bk={g:0,m:0,l:0}; cur.forEach(r=>bk[r.cls]++);
-  const _dbBrk=function(title,kf,order){
-    const g={}; cur.forEach(function(r){ const k=kf(r); if(!k) return; (g[k]=g[k]||{n:0,kh:0,gn:0}); g[k].n++; g[k].kh+=r.kh; g[k].gn+=r.gn; });
-    const keys=(order||Object.keys(g).sort((a,b)=>g[b].kh-g[a].kh)).filter(k=>g[k]);
-    if(!keys.length) return '';
-    return `<div class="db-brk"><div class="db-brk-h">${title}</div>${keys.map(function(k){ const a=g[k], p=a.kh?a.gn/a.kh*100:0, gp=p-C.exp, c=gp>=-10?'g':(gp>=-30?'m':'l');
-      return `<div class="db-brk-row"><span class="db-brk-nm">${esc(k)}</span><span class="db-brk-n">${a.n} DA</span>
-        ${_dbBarHTML(p,c,C.exp)}
-        <span class="db-brk-p db-${c}">${p.toFixed(0)}%</span><span class="db-brk-v">${_kt(a.gn)}/${_kt(a.kh)}</span></div>`; }).join('')}</div>`;
-  };
-  const big=t=>{ t=mv(t); return t>=1000?[nf(Math.round(t/100)/10),UKD()]:[nf(Math.round(t)),UTD()]; };   // 175.4 nghìn tỷ (không ghi "175K nghìn tỷ")
-  const chip=(k,label,n,color)=>`<button type="button" class="db-chip" data-cls="${k}" aria-pressed="${_dbCls===k}">${color?`<i style="background:${color}"></i>`:''}${label} <b>${n}</b></button>`;
-  const sum=`<div class="kpiband">
-    <div class="kpi"><div class="kpi-k">Kế hoạch vốn năm ${_dbYear}</div><div class="kpi-v">${big(tKH)[0]}<span class="kpi-u">${big(tKH)[1]}</span></div></div>
-    <div class="kpi"><div class="kpi-k">Đã giải ngân</div><div class="kpi-v">${big(tGN)[0]}<span class="kpi-u">${big(tGN)[1]}</span></div></div>
-    <div class="kpi kpi-wide"><div class="kpi-k">Các dự án đang theo dõi đã giải ngân <b class="db-${oc}">${oPct.toFixed(1)}%</b> kế hoạch vốn cả năm · còn ${Math.max(0,12-C.latest)} tháng của năm (đã qua ${yrEl.toFixed(0)}%)</div>
-      <div style="margin:9px 0 4px"><div class="db-barwrap"><div class="db-bar db-${oc}" style="width:${Math.min(100,oPct)}%"></div></div></div>
-      <div class="sg-legend"><span>${cur.length} dự án có số liệu kỳ này${old.length?` · ${old.length} dự án số liệu cũ không tính vào tổng`:''}</span></div></div>
-  </div>
-  <div class="db-brks">
-    ${_dbBrk('Theo hình thức', r=>r.pj?_form(r.pj):null, ['Công','Tư','PPP'])}
-    ${_dbBrk('Theo loại hình', r=>r.pj?r.pj.g:null)}
-  </div>
-  <div class="db-chips" title="So với bình quân danh mục — Tốt: cách không quá 10 điểm · Trung bình: kém 10–30 điểm · Thấp: kém hơn 30 điểm">
-    ${chip('', 'Tất cả', cur.length, '')}${chip('l','Thấp',bk.l,'var(--alert)')}${chip('m','Trung bình',bk.m,'var(--gpmb)')}${chip('g','Tốt',bk.g,'var(--done)')}
-  </div>`;
-
-  // ---- bảng ----
-  const srt=function(a,b){
-    return sort==='pct'?(b.pct-a.pct) : sort==='kh'?(b.kh-a.kh) : sort==='gn'?(b.gn-a.gn)
-      : sort==='delta'?((b.d==null?-1e9:b.d)-(a.d==null?-1e9:a.d)) : sort==='name'?a.name.localeCompare(b.name,'vi')
-      : sort==='gap'?((a.gap-b.gap) || a.name.localeCompare(b.name,'vi'))
-      : ((b.pj?newsN(b.pj):0)-(a.pj?newsN(a.pj):0)) || a.name.localeCompare(b.name,'vi');   // 'prog' (mặc định): như tab Tiến độ — số tin nhiều → ít
-  };
-  const pass=r=>(!q||_norm(r.name).includes(q)) && (!_dbCls||r.cls===_dbCls) && (!_dbProj||String(r.tid)===String(_dbProj));
-  const rowHTML=function(r){
-    const open=_dbOpen.has(r.tid);
-    const dtxt = r.d==null ? '<span class="dbr-d flat">kỳ đầu</span>'
-      : `<span class="dbr-d ${r.d>0.05?'up':'flat'}">${r.d>0?'+':''}${r.d.toFixed(1)} điểm</span><br><span style="font-size:10px;color:var(--ink3)">so ${esc(_kyShort(r.prev.ky))}</span>`;
-    const ht = r.pj ? ((typeof _pstat==='function' ? _pstat(r.pj).act : null) ?? r.pj.paceProgress) : null;
-    return `<div class="dbr${open?' open':''}"><button type="button" class="dbr-h" data-tid="${r.tid}" aria-expanded="${open}">
-        <span class="dbr-nm"><span class="caret">▶</span><span class="t">${esc(r.name)}</span>${r.stale?`<span class="dbr-tag">tới ${esc(_kyShort(r.last.ky))}</span>`:''}${r.warn?'<span class="dbr-tag w" title="Số luỹ kế có kỳ giảm so với kỳ trước — cần kiểm tra">⚠ kiểm tra</span>':''}</span>
-        <span title="Vạch đen = bình quân danh mục ${r.bm.toFixed(1)}% kế hoạch vốn cả năm (kỳ ${r.last.p.m} tháng)">${_dbBarHTML(r.pct,r.cls,Math.min(100,r.bm))}</span>
-        <span class="dbr-pct db-${r.cls}">${r.pct.toFixed(1)}%</span>
-        <span class="dbr-num">${dtxt}</span>
-        <span class="dbr-num"><b>${nf(Math.round(mv(r.gn)))}</b> / ${nf(Math.round(mv(r.kh)))} ${UT()}</span>
-        <span class="dbr-num" title="% hoàn thành công trình theo tab Tiến độ">${ht!=null?Math.round(ht)+'%':'—'}</span>
-      </button>${open?_dbDetail(r, C.avg):''}</div>`;
-  };
-  const A=cur.filter(pass).sort(srt), B=old.filter(pass).sort(srt);
-  const tbl=`<div class="db-tbl"><div class="db-thead"><span>Dự án</span><span>Tỷ lệ giải ngân so với bình quân danh mục</span><span class="r">Tỷ lệ</span>
-      <span class="r">So kỳ trước</span><span class="r">Đã giải ngân / KH năm</span><span class="r">% hoàn thành</span></div>
-    ${A.map(rowHTML).join('')||(B.length?'':'<div class="mp-empty" style="padding:16px">Không có dự án khớp bộ lọc.</div>')}
-    ${B.length?`<div class="db-sec">Không có trong báo cáo kỳ mới nhất (${B.length}) — số liệu cũ, không tính vào tổng</div>${B.map(rowHTML).join('')}`:''}</div>`;
-  el.innerHTML=(C.rows.length?sum+tbl:'<div class="mp-empty">Chưa có dữ liệu giải ngân.</div>');
-  el.querySelectorAll('.db-chip').forEach(function(b){ b.onclick=function(){ _dbCls=b.dataset.cls; renderDisb(); }; });
-  el.querySelectorAll('.dbr-h').forEach(function(b){ b.onclick=function(){ const t=+b.dataset.tid; _dbOpen.has(t)?_dbOpen.delete(t):_dbOpen.add(t); renderDisb(); }; });
 }
 /* ============================================================
    ƯỚC TÍNH VỐN GIẢI NGÂN THEO TỪNG NĂM 2026–2030 và SAU 2030  (mọi dự án có TMĐT, không riêng vốn ngân sách)
