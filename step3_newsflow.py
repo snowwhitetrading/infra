@@ -16,6 +16,7 @@ from pymongo import MongoClient, UpdateOne
 
 from lib_db import mongo_uri
 from lib_marks import is_relevant, news_tag, re_tids
+from lib_projects import split_linked
 
 SRC_DB, SRC_COLL = "dc_news", "project_news_raw"
 OUT_DB, OUT_COLL = "dc_commodity", "Infra_Newsflow"
@@ -50,6 +51,11 @@ def run(days=None, dry=False):
         tids = doc.get("projects") or []
         if not tids:
             continue
+        fixed = split_linked(title, tids)          # đường nối sân bay ≠ sân bay, cầu gần cảng ≠ cảng (dự án riêng)
+        if fixed != sorted(tids):
+            tids = fixed
+            if not dry:
+                src.update_one({"_id": doc["_id"]}, {"$set": {"projects": tids}})
         if doc.get("source") != "facebook" and not is_relevant(title + " " + desc, all(t in RE for t in tids)):
             continue
         matched += 1

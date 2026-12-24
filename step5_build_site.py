@@ -60,8 +60,8 @@ OWNER_OVERRIDE = {
     # Sun Group (vận hành sân bay / dự án du lịch)
     1: "Sun Group", 2: "Sun Group", 6: "Sun Group",
     73: "Sun Group", 184: "Sun Group", 269: "Sun Group",
-    # Masterise (TOÀN BỘ tổ hợp Gia Bình: sân bay + ATC + BT + đường nối + Cầu Cần Giờ) — theo audit CSV
-    7: "Masterise", 8: "Masterise",
+    7: "Sun Group", 8: "Sun Group",   # đường Gia Bình – Hà Nội: hợp đồng BT với liên danh có Mặt Trời Cát Bà (Báo Xây dựng 12/2026)
+    # Masterise (cụm sân bay Gia Bình: sân bay + ATC + BT; + Cầu Cần Giờ) — theo audit CSV
     11: "Masterise", 12: "Masterise", 13: "Masterise", 14: "Masterise", 15: "Masterise",
     16: "Masterise", 17: "Masterise", 18: "Masterise", 102: "Masterise",
     # PPP/BOT tư nhân xác nhận (tin nêu rõ chủ đầu tư/nhà đầu tư)
@@ -214,6 +214,10 @@ def fetch_plan_zones():
 CUR_MONTH = dt.date.today().strftime("%Y-%m")
 
 
+# hai đoạn của CÙNG một dự án trong mô hình vốn → cộng vào một dự án trên trang
+SAME_PROJECT = {8: 7}   # đường Gia Bình – Hà Nội: đoạn Bắc Ninh + đoạn Hà Nội
+
+
 def fetch_capex_model(c):
     """Mô hình NHU CẦU VỐN theo năm của DC (Infra_Project_Capex_Estimates — nguồn của Dragon Day 2026) → CAPEX_MODEL.
     Mỗi dòng: tid (dự án đang theo dõi; None nếu chỉ có trong mô hình), tên, tập đoàn, loại, vốn từng năm 2026–2032 (tỷ đồng),
@@ -256,7 +260,7 @@ def fetch_capex_model(c):
             continue
         m = d.get("megaproject_credit_model") or {}
         opt = bool(m.get("outside_base_case") or m.get("included_in_optional_capex")) or "outside base case" in str(d.get("portfolio_rollup") or "").lower()
-        pid = d.get("project_id")
+        pid = SAME_PROJECT.get(d.get("project_id"), d.get("project_id"))
         rows.append({"tid": pid if isinstance(pid, int) and pid > 0 else None, "par": par.get(pid), "name": d.get("project_name") or mab.get("project_name"),
                      "eco": ECO.get(eco, eco), "type": d.get("project_type"), "cat": cat, "opt": opt,
                      "size": d.get("total_capex_bn"), "st": d.get("estimate_status"), "loc": d.get("location"),
@@ -952,10 +956,11 @@ VIDEO_FROM = "2026-07"   # thước phim hiện từ tháng 7/2026 trở đi (m�
 
 def fetch_video(c, projects):
     """Infra_Tracker_Video (tracker.py): mỗi dự án × mỗi tháng một THƯỚC PHIM (ảnh cắt từ video YouTube công trường).
+    Chỉ hiện THÁNG TRỌN (tháng đang chạy chưa hiện).
     VIDEO[pid] = bản ghi tháng mới nhất + "ms": danh sách các tháng (cũ → mới) để so sánh qua từng tháng."""
     big = {p["id"] for p in projects if float(p.get("tmdt") or 0) > VIDEO_MIN_TMDT}
     out = {}
-    for d in c["dc_commodity"]["Infra_Tracker_Video"].find({"pid": {"$in": list(big)}, "report_month": {"$gte": VIDEO_FROM}}).sort("report_month", 1):
+    for d in c["dc_commodity"]["Infra_Tracker_Video"].find({"pid": {"$in": list(big)}, "report_month": {"$gte": VIDEO_FROM, "$lt": dt.date.today().strftime("%Y-%m")}}).sort("report_month", 1):
         a = d.get("assessment") or {}
         # ảnh đã được Gemini duyệt (cảnh công trường thật) kèm chú thích: [ảnh, video_id, giây, chú thích]
         frames = [list(f) for f in d.get("frames") or []]

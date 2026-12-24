@@ -50,6 +50,9 @@ Với MỖI tid trong "moi", quyết định:
   phải đề xuất — ghi rõ nhà đầu tư được chọn, số quyết định, thời gian thực hiện dự kiến; công ty con của tập đoàn (vd "Mặt Trời …"
   của Sun Group, "Vinhomes …" của Vingroup) → owner = tên tập đoàn, developer_groups gồm tập đoàn đó.
 - "merge": thực chất là hạng mục / đoạn / giai đoạn / tên gọi khác của MỘT dự án đang theo dõi → ghi "vao": <tid đó>.
+  CHỈ merge khi công trình NẰM TRONG cụm/khuôn viên dự án đó (đài không lưu, nhà ga, khu tái định cư của sân bay; một đoạn của cùng tuyến
+  đường). Công trình RIÊNG chỉ liên kết với dự án lớn (đường/cầu/cao tốc nối tới sân bay, cảng, khu đô thị; có chủ đầu tư, quyết định
+  hoặc hợp đồng riêng) → KHÔNG merge, xét như dự án độc lập.
 - "drop": không phải dự án cụ thể (chính sách/định hướng chung chưa gắn công trình nào, sự kiện, địa danh, tin nhiễu do trùng tên), hoặc quá nhỏ (dưới khoảng
   200 tỷ đồng và không có ý nghĩa vùng), hoặc tin không nói về công trình đó.
 

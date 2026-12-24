@@ -437,6 +437,41 @@ def build_alias_regex():
     return out
 
 
+# --------------------------------------------------------------------------- #
+# CÔNG TRÌNH LIÊN KẾT NHƯNG LÀ DỰ ÁN RIÊNG (user 24/12/2026): đường nối sân bay ≠ sân bay, cầu gần cảng ≠ cảng.
+# Tên công trình riêng luôn chứa tên dự án lớn ("đường kết nối SÂN BAY GIA BÌNH") nên bí danh của dự án lớn bắt cả hai
+# → phân lại theo tiêu đề. Hạng mục TRONG khuôn viên (đài không lưu, tái định cư, hoàn trả hạ tầng) vẫn thuộc dự án lớn.
+# (dự án lớn, công trình riêng, cụm chỉ công trình riêng, phần còn lại của tiêu đề phải có gì thì vẫn tính cho dự án lớn)
+_GB = r"(?:(?:cảng hàng không|sân bay|cảng hkqt|chkqt)[^,;:.]{0,22})?(?:gia bình|lớn nhất miền bắc|5 sao)"
+LINKED = [
+    (11, 7, re.compile(r"(?<!sắt )(?:tuyến đường|đường|đại lộ|cao tốc|tuyến)(?! sắt| băng| cất| lăn)(?:(?!sắt|metro|băng)(?:[^,;:.]|(?<=\d)[.,](?=\d))){0,60}?"
+                       r"\b(?:kết nối|nối|đi|về|từ|tới|đến|vào)\b(?:(?!sắt|metro)[^,;:.]){0,40}?" + _GB + r"(?:\s*(?:-|–|với|về|đi|đến|và)\s*(?:thủ đô |tp\.? ?)?hà nội)?"
+                       r"|(?:(?<=gia bình )và |(?<=gia bình), )(?:các )?(?:tuyến )?đường(?! vành đai)[^,;:.]{0,30}(?:hà nội|thủ đô)"
+                       r"|đường[^,;:.]{0,12}gia bình\s*[-–]\s*hà nội|hà nội\s*[-–]\s*(?:sân bay )?gia bình", re.I),
+     re.compile(r"sân bay|cảng hàng không|chkqt", re.I)),
+    (82, 77, re.compile(r"đại ngãi", re.I), re.compile(r"trần đề", re.I)),
+    (40, 1259, re.compile(r"trần quốc hoàn\s*[-–]\s*cộng hòa|trần quốc hoàn\s*[-–]\s*cộng hoà|(?:đường )?nối (?:đường )?trần quốc hoàn", re.I),
+     re.compile(r"nhà ga|\bt3\b", re.I)),
+]
+_LINKED_NOT = {7: re.compile(r"đường sắt|metro|tàu điện|hưng yên|hải phòng|lạch huyện|quảng ninh|đèo cả|(?<![\d.])4\.\d00 tỷ|(?<![\d.])4\.\d00 tỉ|6,5 ?km|kết nối trực tiếp với sân bay|(?:các|\d+|loạt|mạng lưới|những)\s+tuyến|loạt cao tốc|tuyến (?:cao tốc|đường) nào", re.I)}
+
+
+def split_linked(title, tids):
+    """Phân lại tin giữa dự án lớn và công trình liên kết theo TIÊU ĐỀ. Trả danh sách tid đã sắp xếp."""
+    out, t = set(tids or []), title or ""
+    for big, own, rx, rest in LINKED:
+        if big not in out and own not in out:
+            continue
+        no = _LINKED_NOT.get(own)
+        if rx.search(t) and not (no and no.search(t)):
+            out.add(own)
+            if big in out and not rest.search(rx.sub(" ", t)):
+                out.discard(big)
+        elif own in out and own == 7:              # bí danh đường khớp nhầm tin đường sắt / mạng lưới nhiều tuyến
+            out.discard(own); out.add(big)
+    return sorted(out)
+
+
 def article_text(doc):
     return " \n".join(str(doc.get(f, "") or "") for f in
                       ("title", "description", "sapo", "body")) + " " + \

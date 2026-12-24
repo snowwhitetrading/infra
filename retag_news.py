@@ -28,7 +28,7 @@ from pymongo import MongoClient, UpdateOne
 
 from lib_db import mongo_uri
 from lib_marks import is_relevant, news_tag, re_tids
-from lib_projects import _guard_alias
+from lib_projects import _guard_alias, split_linked
 
 SINCE = "2025-01-01"
 
@@ -100,6 +100,10 @@ def run(a):
     q = {"$or": [{"_id": {"$in": touched}}, {"url": {"$in": moved}}]} if (touched or moved) else None
     for doc in (raw.find(q) if q else []):
         title = (doc.get("title") or "").strip()
+        fixed = split_linked(title, doc.get("projects") or [])
+        if fixed != sorted(doc.get("projects") or []):
+            raw.update_one({"_id": doc["_id"]}, {"$set": {"projects": fixed}})
+            doc["projects"] = fixed
         if doc.get("source") != "facebook" and not is_relevant(title + " " + (doc.get("description") or ""),
                                                                     all(t in RE for t in doc.get("projects") or [0])):
             continue

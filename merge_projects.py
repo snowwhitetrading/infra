@@ -1,6 +1,9 @@
 """
 merge_projects.py — Gộp dự án CON (hạng mục đã nằm trong một dự án lớn hơn, hoặc trùng lặp) vào dự án MẸ để
-không bị đếm/theo dõi hai lần (vd BT1 đường kết nối, BT2 tái định cư → Sân bay Gia Bình).
+không bị đếm/theo dõi hai lần (vd đài không lưu, BT2 tái định cư → Sân bay Gia Bình).
+
+CHỈ gộp hạng mục NẰM TRONG cụm dự án (đài không lưu trong sân bay, đoạn của cùng một tuyến). Công trình riêng chỉ LIÊN KẾT với
+dự án lớn (đường nối sân bay, cầu gần cảng) KHÔNG gộp — user 24/12/2026; tin được phân bằng lib_projects.split_linked.
 
 Mỗi cặp con → mẹ:
   · registry con: active=False, merged_into=<mẹ>   (ẩn khỏi trang, khỏi gắn tin, khỏi chấm)
@@ -19,10 +22,10 @@ from pymongo import MongoClient
 from lib_db import mongo_uri
 
 MERGE = {
-    # Sân bay Gia Bình (11) đã gồm GPMB, tái định cư, khu bay, đường kết nối
-    7: 11, 8: 11, 12: 11, 13: 11, 14: 11, 15: 11,
+    8: 7,               # đường Gia Bình – Hà Nội: đoạn Bắc Ninh + đoạn Hà Nội = MỘT dự án, tách khỏi sân bay
+    # Sân bay Gia Bình (11) đã gồm GPMB, tái định cư, khu bay, đài không lưu, các hạng mục BT trong cụm
+    12: 11, 13: 11, 14: 11, 15: 11,
     250: 40,            # "Sân bay Tân Sơn Nhất" trùng "Tân Sơn Nhất (nhà ga T3)"
-    1259: 40,           # đường Trần Quốc Hoàn – Cộng Hòa = hạng mục "Hạ tầng kết nối" của nhà ga T3
     192: 258, 1178: 258,  # Phù Cát ×3
     240: 1263,          # Trung tâm hành chính Thủ Thiêm nằm trong Quảng trường trung tâm & TTHC TP.HCM
     236: 1280,          # Sân vận động Trống Đồng = hạng mục của Khu đô thị thể thao Olympic
@@ -36,7 +39,7 @@ MERGE = {
     114: 113,           # Lê Duẩn – Giải Phóng – Ngọc Hồi & QL1A → trục không gian QL1A
     1270: 55, 1271: 92, # đoạn Sovico đề xuất BT → vành đai 3 / vành đai 2 TP.HCM
     1281: 93,           # nút giao với QL50 → cao tốc Bến Lức – Long Thành
-    77: 82, 179: 82,    # cầu Đại Ngãi, đường dẫn & cầu vượt biển → cảng Trần Đề (đã có hạng mục kết nối)
+    179: 82,            # đường dẫn & cầu vượt biển ra cảng → cảng Trần Đề (cầu Đại Ngãi là dự án riêng)
     16: 11, 17: 11, 18: 11,   # dự án đối ứng BT1–BT3 → sân bay Gia Bình
 }
 

@@ -148,6 +148,31 @@ class ZoneProgress(BaseModel):
     timestamps: list[str]
 
 
+def scope_text(db, pid, name):
+    """Phạm vi dự án cho Gemini: địa điểm, hạng mục TRONG dự án, và các công trình KHÁC dễ nhầm (cùng địa danh / liên kết)."""
+    from tmdt_breakdown import _nrm, related_projects
+    d = db["Infra_Project_Tracker"].find_one({"_key": "project", "id": pid}, {"loc": 1, "items": 1}) or {}
+    act = {r["tid"] for r in db["Infra_Projects_Registry"].find({"active": True}, {"tid": 1}) if r.get("tid")}
+    rows = [p for p in db["Infra_Project_Tracker"].find({"_key": "project"}, {"id": 1, "name": 1, "loc": 1}) if p["id"] in act and p["id"] != pid]
+    others = related_projects(name, [p["name"] for p in rows if p["name"] != name])
+    me = _nrm(d.get("loc") or "")
+    near = [p["name"] for p in rows if len(p.get("loc") or "") >= 6 and me and (_nrm(p["loc"]) in me or me in _nrm(p["loc"]))]
+    if len(near) <= 12:                                # cùng địa bàn hẹp (vd Phú Quốc); địa bàn rộng như Hà Nội thì bỏ, chỉ gây nhiễu
+        others = [n for n in near if n not in others] + others
+    out = [f"Địa điểm: {d.get('loc') or 'không rõ'}."]
+    if d.get("items"):
+        out.append("Hạng mục thuộc dự án: " + "; ".join(i.get("name", "") for i in d["items"][:12]) + ".")
+    if others:
+        out.append("Công trình KHÁC, theo dõi riêng, KHÔNG tính là dự án này: " + "; ".join(others[:15]) + ".")
+    return "\n".join(out)
+
+
+class VideoMatch(BaseModel):
+    video: int            # số thứ tự video
+    shows: str            # công trình THỰC SỰ quay trong video (tên + địa danh)
+    is_project: str       # "yes" = quay đúng dự án này | "partly" = chỉ một phần | "no" = dự án/công trình khác
+
+
 class DetailedProgressReport(BaseModel):
     overall_status: str  # on_track | slow | stalled | insufficient_data
     month_over_month_delta: str
@@ -156,6 +181,7 @@ class DetailedProgressReport(BaseModel):
     blockers_and_risks: list[str]
     referenced_urls: list[str]
     key_moments: list["KeyMoment"] = []   # cảnh công trường thật (giây) — dùng để cắt khung hình
+    video_match: list[VideoMatch] = []    # mỗi video quay công trình nào
     off_topic_videos: list[int] = []      # video không thuộc dự án (bỏ khung hình của chúng)
 
 
@@ -163,6 +189,8 @@ class KeyMoment(BaseModel):
     video: int        # số thứ tự video (1, 2...) theo danh sách trong prompt
     second: int       # giây trong video
     what: str         # thấy gì ở đoạn đó
+    subject: str = "" # công trình quay ở đoạn đó
+    is_project: bool = True   # đúng là dự án này (không phải công trình bên cạnh / dự án khác)
 
 
 DetailedProgressReport.model_rebuild()
@@ -413,12 +441,13 @@ def analyze_project(
     return json.loads(response.text)
 
 
-def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0.2, period="gần đây", max_sec=None) -> dict:
+def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0.2, period="gần đây", max_sec=None, scope="") -> dict:
     """Gemini xem thẳng các video YouTube qua link (máy chủ Google đọc, máy này không tải gì → không bị YouTube chặn).
     fps thấp + độ phân giải thấp để tiết kiệm token (~50-120 nghìn token cho 2 video 10-30 phút)."""
     lst = "\n".join(f"{i}. {v.get('date') or ''} · {v.get('title') or v['id']} ({v.get('channel') or ''})"
                     for i, v in enumerate(videos, 1))
     prompt = f"""Bạn là chuyên viên giám sát tiến độ hạ tầng và bất động sản. Dự án: "{project_name}".
+{scope}
 Đính kèm là các video YouTube {period} về công trường, theo thứ tự:
 {lst}
 
@@ -435,6 +464,12 @@ def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0
   mục khác nhau. what = 1 câu mô tả cảnh đó.
 - off_topic_videos: số thứ tự các video KHÔNG phải dự án này (ví dụ watermark/địa danh của dự án khác) — không chọn
   key_moments từ các video đó.
+- video_match: với MỖI video ghi công trình thực sự được quay (shows) và is_project = yes | partly | no. Xét theo lời bình,
+  chữ chú thích địa điểm, biển công trường và cảnh vật. Tên dự án khác nằm trong logo kênh, số điện thoại, khung quảng cáo của
+  người môi giới KHÔNG phải địa điểm quay. Video tổng hợp nhiều dự án → partly, chỉ chọn đoạn quay đúng dự án.
+- key_moments[].subject = công trình quay ở đoạn đó; is_project = false nếu là công trình khác, kể cả công trình ngay bên cạnh hoặc
+  liên kết với dự án (đường nối sân bay không phải sân bay; nút giao không phải cây cầu; tàu điện không phải trung tâm hội nghị),
+  cảnh minh hoạ lấy từ nơi khác, hoặc không xác định được là ở đâu.
 - referenced_urls: link các video đã xem."""
     parts = [types.Part.from_text(text=prompt)]
     for v in videos:
@@ -450,9 +485,18 @@ def analyze_with_videos(gemini_client, project_name, prev_summary, videos, fps=0
             temperature=0.2,
         ),
     )
-    out = json.loads(response.text)
+    out = drop_other_projects(json.loads(response.text), len(videos))
     out["_tokens"] = getattr(response.usage_metadata, "total_token_count", None)
     return out
+
+
+def drop_other_projects(a, n):
+    """Bỏ cảnh của công trình khác: video Gemini phán "no" → off_topic; cảnh is_project=false → bỏ khỏi key_moments."""
+    off = set(a.get("off_topic_videos") or [])
+    off |= {v["video"] for v in a.get("video_match") or [] if str(v.get("is_project", "")).lower().startswith("no")}
+    a["off_topic_videos"] = sorted(v for v in off if 1 <= v <= n)
+    a["key_moments"] = [k for k in a.get("key_moments") or [] if k.get("video") not in off and k.get("is_project", True)]
+    return a
 
 
 def stream_url(video_id):
@@ -521,6 +565,8 @@ def cut_frames_at(videos, assessment, report_month, slug, pause=4):
 
 class FrameVerdict(BaseModel):
     index: int        # số thứ tự ảnh (1, 2...)
+    subject: str      # công trình trong ảnh
+    is_project: bool  # đúng là dự án này
     keep: bool        # True = ảnh công trường thật của dự án, rõ nét
     importance: int   # 1-5: ảnh nói lên tiến độ thi công đến mức nào (5 = toàn cảnh/hạng mục chính rõ nhất)
     caption: str      # 1 câu mô tả ngắn thấy gì (tiếng Việt)
@@ -530,25 +576,28 @@ class FrameReview(BaseModel):
     frames: list[FrameVerdict]
 
 
-def review_frames(gemini_client, project_name, frames, max_keep=FRAMES_MAX):
+def review_frames(gemini_client, project_name, frames, max_keep=FRAMES_MAX, scope=""):
     """Gemini duyệt lại từng khung hình đã cắt: bỏ ảnh môi giới/chữ/bản đồ/phối cảnh/mờ; viết chú thích."""
     if not frames:
         return []
     prompt = f"""Dự án: "{project_name}". Dưới đây là {len(frames)} khung hình cắt từ video YouTube, đánh số theo thứ tự.
-Video đã được xác nhận là của dự án này — KHÔNG cần phán ảnh thuộc dự án nào, chỉ xét chất lượng cảnh.
+{scope}
+subject: công trình trong ảnh. is_project = false khi ảnh là công trình KHÁC (kể cả công trình bên cạnh hoặc liên kết với dự án, vd cầu
+cạn/bãi đúc dầm của đường nối thì không phải sân bay), hoặc loại công trình trong ảnh không khớp dự án. Logo, số điện thoại, tên dự án
+trong khung quảng cáo của kênh môi giới không phải địa điểm quay. Mô tả đi kèm mỗi ảnh là của người xem video ghi lại, dùng để tham khảo.
 keep = true nếu ảnh là cảnh công trường/hiện trạng thật, nhìn rõ (flycam, mặt bằng, hạng mục đang thi công, máy móc,
 kết cấu). Logo kênh, watermark, số điện thoại, phụ đề, tiêu đề hay nhãn chữ chèn lên ảnh KHÔNG phải lý do loại, miễn là
 vẫn nhìn rõ công trường ở phần lớn khung hình. Các ảnh cùng một cảnh cách nhau vài giây: giữ ảnh rõ nhất, loại ảnh kia.
 keep = false KHI: người dẫn/môi giới chiếm phần lớn khung hình; người đi bộ, đi xe đạp, xe máy, ô tô là chủ thể; cảnh
 phố xá, hàng quán, cây cối, bầu trời, mặt nước không thấy công trình; màn hình chữ/slide/bảng số liệu/ảnh bìa chiếm phần lớn khung hình;
-bản đồ, sơ đồ, phối cảnh 3D/render; nhà mẫu, văn phòng bán hàng; cảnh chuyển, mờ hoặc tối; hoặc gần như y hệt một ảnh
+bản đồ, sơ đồ, phối cảnh 3D/render; nhà mẫu, văn phòng bán hàng; nhà dân, người dân dọn đồ, tháo dỡ nhà; cảnh chuyển, mờ hoặc tối; hoặc gần như y hệt một ảnh
 khác (giữ ảnh rõ hơn).
 importance (1-5): ảnh cho thấy tiến độ thi công đến mức nào — 5: toàn cảnh công trường hoặc hạng mục chính thấy rõ khối
 lượng đã làm; 3: cận cảnh một hạng mục đang thi công; 1: chỉ thấy công trường mờ nhạt/xa.
 caption: 1 câu ngắn mô tả cảnh (hạng mục, giai đoạn thi công)."""
     parts = [types.Part.from_text(text=prompt)]
     for i, fr in enumerate(frames, 1):
-        parts.append(types.Part.from_text(text=f"Ảnh {i}:"))
+        parts.append(types.Part.from_text(text=f"Ảnh {i} (video ghi: {fr.get('what') or 'không rõ'}):"))
         parts.append(types.Part.from_bytes(data=fr["path"].read_bytes(), mime_type="image/jpeg"))
     r = gemini_client.models.generate_content(
         model="gemini-3.8-flash", contents=types.Content(parts=parts),
@@ -558,7 +607,7 @@ caption: 1 câu ngắn mô tả cảnh (hạng mục, giai đoạn thi công).""
     kept = []
     for i, fr in enumerate(frames, 1):
         v = verdict.get(i)
-        if v and v.get("keep"):
+        if v and v.get("keep") and v.get("is_project", True):
             kept.append({**fr, "what": v.get("caption") or fr["what"], "_imp": int(v.get("importance") or 0), "_i": i})
     # giữ các ảnh quan trọng nhất về tiến độ, rồi trả lại theo thứ tự trong video
     kept = sorted(kept, key=lambda f: (-f["_imp"], f["_i"]))[:max_keep]
@@ -575,7 +624,7 @@ def attach_frames(gemini, collection, doc):
     """Cắt + duyệt khung hình cho một bản ghi đã có assessment (key_moments) rồi ghi lại vào Mongo."""
     videos = doc.get("videos") or [{"id": u.split("v=")[-1]} for u in doc.get("video_urls") or []]
     raw = cut_frames_at(videos, doc["assessment"], doc["report_month"], f"{doc['pid']}_{slugify(doc['project_name'])}")
-    kept = review_frames(gemini, doc["project_name"], raw)
+    kept = review_frames(gemini, doc["project_name"], raw, scope=scope_text(collection.database, doc["pid"], doc["project_name"]))
     frames = frames_for_web(kept, doc["pid"], doc["report_month"])
     doc["frames"] = frames
     doc["local_images"] = [str(fr["path"].relative_to(BASE_DIR)).replace("\\", "/") for fr in kept]
@@ -675,15 +724,16 @@ def process_project(gemini, collection, proj, report_month, now, use_frames=Fals
 
     if not use_frames:
         # Cách mặc định: tìm video (Data API hoặc Gemini+Google) → Gemini xem thẳng link YouTube
+        scope = scope_text(collection.database, pid, name) if pid else ""
         videos, search_assessment = find_videos(gemini, proj, prev_summary)
         if videos:
-            assessment = analyze_with_videos(gemini, name, prev_summary, videos)
+            assessment = analyze_with_videos(gemini, name, prev_summary, videos, scope=scope)
             off = set(assessment.get("off_topic_videos") or [])
             if search_assessment is None and len(off) >= len(videos):   # Data API ra toàn video lạc đề → thử Gemini + Google
                 v2, s2 = find_videos(gemini, proj, prev_summary, skip_api=True)
                 if v2:
                     videos, search_assessment = v2, s2
-                    assessment = analyze_with_videos(gemini, name, prev_summary, videos)
+                    assessment = analyze_with_videos(gemini, name, prev_summary, videos, scope=scope)
         elif search_assessment:
             assessment = search_assessment
         else:                                       # Data API không ra video tiến độ nào → nhận định từ tìm kiếm Google
@@ -784,6 +834,8 @@ def period_videos(proj, start, end):
     rows = c.get("rows") or []
     queries = (proj.get("yt_queries") or [re.sub(r"\s*mới nhất youtube$", "", proj["search_query"])])[:2]
     in_range = lambda rs: [r for r in rs if start.replace("-", "") <= r["date"] <= end.replace("-", "")]
+    if c.get("queries") != queries:                    # đổi tên / bí danh tìm kiếm → bộ nhớ đệm cũ không còn đúng
+        c, rows = {}, []
     if c.get("start", "9") <= start and c.get("end", "") >= end:      # bộ nhớ đệm đã phủ khoảng cần → không tìm lại
         return in_range(rows)
     after = start
@@ -845,13 +897,14 @@ def process_months(gemini, collection, proj, months, now, force=False, search_on
     for r in rows:
         by_m.setdefault(f"{r['date'][:4]}-{r['date'][4:6]}", []).append(r)
     prev, line = "Chưa có dữ liệu kỳ trước", []
+    scope = scope_text(collection.database, pid, name)
     for mo in months:
         ex = collection.find_one({"pid": pid, "report_month": mo})
         tried = set()                                  # tháng đã thử (kể cả 0 ảnh) thì thôi — thử lại tốn token mà ít khi ra ảnh
         pool = [r for r in by_m.get(mo, []) if r["id"] not in tried]
-        if cheap:                                     # tiết kiệm: bỏ video tiêu đề không nhắc tới dự án (MV, ẩm thực, dự án khác…)
-            keys = _title_keys(proj)
-            pool = [r for r in pool if title_relevant(r.get("title", ""), keys)]
+        keys = _title_keys(proj)                       # bỏ video tiêu đề không nhắc tới dự án (MV, ẩm thực, dự án khác…)
+        named = [r for r in pool if title_relevant(r.get("title", ""), keys)]
+        pool = named if (cheap or named) else pool     # không có video nào nêu tên → vẫn xem, Gemini phán đúng/sai dự án
         if cheap:                                     # tiết kiệm: ưu tiên video ngắn (≤15 phút) nếu tháng đó có
             short = [r for r in pool if (r.get("dur") or 0) <= 900]
             pool = short if yt_api.pick_progress_videos(short, 1) else pool
@@ -869,7 +922,7 @@ def process_months(gemini, collection, proj, months, now, force=False, search_on
         try:
             a = analyze_with_videos(gemini, name, prev, vids, fps=0.1 if cheap else 0.2,
                                     max_sec=600 if cheap else None,     # tiết kiệm: chỉ xem 10 phút đầu mỗi video
-                                    period=f"đăng trong tháng {int(mo[5:])}/{mo[:4]}")
+                                    scope=scope, period=f"đăng trong tháng {int(mo[5:])}/{mo[:4]}")
         except Exception as e:
             if _gemini_dead(e):
                 raise GeminiOutOfCredit(str(e)[:200])
