@@ -1213,7 +1213,7 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
   <div id="re-proj-list"></div>
 </div>
 <div id="view-resales" class="hidden re-x"><div id="re-sales-body"></div></div>
-<div id="re-news" class="re-x hidden" data-with="news">
+<div id="re-news" class="re-x hidden" data-with="off">  <!-- bản tin thị trường BĐS: đã bỏ (user 24/12) -->
 <h2 class="re-h">Bản tin thị trường bất động sản</h2>
 
   <div class="map-bar">
@@ -4273,7 +4273,7 @@ function renderMap(){
   document.getElementById('re-p-q').oninput=function(){ pAll=false; renderProj(); };
   document.getElementById('re-n-seg').onchange=renderNews;
   document.getElementById('re-foot').innerHTML='Bất động sản cập nhật '+esc(RE.asof)+'. Nguồn: giá rao bán, giá thuê và số tin rao từ batdongsan.com.vn; doanh số bán hàng từ công bố của doanh nghiệp; '
-    +'bản tin thị trường tổng hợp từ báo chí; ảnh vệ tinh Sentinel-2 (ESA/Copernicus); vị trí từ map.cafeland.vn. Giá rao bán không phải giá giao dịch và thường cao hơn giá chốt thực tế.';
+    +'ảnh vệ tinh Sentinel-2 (ESA/Copernicus); vị trí từ map.cafeland.vn. Giá rao bán không phải giá giao dịch và thường cao hơn giá chốt thực tế.';
 })();
 
 return {showSat:function(id){ if(String(id)!==String(sCur)){ sCur=String(id); sIdx=-1; } renderSat(); }, renderSum:renderSum, renderProj:renderProj, renderNews:renderNews, renderSales:renderSales, renderEco:renderEco, renderSat:renderSat, renderMap:renderMap, goSat:goSat, setEco:function(g){ const s=document.getElementById('re-e-sel'); eCur=g; if(s&&[...s.options].some(o=>o.value===g)) s.value=g; }};
