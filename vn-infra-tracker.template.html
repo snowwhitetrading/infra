@@ -3141,8 +3141,7 @@ function renderEco(){
   const GS=ECOS.map(function(g){ const l=of(g); let s2=0,t2=0; l.forEach(function(p){ const pr=stageOf(p)==='done'?100:_progLatest(p); if(pr!=null&&p.tmdt){ s2+=pr*p.tmdt; t2+=p.tmdt; } });
     return {g:g, n:l.length, cap:_capOf(l), done:t2?s2/100:0, avg:t2?Math.round(s2/t2):null}; }).filter(x=>x.n).sort((x,y)=>y.cap-x.cap);
   const gMax=Math.max.apply(null,GS.map(x=>x.cap))||1;
-  let h=ST?'':'<div class="kpiband eco-kpi">'+kpi('Số dự án',nf(L.length),'')+kpi('Tổng vốn',_ek(cap),UK())
-    +kpi('Đang thi công',nf(build.length),'dự án')+kpi('Tiến độ bình quân theo vốn',avg==null?'—':avg+'%','')+'</div>';   // tab Nhà nước: bỏ dải số này (user 24/12) · user 08/12: bỏ Quy mô vốn các tập đoàn + Nhận xét tiến độ (nhận xét từng dự án vẫn hiện ở ô Thông tin dự án)
+  let h='';                                       // user 24/12: bỏ dải 4 ô số ở cả tab Tập đoàn lẫn Nhà nước
   // NHU CẦU VỐN THEO NĂM — kiểu "project explorer" của Dragon Day 2026 (user 14/12): mô hình DC theo dự án + bộ lọc + xếp hạng
   h+='<div class="sum-sec" id="fx-sec"></div>';
   const ECV=(!ST&&typeof OVERVIEW!=='undefined'&&OVERVIEW['eco:'+_ecoCur]&&OVERVIEW['eco:'+_ecoCur].von)||null;
