@@ -754,10 +754,11 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .fx-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600}.fx-nm em{font-style:normal;font-weight:500;font-size:10.5px;color:var(--ink3)}
 .fx-mt{display:block;height:6px;background:var(--fx-soft);border-radius:3px}.fx-mt i{display:block;height:100%;min-width:1px;background:var(--fx-mute);border-radius:inherit}
 .fx-row[aria-pressed="true"] .fx-mt i{background:var(--fx-sel)}.fx-row small{font-size:12px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.db-row{grid-template-columns:minmax(0,1fr) 70px 50px 38px}.fx-row .db-pc{font-weight:500;color:var(--ink3)}
 .fx-det{margin-top:10px;padding:10px 14px;background:var(--callout);border-left:3px solid var(--accent);min-height:100px}.fx-det h4{font-size:14px;line-height:1.25;margin:0 0 4px}
 .fx-det p{font-size:12px;line-height:1.45;margin:4px 0 0;color:var(--ink2)}.fx-det a{color:var(--brand)}
 .fx-nums{display:flex;flex-wrap:wrap;column-gap:15px;row-gap:5px;margin-top:7px}.fx-nums span{font-size:11px;color:var(--ink3);white-space:nowrap}.fx-nums b{display:block;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
-.fx-note{font-size:11px;color:var(--ink3);margin:18px 0 0;line-height:1.5}
+.fx-note{font-size:11px;color:var(--ink3);margin:18px 0 0;line-height:1.5}.fx-note a{color:var(--brand)}
 @media (min-width:901px){.fx-chart{height:430px}}   /* biểu đồ cao bằng cột bên phải */
 @media (max-width:900px){.fx-body{grid-template-columns:1fr}.fx-pp{border-left:0;padding-left:0}.fx-f,.fx-f4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fx-f select,.fx-f input{min-width:0;width:100%}.fx-hd{flex-direction:column;gap:4px}.fx-hd h3{font-size:19px}.fx-chart{height:220px;padding-left:38px}.fx-grid{left:38px}.fx-kpi strong{font-size:30px}.fx-mk b{font-size:11.5px}.fx-yrs{gap:4px}.fx-yn{font-size:11px}}
 .eco-fcw{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,2fr);gap:18px;align-items:start}
@@ -3138,6 +3139,7 @@ function renderEco(){
   let h='';                                       // user 24/12: bỏ dải 4 ô số ở cả tab Tập đoàn lẫn Nhà nước
   // NHU CẦU VỐN THEO NĂM — kiểu "project explorer" của Dragon Day 2026 (user 14/12): mô hình DC theo dự án + bộ lọc + xếp hạng
   h+='<div class="sum-sec" id="fx-sec"></div>';
+  if(ST) h+='<div class="sum-sec" id="db-sec"></div>';   // vốn đã giải ngân theo báo cáo Bộ Tài chính (user 24/12)
   const ECV=(!ST&&typeof OVERVIEW!=='undefined'&&OVERVIEW['eco:'+_ecoCur]&&OVERVIEW['eco:'+_ecoCur].von)||null;
   if(ECV) h+='<details class="sum-sec eco-dd"><summary class="sum-h">Nhận xét nhu cầu vốn · '+esc(_ecoCur)+'</summary><div class="eco-fcn"><p class="narr" style="margin-top:0">'+esc(ECV.tom_tat||'')+'</p>'
       +(ECV.y||[]).map(x=>'<div class="fcn-i"><b>'+esc(x.tieu_de||'')+'</b><p>'+esc(x.nd||'')+'</p></div>').join('')
@@ -3156,6 +3158,7 @@ function renderEco(){
   body.querySelectorAll('.eco-cmp button').forEach(function(b){ b.onclick=function(){ _ecoCur=b.dataset.g; sel.value=_ecoCur; renderEco(); }; });
   const fcs=document.getElementById('eco-fc'); if(fcs) fcs.onchange=function(){ _ecoFc=fcs.value; renderEco(); };
   _fxInit(L,ST,ELB);
+  if(ST) _dbInit();
   _ecoPjInit(L);
 }
 // ===== NHU CẦU VỐN THEO NĂM (tab Tập đoàn / Nhà nước) — format theo Dragon Day 2026 (slide "Explore megaprojects" + slide capex từng tập đoàn) =====
@@ -3331,6 +3334,77 @@ function _fxDraw(){
     +'Là nhu cầu chi cho dự án (gồm cả giá mua dự án), không phải kế hoạch vốn được giao hay số giải ngân đã xác nhận. Chỉ tính kịch bản cơ sở: không gồm dự án chưa có chủ trương đầu tư và các dự án mô hình DC xếp ngoài kịch bản cơ sở (gồm Đại lộ cảnh quan sông Hồng, điện khí LNG, thủy điện, lưới điện, chuỗi Lô B). Cùng cách tính và cùng danh mục với tab Giải ngân.';
 }
 function _ymdVN(s){ const a=String(s||'').split('-'); return a.length===3?(+a[2])+'/'+(+a[1])+'/'+a[0]:s; }
+/* ĐÃ GIẢI NGÂN THEO BÁO CÁO BỘ TÀI CHÍNH (tab Nhà nước, user 24/12) — số THỰC TẾ, cùng khung fx-* với Nhu cầu vốn, id riêng db-*.
+   Mỗi kỳ là số LUỸ KẾ từ đầu năm. Mỗi báo cáo chỉ liệt kê một phần dự án → dự án vắng mặt giữ số của báo cáo gần nhất trong năm. */
+let _db={yr:0, i:-1, type:'', rank:'gn', sel:null};
+function _dbYear(yr){                                 // {kys:[tháng], rows:[{p,cat,at:[{gn,kh,pct,ky,own}]}]}
+  const mos=new Set(), rows=[]; let byP={}; P.forEach(p=>{ byP[p.id]=p; });
+  const S={}; Object.keys(DISB).forEach(t=>{ (DISB[t].series||[]).forEach(s=>{ const k=_disbKy(s.ky); if(!k||k.yr!==yr||s.gn==null) return; mos.add(k.mo); (S[t]=S[t]||{})[k.mo]=s; }); });
+  const kys=[...mos].sort((a,b)=>a-b);
+  Object.keys(S).forEach(t=>{ const p=byP[t]; if(!p) return; let last=null;
+    const at=kys.map(m=>{ const s=S[t][m]; if(s) last={gn:+s.gn||0, kh:s.kh!=null?+s.kh:null, pct:s.pct, mo:m}; return last?Object.assign({now:!!s},last):null; });
+    if(at.some(x=>x&&(x.gn>0||x.kh>0))) rows.push({id:t, p:p, name:p.name, cat:_fxCatOf(p.g,p.kind,'','',p.name), at:at}); });
+  return {yr:yr, kys:kys, rows:rows};
+}
+function _dbInit(){
+  const box=document.getElementById('db-sec'); if(!box) return;
+  const ys=[...new Set([].concat(...Object.values(DISB).map(d=>(d.series||[]).map(s=>(_disbKy(s.ky)||{}).yr))))].filter(y=>y>=2026).sort((a,b)=>b-a);   // trước 2026 báo cáo mới đọc được vài dự án
+  if(!ys.length){ box.remove(); return; }
+  if(ys.indexOf(_db.yr)<0) _db.yr=ys[0];
+  const D=_dbYear(_db.yr), opt=(v,t,c)=>'<option value="'+v+'"'+(String(c)===String(v)?' selected':'')+'>'+t+'</option>';
+  if(_db.i<0||_db.i>=D.kys.length) _db.i=D.kys.length-1;
+  const cats=FX_CAT.filter(c=>D.rows.some(r=>r.cat===c[0]));
+  box.className='sum-sec fxw';
+  box.innerHTML='<div class="fx-hd"><h3>Vốn đã giải ngân của các dự án</h3><span class="fx-tag">Báo cáo Bộ Tài chính · đến tháng '+D.kys[D.kys.length-1]+'/'+D.yr+'</span></div><p class="fx-sub"></p>'
+    +'<form class="fx-f" onsubmit="return false" style="grid-template-columns:'+(ys.length>1?'minmax(0,1fr) minmax(0,1fr)':'minmax(0,330px)')+'">'
+      +(ys.length>1?'<label>Năm<select id="db-yr">'+ys.map(y=>opt(y,y,_db.yr)).join('')+'</select></label>':'')
+      +'<label>Loại dự án<select id="db-type">'+opt('','Tất cả loại',_db.type)+cats.map(c=>opt(c[0],c[1],_db.type)).join('')+'</select></label></form>'
+    +'<div class="fx-body"><div class="fx-cp"><div class="fx-ch"><div><p class="fx-ct">Luỹ kế giải ngân từ đầu năm '+D.yr+'</p><p class="fx-cs">'+UKD()+' · bấm cột để chọn kỳ báo cáo</p></div>'
+      +'<div class="fx-kpi"><strong id="db-amt"></strong><span id="db-amtl"></span></div></div><div class="fx-chart" id="db-chart"></div><div class="fx-lg" id="db-lg"></div></div>'
+    +'<div class="fx-pp"><div class="fx-ph"><p class="fx-ct">Giải ngân từng dự án</p><select id="db-rank">'+opt('gn','Đã giải ngân',_db.rank)+opt('left','Còn phải giải ngân',_db.rank)+opt('low','Tỉ lệ thấp nhất',_db.rank)+'</select></div>'
+      +'<p class="fx-res" id="db-res"></p><div class="fx-list" id="db-list"></div><div class="fx-det" id="db-det"></div></div></div><p class="fx-note" id="db-note"></p>';
+  const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.addEventListener('change',f); };
+  on('db-yr',e=>{ _db.yr=+e.target.value; _db.i=-1; _db.type=''; _db.sel=null; _dbInit(); });
+  on('db-type',e=>{ _db.type=e.target.value; _db.sel=null; _dbDraw(D); });
+  on('db-rank',e=>{ _db.rank=e.target.value; _db.sel=null; _dbDraw(D); });
+  _dbDraw(D);
+}
+function _dbDraw(D){
+  const R=D.rows.filter(r=>!_db.type||r.cat===_db.type), n=D.kys.length, i=_db.i, $=x=>document.getElementById(x);
+  const ky=m=>'T'+m+'/'+D.yr, ty=v=>nf(Math.round(mv(v||0)));
+  const S=FX_CAT.map(c=>({n:c[1], col:c[2], y:D.kys.map((_,k)=>R.reduce((a,r)=>a+(r.cat===c[0]&&r.at[k]?r.at[k].gn:0),0))})).filter(s=>s.y.some(v=>v>0));
+  const T=D.kys.map((_,k)=>S.reduce((a,s)=>a+s.y[k],0));
+  const cur=R.map(r=>({r:r, a:r.at[i]})).filter(x=>x.a);
+  const full=cur.every(x=>x.a.kh!=null||!(x.a.gn>0)), KH=cur.reduce((a,x)=>a+(x.a.kh||0),0);     // % chỉ tính khi mọi dự án của kỳ có kế hoạch
+  $('db-amt').textContent=_ek(T[i]); $('db-amtl').textContent=UK()+' · đến '+ky(D.kys[i])+(full&&KH?' · '+Math.round(T[i]/KH*100)+'% kế hoạch':'');
+  const sc=_fxNice(Math.max.apply(null,T)), pct=v=>(v/sc.lim*100).toFixed(2)+'%';
+  let grid=''; for(let t=0;t<=sc.lim+sc.step/20;t+=sc.step) grid+='<div style="bottom:'+pct(t)+'"><span>'+_ek(t)+'</span></div>';
+  $('db-chart').innerHTML='<div class="fx-grid">'+grid+'</div><div class="fx-yrs" style="grid-template-columns:repeat('+n+',minmax(0,1fr))">'
+    +D.kys.map((m,k)=>{ let acc=0; const seg=S.map(s=>{ const h=s.y[k], b=acc; acc+=h; return h>0?'<i style="bottom:'+pct(b)+';height:'+pct(h)+';background:'+s.col+'"></i>':''; }).join('');
+      return '<button type="button" class="fx-yr" aria-pressed="'+(k===i)+'" data-i="'+k+'" title="Luỹ kế đến '+ky(m)+': '+_ek(T[k])+' '+UK()+'"><span class="fx-mk">'+seg+'<b style="bottom:calc('+pct(T[k])+' + 5px)">'+_ek(T[k])+'</b></span><span class="fx-yn">'+ky(m)+'</span></button>'; }).join('')+'</div>';
+  $('db-chart').querySelectorAll('.fx-yr').forEach(b=>b.onclick=()=>{ _db.i=+b.dataset.i; _dbDraw(D); });
+  $('db-lg').innerHTML=S.map(s=>'<span><i style="background:'+s.col+'"></i>'+s.n+' <b>'+_ek(s.y[i])+'</b></span>').join('');
+  const rate=a=>a.pct!=null?+a.pct:(a.kh>0?a.gn/a.kh*100:null);
+  let E=cur.map(x=>({id:x.r.id, r:x.r, a:x.a, left:x.a.kh!=null?Math.max(0,x.a.kh-x.a.gn):null, rt:rate(x.a)}));
+  E=_db.rank==='left'?E.filter(e=>e.left>0).sort((a,b)=>b.left-a.left):_db.rank==='low'?E.filter(e=>e.rt!=null&&(e.a.kh>0||e.a.gn>0)).sort((a,b)=>a.rt-b.rt||b.left-a.left):E.filter(e=>e.a.gn>0).sort((a,b)=>b.a.gn-a.a.gn);
+  if(!E.some(e=>e.id===_db.sel)) _db.sel=E[0]?E[0].id:null;
+  const val=e=>_db.rank==='left'?e.left:e.a.gn, mx=Math.max.apply(null,E.map(val).concat(1));
+  $('db-res').textContent=E.length?E.length+' dự án · '+(_db.rank==='left'?'kế hoạch chưa giải ngân':'luỹ kế')+' đến '+ky(D.kys[i])+' · '+UTD()+' · % kế hoạch năm':(_db.rank==='left'?'Báo cáo kỳ này chưa có số kế hoạch của từng dự án.':'Không có dự án phù hợp.');
+  $('db-list').innerHTML=E.map(e=>'<button type="button" class="fx-row db-row" aria-pressed="'+(e.id===_db.sel)+'" data-id="'+e.id+'"><span class="fx-nm" title="'+esc(e.r.name)+'">'+esc(e.r.name)+'</span><span class="fx-mt"><i style="width:'
+    +(_db.rank==='low'?Math.min(100,e.rt):val(e)/mx*100).toFixed(1)+'%"></i></span><small>'+ty(val(e))+'</small><small class="db-pc">'+(e.rt!=null?Math.round(e.rt)+'%':'—')+'</small></button>').join('');
+  const det=e=>{ if(!e){ $('db-det').innerHTML='<p>Chọn kỳ khác để xem dự án.</p>'; return; }
+    const p=e.r.p, num=[['Đã giải ngân',ty(e.a.gn)],['Kế hoạch năm',e.a.kh!=null?ty(e.a.kh):'—'],['Tỉ lệ',e.rt!=null?(Math.round(e.rt*10)/10).toLocaleString('vi-VN')+'%':'—']];
+    const hist=D.kys.map((m,k)=>e.r.at[k]&&e.r.at[k].now?[ky(m),ty(e.r.at[k].gn)]:null).filter(Boolean), m2=a=>'<div class="fx-nums">'+a.map(x=>'<span>'+x[0]+'<b>'+x[1]+'</b></span>').join('')+'</div>';
+    $('db-det').innerHTML='<h4>'+esc(e.r.name)+'</h4>'+m2(num)+(e.a.now?'':'<p>Báo cáo '+ky(D.kys[i])+' không liệt kê dự án này; đang dùng số đến '+ky(e.a.mo)+'.</p>')
+      +'<p>Luỹ kế qua các kỳ ('+UTD()+')</p>'+m2(hist)+'<p><a href="#" onclick="event.preventDefault();_ecoGo('+p.id+')">Xem dự án →</a></p>'; };
+  $('db-list').querySelectorAll('.fx-row').forEach(b=>b.onclick=()=>{ _db.sel=b.dataset.id; $('db-list').querySelectorAll('.fx-row').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); det(E.find(e=>e.id===_db.sel)); });
+  det(E.find(e=>e.id===_db.sel));
+  const old=cur.filter(x=>!x.a.now&&x.a.gn>0), M=DISB_META[D.kys[i]+'T'+D.yr];
+  $('db-note').innerHTML='Số thực tế theo báo cáo phân bổ, giải ngân vốn đầu tư công của Bộ Tài chính'+(M&&/^https:\/\//.test(M.url||'')?' (<a href="'+esc(M.url)+'" target="_blank" rel="noopener">'+esc((M.title||'').split(':')[0])+'</a>)':'')+', luỹ kế từ đầu năm, chỉ gồm các dự án có trong phụ lục báo cáo và được trang theo dõi, kể cả phần vốn nhà nước trong dự án của tập đoàn. '
+    +(old.length?old.length+' dự án không có trong báo cáo '+ky(D.kys[i])+' nên giữ số của báo cáo gần nhất ('+_ek(old.reduce((a,x)=>a+x.a.gn,0))+' '+UKD()+'). ':'')
+    +(M&&M.total_gn&&!_db.type?'Tổng ghi trong phụ lục báo cáo kỳ này là '+_ek(M.total_gn)+' '+UKD()+', đạt '+Math.round(M.total_pct)+'% kế hoạch. ':'')
+    +'Số dự án trong từng báo cáo khác nhau, nên mức tăng giữa hai kỳ có một phần do thêm dự án.';
+}
 function _ecoPjInit(L){
   const q=document.getElementById('eco-pq'), box=document.getElementById('eco-psug'); if(!q) return;
   const show=function(v){ const nq=_norm(v||''), hit=L.filter(p=>_pMatch(p,nq)).slice(0,20);
