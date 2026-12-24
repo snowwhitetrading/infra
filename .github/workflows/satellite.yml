@@ -27,6 +27,7 @@ jobs:
   export:
     runs-on: ubuntu-latest
     steps:
+      - run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
@@ -44,7 +45,7 @@ jobs:
         env:
           IRIS_MONGO_URI: ${{ secrets.DATABASE }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: timeout 4500 python media_onboard.py || echo "toạ độ dự án mới bỏ qua — tháng sau làm tiếp"
+        run: timeout 3000 python media_onboard.py || echo "toạ độ dự án mới bỏ qua — tháng sau làm tiếp"
 
       - name: Export Sentinel-2
         if: ${{ !github.event.inputs.frame_tids }}
@@ -55,9 +56,23 @@ jobs:
           if [ -n "${{ github.event.inputs.from }}" ]; then ARGS="$ARGS --from ${{ github.event.inputs.from }}"; fi
           timeout 5400 python export_satellite.py $ARGS || echo "export dừng/timeout (incremental, tháng sau tiếp tục)"
           # trang Bất động sản: dự án đang triển khai trên Cafeland (~2.300 khung, ảnh theo tháng, giữ 13 tháng gần nhất)
-          timeout 7200 python export_re_satellite.py --prune --budget-min 100 || echo "export BĐS dừng/timeout (incremental)"
+          timeout 6300 python export_re_satellite.py --prune --budget-min 100 || echo "export BĐS dừng/timeout (incremental)"
           # ảnh cách đều 5 km dọc các tuyến đang thi công (satellite_export/line/ + line_manifest.csv), giữ 13 tháng
-          timeout 5400 python export_line_satellite.py --prune --budget-min 75 || echo "export dọc tuyến dừng/timeout (incremental)"
+          timeout 4800 python export_line_satellite.py --prune --budget-min 75 || echo "export dọc tuyến dừng/timeout (incremental)"
+
+      # Lưu ảnh NGAY sau khi xuất: GitHub cắt job ở 6 giờ, soát khung chạy quá giờ cũng không mất ảnh
+      - name: Commit ảnh mới
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add satellite_export
+          if git diff --cached --quiet; then
+            echo "Không có ảnh mới."
+          else
+            git commit -m "Vệ tinh: cập nhật ảnh Sentinel-2 (tự động hằng tháng)"
+            for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 10; done
+            echo "::error::Không đẩy được ảnh lên repo"; exit 1
+          fi
 
       - name: Trust workspace (để Claude được Read ảnh khi soát khung)
         run: |
@@ -71,10 +86,13 @@ jobs:
           if [ -n "${{ github.event.inputs.frame_tids }}" ]; then
             timeout 3600 python sat_frame_check.py --tids "${{ github.event.inputs.frame_tids }}" --dry || true
           else
-            timeout 5400 python sat_frame_check.py --max 25 || echo "soát khung dừng/timeout — tháng sau soát tiếp"
+            LEFT=$(( 20400 - ( $(date +%s) - JOB_START ) ))      # dừng trước mốc 6 giờ của GitHub (chừa 20 phút để lưu)
+            [ "$LEFT" -gt 5400 ] && LEFT=5400
+            if [ "$LEFT" -lt 300 ]; then echo "hết giờ — tháng sau soát tiếp"; exit 0; fi
+            timeout "$LEFT" python sat_frame_check.py --max 25 || echo "soát khung dừng/timeout — tháng sau soát tiếp"
           fi
 
-      - name: Commit ảnh mới
+      - name: Commit khung đã dời
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -83,5 +101,6 @@ jobs:
             echo "Không có ảnh mới."
           else
             git commit -m "Vệ tinh: cập nhật ảnh Sentinel-2 (tự động hằng tháng)"
-            git push
+            for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 10; done
+            echo "::error::Không đẩy được ảnh lên repo"; exit 1
           fi

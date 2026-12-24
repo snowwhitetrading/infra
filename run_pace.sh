@@ -3,7 +3,7 @@
 #   prepare (pymongo) → chia lô → claude -p đọc-hiểu từng lô → gộp → apply (pymongo).
 # Chạy: GitHub Actions pace_weekly.yml (18h thứ 7 VN) — server Viettel đã hết hạn 12/2026
 set -euo pipefail
-export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"   # cron thiếu PATH → khai báo rõ
+export PATH="$PATH:/usr/local/bin:/usr/bin:/bin"   # NỐI SAU: đặt trước thì python3 = bản hệ thống của máy GitHub (không có pymongo) → job chết ngay (19/12)
 export PYTHONIOENCODING=utf-8
 cd "$(dirname "$0")"
 

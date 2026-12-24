@@ -72,8 +72,7 @@ db = MongoClient(mongo_uri(), serverSelectionTimeoutMS=20000)["dc_commodity"]
 act = {d["tid"] for d in db["Infra_Projects_Registry"].find({"active": True}, {"tid": 1}) if d.get("tid")}
 ps = sorted((p["id"], p.get("name", "")) for p in db["Infra_Project_Tracker"].find({"_key": "project"}, {"id": 1, "name": 1})
             if p["id"] in act)
-open('disb_out/tracker_list.txt', 'w', encoding='utf-8').write("
-".join(f"{i}	{n}" for i, n in ps))
+open('disb_out/tracker_list.txt', 'w', encoding='utf-8').write("\n".join(f"{i}	{n}" for i, n in ps))
 print("danh sách tracker:", len(ps), "dự án")
 PY
 PROMPT="$(cat disb_agent_prompt.txt)

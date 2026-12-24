@@ -3,6 +3,18 @@ name: Site · Deploy nhanh (khi push)
 on:
   push:
     branches: [main]           # mỗi lần sửa template/code/ảnh → build lại trang từ DB + deploy
+  workflow_run:                # job dữ liệu xong → dựng lại trang ngay, không chờ lượt chạy theo giờ
+    workflows:
+      - "Giải ngân · Tự động khi có báo cáo mới (kiểm tra hằng ngày · Claude Pro/Max)"
+      - "Tin · Google News theo tên dự án (hằng ngày)"
+      - "Dự án mới · Dò đề xuất + đưa vào danh mục + chấm nhịp độ (hằng ngày · Claude)"
+      - "Tổng quan + Tập đoàn · Nhận xét + bảng chính sách (hằng tuần · Claude)"
+      - "Tiến độ · Chấm lại nhịp độ lỗi thời (hằng tuần · Claude)"
+      - "Tiến độ · Chấm nhịp độ + % (hằng tháng · Claude)"
+      - "Vệ tinh · Xuất ảnh Sentinel-2 (hằng tháng)"
+      - "Vệ tinh · Nhận xét ảnh (hằng tháng · Claude)"
+      - "Hình ảnh · Video YouTube + thước phim (hằng tháng · Gemini)"
+    types: [completed]
   workflow_dispatch:
 
 permissions:

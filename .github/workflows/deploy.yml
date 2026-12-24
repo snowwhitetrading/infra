@@ -2,7 +2,7 @@ name: Site · Pipeline dữ liệu + deploy (hằng giờ)
 
 on:
   schedule:
-    - cron: '0 * * * *'      # MỖI GIỜ — scrape 16 báo → radar → newsflow → promote → build → deploy
+    - cron: '17 * * * *'     # phút 17: đầu giờ GitHub quá tải, hay bỏ lượt (thực tế chỉ còn 4-5 lần/ngày). MỖI GIỜ — scrape 16 báo → radar → newsflow → promote → build → deploy
   workflow_dispatch:          # cho phép bấm chạy tay
   # KHÔNG chạy theo push nữa: push (sửa UI/template) do site.yml lo, deploy nhanh ~1 phút
 

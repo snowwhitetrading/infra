@@ -4,7 +4,7 @@
 # CHỈ ghi lịch sử (--hist-only), KHÔNG đè verdict hiện tại. Tốn quota → chạy 1 lần, nên để qua đêm.
 #   ./backfill_pace_history.sh [START=2026-01]
 set -euo pipefail
-export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
+export PATH="$PATH:/usr/local/bin:/usr/bin:/bin"
 export PYTHONIOENCODING=utf-8
 cd "$(dirname "$0")"
 
