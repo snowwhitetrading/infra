@@ -3106,5 +3106,189 @@
 "Vệt nền mới và bãi công trường cạnh đường hiện hữu"
 ]
 }
+},
+"37": {
+"asof": "2026-11-22",
+"summary": "13/14 điểm đã thấy thi công, phần lớn mới xuất hiện so với ảnh đầu kỳ (11/2025–1/2026). Năm điểm có dải nền đỏ liền mạch chạy suốt khung: km 2,5, 22,5, 42,5, 47,5 và 67,5 (tính từ đầu Liên Khương). Tám điểm khác đang phát quang, đắp nền từng đoạn; riêng km 37,5 chưa thấy dấu hiệu. Chưa điểm nào có mặt đường.",
+"pts": {
+"37_00025": [
+"Nền đường liền mạch",
+"Dải nền chạy ngang khung, sát khu dân cư"
+],
+"37_00075": [
+"Phát quang, đắp nền",
+"Vệt đào đắp chéo khung, chưa liền"
+],
+"37_00125": [
+"Phát quang, đắp nền",
+"Vệt đất mới còn mờ, chưa liền"
+],
+"37_00175": [
+"Phát quang, đắp nền",
+"Vệt nền hẹp chạy chéo khung"
+],
+"37_00225": [
+"Nền đường liền mạch",
+"Dải nền đỏ chạy suốt khung"
+],
+"37_00275": [
+"Phát quang, đắp nền",
+"Đào đắp mạnh ở giữa khung, chưa liền"
+],
+"37_00325": [
+"Phát quang, đắp nền",
+"Mới có vài mảng đất trống"
+],
+"37_00375": [
+"Chưa thấy thi công",
+"Vườn cây và dân cư như ảnh đầu kỳ"
+],
+"37_00425": [
+"Nền đường liền mạch",
+"Dải nền đỏ rộng chạy suốt khung"
+],
+"37_00475": [
+"Nền đường liền mạch",
+"Dải nền đỏ rộng chạy suốt khung"
+],
+"37_00525": [
+"Phát quang, đắp nền",
+"Vệt nền từng đoạn"
+],
+"37_00575": [
+"Phát quang, đắp nền",
+"Vệt nền dài nhưng còn đứt đoạn"
+],
+"37_00625": [
+"Phát quang, đắp nền",
+"Có vệt nền ở nửa đông của khung"
+],
+"37_00675": [
+"Nền đường liền mạch",
+"Dải nền chạy suốt khung"
+]
+}
+},
+"65": {
+"asof": "2026-11-22",
+"summary": "6/12 điểm đã thấy thi công, tập trung ở nửa phía Dầu Giây: km 37,5, 47,5 và 52,5 có dải nền liền mạch, km 42,5 và 57,5 mới phát quang. Nửa phía Tân Phú chỉ thấy vệt phát quang ở km 12,5; các điểm còn lại vẫn là rừng, vườn như ảnh tháng 11/2025. Chưa điểm nào có mặt đường.",
+"pts": {
+"65_00025": [
+"Chưa thấy thi công",
+"Vườn cây và dân cư như ảnh đầu kỳ"
+],
+"65_00075": [
+"Chưa thấy thi công",
+"Ruộng vườn, không thấy dải đất mới"
+],
+"65_00125": [
+"Phát quang, đắp nền",
+"Vệt phát quang chéo khung"
+],
+"65_00175": [
+"Chưa thấy thi công",
+"Ruộng vườn, không thấy dải đất mới"
+],
+"65_00225": [
+"Chưa thấy thi công",
+"Rừng, không đổi so với ảnh đầu kỳ"
+],
+"65_00275": [
+"Chưa thấy thi công",
+"Rừng, không đổi so với ảnh đầu kỳ"
+],
+"65_00325": [
+"Chưa thấy thi công",
+"Rừng, không đổi so với ảnh đầu kỳ"
+],
+"65_00375": [
+"Nền đường liền mạch",
+"Dải nền chéo khung, mới so với đầu kỳ"
+],
+"65_00425": [
+"Phát quang, đắp nền",
+"Vệt phát quang còn mờ"
+],
+"65_00475": [
+"Nền đường liền mạch",
+"Hai dải nền đỏ cắt nhau"
+],
+"65_00525": [
+"Nền đường liền mạch",
+"Dải nền đỏ rộng chạy chéo khung"
+],
+"65_00575": [
+"Phát quang, đắp nền",
+"Dải phát quang dọc khung"
+]
+}
+},
+"59": {
+"asof": "2026-11-25",
+"summary": "9/10 điểm chưa thấy thi công: vẫn là ruộng, dân cư như ảnh tháng 11/2025. Chỉ km 7,5 có một mảng đất mới bên khu dân cư.",
+"pts": {
+"59_00025": [
+"Chưa thấy thi công",
+"Không thấy dải đất mới"
+],
+"59_00075": [
+"Phát quang, đắp nền",
+"Mảng đất mới bên khu dân cư"
+],
+"59_00125": [
+"Chưa thấy thi công",
+"Không thấy dải đất mới"
+],
+"59_00175": [
+"Chưa thấy thi công",
+"Không thấy dải đất mới"
+],
+"59_00225": [
+"Chưa thấy thi công",
+"Không thấy dải đất mới"
+],
+"59_00275": [
+"Chưa thấy thi công",
+"Không thấy dải đất mới"
+],
+"59_00325": [
+"Chưa thấy thi công",
+"Không thấy dải đất mới"
+],
+"59_00375": [
+"Chưa thấy thi công",
+"Không thấy dải đất mới"
+],
+"59_00425": [
+"Chưa thấy thi công",
+"Không thấy dải đất mới"
+],
+"59_00475": [
+"Chưa thấy thi công",
+"Không thấy dải đất mới"
+]
+}
+},
+"219": {
+"asof": "2026-11-22",
+"summary": "4/4 điểm thấy dải nền sáng. Km 8,5 và 11,9 mới xuất hiện so với ảnh tháng 11/2025; km 1,7 và 5,1 đã có nền từ đầu kỳ. Chưa rõ đã rải mặt đường hay chưa.",
+"pts": {
+"219_00017": [
+"Nền đường liền mạch",
+"Dải nền thẳng, có từ đầu kỳ"
+],
+"219_00051": [
+"Nền đường liền mạch",
+"Dải nền qua khu dân cư, có từ đầu kỳ"
+],
+"219_00085": [
+"Nền đường liền mạch",
+"Dải nền chéo khung, mới so với đầu kỳ"
+],
+"219_00119": [
+"Nền đường liền mạch",
+"Dải nền dọc khung, mới so với đầu kỳ"
+]
+}
 }
 }

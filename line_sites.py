@@ -88,6 +88,8 @@ def tracked_lines(client, statuses=LINE_STATUS):
         {"_key": "project"}, {"_id": 0, "id": 1, "name": 1, "status": 1, "kind": 1})}
     arx, p2t = build_alias_regex(), pid2tid()
     rx = [(r, p2t[pid]) for pid, r in arx.items() if pid in p2t and p2t[pid] in trk]
+    # hình tuyến OSM đánh dấu prefer = đã đối chiếu là đúng đường đang thi công → không trộn hình Cafeland (có tuyến lệch vài km)
+    prefer = set(db["OSM_Infra"].distinct("tid", {"prefer": True}))
     out = {}
 
     def add(tid, seg):
@@ -96,7 +98,7 @@ def tracked_lines(client, statuses=LINE_STATUS):
     for d in db["Cafeland_Lines"].find({"coords.1": {"$exists": True}}, {"_id": 0, "title": 1, "coords": 1}):
         t = d.get("title") or ""
         tid = next((tid for r, tid in rx if r.search(t)), None)
-        if tid:
+        if tid and tid not in prefer:
             add(tid, d["coords"])
     for col in ("OSM_Infra", "Cafeland_Metro"):
         for d in db[col].find({"tid": {"$ne": None}}, {"_id": 0, "tid": 1, "segments": 1}):
