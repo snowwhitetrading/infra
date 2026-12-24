@@ -3144,7 +3144,7 @@ function renderEco(){
   // user 24/12: bỏ bảng Thông tin dự án ở cả hai tab
   // THÔNG TIN TỪNG DỰ ÁN CỦA TẬP ĐOÀN: ô tìm + 4 ô (thông tin · bản đồ · vệ tinh · thước phim)
   if(!_ecoPj || !L.some(p=>p.id===_ecoPj)){ const sc=p=>(_hasSat(p.id)?2:0)+(VIDEO[p.id]?2:0)+(_mapByPid()[p.id]?1:0); _ecoPj=(L.slice().sort((a,b)=>sc(b)-sc(a))[0]||{}).id; _ecoSatI=null; _ecoVidM=-1; _ecoVidI=0; }
-  if(!ST) h+='<div class="sum-sec"><h3 class="sum-h">Thông tin các dự án của tập đoàn</h3>'   // tab Nhà nước: bỏ bảng Thông tin dự án + mục 4 ô (user 24/12)
+  h+='<div class="sum-sec"><h3 class="sum-h">Thông tin các dự án của '+(ST?'Nhà nước':'tập đoàn')+'</h3>'   // mục 4 ô có ở CẢ hai tab (user 24/12 xác nhận giữ cho tab Nhà nước)
     +'<div class="map-bar" style="margin:0 0 4px"><div class="mf"><span>Dự án</span><div class="srch-box"><input id="eco-pq" type="search" placeholder="Gõ tên dự án…" autocomplete="off"><div class="srch-sug" id="eco-psug"></div></div></div></div>'
     +'<div class="eco-pj"><div><p class="pj-h">Thông tin dự án</p><div class="pj-info" id="eco-pinfo"></div></div>'
     +'<div><p class="pj-h">Vị trí trên bản đồ</p><div id="eco-pmap"></div></div>'
@@ -3154,7 +3154,7 @@ function renderEco(){
   body.querySelectorAll('.eco-cmp button').forEach(function(b){ b.onclick=function(){ _ecoCur=b.dataset.g; sel.value=_ecoCur; renderEco(); }; });
   const fcs=document.getElementById('eco-fc'); if(fcs) fcs.onchange=function(){ _ecoFc=fcs.value; renderEco(); };
   _fxInit(L,ST,ELB);
-  if(!ST) _ecoPjInit(L);
+  _ecoPjInit(L);
 }
 // ===== NHU CẦU VỐN THEO NĂM (tab Tập đoàn / Nhà nước) — format theo Dragon Day 2026 (slide "Explore megaprojects" + slide capex từng tập đoàn) =====
 // Nguồn: mô hình nhu cầu vốn DC theo dự án (CAPEX_MODEL ← Infra_Project_Capex_Estimates); dự án chưa có trong mô hình thì ước từ
@@ -3315,7 +3315,7 @@ function _ecoPjInit(L){
   q.onblur=()=>setTimeout(()=>{ box.classList.remove('on'); const p=P.find(x=>x.id===_ecoPj); q.value=p?p.name:''; },200);
   _ecoPick(_ecoPj, true);
 }
-function _ecoGo(id){ if(!document.querySelector('.eco-pj')){ _openProj(id); return; } _ecoPick(id);   // tab Nhà nước không có khu 4 ô → mở ở tab Tiến độ
+function _ecoGo(id){ if(!document.querySelector('.eco-pj')){ _openProj(id); return; } _ecoPick(id);   // không có khu 4 ô thì mở ở tab Tiến độ
   const g=document.querySelector('.eco-pj'); if(g) g.scrollIntoView({behavior:'smooth',block:'start'}); }
 function _ecoPick(id, keep){
   if(!keep){ _ecoSatI=null; _ecoVidM=-1; _ecoVidI=0; }
