@@ -3290,5 +3290,109 @@
 "Dải nền dọc khung, mới so với đầu kỳ"
 ]
 }
+},
+"64": {
+"asof": "2026-11-22",
+"summary": "4/13 điểm có dấu hiệu thi công, đều mới so với ảnh cuối năm 2025: rõ nhất ở km 12,5 (tính từ đầu Tân Phú) với dải nền sáng dài hơn nửa khung; km 32,5, 52,5 và 62,5 mới có vệt phát quang. Chín điểm còn lại vẫn là rừng, vườn, dân cư. Chưa điểm nào có mặt đường.",
+"pts": {
+"64_00025": [
+"Chưa thấy thi công",
+"Rừng, vườn, dân cư; không thấy dải đất mới"
+],
+"64_00075": [
+"Chưa thấy thi công",
+"Rừng, vườn, dân cư; không thấy dải đất mới"
+],
+"64_00125": [
+"Phát quang, đắp nền",
+"Dải nền sáng dài hơn nửa khung"
+],
+"64_00175": [
+"Chưa thấy thi công",
+"Rừng, vườn, dân cư; không thấy dải đất mới"
+],
+"64_00225": [
+"Chưa thấy thi công",
+"Rừng, vườn, dân cư; không thấy dải đất mới"
+],
+"64_00275": [
+"Chưa thấy thi công",
+"Rừng, vườn, dân cư; không thấy dải đất mới"
+],
+"64_00325": [
+"Phát quang, đắp nền",
+"Vệt mở đường xuyên rừng, mây che một phần"
+],
+"64_00375": [
+"Chưa thấy thi công",
+"Rừng, vườn, dân cư; không thấy dải đất mới"
+],
+"64_00425": [
+"Chưa thấy thi công",
+"Rừng, vườn, dân cư; không thấy dải đất mới"
+],
+"64_00475": [
+"Chưa thấy thi công",
+"Rừng, vườn, dân cư; không thấy dải đất mới"
+],
+"64_00525": [
+"Phát quang, đắp nền",
+"Vệt đất đỏ ở nửa dưới khung"
+],
+"64_00575": [
+"Chưa thấy thi công",
+"Rừng, vườn, dân cư; không thấy dải đất mới"
+],
+"64_00625": [
+"Phát quang, đắp nền",
+"Vệt đất đỏ ngắn ở nửa trên khung"
+]
+}
+},
+"60": {
+"asof": "2026-11-22",
+"summary": "8/10 điểm có dấu hiệu thi công, trong đó km 12,5, 27,5, 32,5 và 47,5 có dải nền liền mạch. Chỉ có ảnh ở khoảng 49 km đã có hình tuyến trên bản đồ, chưa phủ hết tuyến. Chưa điểm nào xác định được mặt đường.",
+"pts": {
+"60_00025": [
+"Phát quang, đắp nền",
+"Vệt đất mờ chéo khung"
+],
+"60_00075": [
+"Phát quang, đắp nền",
+"Vài mảng đào đắp ở giữa khung"
+],
+"60_00125": [
+"Nền đường liền mạch",
+"Dải nền chạy suốt khung, mới so với đầu kỳ"
+],
+"60_00175": [
+"Chưa thấy thi công",
+"Rừng, vườn, dân cư; không thấy dải đất mới"
+],
+"60_00225": [
+"Phát quang, đắp nền",
+"Dải phát quang từ khu dân cư về phía đông"
+],
+"60_00275": [
+"Nền đường liền mạch",
+"Dải nền ngang khung, mới so với đầu kỳ"
+],
+"60_00325": [
+"Nền đường liền mạch",
+"Dải nền ngang khung, mới so với đầu kỳ"
+],
+"60_00375": [
+"Phát quang, đắp nền",
+"Vệt nền ở nửa trái khung, dừng trước sông"
+],
+"60_00425": [
+"Chưa thấy thi công",
+"Rừng, vườn, dân cư; không thấy dải đất mới"
+],
+"60_00475": [
+"Nền đường liền mạch",
+"Nền và nhánh nút giao, một phần có từ đầu kỳ"
+]
+}
 }
 }
