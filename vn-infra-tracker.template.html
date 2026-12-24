@@ -723,7 +723,7 @@ footer code{font-family:"Manrope",monospace;background:var(--sunk);padding:1px 4
 .fx-hd h3{margin:0;font-size:22px;font-weight:500;letter-spacing:-.015em;line-height:1.25;color:var(--ink)}
 .fx-tag{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
 .fx-sub{font-size:15px;line-height:1.5;margin:12px 0 16px;color:var(--ink)}.fx-sub b{font-weight:700}
-.fx-f{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr auto;gap:12px;align-items:end;margin:0 0 22px}
+.fx-f{display:grid;grid-template-columns:1fr 1fr 1.6fr auto;gap:12px;align-items:end;margin:0 0 22px}
 .fx-f label{display:grid;gap:5px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
 .fxw select,.fxw input,.fx-f button{border:1px solid var(--rule2);border-radius:var(--radius-sm);background:var(--card);color:var(--ink);padding:6px 10px;min-height:36px;font:inherit;font-size:13px;letter-spacing:0;text-transform:none}
 .fx-f button{padding-inline:15px;cursor:pointer}.fx-f button:hover,.fxw select:hover,.fxw input:hover{border-color:var(--ink3)}
@@ -3184,8 +3184,7 @@ function renderEco(){
 const FX_Y=[2026,2027,2028,2029,2030,2031];
 const FX_CAT=[['air','Sân bay','var(--brand)'],['road','Đường bộ & cầu','var(--accent)'],['rail','Đường sắt & metro','#5FB3A9'],['port','Cảng & logistics','#A9D4CE'],   // bảng màu sẵn có của web: hạ tầng = các sắc teal
   ['re','Bất động sản & đô thị','var(--gpmb)'],['acq','Mua dự án','var(--swap)'],['oth','Khác','var(--ink3)']];                                                         // bất động sản = nâu đất
-const FX_OPT='repeating-linear-gradient(45deg,var(--ink3) 0 3px,transparent 3px 6px)';   // cùng kiểu sọc "dự án đề xuất" cũ
-let _fx={y:1, type:'', cov:'base', q:'', rank:'draw', sel:null, src:null}, _fxCtx=null;
+let _fx={y:1, type:'', q:'', rank:'draw', sel:null, src:null}, _fxCtx=null;
 function _fxCatOf(g,kind,type,cat,name){
   const s=_norm([g,cat,name].join(' '));
   if(g==='Sân bay'||/san bay|cang hang khong|nha ga|\bats?c\b/.test(s)) return 'air';
@@ -3235,7 +3234,6 @@ function _fxInit(L,ST,ELB){
   box.innerHTML='<div class="fx-hd"><h3 id="fx-h"></h3><span class="fx-tag" id="fx-tag"></span></div><p class="fx-sub" id="fx-sub"></p>'
     +'<form class="fx-f" onsubmit="return false">'
       +'<label>Loại dự án<select id="fx-type">'+opt('','Tất cả loại',_fx.type)+cats.map(c=>opt(c[0],c[1],_fx.type)).join('')+'</select></label>'
-      +'<label>Phạm vi<select id="fx-cov">'+opt('base','Kịch bản cơ sở',_fx.cov)+opt('all','Cơ sở + đề xuất',_fx.cov)+opt('opt','Chỉ dự án đề xuất',_fx.cov)+'</select></label>'
       +'<label>Nguồn số<select id="fx-src">'+opt('model','Mô hình DC',_fx.src)+opt('all','Mô hình DC + ước tính',_fx.src)+'</select></label>'
       +'<label>Tìm dự án<input id="fx-q" type="search" placeholder="vd Gia Bình" value="'+esc(_fx.q)+'"></label>'
       +'<button type="button" id="fx-reset">Đặt lại</button></form>'
@@ -3247,25 +3245,22 @@ function _fxInit(L,ST,ELB){
     +'<p class="fx-note" id="fx-note"></p>';
   const on=(id,ev,f)=>{ const e=document.getElementById(id); if(e) e.addEventListener(ev,f); };
   on('fx-type','change',e=>{ _fx.type=e.target.value; _fx.sel=null; _fxDraw(); });
-  on('fx-cov','change',e=>{ _fx.cov=e.target.value; _fx.sel=null; _fxDraw(); });
   on('fx-src','change',e=>{ _fx.src=e.target.value; _fx.sel=null; _fxDraw(); });
   on('fx-rank','change',e=>{ _fx.rank=e.target.value; _fx.sel=null; _fxDraw(); });
   on('fx-q','input',e=>{ _fx.q=e.target.value; _fx.sel=null; _fxDraw(); });
-  on('fx-reset','click',()=>{ _fx={y:1,type:'',cov:'base',q:'',rank:'draw',sel:null,src:null}; _fxInit(L,ST,ELB); });
+  on('fx-reset','click',()=>{ _fx={y:1,type:'',q:'',rank:'draw',sel:null,src:null}; _fxInit(L,ST,ELB); });
   _fxDraw();
 }
 function _fxNice(max){ if(max<=0) return {step:1,lim:4}; const n=max*1.09/4, pw=10**Math.floor(Math.log10(n)), st=([1,2,2.5,5,10].find(x=>x>=n/pw)||10)*pw; return {step:st, lim:Math.ceil(max*1.11/st)*st}; }
 function _fxDraw(){
   const C=_fxCtx; if(!C) return;
   const nq=_norm(_fx.q).split(/\s+/).filter(Boolean);
-  const R=C.rows.filter(r=>(_fx.src==='all'||r.src==='model') && (_fx.cov==='all'||(_fx.cov==='opt'?r.opt:!r.opt)) && (!_fx.type||r.parts.some(x=>x.c===_fx.type)) && nq.every(w=>r.nq.includes(w)));
+  const R=C.rows.filter(r=>(_fx.src==='all'||r.src==='model') && !r.opt && (!_fx.type||r.parts.some(x=>x.c===_fx.type)) && nq.every(w=>r.nq.includes(w)));
   const pv=(r,i)=>r.parts.filter(x=>!_fx.type||x.c===_fx.type).reduce((a,x)=>a+x.y[i],0);
   const NY=R.some(r=>r.src==='est')?FX_Y.indexOf(2030)+1:FX_Y.length; if(_fx.y>=NY) _fx.y=1;   // ước tính bổ sung chỉ rải tới 2030
   const YS=FX_Y.slice(0,NY), yi=_fx.y, Y=FX_Y[yi];
-  // chuỗi: dự án cơ sở theo loại; dự án đề xuất gộp một lớp sọc ở trên cùng (như "Optional projects" của Dragon Day)
-  const hatch=_fx.cov==='all';
-  const S=FX_CAT.filter(c=>!_fx.type||c[0]===_fx.type).map(c=>({k:c[0], n:c[1], col:c[2], y:YS.map((_,i)=>R.filter(r=>!(hatch&&r.opt)).reduce((a,r)=>a+r.parts.filter(x=>x.c===c[0]).reduce((b,x)=>b+x.y[i],0),0))}));
-  if(hatch) S.push({k:'opt', n:'Dự án đề xuất', col:FX_OPT, y:YS.map((_,i)=>R.filter(r=>r.opt).reduce((a,r)=>a+pv(r,i),0))});
+  // chuỗi theo loại dự án; phạm vi cố định = kịch bản cơ sở, không tính dự án đề xuất (user 24/12)
+  const S=FX_CAT.filter(c=>!_fx.type||c[0]===_fx.type).map(c=>({k:c[0], n:c[1], col:c[2], y:YS.map((_,i)=>R.reduce((a,r)=>a+r.parts.filter(x=>x.c===c[0]).reduce((b,x)=>b+x.y[i],0),0))}));
   const SS=S.filter(s=>s.y.some(v=>v>0)), T=YS.map((_,i)=>SS.reduce((a,s)=>a+s.y[i],0));
   const rk=R.slice().sort((a,b)=>pv(b,yi)-pv(a,yi)), top=rk[0];
   // user 24/12: tiêu đề cố định, không viết nhận xét ở đầu mục; dòng phụ chỉ báo khi bộ lọc không có dữ liệu
@@ -3287,7 +3282,7 @@ function _fxDraw(){
   const mixT=SS.reduce((a,s)=>a+s.y[yi],0);
   document.getElementById('fx-mix').innerHTML=SS.length>1&&mixT>0?'<p class="fx-ct" style="margin-top:18px">Cơ cấu năm '+Y+' theo loại</p>'
     +SS.slice().sort((a,b)=>b.y[yi]-a.y[yi]).filter(s=>s.y[yi]>0).map(function(s){
-      const tops=R.filter(r=>s.k==='opt'?r.opt:!(hatch&&r.opt)).map(r=>[r.name, s.k==='opt'?pv(r,yi):r.parts.filter(x=>x.c===s.k).reduce((a,x)=>a+x.y[yi],0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,2);
+      const tops=R.map(r=>[r.name, r.parts.filter(x=>x.c===s.k).reduce((a,x)=>a+x.y[yi],0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,2);
       return '<div class="fx-mi"><div><b>'+s.n+'</b><strong>'+_ek(s.y[yi])+'</strong></div><span class="fx-mb"><i style="width:'+(s.y[yi]/mixT*100).toFixed(1)+'%;background:'+s.col+'"></i></span>'
         +'<small>'+tops.map(t=>esc(t[0])+' '+_ek(t[1])).join(' · ')+'</small></div>'; }).join(''):'';
   // xếp hạng
@@ -3318,11 +3313,11 @@ function _fxDraw(){
       +'<p>'+(r.src==='model'?'Mô hình nhu cầu vốn DC':'Ước tính từ TMĐT, tiến độ và hạn — '+esc(r.basis||''))+(p?' · <a href="#" onclick="event.preventDefault();_ecoGo('+p.id+')">Xem dự án →</a>':'')+'</p>';
   }
   det(E.find(e=>e.id===_fx.sel));
-  const nM=R.filter(r=>r.src==='model').length, nE=R.length-nM, nX=C.rows.filter(r=>r.src==='est').length;
+  const nM=R.filter(r=>r.src==='model').length, nE=R.length-nM, nX=C.rows.filter(r=>r.src==='est'&&!r.opt).length;
   document.getElementById('fx-note').innerHTML='Đơn vị: '+UKD()+(_usd()?' (quy đổi '+nf(FX)+' đồng/USD)':'')+'. E = ước tính, F = dự phóng. '
     +(nM?nM+' dự án theo mô hình nhu cầu vốn DC'+(nE?', '+nE+' dự án chưa có trong mô hình được ước từ TMĐT, tiến độ và hạn hoàn thành. ':'. '):'')
     +(!nE&&_fx.src==='model'&&nX?'Chọn "Mô hình DC + ước tính" để cộng thêm '+nX+' dự án chưa có trong mô hình. ':'')
-    +'Là nhu cầu chi cho dự án (gồm cả giá mua dự án), không phải kế hoạch vốn được giao hay số giải ngân đã xác nhận.';
+    +'Là nhu cầu chi cho dự án (gồm cả giá mua dự án), không phải kế hoạch vốn được giao hay số giải ngân đã xác nhận. Chỉ tính kịch bản cơ sở, không gồm dự án đề xuất.';
 }
 function _ymdVN(s){ const a=String(s||'').split('-'); return a.length===3?(+a[2])+'/'+(+a[1])+'/'+a[0]:s; }
 function _ecoPjInit(L){
