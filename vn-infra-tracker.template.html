@@ -3139,7 +3139,7 @@ function renderEco(){
   const ECV=(!ST&&typeof OVERVIEW!=='undefined'&&OVERVIEW['eco:'+_ecoCur]&&OVERVIEW['eco:'+_ecoCur].von)||null;
   if(ECV) h+='<details class="sum-sec eco-dd"><summary class="sum-h">Nhận xét nhu cầu vốn · '+esc(_ecoCur)+'</summary><div class="eco-fcn"><p class="narr" style="margin-top:0">'+esc(ECV.tom_tat||'')+'</p>'
       +(ECV.y||[]).map(x=>'<div class="fcn-i"><b>'+esc(x.tieu_de||'')+'</b><p>'+esc(x.nd||'')+'</p></div>').join('')
-      +'<p class="sum-note">Claude viết từ lịch vốn, khối lượng, hạn và cơ cấu nguồn vốn của từng dự án'+(OVERVIEW['eco:'+_ecoCur].asof?', cập nhật '+esc(OVERVIEW['eco:'+_ecoCur].asof.split('-').reverse().join('/')):'')+'.</p></div></details>';
+      +'<p class="sum-note">Claude viết từ lịch vốn, khối lượng, hạn và cơ cấu nguồn vốn của từng dự án'+((ECV.asof||OVERVIEW['eco:'+_ecoCur].asof)?', cập nhật '+esc((ECV.asof||OVERVIEW['eco:'+_ecoCur].asof).split('-').reverse().join('/')):'')+'.</p></div></details>';
   // user 08/12: bỏ khối Ảnh vệ tinh mới nhất (xem ở khu 4 ô bên dưới)
   // user 24/12: bỏ bảng Thông tin dự án ở cả hai tab
   // THÔNG TIN TỪNG DỰ ÁN CỦA TẬP ĐOÀN: ô tìm + 4 ô (thông tin · bản đồ · vệ tinh · thước phim)
@@ -3301,7 +3301,7 @@ function _fxDraw(){
   const nM=R.filter(r=>r.src==='model').length, nE=R.length-nM;
   document.getElementById('fx-note').innerHTML='Đơn vị: '+UKD()+(_usd()?' (quy đổi '+nf(FX)+' đồng/USD)':'')+'. E = ước tính, F = dự phóng. '
     +(nM?nM+' dự án theo mô hình nhu cầu vốn DC'+(nE?', '+nE+' dự án chưa có trong mô hình được ước từ TMĐT, tiến độ và hạn hoàn thành. ':'. '):'')
-    +'Là nhu cầu chi cho dự án (gồm cả giá mua dự án), không phải kế hoạch vốn được giao hay số giải ngân đã xác nhận. Chỉ tính kịch bản cơ sở: không gồm dự án chưa có chủ trương đầu tư và các dự án mô hình DC xếp ngoài kịch bản cơ sở (phần lớn là điện khí LNG, thủy điện, lưới điện, chuỗi Lô B). Cùng cách tính và cùng danh mục với tab Giải ngân.';
+    +'Là nhu cầu chi cho dự án (gồm cả giá mua dự án), không phải kế hoạch vốn được giao hay số giải ngân đã xác nhận. Chỉ tính kịch bản cơ sở: không gồm dự án chưa có chủ trương đầu tư và các dự án mô hình DC xếp ngoài kịch bản cơ sở (gồm Đại lộ cảnh quan sông Hồng, điện khí LNG, thủy điện, lưới điện, chuỗi Lô B). Cùng cách tính và cùng danh mục với tab Giải ngân.';
 }
 function _ymdVN(s){ const a=String(s||'').split('-'); return a.length===3?(+a[2])+'/'+(+a[1])+'/'+a[0]:s; }
 function _ecoPjInit(L){
@@ -3855,7 +3855,7 @@ function _renderFc(){
       +ecoRows.map(function(x){ return sumRow(x.f,x.L,false); }).join('')+'</table></div>':'')
     +'<div class="eco-scroll"><table class="tb">'+head+show.map(tr).join('')+'</table></div>'
     +(allRows.length>TOP?'<p style="margin:8px 0 0"><button class="linkbtn" id="fc-more">'+(_fcAll?'Thu gọn':'Xem tất cả '+allRows.length+' dự án')+'</button></p>':'')
-    +'<p class="sum-note">Đơn vị: '+UTD()+' (K = '+UK()+'). Đây là <b>ước tính của trang</b>, không phải số công bố, cùng cách tính và cùng danh mục với phần “Nhu cầu vốn các năm tới” ở tab Tập đoàn, Nhà nước. Không gồm dự án chưa có chủ trương đầu tư và dự án mô hình DC xếp ngoài kịch bản cơ sở (phần lớn là điện khí LNG, thủy điện, lưới điện, chuỗi Lô B). '
+    +'<p class="sum-note">Đơn vị: '+UTD()+' (K = '+UK()+'). Đây là <b>ước tính của trang</b>, không phải số công bố, cùng cách tính và cùng danh mục với phần “Nhu cầu vốn các năm tới” ở tab Tập đoàn, Nhà nước. Không gồm dự án chưa có chủ trương đầu tư và dự án mô hình DC xếp ngoài kịch bản cơ sở (gồm Đại lộ cảnh quan sông Hồng, điện khí LNG, thủy điện, lưới điện, chuỗi Lô B). '
     +nDC+' dự án có trong mô hình nhu cầu vốn DC thì dùng lịch vốn của mô hình (gồm cả giá mua dự án). Các dự án còn lại được ước: vốn đã thực hiện được quy từ tiến độ từng phần (giải phóng mặt bằng khoảng 12% vốn, xây lắp 85%, hoàn thiện 3%; khâu chuẩn bị đầu tư coi như chưa tốn vốn); '
     +'phần còn lại rải đều theo tháng từ nay tới hạn hoàn thành có nguồn, rồi cộng theo từng năm. Năm '+_NOW.getFullYear()+' gồm phần đã làm từ đầu năm và phần rải cho các tháng còn lại. '
     +'Dự án có lịch vốn theo năm thì dùng lịch đó. '+(nModel?nModel+' dự án chưa có hạn chính thức (phần lớn đang chuẩn bị đầu tư hoặc mới khởi công) được rải theo khoảng thi công dự kiến của mô hình vốn DC Research (23/11/2026) — đây là giả định của mô hình, không phải cam kết. ':'')+'Hạn nào đòi chi hơn 6% tổng vốn mỗi tháng mới kịp thì coi là không còn khả thi và xếp vào “chưa xác định”. Tính trên toàn bộ vốn dự án, cả tư nhân và PPP. '
